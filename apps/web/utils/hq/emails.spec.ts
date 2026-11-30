@@ -9,6 +9,7 @@ import {
   type EmailContent,
 } from './emails';
 import { parseGaps } from '../audits/answers';
+import { IPHONE_DUO_READINESS } from '../audits/iphone-duo';
 import { SECURITY_AUDIT } from '../audits/security';
 import { SELF_AUDITS } from '../audits/registry';
 import { SPM_READINESS } from '../audits/spm-readiness';
@@ -261,6 +262,44 @@ describe('selfAuditReportEmail', () => {
     expect(email.text).not.toContain('<b>');
     expect(email.text).toContain('1. Verify: Stop patching');
     expect(email.text).toContain('11 of 12 checks already pass.');
+  });
+
+  it('adds the iPhone Duo effort estimate and area scores from the meta', () => {
+    const email = selfAuditReportEmail({
+      ...base,
+      audit: IPHONE_DUO_READINESS,
+      gaps: parseGaps('r1:n,w3:n'),
+      meta: {
+        days: 17,
+        devs: 2,
+        screens: 25,
+        two_pane: 11,
+        zones: 'rail:12,window:8,fold:0,foundation:0',
+      },
+      score: 80,
+    });
+    expect(email.text).toContain(
+      '80/100. Ready to unfold.\n10 of 12 checks already pass. Here are the other 2, in the order to tackle them.\n\nESTIMATED EFFORT FOR 25 SCREENS\n17 dev days of fixes, testing included.\n2.4 weeks with 2 mobile devs.\n€9,350 to €12,750 if outsourced, at €550 to €750 a day.\nOptional, on top: about 11 dev days',
+    );
+    expect(email.text).toContain(
+      'SCORE BY RISK AREA\nVertical rail: 18/30\nResizing window: 20/28\nThe fold: 22/22\nFoundation: 20/20\n\nLAYOUT FIXES',
+    );
+    expect(email.html).toContain(
+      '<strong>Estimated effort for 25 screens</strong>',
+    );
+  });
+
+  it('leaves out iPhone Duo sections when the numbers are missing or out of range', () => {
+    const email = selfAuditReportEmail({
+      ...base,
+      audit: IPHONE_DUO_READINESS,
+      gaps: parseGaps('r1:n'),
+      meta: { days: -3, devs: 99, screens: 25, zones: 'rail:<b>' },
+      score: 88,
+    });
+    expect(email.text).not.toContain('ESTIMATED EFFORT');
+    expect(email.text).not.toContain('SCORE BY RISK AREA');
+    expect(email.text).not.toContain('<b>');
   });
 
   it.each(Object.values(SELF_AUDITS))(

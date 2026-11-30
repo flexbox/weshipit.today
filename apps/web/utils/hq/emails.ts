@@ -10,7 +10,7 @@ import {
   type Gap,
   type PlanStep,
 } from '../audits/answers';
-import type { SelfAudit } from '../audits/types';
+import type { SelfAudit, SelfAuditMeta } from '../audits/types';
 
 export interface EmailContent {
   html: string;
@@ -276,6 +276,8 @@ export interface SelfAuditReportInput {
   /** Site origin, for the paid Audit link and the closing step's page. */
   origin: string;
   unsubscribeUrl: string;
+  /** The numbers the quiz sent, for the Self-Audit's own Report sections. */
+  meta?: SelfAuditMeta;
 }
 
 /** The Report's fixed wording, in the language of each Self-Audit. */
@@ -322,6 +324,7 @@ const REPORT_COPY = {
 export function selfAuditReportEmail({
   audit,
   gaps,
+  meta,
   origin,
   score,
   unsubscribeUrl,
@@ -342,6 +345,8 @@ export function selfAuditReportEmail({
     ? copy.passed(checks.length - left, checks.length, left)
     : copy.clear(checks.length);
   const ask = left ? copy.ask : copy.askClear;
+  const details =
+    meta && audit.report.details ? audit.report.details(meta) : [];
   const title = (step: PlanStep) =>
     step.gap === 'unknown' ? copy.verify(step.label) : step.label;
 
@@ -358,10 +363,16 @@ export function selfAuditReportEmail({
     }),
     '',
   ]);
+  const textDetails = details.flatMap((section) => [
+    section.title.toUpperCase(),
+    ...section.lines,
+    '',
+  ]);
   const text = [
     headline,
     summary,
     '',
+    ...textDetails,
     ...textPlan,
     closing.text,
     closing.command ? `$ ${closing.command}` : closingUrl,
@@ -388,10 +399,18 @@ export function selfAuditReportEmail({
       return `<p style="margin:0 0 8px"><strong>${escapeHtml(priority.label)}</strong></p><ol style="margin:0 0 16px;padding-left:20px">${items}</ol>`;
     })
     .join('');
+  const htmlDetails = details
+    .map(
+      (section) =>
+        `<p style="margin:0 0 16px"><strong>${escapeHtml(section.title)}</strong><br>${section.lines.map(escapeHtml).join('<br>')}</p>`,
+    )
+    .join('');
   const body = [
     // The plan sits between paragraphs, so it closes and reopens one.
     `<strong>${escapeHtml(headline)}</strong><br>${escapeHtml(summary)}${
-      htmlPlan ? `</p>${htmlPlan}<p style="margin:0 0 16px">` : ''
+      htmlDetails || htmlPlan
+        ? `</p>${htmlDetails}${htmlPlan}<p style="margin:0 0 16px">`
+        : ''
     }`,
     `${escapeHtml(closing.text)}<br>${
       closing.command ? code(closing.command) : link(closingUrl ?? origin)

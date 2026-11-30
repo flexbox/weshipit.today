@@ -1,8 +1,9 @@
 import { SELF_AUDITS, selfAuditIdFrom } from '../audits/registry';
 
 /**
- * One Slack message per new lead, through an incoming webhook
- * (HQ_SLACK_WEBHOOK_URL). It replaces the old "Nouveau lead" email to me.
+ * One Slack message each time a capture form's email is sent, through an
+ * incoming webhook (HQ_SLACK_WEBHOOK_URL). Failures go to PostHog instead
+ * (utils/hq/posthog.ts).
  */
 
 export interface NewLeadInput {
@@ -12,6 +13,8 @@ export interface NewLeadInput {
   magnetTitle?: string | null;
   /** Quiz score out of 100, for self-audit leads. */
   score?: number | null;
+  /** The address was already a lead: a retaken or another form. */
+  returning?: boolean;
 }
 
 /** Slack mrkdwn treats &, < and > as control characters. */
@@ -22,7 +25,7 @@ export function escapeSlack(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
-/** Pure: the webhook payload for one new lead. */
+/** Pure: the webhook payload for one email sent to a lead. */
 export function newLeadMessage(input: NewLeadInput): { text: string } {
   const bold = (value: string) => `*${escapeSlack(value)}*`;
   // Self-Audit sources are `audit:<id>`; Slack shows them as "audit".
@@ -33,7 +36,7 @@ export function newLeadMessage(input: NewLeadInput): { text: string } {
     (auditId === null ? null : (SELF_AUDITS[auditId]?.name ?? auditId));
   return {
     text: [
-      `Nouveau lead: ${bold(resource || source)}`,
+      `${input.returning ? 'Lead de retour' : 'Nouveau lead'}: ${bold(resource || source)}`,
       `Source: ${bold(source)}`,
       `Ressource: ${bold(resource || '—')}`,
       ...(typeof input.score === 'number'
@@ -42,31 +45,6 @@ export function newLeadMessage(input: NewLeadInput): { text: string } {
       `Email: ${bold(input.email)}`,
       '',
       `<${input.hqUrl}|Tous les leads>`,
-    ].join('\n'),
-  };
-}
-
-/**
- * Pure: an alert when a lead was saved but its email or its Shipmail
- * audience add failed, so I can fix it by hand.
- */
-export function failureMessage(input: {
-  email: string;
-  failed: 'email' | 'audience';
-  reason: unknown;
-  hqUrl: string;
-}): { text: string } {
-  const what =
-    input.failed === 'email'
-      ? 'Email not sent'
-      : 'Not added to the Shipmail audience';
-  const reason =
-    input.reason instanceof Error ? input.reason.message : String(input.reason);
-  return {
-    text: [
-      `:warning: ${what} · ${escapeSlack(input.email)}`,
-      `Reason: ${escapeSlack(reason.slice(0, 300))}`,
-      `<${input.hqUrl}|Open HQ leads>`,
     ].join('\n'),
   };
 }

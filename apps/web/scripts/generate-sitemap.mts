@@ -38,7 +38,6 @@ export const EXCLUDED_PAGES = [
   // HQ: unsubscribe confirmation and the private dashboard.
   '/desabonnement',
   '/hq',
-  '/home',
   '/og-preview',
   '/onboarding',
   '/qr',

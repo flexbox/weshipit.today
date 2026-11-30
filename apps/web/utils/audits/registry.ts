@@ -1,3 +1,4 @@
+import { IPHONE_DUO_READINESS } from './iphone-duo';
 import { SECURITY_AUDIT } from './security';
 import { SPM_READINESS } from './spm-readiness';
 import { STACK_AUDIT } from './stack';
@@ -10,10 +11,9 @@ import { AUDIT_SOURCE_PREFIX } from '../hq/consent';
  * Server only: the quiz pages import their own file, not this one.
  */
 export const SELF_AUDITS: Record<string, SelfAudit> = Object.fromEntries(
-  [SECURITY_AUDIT, SPM_READINESS, STACK_AUDIT].map((audit) => [
-    audit.id,
-    audit as SelfAudit,
-  ]),
+  [IPHONE_DUO_READINESS, SECURITY_AUDIT, SPM_READINESS, STACK_AUDIT].map(
+    (audit) => [audit.id, audit as SelfAudit],
+  ),
 );
 
 /** The id in a Self-Audit source (`audit:<id>`), or null for any other form. */
