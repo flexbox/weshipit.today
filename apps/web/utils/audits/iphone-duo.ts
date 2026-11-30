@@ -39,7 +39,10 @@ export interface DuoAnswer {
 export interface DuoQuestion {
   /** One line under the question, explaining why it matters. */
   help: string;
-  /** Best answer first: it costs nothing. */
+  /**
+   * Worst answer first, best answer last (it costs nothing), so every
+   * question reads like No → Yes: older versions on the left.
+   */
   answers: DuoAnswer[];
 }
 
@@ -74,9 +77,9 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
   f1: {
     answers: [
       {
-        days: fixed(0),
-        label: 'No, our screens are full-width lists',
-        penalty: 0,
+        days: perScreen(0.08),
+        label: 'Forms, players and buttons centered everywhere',
+        penalty: 9,
       },
       {
         days: perScreen(0.04),
@@ -84,26 +87,26 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
         penalty: 5,
       },
       {
-        days: perScreen(0.08),
-        label: 'Yes, forms, players and buttons are centered everywhere',
-        penalty: 9,
+        days: fixed(0),
+        label: 'None: our screens are full-width lists',
+        penalty: 0,
       },
     ],
     help: 'On a screen that opens like a book, the horizontal center is the fold.',
   },
   f2: {
     answers: [
-      { days: fixed(0), label: 'No horizontal carousel', penalty: 0 },
-      {
-        days: fixed(1),
-        label: 'One or two secondary carousels',
-        penalty: 3,
-      },
       {
         days: fixed(2),
         label: 'Carousels and full-width rows on the main screens',
         penalty: 6,
       },
+      {
+        days: fixed(1),
+        label: 'One or two secondary carousels',
+        penalty: 3,
+      },
+      { days: fixed(0), label: 'No horizontal carousel', penalty: 0 },
     ],
     help: 'A full-width carousel inside a ScrollView needs its own trailing horizontal padding.',
   },
@@ -111,8 +114,8 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
     answers: [
       {
         days: fixed(0),
-        label: 'Yes, we already have an adaptive list/detail view',
-        penalty: 0,
+        label: 'List, then detail, in a stack navigator',
+        penalty: 7,
       },
       {
         days: fixed(0),
@@ -122,8 +125,8 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
       },
       {
         days: fixed(0),
-        label: 'List, then detail, in a stack navigator',
-        penalty: 7,
+        label: 'Yes, we already have an adaptive list/detail view',
+        penalty: 0,
       },
     ],
     help: 'On a large open screen, list-then-detail navigation leaves half the surface empty.',
@@ -131,9 +134,9 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
   r1: {
     answers: [
       {
-        days: fixed(0),
-        label: 'Yes, we read the left and right insets',
-        penalty: 0,
+        days: perScreen(0.12),
+        label: 'No, our horizontal margins are hard-coded',
+        penalty: 12,
       },
       {
         days: perScreen(0.05),
@@ -141,9 +144,9 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
         penalty: 6,
       },
       {
-        days: perScreen(0.12),
-        label: 'No, our horizontal margins are hard-coded',
-        penalty: 12,
+        days: fixed(0),
+        label: 'Yes, we read the left and right insets',
+        penalty: 0,
       },
     ],
     help: 'The rail takes 84 pt on one edge. Without a horizontal inset, your content slides under it.',
@@ -151,9 +154,9 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
   r2: {
     answers: [
       {
-        days: fixed(0),
-        label: 'None, or all positioned from the insets',
-        penalty: 0,
+        days: fixed(2),
+        label: 'Floating buttons, toasts and snackbars, all hard-coded',
+        penalty: 9,
       },
       {
         days: fixed(1),
@@ -161,9 +164,9 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
         penalty: 5,
       },
       {
-        days: fixed(2),
-        label: 'Floating buttons, toasts and snackbars, all hard-coded',
-        penalty: 9,
+        days: fixed(0),
+        label: 'None, or all positioned from the insets',
+        penalty: 0,
       },
     ],
     help: 'A floating button at right: 16 lands under the rail. It needs insets.right + 16.',
@@ -171,9 +174,9 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
   r3: {
     answers: [
       {
-        days: fixed(0),
-        label: 'Native tab bar (NativeTabs, React Navigation 8)',
-        penalty: 0,
+        days: fixed(3),
+        label: 'Fully custom JavaScript tab bar',
+        penalty: 9,
       },
       {
         days: fixed(2.5),
@@ -181,51 +184,51 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
         penalty: 6,
       },
       {
-        days: fixed(3),
-        label: 'Fully custom JavaScript tab bar',
-        penalty: 9,
+        days: fixed(0),
+        label: 'Native tab bar (NativeTabs, React Navigation 8)',
+        penalty: 0,
       },
     ],
     help: 'A native tab bar moves into the rail or a sidebar by itself. A custom JavaScript bar falls back to a minimal compatibility mode.',
   },
   s1: {
     answers: [
-      { days: fixed(0), label: '0.88 or later', penalty: 0 },
-      { days: fixed(5), label: '0.86 or 0.87', penalty: 4 },
       { days: fixed(12), label: '0.85 or earlier', penalty: 8 },
+      { days: fixed(5), label: '0.86 or 0.87', penalty: 4 },
+      { days: fixed(0), label: '0.88 or later', penalty: 0 },
     ],
     help: 'SceneDelegate support, required by the iOS 27 SDK, arrives in React Native 0.88.',
   },
   s2: {
     answers: [
-      { days: fixed(0), label: 'Expo SDK 58', penalty: 0 },
-      { days: fixed(4), label: 'Expo SDK 56 or 57', penalty: 3 },
       { days: fixed(3), label: 'Bare React Native, no Expo', penalty: 6 },
+      { days: fixed(4), label: 'Expo SDK 56 or 57', penalty: 3 },
+      { days: fixed(0), label: 'Expo SDK 58', penalty: 0 },
     ],
     help: 'expo-hinge, ArrangementView and useVerticalBarEdgeIOS ship with SDK 58. Without Expo, you write the native equivalents.',
   },
   s3: {
     answers: [
-      { days: fixed(0), label: 'No orientation lock', penalty: 0 },
-      {
-        days: fixed(1),
-        label: 'Portrait locked on a few screens',
-        penalty: 3,
-      },
       {
         days: fixed(2),
         label: 'Whole app locked to portrait, with requireFullScreen',
         penalty: 6,
       },
+      {
+        days: fixed(1),
+        label: 'Portrait locked on a few screens',
+        penalty: 3,
+      },
+      { days: fixed(0), label: 'No orientation lock', penalty: 0 },
     ],
     help: 'On iOS 27, an orientation lock is only a preference: lockAsync can be refused and requireFullScreen no longer opts you out.',
   },
   w1: {
     answers: [
       {
-        days: fixed(0),
-        label: 'useWindowDimensions, read at render',
-        penalty: 0,
+        days: perScreen(0.1),
+        label: 'Dimensions.get(), cached at startup',
+        penalty: 10,
       },
       {
         days: perScreen(0.04),
@@ -233,9 +236,9 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
         penalty: 5,
       },
       {
-        days: perScreen(0.1),
-        label: 'Dimensions.get(), cached at startup',
-        penalty: 10,
+        days: fixed(0),
+        label: 'useWindowDimensions, read at render',
+        penalty: 0,
       },
     ],
     help: 'A width read once when the module loads is stale as soon as the window grows.',
@@ -243,9 +246,9 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
   w2: {
     answers: [
       {
-        days: fixed(0),
-        label: 'Fluid layout: flex and percentages',
-        penalty: 0,
+        days: perScreen(0.15),
+        label: 'Designed for a single phone width',
+        penalty: 10,
       },
       {
         days: perScreen(0.06),
@@ -253,9 +256,9 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
         penalty: 5,
       },
       {
-        days: perScreen(0.15),
-        label: 'Designed for a single phone width',
-        penalty: 10,
+        days: fixed(0),
+        label: 'Fluid layout: flex and percentages',
+        penalty: 0,
       },
     ],
     help: 'The open screen should let the layout grow, instead of showing a stretched phone design.',
@@ -263,15 +266,15 @@ export const DUO_ANSWERS: Record<string, DuoQuestion> = {
   w3: {
     answers: [
       {
-        days: fixed(0),
-        label: 'Yes, in Split View and on tablets',
-        penalty: 0,
-      },
-      { days: fixed(1), label: 'On tablets only', penalty: 4 },
-      {
         days: fixed(2),
         label: 'Never tested below 400 pt wide',
         penalty: 8,
+      },
+      { days: fixed(1), label: 'On tablets only', penalty: 4 },
+      {
+        days: fixed(0),
+        label: 'Yes, in Split View and on tablets',
+        penalty: 0,
       },
     ],
     help: 'In Split View the left window is 469 pt wide. Your app has to stay usable at that width.',

@@ -18,9 +18,9 @@ The iPhone Duo check is the one exception to the quiz: each Check has three name
 1. The page renders `<SelfAuditQuiz audit={…} />` (`components/self-audit-quiz.tsx`) with the Self-Audit's file. Its results end with `<SelfAuditReportForm>` (`components/self-audit-report-form.tsx`).
 2. The form posts to `/api/lm/subscribe` with `source: audit:<id>`, the Score and the Gaps as `s1:n,n2:u`. Yes answers are left out.
 3. The server finds the Self-Audit in `utils/audits/registry.ts`, builds the Report with `selfAuditReportEmail` (`utils/hq/emails.ts`) and sends it through Shipmail. The browser never sends Report text ([ADR 0001](../adr/0001-reports-built-server-side-from-check-ids.md)).
-4. Sending the form is the opt-in: the lead joins the Shipmail **Leads** audience, and a Slack message names the Self-Audit.
+4. Sending the form is the opt-in: the lead joins the Shipmail **Leads** audience. Once the email is sent, a Slack message names the Self-Audit (“Nouveau lead”, or “Lead de retour” for a known address).
 
-If the email fails, the form says so and Slack gets an alert. A page cached before its Self-Audit was registered gets the score-only email.
+If the email fails, the form says so and PostHog gets a `lead_email_failed` event (`lead_audience_failed` and `lead_slack_failed` for the other two steps), with the lead id and never the address. A page cached before its Self-Audit was registered gets the score-only email.
 
 ## Every Report has the same skeleton
 

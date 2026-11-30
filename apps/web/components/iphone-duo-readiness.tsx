@@ -99,7 +99,9 @@ export function IphoneDuoReadiness({
     // Two panes are an optional investment, priced apart from the fixes.
     const twoPane = answers.f3;
     const twoPaneTotal =
-      twoPane === undefined || twoPane === 0 ? 0 : twoPaneDays(screens);
+      twoPane === undefined || DUO_ANSWERS.f3.answers[twoPane].penalty === 0
+        ? 0
+        : twoPaneDays(screens);
 
     // Every Gap is a No: the Report lists the fix, never "Verify".
     const encodedGaps = gaps.map(({ check }) => `${check.id}:n`).join(',');
@@ -323,18 +325,13 @@ export function IphoneDuoReadiness({
                             }))
                           }
                           className={clsx(
-                            'flex min-h-11 items-center justify-between gap-3 rounded-md px-4 py-2.5 text-left text-sm transition-[color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600',
+                            'flex min-h-11 items-center rounded-md px-4 py-2.5 text-left text-sm transition-[color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600',
                             isActive
                               ? 'bg-blue-600 font-semibold text-white'
                               : 'text-slate-600 ring-1 ring-inset ring-slate-300 hover:ring-blue-500 dark:text-slate-300 dark:ring-slate-700',
                           )}
                         >
                           {answer.label}
-                          {isActive && (
-                            <span aria-hidden="true" className="shrink-0">
-                              ✓
-                            </span>
-                          )}
                         </button>
                       );
                     })}

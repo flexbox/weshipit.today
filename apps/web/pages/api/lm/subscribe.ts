@@ -12,13 +12,11 @@ import {
   selfAuditReportEmail,
   visitorEmail,
 } from '../../../utils/hq/emails';
+import { visitorEmailKey } from '../../../utils/hq/idempotency';
 import { subscribeSchema } from '../../../utils/hq/schemas';
 import { sendEmail } from '../../../utils/hq/shipmail';
-import {
-  failureMessage,
-  newLeadMessage,
-  notifySlack,
-} from '../../../utils/hq/slack';
+import { reportLeadFailure } from '../../../utils/hq/posthog';
+import { newLeadMessage, notifySlack } from '../../../utils/hq/slack';
 import { getHqAdmin } from '../../../utils/hq/supabase';
 
 type Response =
@@ -181,7 +179,13 @@ export default async function handler(
   const hqUrl = `${origin}/hq/leads`;
   const emailSend = sendEmail({
     ...content,
-    idempotencyKey: `visitor-${lead.id}`,
+    // One lead per address is shared by every form without a magnet, so the
+    // key also covers what was submitted (utils/hq/idempotency.ts).
+    idempotencyKey: visitorEmailKey(lead.id, {
+      magnet: magnet?.slug,
+      meta: input.meta,
+      source: input.source,
+    }),
     metadata: { kind: 'visitor', lead_id: lead.id },
     to: { address: lead.email, name: lead.first_name ?? undefined },
     unsubscribeUrl,
@@ -195,44 +199,40 @@ export default async function handler(
         source: lead.source,
       })
     : Promise.resolve();
-  const slackPing = isNew
-    ? notifySlack(
-        newLeadMessage({
-          email: lead.email,
-          hqUrl,
-          magnetTitle: magnet?.title,
-          score,
-          source: lead.source,
-        }),
-      )
-    : Promise.resolve();
+  const [email, audience] = await Promise.allSettled([emailSend, audienceAdd]);
 
-  const [email, audience, slack] = await Promise.allSettled([
-    emailSend,
-    audienceAdd,
-    slackPing,
-  ]);
-  if (slack.status === 'rejected') {
-    console.error('[hq] subscribe: Slack ping failed', slack.reason);
-  }
-  // A failed email or audience add is logged and pinged to me on Slack.
+  // Failures go to PostHog, with the lead id but never the address.
+  const failure = {
+    leadId: lead.id,
+    magnet: magnet?.slug,
+    score,
+    source: input.source,
+  };
   for (const [failed, result] of [
     ['email', email],
     ['audience', audience],
   ] as const) {
     if (result.status === 'rejected') {
       console.error(`[hq] subscribe: ${failed} failed`, result.reason);
-      await notifySlack(
-        failureMessage({
-          email: lead.email,
-          failed,
-          hqUrl,
-          reason: result.reason,
-        }),
-      ).catch((error) =>
-        console.error('[hq] subscribe: Slack alert failed', error),
-      );
+      await reportLeadFailure({ ...failure, failed, reason: result.reason });
     }
+  }
+
+  // Slack hears about every email that went out, new lead or returning one.
+  if (email.status === 'fulfilled') {
+    await notifySlack(
+      newLeadMessage({
+        email: lead.email,
+        hqUrl,
+        magnetTitle: magnet?.title,
+        returning: !isNew,
+        score,
+        source: input.source,
+      }),
+    ).catch(async (error) => {
+      console.error('[hq] subscribe: Slack ping failed', error);
+      await reportLeadFailure({ ...failure, failed: 'slack', reason: error });
+    });
   }
 
   // With a magnet the visitor sees the resource on the page anyway. Without

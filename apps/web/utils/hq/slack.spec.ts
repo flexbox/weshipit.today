@@ -1,4 +1,4 @@
-import { escapeSlack, failureMessage, newLeadMessage } from './slack';
+import { escapeSlack, newLeadMessage } from './slack';
 
 describe('newLeadMessage', () => {
   it('shows the resource, source and email, then links to HQ', () => {
@@ -47,6 +47,22 @@ describe('escapeSlack', () => {
   });
 });
 
+describe('newLeadMessage for a returning lead', () => {
+  it('says the lead is back', () => {
+    const { text } = newLeadMessage({
+      email: 'dev@example.com',
+      hqUrl: 'https://weshipit.today/hq/leads',
+      returning: true,
+      score: 80,
+      source: 'audit:iphone-duo-readiness',
+    });
+    expect(
+      text.startsWith('Lead de retour: *iPhone Duo readiness check*'),
+    ).toBe(true);
+    expect(text).toContain('Score: *80/100*');
+  });
+});
+
 describe('newLeadMessage for self-audits', () => {
   it('shows "audit" as the source, the audit name and the score', () => {
     const { text } = newLeadMessage({
@@ -77,30 +93,5 @@ describe('newLeadMessage for self-audits', () => {
     expect(text).toContain('Source: *audit*');
     expect(text).toContain('Ressource: *new-quiz*');
     expect(text).not.toContain('Score:');
-  });
-});
-
-describe('failureMessage', () => {
-  it('names what failed, the address and the reason', () => {
-    const { text } = failureMessage({
-      email: 'ada@example.com',
-      failed: 'audience',
-      hqUrl: 'https://weshipit.today/hq/leads',
-      reason: new Error('Shipmail answered 403'),
-    });
-    expect(text).toContain('Not added to the Shipmail audience');
-    expect(text).toContain('ada@example.com');
-    expect(text).toContain('Shipmail answered 403');
-  });
-
-  it('escapes the reason', () => {
-    const { text } = failureMessage({
-      email: 'ada@example.com',
-      failed: 'email',
-      hqUrl: 'https://weshipit.today/hq/leads',
-      reason: '<b>boom</b>',
-    });
-    expect(text).toContain('Email not sent');
-    expect(text).not.toContain('<b>');
   });
 });
