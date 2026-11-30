@@ -104,7 +104,7 @@ on the Pages Router for now.
 
 ### Still to do
 
-- [ ] Decision 5: delete `/home` and `/og-preview`, or port them
+- [ ] Decision 5: delete `/og-preview`, or port it (`/home` deleted on 2026-11-30)
 - [ ] Phase 2: glossary and podcast (4 routes)
 - [ ] Phase 3: directories and tools (9 routes)
 - [ ] Phase 4: English landing pages (17 routes)
@@ -232,8 +232,8 @@ recommendations 1 to 3; decision 5 is still open.
    database per request, and they gain the least (private, single user).
    Changed on 2026-11-30: the four `/hq` routes moved first, on request.
    `/r` still goes last.
-5. **Delete instead of port** (please confirm): `/home` is an unused
-   alternate hero and `/og-preview` is a dev tool. Both are `noindex`.
+5. **Delete instead of port** (please confirm): `/og-preview` is a dev tool
+   and `noindex`. `/home`, an unused alternate hero, was deleted on 2026-11-30.
 
 ## Target structure
 
@@ -428,7 +428,7 @@ load and is not prefetched.
 `/react-native-security-audit`, `/react-native-testing`,
 `/react-native-swift-package-manager-migration`,
 `/xcode-device-hub-alternatives`, `/retreat`, `/brand`, `/onboarding`,
-`/qr`, `/desabonnement`, plus `/home` and `/og-preview` unless deleted, and
+`/qr`, `/desabonnement`, plus `/og-preview` unless deleted, and
 `not-found.tsx`.
 
 - Most are JSX with no state: the page becomes a Server Component and only
