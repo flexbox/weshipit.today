@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
+import { DeleteMagnetButton } from '../../../../../components/hq/delete-magnet-button';
 import { HqShell } from '../../../../../components/hq/hq-shell';
 import { MagnetMarkdown } from '../../../../../components/hq/magnet-markdown';
 import { hqMetadata } from '../../../../../utils/hq/metadata';
@@ -51,12 +52,21 @@ const STARTER = `## Avant de commencer
 - [ ] Deuxième étape
 `;
 
+async function countLeads(magnetId: string) {
+  const { count } = await getHqAdmin()
+    .from('leads')
+    .select('id', { count: 'exact', head: true })
+    .eq('lead_magnet_id', magnetId);
+  return count ?? 0;
+}
+
 export default async function MagnetPage({
   params,
   searchParams,
 }: MagnetPageProps) {
   const magnet = await loadMagnet((await params).id);
   const query = await searchParams;
+  const leadCount = magnet ? await countLeads(magnet.id) : 0;
   const error = typeof query.error === 'string' ? query.error : null;
 
   return (
@@ -179,6 +189,35 @@ export default async function MagnetPage({
           <div className="rounded-lg p-6 ring-1 ring-slate-200 dark:ring-white/10">
             <MagnetMarkdown content={magnet.content_md} />
           </div>
+        </section>
+      )}
+
+      {magnet && (
+        <section className="mt-16 max-w-3xl">
+          <h2 className="mb-2 text-lg font-semibold text-slate-900 dark:text-white">
+            Supprimer
+          </h2>
+          {leadCount > 0 ? (
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              Ce magnet a {leadCount} lead{leadCount > 1 ? 's' : ''}, il ne peut
+              pas être supprimé. Décoche « En ligne » pour le retirer, ou{' '}
+              <Link
+                href={`/hq/leads?magnet=${magnet.id}`}
+                className="text-blue-600 hover:underline"
+              >
+                supprime ses leads
+              </Link>{' '}
+              d’abord.
+            </p>
+          ) : (
+            <>
+              <p className="mb-4 text-sm text-slate-600 dark:text-slate-400">
+                Aucun lead, la suppression est définitive. La page /r/
+                {magnet.slug} renverra une 404.
+              </p>
+              <DeleteMagnetButton id={magnet.id} title={magnet.title} />
+            </>
+          )}
         </section>
       )}
     </HqShell>
