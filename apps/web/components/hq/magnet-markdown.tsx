@@ -1,4 +1,4 @@
-import { Prose } from '@weshipit/ui';
+import { Prose } from '@weshipit/ui/prose/prose';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 

@@ -1,20 +1,48 @@
-import { Button, Input, Label, LabelHint, Textarea } from '@weshipit/ui';
-import type { GetServerSideProps } from 'next';
+import { Button } from '@weshipit/ui/button/button';
+import { Input, Label, LabelHint, Textarea } from '@weshipit/ui/field/field';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
-import { HqShell } from '../../../components/hq/hq-shell';
-import { MagnetMarkdown } from '../../../components/hq/magnet-markdown';
-import type { LeadMagnet } from '../../../utils/hq/types';
-import { requireOwnerPage } from '../../../utils/hq/require-owner';
-import { getHqAdmin } from '../../../utils/hq/supabase';
+import { notFound } from 'next/navigation';
+import { cache } from 'react';
+import { HqShell } from '../../../../../components/hq/hq-shell';
+import { MagnetMarkdown } from '../../../../../components/hq/magnet-markdown';
+import { hqMetadata } from '../../../../../utils/hq/metadata';
+import { requireOwner } from '../../../../../utils/hq/owner';
+import { getHqAdmin } from '../../../../../utils/hq/supabase';
 
-type EditableMagnet = Pick<
-  LeadMagnet,
-  'id' | 'slug' | 'title' | 'pitch' | 'bullets' | 'content_md' | 'published'
->;
+// Private, per request: never prerendered or cached.
+export const dynamic = 'force-dynamic';
 
 interface MagnetPageProps {
-  magnet: EditableMagnet | null;
+  params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+/**
+ * The magnet being edited, or null for /hq/magnets/new. Any other id that
+ * is not a stored magnet is a 404. Checks the owner first, so the title
+ * never reaches the head of a signed-out request. `cache()` shares one
+ * database read between `generateMetadata` and the page.
+ */
+const loadMagnet = cache(async (id: string) => {
+  await requireOwner();
+  if (id === 'new') return null;
+  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+
+  const { data: magnet } = await getHqAdmin()
+    .from('lead_magnets')
+    .select('id, slug, title, pitch, bullets, content_md, published')
+    .eq('id', id)
+    .maybeSingle();
+  if (!magnet) notFound();
+  return magnet;
+});
+
+export async function generateMetadata({
+  params,
+}: MagnetPageProps): Promise<Metadata> {
+  const magnet = await loadMagnet((await params).id);
+  return hqMetadata(magnet ? magnet.title : 'Nouveau magnet');
 }
 
 const STARTER = `## Avant de commencer
@@ -23,8 +51,12 @@ const STARTER = `## Avant de commencer
 - [ ] Deuxième étape
 `;
 
-export default function MagnetPage({ magnet }: MagnetPageProps) {
-  const { query } = useRouter();
+export default async function MagnetPage({
+  params,
+  searchParams,
+}: MagnetPageProps) {
+  const magnet = await loadMagnet((await params).id);
+  const query = await searchParams;
   const error = typeof query.error === 'string' ? query.error : null;
 
   return (
@@ -152,22 +184,3 @@ export default function MagnetPage({ magnet }: MagnetPageProps) {
     </HqShell>
   );
 }
-
-export const getServerSideProps: GetServerSideProps<MagnetPageProps> = async (
-  ctx,
-) => {
-  const redirect = await requireOwnerPage(ctx);
-  if (redirect) return redirect;
-
-  const id = String(ctx.params?.id ?? '');
-  if (id === 'new') return { props: { magnet: null } };
-  if (!/^[0-9a-f-]{36}$/i.test(id)) return { notFound: true };
-
-  const { data: magnet } = await getHqAdmin()
-    .from('lead_magnets')
-    .select('id, slug, title, pitch, bullets, content_md, published')
-    .eq('id', id)
-    .maybeSingle();
-  if (!magnet) return { notFound: true };
-  return { props: { magnet } };
-};

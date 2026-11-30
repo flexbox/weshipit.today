@@ -8,10 +8,10 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Database } from './database.types';
 
 /**
- * Server-side Supabase access for HQ. Import only from API routes and
- * getServerSideProps: Next strips those imports from the browser bundle. The
- * `server-only` package can't guard this file, because it only works in the
- * App Router, so the guard below does it at runtime instead.
+ * Server-side Supabase access for HQ. Import only from API routes,
+ * getServerSideProps, Server Components and proxy.ts. The `server-only`
+ * package can't guard this file while Pages Router files still import it, so
+ * the guard below does it at runtime instead.
  */
 if (typeof window !== 'undefined') {
   throw new Error('utils/hq/supabase is server-only');
@@ -21,6 +21,14 @@ function env(name: string): string {
   const value = process.env[name];
   if (!value) throw new Error(`Missing environment variable ${name}`);
   return value;
+}
+
+/** URL and publishable key of the HQ project, for the auth clients. */
+export function hqAuthKeys() {
+  return {
+    key: env('HQ_SUPABASE_PUBLISHABLE_KEY'),
+    url: env('HQ_SUPABASE_URL'),
+  };
 }
 
 let admin: SupabaseClient<Database> | undefined;
@@ -40,37 +48,35 @@ export function getHqAdmin(): SupabaseClient<Database> {
 
 /**
  * Per-request client with the publishable key, reading and writing the auth
- * cookies. Used only for the owner's session, never for data.
+ * cookies. Used only for the owner's session, never for data. API routes and
+ * Pages Router pages only: Server Components use `utils/hq/owner.ts`.
  */
 export function createHqAuthClient(req: IncomingMessage, res: ServerResponse) {
-  return createServerClient<Database>(
-    env('HQ_SUPABASE_URL'),
-    env('HQ_SUPABASE_PUBLISHABLE_KEY'),
-    {
-      cookies: {
-        getAll() {
-          return parseCookieHeader(req.headers.cookie ?? '').map(
-            ({ name, value }) => ({ name, value: value ?? '' }),
-          );
-        },
-        setAll(cookiesToSet, headers) {
-          const previous = res.getHeader('Set-Cookie');
-          const kept = Array.isArray(previous)
-            ? previous
-            : previous
-              ? [String(previous)]
-              : [];
-          res.setHeader('Set-Cookie', [
-            ...kept,
-            ...cookiesToSet.map(({ name, options, value }) =>
-              serializeCookieHeader(name, value, options),
-            ),
-          ]);
-          for (const [key, value] of Object.entries(headers ?? {})) {
-            res.setHeader(key, value);
-          }
-        },
+  const { key, url } = hqAuthKeys();
+  return createServerClient<Database>(url, key, {
+    cookies: {
+      getAll() {
+        return parseCookieHeader(req.headers.cookie ?? '').map(
+          ({ name, value }) => ({ name, value: value ?? '' }),
+        );
+      },
+      setAll(cookiesToSet, headers) {
+        const previous = res.getHeader('Set-Cookie');
+        const kept = Array.isArray(previous)
+          ? previous
+          : previous
+            ? [String(previous)]
+            : [];
+        res.setHeader('Set-Cookie', [
+          ...kept,
+          ...cookiesToSet.map(({ name, options, value }) =>
+            serializeCookieHeader(name, value, options),
+          ),
+        ]);
+        for (const [key, value] of Object.entries(headers ?? {})) {
+          res.setHeader(key, value);
+        }
       },
     },
-  );
+  });
 }
