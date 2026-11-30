@@ -47,23 +47,28 @@ export async function getStaticProps() {
 
 const STEPS = [
   {
-    label: '01 / Understand',
-    text: 'We get the app running, review architecture and delivery practices, and talk with the people who work in the code every day.',
+    label: '01 / Understand · days 1–3',
+    text: 'We get the app running on our machines, read the code, and sit with the developers who work in it every day.',
     title: 'Map the real system',
   },
   {
-    label: '02 / Prioritize',
-    text: 'We rank findings by product impact, engineering risk, and effort, so the team knows what to tackle now and what can wait.',
-    title: 'Separate signal from noise',
+    label: '02 / Prioritize · day 3',
+    text: 'We rank every finding by product impact, risk, and effort, then pick the first fixes with you. You make the call, we lay out the trade-offs.',
+    title: 'Decide together what goes first',
   },
   {
-    label: '03 / Improve',
-    text: 'Work through the highest-value changes together. Leave with cleaner code, better confidence, and a realistic next-step plan.',
-    title: 'Ship the first fixes',
+    label: '03 / Improve · days 4–14',
+    text: 'We pair with your developers on the top fixes and open the pull requests in your repo. Your team sees the reasoning behind every change, so the next fix does not need us.',
+    title: 'Fix it with your team',
   },
 ];
 
 const DELIVERABLES = [
+  {
+    description:
+      'The top fixes, made side by side with your developers and merged before we leave.',
+    title: 'Fixes shipped with your team',
+  },
   {
     description:
       'Where the code is coupled, fragile, or harder to change than it should be.',
@@ -76,13 +81,8 @@ const DELIVERABLES = [
   },
   {
     description:
-      'Concrete priorities your team can estimate, schedule, and own.',
-    title: 'Ranked roadmap with effort and impact',
-  },
-  {
-    description:
-      'Pair on the top fixes and leave the codebase in a better state.',
-    title: 'Hands-on implementation support',
+      'Everything we did not fix yet, ranked so your team can estimate, schedule, and own it.',
+    title: 'Ranked roadmap for what is left',
   },
 ].map((item) => ({
   ...item,
@@ -121,6 +121,12 @@ const faqs: FaqProps[] = [
       'You tell us where your app is getting stuck, we ask about your stack, your team and your release process, and we tell you honestly whether an audit is the right next step. No prep needed.',
     id: 'audit-faq-call',
     question: 'What happens on the 30-minute call?',
+  },
+  {
+    answer:
+      'No. The report is the smaller part. From day 4 we work in your codebase with your developers: we pair on the top fixes and open the pull requests together. The written roadmap covers what is left after the two weeks.',
+    id: 'audit-faq-hands-on',
+    question: 'Do you just hand us a report and leave?',
   },
   {
     answer:
@@ -168,7 +174,7 @@ const auditSchema = {
       '@type': 'Service',
       areaServed: 'Worldwide',
       description:
-        'A 2-week React Native codebase audit: architecture and dependency review, performance and reliability hotspots, a ranked roadmap, and hands-on support on the top fixes.',
+        'A 2-week React Native codebase audit: architecture and dependency review, performance and reliability hotspots, a ranked roadmap, and and the top fixes made with your team.',
       name: 'React Native Codebase Audit',
       ...(PRICE_AMOUNT && {
         offers: {
@@ -254,11 +260,12 @@ function Process() {
       className="scroll-mt-24"
     >
       <SectionHeading
-        eyebrow="A small, focused engagement"
+        eyebrow="Done with you, in two weeks"
         id="process-heading"
-        description="No speculative rewrite. We trace the actual bottlenecks in your app, agree on what matters, then make targeted improvements with your team."
+        description="Three days to understand your app and agree on what matters. Then up to ten days in your codebase, fixing the top items next to your developers. Your team keeps shipping features the whole time."
       >
-        Clarity first. Then forward motion.
+        A backlog in Notion is easy to write. We stay and work through it with
+        you.
       </SectionHeading>
       <ol className="mt-10 grid gap-4 md:grid-cols-3">
         {STEPS.map((step) => (
@@ -301,7 +308,7 @@ function Deliverables() {
         <SectionHeading
           eyebrow="What you take away"
           id="deliverables-heading"
-          description="Every recommendation comes with context, impact, and a next move. You keep the plan whether or not we work together after the audit."
+          description="The most important findings are already fixed when the two weeks end. The rest comes with context, impact, and a next move, and the plan stays yours whether or not we keep working together."
         >
           A useful map, not a scary score.
         </SectionHeading>
@@ -410,7 +417,7 @@ export function Audit({ clients }: AuditProps) {
     <Layout
       seoTitle="React Native Code Audit in 2 Weeks"
       seoDescription={
-        'The focused React Native codebase audit: find the friction, get a prioritized plan, and fix the important bits in two weeks.'
+        'A 2-week React Native audit done with your team: we find what slows you down, rank it, and fix the top items with your developers.'
       }
       ogImageTitle="React Native Codebase Audit"
       ogImageSubline="Make your app easier to ship"
@@ -433,7 +440,7 @@ export function Audit({ clients }: AuditProps) {
         <HeroSplit
           eyebrow={
             <Text as="p" variant="eyebrow" tone="primary">
-              React Native & Expo codebase audit · Fixed fee · 2 weeks
+              React Native & Expo audit · Done with you · 2 weeks
             </Text>
           }
           title={
@@ -444,7 +451,7 @@ export function Audit({ clients }: AuditProps) {
               </Text>
             </>
           }
-          description="The focused engineering audit for teams who've outgrown their React Native codebase. Find the friction, get a prioritized plan, and fix the important bits in two weeks."
+          description="A two-week audit for teams who've outgrown their React Native codebase. We find what slows you down, rank it with you, then fix the top items in your repo alongside your developers."
           actions={
             <>
               <LinkButton size="xl" href={linksApi.cal.ONBOARDING}>
@@ -464,8 +471,8 @@ export function Audit({ clients }: AuditProps) {
           }
           note={
             <>
-              {PRICE && <>{PRICE} fixed fee. </>}Senior engineers. Clear scope.
-              No 80-page report that gathers dust.
+              {PRICE && <>{PRICE} fixed fee. </>}Senior engineers who write the
+              code with you, from the first finding to the last merged fix.
             </>
           }
           visual={<AuditAnimation />}
@@ -509,7 +516,7 @@ export function Audit({ clients }: AuditProps) {
       <div className="mx-auto mb-24 max-w-4xl">
         <BookDiscoveryCta
           ctaLink={linksApi.cal.ONBOARDING}
-          title="Know what to fix. Get back to shipping."
+          title="Find what to fix. Then fix it together."
           description="Tell us where your React Native app is getting stuck. 30 minutes, no prep needed: you leave knowing whether an audit is the right next step."
           buttonLabel="Book a 30-min call"
         />
