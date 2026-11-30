@@ -104,6 +104,7 @@ on the Pages Router for now.
 
 ### Still to do
 
+- [x] `/react-native-iphone-duo-readiness` (new page, 2026-11-30) built on the App Router from the start; the French `/outils` pages it replaces were never merged
 - [ ] Decision 5: delete `/og-preview`, or port it (`/home` deleted on 2026-11-30)
 - [ ] Phase 2: glossary and podcast (4 routes)
 - [ ] Phase 3: directories and tools (9 routes)

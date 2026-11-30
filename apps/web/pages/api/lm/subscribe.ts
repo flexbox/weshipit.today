@@ -157,6 +157,7 @@ export default async function handler(
     content = selfAuditReportEmail({
       audit,
       gaps: parseGaps(answers),
+      meta: input.meta,
       origin,
       score,
       unsubscribeUrl,

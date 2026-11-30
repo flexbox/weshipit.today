@@ -31,6 +31,15 @@ export interface Verdict {
   text: string;
 }
 
+/** The extra numbers a quiz sends with the lead (`meta` in the subscribe API). */
+export type SelfAuditMeta = Record<string, string | number | boolean>;
+
+/** A titled block of lines in the Report, between the summary and the plan. */
+export interface ReportSection {
+  title: string;
+  lines: string[];
+}
+
 export interface SelfAudit<P extends string = string> {
   /** Used in the lead source (`audit:<id>`) and as a DOM id prefix. */
   id: string;
@@ -63,5 +72,10 @@ export interface SelfAudit<P extends string = string> {
     closing: { text: string; command?: string; path?: string };
     /** One line pointing to the paid Audit; the link is added after it. */
     offer: string;
+    /**
+     * Optional sections built on the server from the numbers the quiz sent
+     * (never from text it sent). Return [] when the numbers are missing.
+     */
+    details?: (meta: SelfAuditMeta) => ReportSection[];
   };
 }

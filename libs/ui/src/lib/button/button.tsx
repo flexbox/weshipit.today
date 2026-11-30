@@ -116,6 +116,7 @@ export interface ButtonProps
   withExternalLinkIcon?: boolean;
   accessoryLeft?: React.ReactNode;
   accessoryRight?: React.ReactNode;
+  autoComplete?: string;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -153,7 +154,14 @@ export const Button: React.FC<ButtonProps> = ({
   }
 
   return (
-    <Element className={buttonVariants({ className, size, variant })} {...rest}>
+    <Element
+      className={buttonVariants({ className, size, variant })}
+      // Firefox restores a button's disabled state on reload, and hydration
+      // leaves it there: a wizard's Next button stays greyed out for good.
+      // autocomplete="off" opts the button out of that restore.
+      autoComplete={Element === 'button' ? 'off' : undefined}
+      {...rest}
+    >
       {accessoryLeft && accessoryLeft}
       {children}
       {accessoryRight && accessoryRight}

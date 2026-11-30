@@ -15,6 +15,10 @@ function latestPlanSlug() {
  * @type {import('next').NextConfig}
  **/
 const nextConfig = {
+  // Dev only: the dev server trusts localhost alone, and refuses its
+  // JavaScript and live reload to a tab opened on 127.0.0.1, which then
+  // never hydrates (dead buttons and sliders).
+  allowedDevOrigins: ['127.0.0.1'],
   experimental: {
     agentUpgrade: 'security',
     // app/global-not-found.tsx: the 404 page of a site with two root layouts
