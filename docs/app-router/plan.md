@@ -7,10 +7,15 @@ phase, as `apps/web/AGENTS.md` asks).
 
 ## Progress
 
-Updated 2026-11-26. Phases 0 and 1 are done on the branch
-`feat/app-router-phase-0-1` (not committed yet). The pilot's answer to the
-go/no-go question is **go**: `/plan/[slug]` went from 251 kB to 144 kB of
-JavaScript, see [Pilot results](#pilot-results).
+Updated 2026-11-30. Phases 0 and 1 are merged (pull request #412). The
+pilot's answer to the go/no-go question is **go**: `/plan/[slug]` went from
+251 kB to 144 kB of JavaScript, see [Pilot results](#pilot-results).
+
+The four `/hq` routes moved ahead of phases 2 to 5, on the branch
+`feat/app-router-hq` (see [Phase 6a](#phase-6a-hq-done)). They link to no
+public page except `/r/[slug]`, so moving them early adds no full page
+loads that were not there already. `/r/[slug]` and `/r/[slug]/[token]` stay
+on the Pages Router for now.
 
 ### Phase 0: safety net
 
@@ -62,15 +67,50 @@ JavaScript, see [Pilot results](#pilot-results).
       the snapshot was updated
 - [ ] Vercel preview checks (gate 8): need a pushed branch
 
+### Phase 6a: HQ
+
+- [x] `proxy.ts` refreshes the Supabase session on `/hq/:path*`
+      (`utils/hq/refresh-session.ts`); the `?id=` tools redirect is unchanged
+- [x] `utils/hq/owner.ts`: `requireOwner()`, reading cookies with
+      `cookies()`, wrapped in React `cache()`; redirects to `/hq/login`
+- [x] `requireOwnerPage(ctx)` deleted; `getOwner(req, res)` and
+      `createHqAuthClient(req, res)` stay for the API routes and `/r`
+- [x] `/hq`, `/hq/leads`, `/hq/login`, `/hq/magnets/[id]` under
+      `app/(fr)/hq/`, all `force-dynamic`; `pages/hq/` deleted
+- [x] `hq-shell` is a client component (`usePathname`); `leads-table`
+      renders on the server, only `delete-lead-button` is a client leaf
+- [x] `utils/hq/metadata.ts`: `hqMetadata(title)`, noindex on every page
+- [x] Gates: typecheck, `nx test web`, build, route table (only `/hq/*`,
+      `/r/*` and the API routes are dynamic), `check-seo.mjs` with no errors
+- [x] Head snapshot: two explained differences, then updated. `/hq/login`
+      is no longer prerendered (it reads `?sent` and `?error` per request).
+      `/audit` changed its OG subline in `101d900`, which did not update
+      the snapshot
+- [x] Production build, signed out: the four routes answer 307 to
+      `/hq/login`; the login page has `lang="fr"`, noindex and
+      `Cache-Control: private, no-store`
+- [x] Production build, signed in with a real owner session (made with the
+      admin API, signed out after): the four pages render with no console
+      error other than the Vercel Analytics scripts, which 404 off Vercel; unknown magnet answers 404; `?saved`/`?error` banners; active
+      sidebar item; mobile drawer opens and closes on navigation;
+      cancelling the delete confirm sends nothing
+- [x] Session refresh: with the access token marked expired, `/hq` still
+      answers 200 and the response carries a new auth cookie, which only
+      the proxy can write
+- [ ] After the production deploy: sign in with the magic link end to end
+      (`HQ_*` variables are set on Vercel Production only, so a preview
+      answers 500 on `/hq`, as it did before; the callback URL comes from
+      `HQ_SITE_URL`)
+
 ### Still to do
 
-- [ ] Commit and open the pull request for phases 0 and 1
 - [ ] Decision 5: delete `/home` and `/og-preview`, or port them
 - [ ] Phase 2: glossary and podcast (4 routes)
 - [ ] Phase 3: directories and tools (9 routes)
 - [ ] Phase 4: English landing pages (17 routes)
 - [ ] Phase 5: French landing pages (9 routes)
-- [ ] Phase 6: HQ and capture pages (6 routes)
+- [x] Phase 6a: HQ (4 routes)
+- [ ] Phase 6b: capture pages `/r/[slug]` and `/r/[slug]/[token]`
 - [ ] Phase 7: cleanup
 
 ## Pilot results
@@ -190,6 +230,8 @@ recommendations 1 to 3; decision 5 is still open.
    browser JS.
 4. **HQ and `/r` go last.** They are the only pages that read cookies or the
    database per request, and they gain the least (private, single user).
+   Changed on 2026-11-30: the four `/hq` routes moved first, on request.
+   `/r` still goes last.
 5. **Delete instead of port** (please confirm): `/home` is an unused
    alternate hero and `/og-preview` is a dev tool. Both are `noindex`.
 
@@ -411,28 +453,69 @@ These are the longest files (700 to 1,200 lines) and the pages that earn
 money, so they go after the pattern has been proven four times. Each keeps
 its hreflang pair and its JSON-LD.
 
-### Phase 6: HQ and capture pages (6 routes)
+### Phase 6a: HQ (done)
 
-`/hq`, `/hq/leads`, `/hq/login`, `/hq/magnets/[id]`, `/r/[slug]`,
-`/r/[slug]/[token]`.
+`/hq`, `/hq/leads`, `/hq/login`, `/hq/magnets/[id]`, built on 2026-11-30.
+What was planned and what was built:
 
-- **Session refresh must move to `proxy.ts`.** Today `getServerSideProps`
-  can write refreshed Supabase cookies on the response. A Server Component
-  can read cookies but cannot write them. Extend the `proxy.ts` matcher to
-  `/hq/:path*` and refresh the session there, as the `@supabase/ssr` guide
-  for the App Router describes.
-- Add a `cookies()`-based variant of `createHqAuthClient` for Server
-  Components. Keep the `(req, res)` variant for the API routes.
-- `requireOwnerPage(ctx)` → `requireOwner()`, which calls
-  `redirect('/hq/login')`. Call it in every HQ page, not only in a layout:
-  layouts do not re-run on navigation.
-- `utils/hq/supabase.ts` can now import `server-only` instead of the runtime
-  `window` guard.
-- Set `export const dynamic = 'force-dynamic'` on all six routes. The token
-  page in particular must never be cached.
-- `hq-shell`, `lead-magnet-form` and `leads-table` get `'use client'` and
-  the `next/navigation` hooks.
-- Login, logout and callback stay as API routes; forms keep posting to them.
+- **Session refresh moved to `proxy.ts`**, as planned. On `/hq/:path*` the
+  proxy calls `refreshHqSession()`: `getUser()` refreshes an expired token
+  and writes the new cookies on the request (so the page reads them) and on
+  the response (so the browser keeps them). The proxy is not the guard.
+- **`requireOwner()` in `utils/hq/owner.ts`**, not in `require-owner.ts`:
+  `next/headers` can't be imported from a file the Pages Router also
+  imports. Its Supabase client reads cookies and never writes them. It is
+  wrapped in `cache()`, so a page and its `generateMetadata` check the
+  session once. Each HQ page calls it; the magnet page calls it inside
+  `loadMagnet()`, so a magnet's title never reaches a signed-out head.
+- **`server-only` is not used yet.** `utils/hq/supabase.ts` is still
+  imported by API routes and `/r`, and `server-only` is meant for the App
+  Router (Next.js aliases it, so it needs no install). The runtime `window`
+  guard stays until no Pages Router file imports the module.
+- **`leads-table` renders on the server** instead of getting
+  `'use client'`. The page computes `returnTo` and the error banner with
+  `leadsTableState(pathname, searchParams)`, and only the delete button,
+  which needs `window.confirm`, is a client leaf. 500 rows of leads no
+  longer hydrate.
+- **HQ pages now have `lang="fr"`.** They were `en` (not in
+  `utils/page-lang.ts`), although the interface is in French.
+- `force-dynamic` on all four routes. A dynamic page already gets
+  `Cache-Control: private, no-cache, no-store`, which replaces the
+  `private, no-store` header `requireOwnerPage` used to set.
+- Login, logout, callback and the HQ forms still post to the API routes.
+
+Two things learned:
+
+1. **`notFound()` in a dynamic page sends an error shell.** The 404 status
+   is right, but the HTML is `<html id="__next_error__">` with the built-in
+   message; the designed `not-found.tsx` arrives in the RSC payload and
+   renders once JavaScript runs. A `not-found.tsx` in `app/(fr)/hq/` did
+   not change this. Fine for a private page; check it again before the
+   public dynamic routes (`/react-native-tools/[slug]`) rely on
+   `notFound()` for crawlers.
+2. **Two Supabase Auth calls per HQ request**: one in the proxy, one in
+   the page. Acceptable for one user. If it ever matters, the page can use
+   `getClaims()` (local JWT check) since the proxy has just verified the
+   session.
+
+### Phase 6b: capture pages (2 routes)
+
+`/r/[slug]`, `/r/[slug]/[token]`.
+
+- `export const dynamic = 'force-dynamic'`. The token page in particular
+  must never be cached.
+- `/r/[slug]` shows an unpublished magnet to the owner only: add a
+  non-redirecting `getOwnerFromCookies()` next to `requireOwner()` in
+  `utils/hq/owner.ts`, and keep `private, no-store` for drafts. Extend the proxy
+  matcher to `/r/:path*` only if that preview needs a refreshed session.
+- `lead-magnet-form` gets `'use client'`; `router.push` →
+  `useRouter` from `next/navigation`.
+- `magnet-markdown` already imports `Prose` by path and renders on the
+  server.
+- Once both are moved, `utils/hq/supabase.ts` is only imported by API
+  routes and App Router files. Try `import 'server-only'` then; if the API
+  routes reject it, keep the `window` guard until they become Route
+  Handlers.
 
 ## Phase 7: cleanup
 
@@ -481,12 +564,12 @@ Optional, each its own pull request:
 
 ## Risks
 
-| Risk                                                                                        | Mitigation                                                                  |
-| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| SEO tags drift (canonical, hreflang, OG, JSON-LD) across 46 pages                           | Head snapshot from phase 0, diffed in every phase                           |
-| A static page becomes dynamic (a stray `cookies()`, `useSearchParams` without `<Suspense>`) | Route table check in every phase                                            |
-| Full page loads between routers while both exist                                            | Migrate linked clusters together; keep phases 2 to 5 close in time          |
-| HQ session stops refreshing                                                                 | Proxy refresh in phase 6; test a session older than one hour before merging |
-| 404 page with two root layouts                                                              | Settled in phase 1, with a documented fallback                              |
-| The gain is smaller than estimated                                                          | Pilot measures it before phases 2 to 7 start                                |
-| `libs/ui` changes break Storybook or the other apps                                         | Phase 0 lands them alone, with Storybook and `nx test ui` as gates          |
+| Risk                                                                                        | Mitigation                                                            |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| SEO tags drift (canonical, hreflang, OG, JSON-LD) across 46 pages                           | Head snapshot from phase 0, diffed in every phase                     |
+| A static page becomes dynamic (a stray `cookies()`, `useSearchParams` without `<Suspense>`) | Route table check in every phase                                      |
+| Full page loads between routers while both exist                                            | Migrate linked clusters together; keep phases 2 to 5 close in time    |
+| HQ session stops refreshing                                                                 | Proxy refresh, built in phase 6a; tested with an expired access token |
+| 404 page with two root layouts                                                              | Settled in phase 1, with a documented fallback                        |
+| The gain is smaller than estimated                                                          | Pilot measures it before phases 2 to 7 start                          |
+| `libs/ui` changes break Storybook or the other apps                                         | Phase 0 lands them alone, with Storybook and `nx test ui` as gates    |

@@ -1,15 +1,25 @@
-import { Button, Card } from '@weshipit/ui';
-import { useRouter } from 'next/router';
-import { Layout } from '../../components/layout';
+import { Button } from '@weshipit/ui/button/button';
+import { Card } from '@weshipit/ui/card/card';
+import { PageShell } from '../../../../components/page-shell';
+import { hqMetadata } from '../../../../utils/hq/metadata';
+
+// Reads ?sent and ?error on each request.
+export const dynamic = 'force-dynamic';
+
+export const metadata = hqMetadata('Connexion');
 
 /** Magic-link sign-in for the one HQ user. */
-export default function HqLoginPage() {
-  const { query } = useRouter();
+export default async function HqLoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const query = await searchParams;
   const sent = query.sent === '1';
   const failed = query.error === '1';
 
   return (
-    <Layout seoTitle="Connexion · HQ" seoDescription="HQ" noindex withContainer>
+    <PageShell withContainer>
       <div className="mx-auto max-w-sm py-24">
         <Card size="lg">
           <h1 className="mb-6 text-xl font-semibold text-slate-900 dark:text-white">
@@ -53,6 +63,6 @@ export default function HqLoginPage() {
           )}
         </Card>
       </div>
-    </Layout>
+    </PageShell>
   );
 }

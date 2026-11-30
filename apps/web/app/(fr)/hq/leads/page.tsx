@@ -1,32 +1,70 @@
 import { ArrowDownTrayIcon } from '@heroicons/react/20/solid';
-import { Button, Input, Select } from '@weshipit/ui';
-import type { GetServerSideProps } from 'next';
+import { Button } from '@weshipit/ui/button/button';
+import { Input, Select } from '@weshipit/ui/field/field';
 import Link from 'next/link';
-import { HqShell } from '../../components/hq/hq-shell';
+import { HqShell } from '../../../../components/hq/hq-shell';
 import {
   LEAD_ROW_COLUMNS,
   LeadsTable,
-  type LeadRow,
-} from '../../components/hq/leads-table';
-import { FOLLOWUP_STATUSES } from '../../utils/hq/emails';
-import { requireOwnerPage } from '../../utils/hq/require-owner';
-import { getHqAdmin } from '../../utils/hq/supabase';
+  leadsTableState,
+} from '../../../../components/hq/leads-table';
+import { FOLLOWUP_STATUSES } from '../../../../utils/hq/emails';
+import { hqMetadata } from '../../../../utils/hq/metadata';
+import { requireOwner } from '../../../../utils/hq/owner';
+import { getHqAdmin } from '../../../../utils/hq/supabase';
 
-interface HqLeadsProps {
-  total: number;
-  leads: LeadRow[];
-  magnets: { id: string; title: string }[];
-  filter: { magnet: string; source: string; followup: string };
-}
+// Private, per request: never prerendered or cached.
+export const dynamic = 'force-dynamic';
+
+export const metadata = hqMetadata('Leads');
 
 const LIMIT = 500;
 
-export default function HqLeads({
-  filter,
-  leads,
-  magnets,
-  total,
-}: HqLeadsProps) {
+export default async function HqLeads({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  await requireOwner();
+  const params = await searchParams;
+
+  const filter = {
+    followup: FOLLOWUP_STATUSES.find((status) => status === params.followup)
+      ? (params.followup as string)
+      : '',
+    magnet:
+      typeof params.magnet === 'string' &&
+      /^[0-9a-f-]{36}$/i.test(params.magnet)
+        ? params.magnet
+        : '',
+    source: typeof params.source === 'string' ? params.source.trim() : '',
+  };
+
+  const db = getHqAdmin();
+  let query = db
+    .from('leads')
+    .select(LEAD_ROW_COLUMNS, { count: 'exact' })
+    .order('created_at', { ascending: false })
+    .limit(LIMIT);
+  if (filter.magnet) query = query.eq('lead_magnet_id', filter.magnet);
+  if (filter.source) query = query.eq('source', filter.source);
+  if (filter.followup) query = query.eq('followup_status', filter.followup);
+
+  const [leadsResult, magnetsResult] = await Promise.all([
+    query,
+    db
+      .from('lead_magnets')
+      .select('id, title')
+      .order('created_at', { ascending: false }),
+  ]);
+  if (leadsResult.error) throw leadsResult.error;
+  if (magnetsResult.error) throw magnetsResult.error;
+
+  const leads = leadsResult.data;
+  const magnets = magnetsResult.data;
+  const total = leadsResult.count ?? leadsResult.data.length;
+  const table = leadsTableState('/hq/leads', params);
+
   const exportQuery = new URLSearchParams(
     Object.entries(filter).filter(([, value]) => value),
   ).toString();
@@ -92,55 +130,7 @@ export default function HqLeads({
           </>
         ) : null}
       </p>
-      <LeadsTable leads={leads} />
+      <LeadsTable leads={leads} {...table} />
     </HqShell>
   );
 }
-
-export const getServerSideProps: GetServerSideProps<HqLeadsProps> = async (
-  ctx,
-) => {
-  const redirect = await requireOwnerPage(ctx);
-  if (redirect) return redirect;
-
-  const filter = {
-    followup: FOLLOWUP_STATUSES.find((status) => status === ctx.query.followup)
-      ? (ctx.query.followup as string)
-      : '',
-    magnet:
-      typeof ctx.query.magnet === 'string' &&
-      /^[0-9a-f-]{36}$/i.test(ctx.query.magnet)
-        ? ctx.query.magnet
-        : '',
-    source: typeof ctx.query.source === 'string' ? ctx.query.source.trim() : '',
-  };
-
-  const db = getHqAdmin();
-  let query = db
-    .from('leads')
-    .select(LEAD_ROW_COLUMNS, { count: 'exact' })
-    .order('created_at', { ascending: false })
-    .limit(LIMIT);
-  if (filter.magnet) query = query.eq('lead_magnet_id', filter.magnet);
-  if (filter.source) query = query.eq('source', filter.source);
-  if (filter.followup) query = query.eq('followup_status', filter.followup);
-
-  const [leadsResult, magnetsResult] = await Promise.all([
-    query,
-    db
-      .from('lead_magnets')
-      .select('id, title')
-      .order('created_at', { ascending: false }),
-  ]);
-  if (leadsResult.error) throw leadsResult.error;
-  if (magnetsResult.error) throw magnetsResult.error;
-
-  return {
-    props: {
-      filter,
-      leads: leadsResult.data,
-      magnets: magnetsResult.data,
-      total: leadsResult.count ?? leadsResult.data.length,
-    },
-  };
-};

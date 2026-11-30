@@ -1,7 +1,8 @@
-import { TrashIcon } from '@heroicons/react/20/solid';
-import { Badge, Button, Text } from '@weshipit/ui';
-import { useRouter } from 'next/router';
+import { Badge } from '@weshipit/ui/badge/badge';
+import { Button } from '@weshipit/ui/button/button';
+import { Text } from '@weshipit/ui/text/text';
 import type { FollowupStatus } from '../../utils/hq/emails';
+import { DeleteLeadButton } from './delete-lead-button';
 
 export interface LeadRow {
   id: string;
@@ -72,47 +73,38 @@ function FollowupCell({ lead, returnTo }: { lead: LeadRow; returnTo: string }) {
   );
 }
 
-function DeleteLeadButton({
-  lead,
-  returnTo,
-}: {
-  lead: LeadRow;
-  returnTo: string;
-}) {
-  return (
-    <form
-      method="post"
-      action="/api/hq/delete-lead"
-      onSubmit={(event) => {
-        if (!window.confirm(`Supprimer ${lead.email} ? C’est définitif.`)) {
-          event.preventDefault();
-        }
-      }}
-    >
-      <input type="hidden" name="id" value={lead.id} />
-      <input type="hidden" name="returnTo" value={returnTo} />
-      <Button
-        as="button"
-        size="sm"
-        variant="ghost"
-        aria-label={`Supprimer ${lead.email}`}
-        title="Supprimer"
-        className="text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400"
-      >
-        <TrashIcon className="size-4" aria-hidden="true" />
-      </Button>
-    </form>
-  );
+type SearchParams = Record<string, string | string[] | undefined>;
+
+/**
+ * Where the follow-up and delete forms send the browser back to (the same
+ * page with the same filters, minus a previous error), and the error an
+ * API route sent back, if any.
+ */
+export function leadsTableState(pathname: string, searchParams: SearchParams) {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(searchParams)) {
+    if (key === 'error') continue;
+    for (const item of Array.isArray(value) ? value : [value]) {
+      if (item !== undefined) params.append(key, item);
+    }
+  }
+  const query = params.toString();
+  return {
+    error: typeof searchParams.error === 'string' ? searchParams.error : null,
+    returnTo: query ? `${pathname}?${query}` : pathname,
+  };
 }
 
-/** Shared by /hq and /hq/leads. */
-export function LeadsTable({ leads }: { leads: LeadRow[] }) {
-  const { asPath, query } = useRouter();
-  const error = typeof query.error === 'string' ? query.error : null;
-  const returnUrl = new URL(asPath, 'http://hq');
-  returnUrl.searchParams.delete('error');
-  const returnTo = `${returnUrl.pathname}${returnUrl.search}`;
-
+/** Shared by /hq and /hq/leads. Props come from `leadsTableState()`. */
+export function LeadsTable({
+  error,
+  leads,
+  returnTo,
+}: {
+  leads: LeadRow[];
+  returnTo: string;
+  error: string | null;
+}) {
   return (
     <div>
       {/* Above the empty state: deleting the last lead can still fail. */}
@@ -209,7 +201,11 @@ function LeadsRows({
                 {dateFormat.format(new Date(lead.created_at))}
               </td>
               <td className="py-2 text-right max-sm:ml-auto max-sm:p-0">
-                <DeleteLeadButton lead={lead} returnTo={returnTo} />
+                <DeleteLeadButton
+                  email={lead.email}
+                  id={lead.id}
+                  returnTo={returnTo}
+                />
               </td>
             </tr>
           ))}

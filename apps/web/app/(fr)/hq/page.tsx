@@ -1,31 +1,23 @@
 import { PlusIcon } from '@heroicons/react/20/solid';
-import { Badge, Card, LinkButton, Text } from '@weshipit/ui';
-import type { GetServerSideProps } from 'next';
+import { Badge } from '@weshipit/ui/badge/badge';
+import { LinkButton } from '@weshipit/ui/button/link-button';
+import { Card } from '@weshipit/ui/card/card';
+import { Text } from '@weshipit/ui/text/text';
 import Link from 'next/link';
-import { HqShell } from '../../components/hq/hq-shell';
+import { HqShell } from '../../../components/hq/hq-shell';
 import {
   LEAD_ROW_COLUMNS,
   LeadsTable,
-  type LeadRow,
-} from '../../components/hq/leads-table';
-import { requireOwnerPage } from '../../utils/hq/require-owner';
-import { getHqAdmin } from '../../utils/hq/supabase';
+  leadsTableState,
+} from '../../../components/hq/leads-table';
+import { hqMetadata } from '../../../utils/hq/metadata';
+import { requireOwner } from '../../../utils/hq/owner';
+import { getHqAdmin } from '../../../utils/hq/supabase';
 
-interface MagnetStats {
-  id: string;
-  slug: string;
-  title: string;
-  views: number;
-  leads: number;
-  published: boolean;
-}
+// Private, per request: never prerendered or cached.
+export const dynamic = 'force-dynamic';
 
-interface HqHomeProps {
-  totalLeads: number;
-  leadsLastWeek: number;
-  magnets: MagnetStats[];
-  recentLeads: LeadRow[];
-}
+export const metadata = hqMetadata('Tableau de bord');
 
 const number = new Intl.NumberFormat('fr-FR');
 const percent = new Intl.NumberFormat('fr-FR', {
@@ -36,12 +28,48 @@ const percent = new Intl.NumberFormat('fr-FR', {
 const rate = (leads: number, views: number) =>
   views > 0 ? percent.format(leads / views) : '—';
 
-export default function HqHome({
-  leadsLastWeek,
-  magnets,
-  recentLeads,
-  totalLeads,
-}: HqHomeProps) {
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+export default async function HqHome({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  await requireOwner();
+
+  const db = getHqAdmin();
+  const weekAgo = new Date(Date.now() - WEEK_MS).toISOString();
+  const [magnetsResult, leadsResult, totalResult, weekResult] =
+    await Promise.all([
+      db
+        .from('lead_magnets')
+        .select('id, slug, title, published, views, leads(count)')
+        .order('created_at', { ascending: false }),
+      db
+        .from('leads')
+        .select(LEAD_ROW_COLUMNS)
+        .order('created_at', { ascending: false })
+        .limit(10),
+      db.from('leads').select('id', { count: 'exact', head: true }),
+      db
+        .from('leads')
+        .select('id', { count: 'exact', head: true })
+        .gte('created_at', weekAgo),
+    ]);
+  if (magnetsResult.error) throw magnetsResult.error;
+  if (leadsResult.error) throw leadsResult.error;
+  if (totalResult.error) throw totalResult.error;
+  if (weekResult.error) throw weekResult.error;
+
+  const totalLeads = totalResult.count ?? 0;
+  const leadsLastWeek = weekResult.count ?? 0;
+  const magnets = magnetsResult.data.map(({ leads, ...magnet }) => ({
+    ...magnet,
+    leads: leads[0]?.count ?? 0,
+  }));
+  const recentLeads = leadsResult.data;
+  const table = leadsTableState('/hq', await searchParams);
+
   const views = magnets.reduce((sum, magnet) => sum + magnet.views, 0);
   const magnetLeads = magnets.reduce((sum, magnet) => sum + magnet.leads, 0);
   const stats = [
@@ -182,53 +210,8 @@ export default function HqHome({
         </LinkButton>
       </div>
       <div className="mt-4">
-        <LeadsTable leads={recentLeads} />
+        <LeadsTable leads={recentLeads} {...table} />
       </div>
     </HqShell>
   );
 }
-
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
-
-export const getServerSideProps: GetServerSideProps<HqHomeProps> = async (
-  ctx,
-) => {
-  const redirect = await requireOwnerPage(ctx);
-  if (redirect) return redirect;
-
-  const db = getHqAdmin();
-  const weekAgo = new Date(Date.now() - WEEK_MS).toISOString();
-  const [magnetsResult, leadsResult, totalResult, weekResult] =
-    await Promise.all([
-      db
-        .from('lead_magnets')
-        .select('id, slug, title, published, views, leads(count)')
-        .order('created_at', { ascending: false }),
-      db
-        .from('leads')
-        .select(LEAD_ROW_COLUMNS)
-        .order('created_at', { ascending: false })
-        .limit(10),
-      db.from('leads').select('id', { count: 'exact', head: true }),
-      db
-        .from('leads')
-        .select('id', { count: 'exact', head: true })
-        .gte('created_at', weekAgo),
-    ]);
-  if (magnetsResult.error) throw magnetsResult.error;
-  if (leadsResult.error) throw leadsResult.error;
-  if (totalResult.error) throw totalResult.error;
-  if (weekResult.error) throw weekResult.error;
-
-  return {
-    props: {
-      leadsLastWeek: weekResult.count ?? 0,
-      magnets: magnetsResult.data.map(({ leads, ...magnet }) => ({
-        ...magnet,
-        leads: leads[0]?.count ?? 0,
-      })),
-      recentLeads: leadsResult.data,
-      totalLeads: totalResult.count ?? 0,
-    },
-  };
-};

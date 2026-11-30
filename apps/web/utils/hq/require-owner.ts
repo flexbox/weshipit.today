@@ -1,5 +1,4 @@
 import type { User } from '@supabase/supabase-js';
-import type { GetServerSidePropsContext } from 'next';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createHqAuthClient } from './supabase';
 
@@ -10,8 +9,9 @@ export function isOwnerEmail(email: string | null | undefined): boolean {
 
 /**
  * The signed-in owner, or null. `getUser()` checks the session with Supabase
- * Auth instead of trusting the cookie, so call this in every HQ page and
- * every /api/hq route.
+ * Auth instead of trusting the cookie, so call this in every /api/hq route
+ * and Pages Router page that needs the owner. App Router pages call
+ * `requireOwner()` from `owner.ts` instead.
  */
 export async function getOwner(
   req: IncomingMessage,
@@ -22,16 +22,4 @@ export async function getOwner(
     data: { user },
   } = await supabase.auth.getUser();
   return user && isOwnerEmail(user.email) ? user : null;
-}
-
-/** getServerSideProps guard: redirects to the login page when needed. */
-export async function requireOwnerPage(ctx: GetServerSidePropsContext) {
-  const owner = await getOwner(ctx.req, ctx.res);
-  if (!owner) {
-    return {
-      redirect: { destination: '/hq/login', permanent: false },
-    } as const;
-  }
-  ctx.res.setHeader('Cache-Control', 'private, no-store');
-  return null;
 }
