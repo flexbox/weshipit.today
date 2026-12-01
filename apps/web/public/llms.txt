@@ -77,6 +77,7 @@ Plain-English definitions of 40 React Native terms, written for developers new t
 
 - [About](https://weshipit.today/about): The team behind weshipit.today — David Leuliette and Matthys Ducroq.
 - [Customer stories](https://weshipit.today/customers): Funded startups and scale-ups we helped build, improve, and maintain React Native apps.
+- [How I updated sunday's React Native app without a full rewrite](https://weshipit.today/customers/sunday): Case study. 8 weeks of Storybook inventory, dead code removal and a typed data layer: cold start from 4.2s to 2.1s, zero production crashes over 3 releases.
 - [React Native usage among French companies](https://weshipit.today/french-react-native-apps): How BlaBlaCar, Doctolib, Ledger, Shine, and others use React Native.
 
 ## Solopreneur reviews (FR)

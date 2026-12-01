@@ -1,16 +1,16 @@
-import { getAllClients } from '../../utils/clients';
+import { auditCustomers } from '../../content/customers';
 import { Layout } from '../../components/layout';
 import {
   AuditAnimation,
   FadeIn,
   HeroSplit,
   LinkButton,
-  ClientsListMarkee,
+  CustomersListMarkee,
   Card,
   FeatureGrid,
   BookDiscoveryCta,
   Text,
-  ClientProps,
+  CustomerProps,
   Faq,
   FaqProps,
   pricingTiers,
@@ -31,18 +31,11 @@ const PRICE =
 const PRICE_AMOUNT = PRICE.replace(/[^\d]/g, '');
 
 interface AuditProps {
-  clients: ClientProps[];
+  customers: CustomerProps[];
 }
 
-// Fetch the client data at build time
-export async function getStaticProps() {
-  const { clients } = await getAllClients();
-
-  return {
-    props: {
-      clients: clients.filter((client) => client.data?.is_audit),
-    },
-  };
+export function getStaticProps() {
+  return { props: { customers: auditCustomers } };
 }
 
 const STEPS = [
@@ -412,7 +405,7 @@ function FreeTools() {
   );
 }
 
-export function Audit({ clients }: AuditProps) {
+export function Audit({ customers }: AuditProps) {
   return (
     <Layout
       seoTitle="React Native Code Audit in 2 Weeks"
@@ -477,7 +470,7 @@ export function Audit({ clients }: AuditProps) {
           }
           visual={<AuditAnimation />}
         >
-          {clients.length > 0 && (
+          {customers.length > 0 && (
             <div className="mt-16">
               <Text
                 tone="muted"
@@ -487,7 +480,7 @@ export function Audit({ clients }: AuditProps) {
               >
                 Apps we audited
               </Text>
-              <ClientsListMarkee clients={clients} />
+              <CustomersListMarkee customers={customers} />
             </div>
           )}
         </HeroSplit>

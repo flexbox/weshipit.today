@@ -1,11 +1,11 @@
-import { getAllClients } from '../../utils/clients';
+import { customers } from '../../content/customers';
 import { feedback as allFeedback, Feedback } from '../../content/feedback';
 import { Layout } from '../../components/layout';
 import {
   Button,
   Card,
-  ClientProps,
-  ClientsListHomepage,
+  CustomerProps,
+  CustomersListHomepage,
   Container,
   Text,
 } from '@weshipit/ui';
@@ -26,27 +26,25 @@ import ReactMarkdown from 'react-markdown';
 import Link from 'next/link';
 
 interface MigrationProps {
-  clients: ClientProps[];
+  customers: CustomerProps[];
   feedback: Feedback[];
 }
 
-export async function getStaticProps() {
-  const { clients } = await getAllClients();
-
+export function getStaticProps() {
   return {
     props: {
-      clients,
+      customers,
       feedback: allFeedback.slice(0, 5),
     },
   };
 }
 
-export function Migration({ clients, feedback }: MigrationProps) {
-  const clientCount = clients.length;
+export function Migration({ customers, feedback }: MigrationProps) {
+  const customerCount = customers.length;
   const startYear = 2017;
   const currentYear = new Date().getFullYear();
   const yearsOfExperience = currentYear - startYear;
-  const displayClients = clients.slice(0, 4);
+  const displayCustomers = customers.slice(0, 4);
 
   const processSteps = [
     {
@@ -153,7 +151,7 @@ export function Migration({ clients, feedback }: MigrationProps) {
           <Container size="2xl">
             <div className="max-w-3xl mx-auto text-center space-y-6">
               <h2 className="text-base/7 font-semibold text-blue-600">
-                Trusted by {clientCount}+ Companies
+                Trusted by {customerCount}+ Companies
               </h2>
               <Text
                 as="h1"
@@ -186,33 +184,22 @@ export function Migration({ clients, feedback }: MigrationProps) {
               </div>
               <div className="flex items-center gap-4 pt-2 justify-center">
                 <div className="flex -space-x-2">
-                  {displayClients.map((client) => (
+                  {displayCustomers.map((customer) => (
                     <div
-                      key={client.id}
+                      key={customer.slug}
                       className="h-8 w-8 rounded-full border-2 border-white dark:border-slate-950 bg-slate-300 dark:bg-slate-700 overflow-hidden flex items-center justify-center"
                     >
-                      {client.data.logo?.url ? (
-                        <Image
-                          src={client.data.logo.url}
-                          alt={client.data.name || 'Client logo'}
-                          width={32}
-                          height={32}
-                          className="object-cover"
-                        />
-                      ) : (
-                        <Text
-                          as="span"
-                          variant="caption"
-                          tone="muted"
-                          className="font-bold"
-                        >
-                          {client.data.name?.charAt(0) || '?'}
-                        </Text>
-                      )}
+                      <Image
+                        src={customer.logo}
+                        alt={customer.name}
+                        width={32}
+                        height={32}
+                        className="object-cover"
+                      />
                     </div>
                   ))}
                   {Array.from({
-                    length: Math.max(0, 4 - displayClients.length),
+                    length: Math.max(0, 4 - displayCustomers.length),
                   }).map((_, i) => (
                     <div
                       key={`placeholder-${i}`}
@@ -222,7 +209,7 @@ export function Migration({ clients, feedback }: MigrationProps) {
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
                   <span className="font-medium text-slate-900 dark:text-white">
-                    Join {clientCount}+ companies
+                    Join {customerCount}+ companies
                   </span>{' '}
                   who successfully migrated
                 </p>
@@ -232,7 +219,7 @@ export function Migration({ clients, feedback }: MigrationProps) {
         </section>
 
         <div className="py-16 dark:bg-slate-900">
-          <ClientsListHomepage clients={clients} />
+          <CustomersListHomepage customers={customers} />
         </div>
 
         <section className="py-16" id="what-we-migrate">
@@ -341,7 +328,7 @@ export function Migration({ clients, feedback }: MigrationProps) {
                   <p className="text-slate-600 dark:text-slate-400">
                     With {yearsOfExperience}+ years of specialized experience in
                     React Native and Expo migrations since {startYear}, we've
-                    successfully delivered {clientCount}+ projects across
+                    successfully delivered {customerCount}+ projects across
                     multiple industries.
                   </p>
                 </div>

@@ -10,12 +10,12 @@ import {
   Pricing,
   HeroBanner,
   Badge,
-  ClientsListMarkee,
+  CustomersListMarkee,
 } from '@weshipit/ui';
 import { linksApi } from '../utils/links';
 import { Layout } from '../components/layout';
 import Head from 'next/head';
-import { Customer, getVisibleClients } from '../utils/clients';
+import { Customer, homepageCustomers } from '../content/customers';
 import { Step, workflowSteps } from '../content/workflow-steps';
 import ReactMarkdown from 'react-markdown';
 
@@ -33,7 +33,7 @@ import {
 
 interface IndexPageProps {
   steps: Step[];
-  clients: Customer[];
+  customers: Customer[];
 }
 
 function useGetLocalTimeInFrance() {
@@ -318,7 +318,7 @@ function HowDoesItWorks({ steps }: { steps: Step[] }) {
   );
 }
 
-export default function IndexPage({ clients, steps }: IndexPageProps) {
+export default function IndexPage({ customers, steps }: IndexPageProps) {
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -461,7 +461,7 @@ export default function IndexPage({ clients, steps }: IndexPageProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <FadeIn>
             <HeroBanner onboardingHref={linksApi.cal.ONBOARDING}>
-              <ClientsListMarkee clients={clients} />
+              <CustomersListMarkee customers={customers} />
             </HeroBanner>
           </FadeIn>
           <div className="m-auto max-w-2xl mb-24">
@@ -490,12 +490,10 @@ export default function IndexPage({ clients, steps }: IndexPageProps) {
   );
 }
 
-export async function getStaticProps() {
-  const { clients } = await getVisibleClients();
-
+export function getStaticProps() {
   return {
     props: {
-      clients,
+      customers: homepageCustomers,
       steps: workflowSteps,
     },
   };

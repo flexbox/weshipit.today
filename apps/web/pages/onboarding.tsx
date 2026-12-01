@@ -3,13 +3,13 @@ import { Layout } from '../components/layout';
 import {
   Text,
   AirtableToggleForm,
-  ClientsListHomepage,
+  CustomersListHomepage,
   Prose,
 } from '@weshipit/ui';
 import { linksApi } from '../utils/links';
-import { getAllClients } from '../utils/clients';
+import { customers } from '../content/customers';
 
-export default function Onboarding({ clients }) {
+export default function Onboarding({ customers }) {
   return (
     <Layout
       noindex
@@ -43,7 +43,7 @@ export default function Onboarding({ clients }) {
         >
           Join tens of innovators that have already worked with us
         </Text>
-        <ClientsListHomepage clients={clients} />
+        <CustomersListHomepage customers={customers} />
       </div>
       <div className="m-auto my-24 flex w-1/2 flex-col gap-12">
         <Prose>
@@ -81,7 +81,6 @@ export default function Onboarding({ clients }) {
   );
 }
 
-export async function getStaticProps() {
-  const { clients } = await getAllClients();
-  return { props: { clients } };
+export function getStaticProps() {
+  return { props: { customers } };
 }

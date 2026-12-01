@@ -1,6 +1,6 @@
 import {
   Button,
-  ClientsListHomepage,
+  CustomersListHomepage,
   HeroSplit,
   LinkButton,
   Prose,
@@ -12,20 +12,19 @@ import {
 import { ArrowRightIcon, CalendarIcon } from '@heroicons/react/24/solid';
 import Image from 'next/image';
 import { Layout } from '../components/layout';
-import { Customer, getVisibleClients } from '../utils/clients';
+import { Customer, homepageCustomers } from '../content/customers';
 import LiteYouTubeEmbed from 'react-lite-youtube-embed';
 import 'react-lite-youtube-embed/dist/LiteYouTubeEmbed.css';
 import { linksApi } from '../utils/links';
 import { GetStaticProps } from 'next';
 
 export const getStaticProps = (async (context) => {
-  const { clients } = await getVisibleClients();
-  return { props: { clients } };
+  return { props: { customers: homepageCustomers } };
 }) satisfies GetStaticProps<{
-  clients: Customer[];
+  customers: Customer[];
 }>;
 
-export default function AboutPage({ clients }) {
+export default function AboutPage({ customers }) {
   const currentYear = new Date().getFullYear();
   return (
     <Layout
@@ -80,7 +79,7 @@ export default function AboutPage({ clients }) {
         </blockquote>
       </Prose>
       <div className="m-auto my-24 w-3/4">
-        <ClientsListHomepage clients={clients} />
+        <CustomersListHomepage customers={customers} />
       </div>
       <div className="m-auto my-24 flex justify-center">
         <Button

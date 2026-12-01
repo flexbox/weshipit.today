@@ -165,6 +165,20 @@ function planEntries(): SitemapEntry[] {
     });
 }
 
+function caseStudyEntries(): SitemapEntry[] {
+  const dir = path.join(appDir, 'content/customers');
+  return fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => {
+      const { data } = matter(fs.readFileSync(path.join(dir, file), 'utf8'));
+      return {
+        lastmod: toIsoDate(data.date),
+        loc: `/customers/${file.replace(/\.md$/, '')}`,
+      };
+    });
+}
+
 export function sitemapEntries(): SitemapEntry[] {
   const entries: SitemapEntry[] = [
     ...staticPageRoutes().map((loc) => ({ loc })),
@@ -172,6 +186,7 @@ export function sitemapEntries(): SitemapEntry[] {
     ...glossaryEntries(),
     ...podcastEntries(),
     ...planEntries(),
+    ...caseStudyEntries(),
   ];
   const seen = new Set<string>();
   return entries

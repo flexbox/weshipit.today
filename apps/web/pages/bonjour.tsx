@@ -1,6 +1,6 @@
 import {
   Button,
-  ClientsListHomepage,
+  CustomersListHomepage,
   Container,
   Faq,
   Section,
@@ -8,7 +8,7 @@ import {
   Text,
 } from '@weshipit/ui';
 
-import { Customer, getVisibleClients } from '../utils/clients';
+import { Customer, homepageCustomers } from '../content/customers';
 import Head from 'next/head';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
@@ -33,7 +33,7 @@ import {
 } from '@heroicons/react/24/outline';
 
 interface BonjourPageProps {
-  clients: Customer[];
+  customers: Customer[];
 }
 
 const testimonials = [
@@ -804,7 +804,7 @@ const faqs = [
 ];
 
 // ─── PAGE ────────────────────────────────────────────────────────────────────
-export default function BonjourPage({ clients }: BonjourPageProps) {
+export default function BonjourPage({ customers }: BonjourPageProps) {
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -950,12 +950,6 @@ export default function BonjourPage({ clients }: BonjourPageProps) {
   );
 }
 
-export async function getStaticProps() {
-  const { clients } = await getVisibleClients();
-
-  return {
-    props: {
-      clients: clients ?? [],
-    },
-  };
+export function getStaticProps() {
+  return { props: { customers: homepageCustomers } };
 }

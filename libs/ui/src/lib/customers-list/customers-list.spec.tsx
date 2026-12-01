@@ -1,12 +1,12 @@
 import { render } from '@testing-library/react';
-import { clientsListFixture } from './clients-list.fixture';
-import { ClientsList } from './clients-list';
+import { customersListFixture } from './customers-list.fixture';
+import { CustomersList } from './customers-list';
 
-describe('ClientsList', () => {
+describe('CustomersList', () => {
   it('should render successfully', () => {
     const { baseElement } = render(
-      <ClientsList
-        clients={clientsListFixture}
+      <CustomersList
+        customers={customersListFixture}
         hrefOnboarding="https://cal.com/davidl/weshipit-onboarding"
       />,
     );
