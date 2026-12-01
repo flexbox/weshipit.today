@@ -33,10 +33,6 @@ const nextConfig = {
     dangerouslyAllowSVG: true,
     remotePatterns: [
       {
-        hostname: '**.airtableusercontent.com',
-        protocol: 'https',
-      },
-      {
         hostname: 'ghchart.rshah.org',
         protocol: 'https',
       },
