@@ -1,14 +1,22 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import type { Database } from '../../../utils/hq/database.types';
-import { type Channel, CHANNELS, fetchAll } from '../../../utils/hq/metrics';
+import {
+  type Channel,
+  CHANNELS,
+  fetchAll,
+  parseManualCount,
+} from '../../../utils/hq/metrics';
 import { getOwner } from '../../../utils/hq/require-owner';
 import { getHqAdmin } from '../../../utils/hq/supabase';
+
+const isChannel = (value: string): value is Channel =>
+  (CHANNELS as readonly string[]).includes(value);
 
 /**
  * The /hq/metrics forms post here:
  * - refresh: fetches every source once and stores what came back
  * - manual: stores one number typed in by hand (exact by definition)
- * Failures go back to the page as ?failed=channel:reason pairs.
+ * Failures go back to the page as ?failed=, one "channel: reason" per line.
  */
 export default async function handler(
   req: NextApiRequest,
@@ -55,10 +63,12 @@ export default async function handler(
   }
 
   if (req.body?.action === 'manual') {
-    const channel = req.body.channel as Channel;
-    const value = Number(String(req.body.value ?? '').replace(/[\s.,]/g, ''));
-    if (!CHANNELS.includes(channel) || !Number.isInteger(value) || value < 0) {
-      return back({ error: 'Nombre invalide.' });
+    const channel = String(req.body.channel ?? '');
+    const value = parseManualCount(String(req.body.value ?? ''));
+    if (!isChannel(channel) || value === null) {
+      return back({
+        error: 'Nombre invalide : chiffres seulement, par exemple 20 412.',
+      });
     }
     const { error } = await db
       .from('audience_snapshots')

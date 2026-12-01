@@ -10,9 +10,12 @@ import { createHqAuthClient, getHqAdmin } from '../../../utils/hq/supabase';
  * sets the session cookies without any email.
  */
 function isLocalDev(req: NextApiRequest): boolean {
+  // The socket, not the Host header: `next dev` listens on every interface,
+  // and anyone on the network can send "Host: localhost".
+  const ip = req.socket.remoteAddress ?? '';
   return (
     process.env.NODE_ENV === 'development' &&
-    /^(localhost|127\.0\.0\.1)(:|$)/.test(req.headers.host ?? '')
+    ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(ip)
   );
 }
 

@@ -1,4 +1,3 @@
-import { CHANNELS, type Channel, PROFILES } from './channels';
 import { getShipmail } from './shipmail';
 
 /**
@@ -7,7 +6,22 @@ import { getShipmail } from './shipmail';
  * snapshots. Each source is fetched on its own and never throws, so one
  * broken source doesn't block the others.
  */
-export { CHANNELS, PROFILES, type Channel } from './channels';
+export const CHANNELS = [
+  'newsletter',
+  'leads',
+  'youtube',
+  'bluesky',
+  'x',
+  'linkedin',
+] as const;
+export type Channel = (typeof CHANNELS)[number];
+
+export const PROFILES = {
+  bluesky: 'flexbox.bsky.social',
+  linkedin: 'david-leuliette',
+  x: 'flexbox_',
+  youtube: 'UCO0X5b0mQ4eIHitXHXSFUyw',
+} as const;
 
 export type FetchResult =
   { ok: true; value: number; exact: boolean } | { ok: false; reason: string };
@@ -20,7 +34,8 @@ const BROWSER_HEADERS = {
 
 /** "1.13K" → 1130, "20K" → 20000, "3,454" → 3454, "1.2M" → 1200000. */
 export function parseCompactCount(text: string): number | null {
-  const match = text.trim().match(/^([\d.,]+)\s*([KkMm])?$/);
+  // Starts with a digit, so a lone "." or "," is never a count.
+  const match = text.trim().match(/^(\d[\d.,]*)\s*([KkMm])?$/);
   if (!match) return null;
   const [, digits, suffix] = match;
   const multiplier = suffix ? (suffix.toLowerCase() === 'k' ? 1e3 : 1e6) : 1;
@@ -31,14 +46,44 @@ export function parseCompactCount(text: string): number | null {
   return Number.isFinite(number) ? Math.round(number * multiplier) : null;
 }
 
-/** First "<count> <word>" in a page, e.g. "1.13K subscribers". */
-export function findCount(html: string, word: string): FetchResult {
-  const match = html.match(new RegExp(`([\\d.,]+\\s*[KkMm]?) ${word}`));
-  const value = match ? parseCompactCount(match[1]) : null;
-  if (value === null) {
-    return { ok: false, reason: `Compteur introuvable dans la page` };
+/** A count with an optional K/M suffix, as platforms print it. */
+const COUNT = String.raw`(\d[\d.,]*\s*[KkMm]?)`;
+/** Plain, non-breaking or narrow non-breaking space. */
+const SPACE = String.raw`[\s  ]+`;
+
+/**
+ * Where each page prints the profile's own count, so a number in a bio or
+ * in a "people also viewed" card can't be picked up instead.
+ */
+export const COUNT_PATTERNS = {
+  // The "20K followers" line in the public profile's top card.
+  linkedin: new RegExp(
+    String.raw`not-first-middot">\s*<span>\s*${COUNT}${SPACE}followers`,
+  ),
+  // The channel header's metadata row in ytInitialData.
+  youtube: new RegExp(`"content":"${COUNT}${SPACE}subscribers"`),
+};
+
+/** The count captured by `pattern` (one group), e.g. "1.13K" → 1130. */
+export function findCount(html: string, pattern: RegExp): FetchResult {
+  const raw = html.match(pattern)?.[1];
+  const value = raw ? parseCompactCount(raw) : null;
+  if (raw === undefined || value === null) {
+    return { ok: false, reason: 'Compteur introuvable dans la page' };
   }
-  return { exact: !/[KkMm]/.test(match![1]), ok: true, value };
+  return { exact: !/[KkMm]/.test(raw), ok: true, value };
+}
+
+/**
+ * A number typed in by hand: digits, optionally grouped by three with a
+ * space, dot or comma ("20 412", "20.412", "20,412"). Anything else, such
+ * as "1,5", "1.5K" or blanks, is refused rather than guessed.
+ */
+export function parseManualCount(text: string): number | null {
+  const trimmed = text.trim();
+  if (!/^(\d+|\d{1,3}([\s  .,]\d{3})+)$/.test(trimmed)) return null;
+  const value = Number(trimmed.replace(/\D/g, ''));
+  return Number.isSafeInteger(value) && value <= 2_147_483_647 ? value : null;
 }
 
 async function safely(run: () => Promise<FetchResult>): Promise<FetchResult> {
@@ -53,10 +98,10 @@ async function safely(run: () => Promise<FetchResult>): Promise<FetchResult> {
   }
 }
 
-async function get(url: string, label: string, headers = BROWSER_HEADERS) {
+async function get(url: string, label: string) {
   const res = await fetch(url, {
     cache: 'no-store',
-    headers,
+    headers: BROWSER_HEADERS,
     signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) throw new Error(`${label} a répondu ${res.status}`);
@@ -98,7 +143,7 @@ function youtube(): Promise<FetchResult> {
       `https://www.youtube.com/channel/${PROFILES.youtube}`,
       'YouTube',
     );
-    return findCount(await res.text(), 'subscribers');
+    return findCount(await res.text(), COUNT_PATTERNS.youtube);
   });
 }
 
@@ -140,7 +185,7 @@ function linkedin(): Promise<FetchResult> {
       `https://www.linkedin.com/in/${PROFILES.linkedin}/`,
       'LinkedIn',
     );
-    return findCount(await res.text(), 'followers');
+    return findCount(await res.text(), COUNT_PATTERNS.linkedin);
   });
 }
 

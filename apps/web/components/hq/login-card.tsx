@@ -3,6 +3,7 @@
 import { Button } from '@weshipit/ui/button/button';
 import { Card } from '@weshipit/ui/card/card';
 import { useEffect, useState } from 'react';
+import { Spinner } from './spinner';
 
 export type LoginError = 'link' | 'send';
 
@@ -17,15 +18,12 @@ const ERRORS: Record<LoginError, string> = {
  */
 export function LoginCard({
   error = null,
-  pending: initialPending = false,
   sent = false,
 }: {
   sent?: boolean;
   error?: LoginError | null;
-  /** Starts in the submitting state (state workbench only). */
-  pending?: boolean;
 }) {
-  const [pending, setPending] = useState(initialPending);
+  const [pending, setPending] = useState(false);
 
   // Back button after a submit: the page comes back from bfcache still pending.
   useEffect(() => {
@@ -81,12 +79,7 @@ export function LoginCard({
             aria-disabled={pending}
             className="w-full justify-center gap-2 aria-disabled:cursor-wait aria-disabled:opacity-70"
           >
-            {pending && (
-              <span
-                aria-hidden="true"
-                className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white motion-reduce:animate-none"
-              />
-            )}
+            {pending && <Spinner />}
             {pending ? 'Envoi du lien…' : 'Recevoir le lien'}
           </Button>
           {error && !pending && (
