@@ -28,6 +28,14 @@ const nextConfig = {
   // The OG routes read fonts and logos with fs at runtime; make sure Vercel
   // bundles those files with the functions.
   images: {
+    // Fewer widths mean fewer transformations per image on Vercel. Every
+    // fixed-width <Image> here is 500px or smaller (ghchart: 700px), and
+    // `fill` images get 640/1080/1920.
+    deviceSizes: [640, 1080, 1920],
+    imageSizes: [64, 128, 256],
+    // Images are static assets that rarely change: keep optimized copies for
+    // 31 days instead of the 4-hour default to cut re-transformations.
+    minimumCacheTTL: 2678400,
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     dangerouslyAllowSVG: true,
