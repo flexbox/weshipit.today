@@ -39,6 +39,34 @@ export type Database = {
   };
   public: {
     Tables: {
+      audience_snapshots: {
+        Row: {
+          channel: string;
+          exact: boolean;
+          id: string;
+          source: string;
+          taken_at: string;
+          value: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          channel: string;
+          exact?: boolean;
+          id?: string;
+          source: string;
+          taken_at?: string;
+          value: number;
+        };
+        Update: {
+          channel?: string;
+          exact?: boolean;
+          id?: string;
+          source?: string;
+          taken_at?: string;
+          value?: number;
+        };
+        Relationships: [];
+      };
       lead_magnets: {
         Row: {
           bullets: string[];
@@ -52,6 +80,7 @@ export type Database = {
           updated_at: string;
           views: number;
         };
+        ComputedFields: never;
         Insert: {
           bullets?: string[];
           content_md: string;
@@ -90,7 +119,7 @@ export type Database = {
           id: string;
           lead_magnet_id: string | null;
           marketing_consent: boolean;
-          meta: Json;
+          meta: NonNullable<Json>;
           referrer: string | null;
           source: string;
           unsubscribe_token: string;
@@ -99,6 +128,7 @@ export type Database = {
           utm_medium: string | null;
           utm_source: string | null;
         };
+        ComputedFields: never;
         Insert: {
           access_token?: string;
           consent_text?: string | null;
@@ -110,7 +140,7 @@ export type Database = {
           id?: string;
           lead_magnet_id?: string | null;
           marketing_consent?: boolean;
-          meta?: Json;
+          meta?: NonNullable<Json>;
           referrer?: string | null;
           source: string;
           unsubscribe_token?: string;
@@ -130,7 +160,7 @@ export type Database = {
           id?: string;
           lead_magnet_id?: string | null;
           marketing_consent?: boolean;
-          meta?: Json;
+          meta?: NonNullable<Json>;
           referrer?: string | null;
           source?: string;
           unsubscribe_token?: string;

@@ -228,6 +228,14 @@ Minute Lead's own advice: write to every new contact within 24 hours, one by one
 - **The email** (`followupEmail()` in `utils/hq/emails.ts`): subject "Merci !", "Hello {prénom}, Merci d'avoir téléchargé « {magnet} ». Dis-moi, qu'est-ce que tu en as pensé ?" (no signature). Leads without a magnet get "Merci de t'être inscrit. Dis-moi, qu'est-ce qui t'a amené ici ?". No layout and no visible footer, so it reads like a personal note; the List-Unsubscribe header still carries the unsubscribe link. Unsubscribed leads can't be sent one, and the Shipmail idempotency key `followup:{lead id}` stops a double send.
 - **Route**: `POST /api/hq/followup` (owner only, `id` + `action` = `send` | `replied` + `returnTo`, 303 back).
 
+## 9c. Audience metrics at `/hq/metrics` (added 2026-12-01)
+
+- One page with the audience numbers: Shipmail Newsletter and Leads (subscribed count), YouTube, Bluesky, X and LinkedIn, plus two totals (email list, all channels).
+- **Nothing runs on a schedule.** The "Rafraîchir" button (`POST /api/hq/metrics`, `action=refresh`) fetches every source once and stores one row per channel in `audience_snapshots` (migration `20261201120000`). The page only reads the latest two rows per channel (value and change since the previous one).
+- Sources, in `utils/hq/metrics.ts`: Shipmail `audiences.get()` (the key needs `audiences:read`), the public Bluesky AppView, the YouTube channel page (always rounded, "1.13K"), FxTwitter for X (free and unofficial, retried three times because it sometimes answers "User not found"), and the public LinkedIn profile page (rounded, "20K", and often blocked from server IPs).
+- Each card has a field to type the exact number by hand (`action=manual`). Use it for LinkedIn (the exact count is in LinkedIn analytics) and whenever a fetch fails. Rounded values show with "≈".
+- The history is kept for a growth chart later.
+
 ## 10. Later, only if a real need shows up
 
 | Need                                           | Smallest answer                                                                                                                               |

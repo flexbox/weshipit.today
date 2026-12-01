@@ -3,6 +3,7 @@
 import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 import {
   ArrowRightStartOnRectangleIcon,
+  ChartBarIcon,
   HomeIcon,
   PlusIcon,
   UsersIcon,
@@ -76,6 +77,13 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           label="Leads"
           icon={UsersIcon}
           current={pathname === '/hq/leads'}
+          onNavigate={onNavigate}
+        />
+        <NavItem
+          href="/hq/metrics"
+          label="Métriques"
+          icon={ChartBarIcon}
+          current={pathname === '/hq/metrics'}
           onNavigate={onNavigate}
         />
         <NavItem
