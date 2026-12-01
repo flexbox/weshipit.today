@@ -93,7 +93,7 @@ export default function PricingPage() {
           </Text>
         </header>
         <PlanFinderSection ctaLink={linksApi.cal.ONBOARDING} />
-        <Pricing ctaLink={linksApi.cal.ONBOARDING} withPlanFinder={false} />
+        <Pricing />
         <FaqSection items={pricingFaqs} />
       </Layout>
     </>

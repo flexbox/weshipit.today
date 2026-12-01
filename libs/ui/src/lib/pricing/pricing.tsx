@@ -651,13 +651,8 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
   );
 }
 
-interface PricingProps {
-  ctaLink: string;
-  /** Set to false when the page renders `PlanFinderSection` elsewhere. */
-  withPlanFinder?: boolean;
-}
-
-export function Pricing({ ctaLink, withPlanFinder = true }: PricingProps) {
+/** The plan cards. The plan quiz is a separate section: `PlanFinderSection`. */
+export function Pricing() {
   return (
     <div className="py-24 sm:py-32" id="pricing">
       <div className="mx-auto max-w-8xl px-6 lg:px-8">
@@ -820,8 +815,6 @@ export function Pricing({ ctaLink, withPlanFinder = true }: PricingProps) {
             );
           })}
         </div>
-
-        {withPlanFinder && <PlanFinderSection ctaLink={ctaLink} />}
       </div>
     </div>
   );

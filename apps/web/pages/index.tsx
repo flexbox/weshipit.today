@@ -482,7 +482,7 @@ export default function IndexPage({ customers, steps }: IndexPageProps) {
         </div>
 
         <TeamSection />
-        <Pricing ctaLink={linksApi.cal.ONBOARDING} />
+        <Pricing />
 
         <FaqSection />
       </Layout>

@@ -4,9 +4,7 @@ import Pricing from './pricing';
 
 describe('Pricing', () => {
   it('should render successfully', () => {
-    const { baseElement } = render(
-      <Pricing ctaLink="https://cal.com/davidl/weshipit-onboarding" />,
-    );
+    const { baseElement } = render(<Pricing />);
     expect(baseElement).toBeTruthy();
   });
 });

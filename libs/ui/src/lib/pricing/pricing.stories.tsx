@@ -5,6 +5,4 @@ export default {
   component: Pricing,
 };
 
-export const Default = () => (
-  <Pricing ctaLink="https://cal.com/davidl/weshipit-onboarding" />
-);
+export const Default = () => <Pricing />;
