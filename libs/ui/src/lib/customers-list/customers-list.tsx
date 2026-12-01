@@ -35,7 +35,7 @@ export function CustomersList({
             src={customer.logo}
             alt={customer.name}
             width={120}
-            height={80}
+            height={120}
             // The logos switch to white in dark mode. This takes the colour
             // out of the marks that keep their brand colour, and lifts them:
             // a deep blue turns into a grey too dark for the card.

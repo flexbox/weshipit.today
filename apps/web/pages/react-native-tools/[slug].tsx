@@ -195,7 +195,6 @@ export function ReactNativeSlugPage({
       }}
       callToActionButton={{ href: '/', name: 'Work with us' }}
       withContainer
-      withProductHunt
     >
       <Head>
         <script
