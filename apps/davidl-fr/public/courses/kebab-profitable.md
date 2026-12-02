@@ -97,7 +97,7 @@ Trois créneaux par jour : matin, après-midi, soir. Coder, shipper, poster, col
 
 --
 
-- 🧠 Un rules engine en TypeScript pur, et un **simulateur d'équilibrage** (`pnpm sim`)
+- 🧠 Un rules engine en TypeScript pur, et un **simulateur d'équilibrage**
 
 --
 
@@ -117,7 +117,7 @@ Trois créneaux par jour : matin, après-midi, soir. Coder, shipper, poster, col
 
 --
 
-- ⏱️ Des cartes urgentes : 6 secondes pour décider. La prod est down.
+- ⏱️ Des cartes urgentes : 6 secondes pour décider.
 
 ???
 Rien de ce que le navigateur annonce n'est classé. Le serveur rejoue ta liste de coups avec le même engine.
@@ -235,6 +235,13 @@ J'écris une intention dans un thread T3 Code. Chaque thread lance son propre ag
 L'agent ne fait pas qu'écrire du code. Il ouvre le jeu dans la preview, y joue, regarde l'écran et corrige ce qui cloche. C'est la boucle au centre.
 
 Le film de lancement de 48 secondes, c'est Chrome headless + ffmpeg, rendu image par image par le même agent.
+
+DEMO
+
+1. Prendre une photo
+2. Drag and drop dans T3
+3. « Des fois l'apéro a lieu au Triplex de Lille et on fait un talk, voici une preview, fais-moi un screenshot »
+
 ---
 
 ## Les skills : apprendre un métier à l'agent
