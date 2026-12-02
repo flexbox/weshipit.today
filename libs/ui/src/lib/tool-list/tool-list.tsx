@@ -1,4 +1,3 @@
-import { Hyperlink } from '../hyperlink/hyperlink';
 import { ToolListProps } from './record-types';
 import { ToolCard } from './tool-card';
 
@@ -12,21 +11,10 @@ export function ToolList({ records }: ToolListProps) {
   }
 
   return (
-    <>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {records.map((record) => (
-          <ToolCard key={record.id} {...record} />
-        ))}
-      </div>
-      <div className="py-6">
-        <Hyperlink
-          href="https://logo.dev"
-          isExternal={true}
-          className="text-sm text-slate-400"
-        >
-          Logos provided by Logo.dev
-        </Hyperlink>
-      </div>
-    </>
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {records.map((record) => (
+        <ToolCard key={record.id} {...record} />
+      ))}
+    </div>
   );
 }
