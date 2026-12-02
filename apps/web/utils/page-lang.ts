@@ -7,6 +7,7 @@
  */
 const FRENCH_PAGES = new Set([
   '/agentic-sprint',
+  '/app-mobile-crm',
   '/audit-gratuit',
   '/avis-incubateur-solopreneur',
   '/bonjour',
