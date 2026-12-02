@@ -602,6 +602,37 @@ Un seul chiffre : les euros encaissés.
 
 ---
 
+## Le GTM, avec des marketing skills
+
+8 skills de [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills/tree/main), dans l'ordre où je les ai lancés.
+
+.pull-left[
+
+- 💳 [**paywalls**](https://github.com/coreyhaines31/marketingskills/tree/main/skills/paywalls) — l'offre kebab à 9 € et la Founder card à 27 €
+
+- 🔎 [**seo-audit**](https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit) — titres, metadata, image de partage
+
+- 🧭 [**onboarding**](https://github.com/coreyhaines31/marketingskills/tree/main/skills/onboarding) — la route vers le premier client
+
+- 🚀 [**launch**](https://github.com/coreyhaines31/marketingskills/tree/main/skills/launch) — la fiche Product Hunt, et la date
+  ]
+
+.pull-right[
+
+- 🧱 [**product-marketing**](https://github.com/coreyhaines31/marketingskills/tree/main/skills/product-marketing) — produit, cible, voix : le contexte des autres skills
+
+- 🗺️ [**marketing-plan**](https://github.com/coreyhaines31/marketingskills/tree/main/skills/marketing-plan) — ce plan : 270 € en un mois, trois paris
+
+- 🗣️ [**customer-research**](https://github.com/coreyhaines31/marketingskills/tree/main/skills/customer-research) — où et comment poster sur Reddit
+
+- 📣 [**social**](https://github.com/coreyhaines31/marketingskills/tree/main/skills/social) — une réponse sur X devient une carte du jeu
+  ]
+
+???
+Du 18 novembre au 2 décembre. paywalls a aussi servi à chiffrer un partenariat avec le Triplex. product-marketing écrit un fichier de contexte, `.agents/product-marketing.md`, que marketing-plan, launch et les autres relisent : je n'ai expliqué le jeu qu'une fois. Le plan GTM de ce talk sort de marketing-plan.
+
+---
+
 ## Take-aways
 
 --
