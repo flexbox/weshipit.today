@@ -8,3 +8,6 @@ export const SITE_URL =
 
 export const SHARE_TEXT =
   'The 9 frameworks that shaped me as a developer. What are yours?';
+
+export const YEARS_SHARE_TEXT =
+  'My framework of the year, every year since I started coding. What are yours?';

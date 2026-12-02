@@ -1,6 +1,8 @@
 import Link from 'next/link';
 
 import { NineGrid } from '../components/nine-grid';
+import { YearGrid } from '../components/year-grid';
+import { EXAMPLE_YEARS } from '../data/example-years';
 import { FRAMEWORKS } from '../data/catalog';
 import { MY_NINE } from '../data/my-nine';
 
@@ -83,6 +85,36 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pt-20">
+        <p className="font-mono text-sm text-accent">
+          $ git log --since=&quot;day one&quot;
+        </p>
+        <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-balance text-zinc-50 sm:text-4xl">
+              Or go year by year.
+            </h2>
+            <p className="mt-3 text-lg text-pretty text-zinc-400">
+              Pick the year you started coding, then your framework of the year
+              for every year since. Repeats welcome: some years were all React.
+            </p>
+          </div>
+          <Link
+            className="rounded-full bg-accent px-6 py-3 font-semibold text-page transition-transform hover:-translate-y-0.5 active:translate-y-0"
+            href="/years"
+          >
+            Build my timeline →
+          </Link>
+        </div>
+        <figure className="mt-10">
+          <YearGrid state={EXAMPLE_YEARS} />
+          <figcaption className="mt-4 text-center font-mono text-xs text-zinc-500">
+            an example — {EXAMPLE_YEARS.start} to{' '}
+            {EXAMPLE_YEARS.start + EXAMPLE_YEARS.picks.length - 1}
+          </figcaption>
+        </figure>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20">

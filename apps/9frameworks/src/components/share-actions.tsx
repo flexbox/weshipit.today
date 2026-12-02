@@ -6,19 +6,30 @@ import { SHARE_TEXT } from '../lib/site';
 
 interface ShareActionsProps {
   disabled?: boolean;
-  /** Query string produced by `toSearchParams`. */
-  query: string;
+  /** File name of the downloaded image. */
+  filename?: string;
+  /** Path of the share image, e.g. `/api/og?…&format=square`. */
+  imagePath: string;
+  /** Path of the public page, e.g. `/g?…`. */
+  text?: string;
+  sharePath: string;
 }
 
 const buttonClass =
   'rounded-full border border-white/10 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors hover:border-white/30 hover:text-white aria-disabled:pointer-events-none aria-disabled:opacity-40';
 
-export function ShareActions({ disabled, query }: ShareActionsProps) {
+export function ShareActions({
+  disabled,
+  filename = 'my-9-frameworks.png',
+  imagePath,
+  sharePath,
+  text: shareText = SHARE_TEXT,
+}: ShareActionsProps) {
   const [copied, setCopied] = useState(false);
   const [origin, setOrigin] = useState('');
   useEffect(() => setOrigin(window.location.origin), []);
-  const shareUrl = `${origin}/g?${query}`;
-  const text = encodeURIComponent(SHARE_TEXT);
+  const shareUrl = `${origin}${sharePath}`;
+  const text = encodeURIComponent(shareText);
   const url = encodeURIComponent(shareUrl);
 
   async function copyLink() {
@@ -34,8 +45,8 @@ export function ShareActions({ disabled, query }: ShareActionsProps) {
         aria-disabled={disabled}
         tabIndex={disabled ? -1 : undefined}
         className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-page transition-transform hover:-translate-y-0.5 aria-disabled:pointer-events-none aria-disabled:opacity-40"
-        download="my-9-frameworks.png"
-        href={`/api/og?${query}&format=square`}
+        download={filename}
+        href={imagePath}
       >
         Download PNG
       </a>
@@ -72,7 +83,7 @@ export function ShareActions({ disabled, query }: ShareActionsProps) {
         aria-disabled={disabled}
         tabIndex={disabled ? -1 : undefined}
         className={buttonClass}
-        href={`https://bsky.app/intent/compose?text=${encodeURIComponent(`${SHARE_TEXT} ${shareUrl}`)}`}
+        href={`https://bsky.app/intent/compose?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`}
         rel="noreferrer"
         target="_blank"
       >

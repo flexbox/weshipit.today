@@ -287,7 +287,11 @@ export function Builder({ fromUrl, initialState }: BuilderProps) {
         <section>
           <h2 className="font-mono text-xs text-zinc-500">{'// share it'}</h2>
           <div className="mt-3">
-            <ShareActions disabled={filled === 0} query={query} />
+            <ShareActions
+              disabled={filled === 0}
+              imagePath={`/api/og?${query}&format=square`}
+              sharePath={`/g?${query}`}
+            />
           </div>
           {filled > 0 && filled < GRID_SIZE ? (
             <p className="mt-3 text-sm text-zinc-500">
