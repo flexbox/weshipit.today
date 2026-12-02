@@ -27,7 +27,7 @@ Levez la main : qui a déjà joué ? Qui est dans le leaderboard ?
 
 class: center, middle
 
-# 100 commits. 150 visiteurs.
+# 115 commits. 286 visiteurs.
 
 --
 
@@ -36,7 +36,7 @@ class: center, middle
 ???
 _00:20_
 
-Une semaine avec l'IA pour construire le jeu. Dix jours en ligne. Pas un euro.
+Une semaine avec l'IA pour construire le jeu. Deux semaines en ligne. Pas un euro.
 
 Construire, c'est réglé. Vendre, non. Ce talk, ce sont les deux moitiés : comment je l'ai construit, et le plan pour qu'il rapporte d'ici le 8 janvier.
 
@@ -134,16 +134,16 @@ template: inverse
 
 ```console
 premier commit  : sam. 15 nov. 2026
-dernier commit  : mer. 26 nov. 2026
-jours de commit : 10 sur 12
-commits         : 100 (dont 91 la première semaine)
-lignes ajoutées : 35 628
-lignes retirées : 6 658
+dernier commit  : mer. 2 déc. 2026
+jours de commit : 13 sur 18
+commits         : 115 (dont 91 la première semaine)
+lignes ajoutées : 36 779
+lignes retirées : 6 721
 ```
 
 --
 
-**96 commits sur 100** co-écrits avec Claude.
+**109 commits sur 115** co-écrits avec Claude.
 
 ???
 _03:00_
@@ -181,13 +181,13 @@ Dès le premier jour, il y avait l'engine, la sim, l'UI, l'API du leaderboard. P
 
 --
 
-- 🦄 **Claude Fable 5.2** — 63 % des tours, 60 commits
+- 🦄 **Claude Fable 5.2** — 63 % des tours, 63 commits
 
   le jeu lui-même : engine, art, son, UI
 
 --
 
-- 🧠 **Claude Opus 5.5** — 36 % des tours, 36 commits
+- 🧠 **Claude Opus 5.5** — 36 % des tours, 46 commits
 
   film de lancement, SEO, prépa Product Hunt, le layout mobile, les événements URSSAF
 
@@ -400,16 +400,18 @@ L'objectif du jeu, appliqué au jeu.
 
 ## Où on en est
 
-|                                                  |          |
-| ------------------------------------------------ | -------- |
-| Visiteurs en dix jours, à peu près               | **150**  |
-| Viennent de France                               | **72 %** |
-| Arrivés par X, le seul canal qui envoie du monde | **59**   |
-| Encaissé : ni kebab, ni carte                    | **0 €**  |
+|                                      |              |
+| ------------------------------------ | ------------ |
+| Visiteurs en deux semaines           | **286**      |
+| Viennent de France                   | **81 %**     |
+| Arrivés par X, le premier canal      | **71**       |
+| Puis LinkedIn et Reddit              | **29 et 25** |
+| Repartent sans cliquer (bounce rate) | **84 %**     |
+| Encaissé : ni kebab, ni carte        | **0 €**      |
 
-Au moins **7 joueurs** ont gagné une partie.
+Au moins **15 joueurs** ont gagné une partie.
 
-<small class="text-hint">Source : Vercel Analytics, du 17 au 26 novembre 2026. Leaderboard du jeu au 26 novembre.</small>
+<small class="text-hint">Source : Vercel Analytics, du 17 novembre au 2 décembre 2026. Leaderboard du jeu au 2 décembre.</small>
 
 ???
 <!-- TODO : mettre ces chiffres à jour le matin du talk. -->
@@ -430,7 +432,7 @@ L'offre à 9 € ne s'affiche qu'**après une victoire**.
 
 --
 
-- 📉 **6 000** visiteurs pour vendre 30 kebabs. On en a eu 150.
+- 📉 **6 000** visiteurs pour vendre 30 kebabs. On en a eu 286.
 
 <small class="text-hint">Estimation : il n'y a encore aucune vente à mesurer.</small>
 
