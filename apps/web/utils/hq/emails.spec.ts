@@ -1,4 +1,5 @@
 import {
+  editedFollowupEmail,
   escapeHtml,
   followupEmail,
   leadLocale,
@@ -64,6 +65,22 @@ describe('escapeHtml', () => {
     expect(escapeHtml(`<a href="x">'&'</a>`)).toBe(
       '&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;',
     );
+  });
+});
+
+describe('editedFollowupEmail', () => {
+  it('keeps the edited text and escapes it into paragraphs', () => {
+    const email = editedFollowupEmail({
+      subject: '  Merci Thomas !  ',
+      text: 'Ligne <b>1</b>\r\nsuite\r\n\r\nDeuxième paragraphe\n',
+    });
+    expect(email.subject).toBe('Merci Thomas !');
+    expect(email.text).toBe('Ligne <b>1</b>\nsuite\n\nDeuxième paragraphe');
+    expect(email.html).toContain(
+      '<p style="margin:0 0 16px">Ligne &lt;b&gt;1&lt;/b&gt;<br>suite</p>',
+    );
+    expect(email.html).toContain('Deuxième paragraphe</p>');
+    expect(email.html).toContain('lang="fr"');
   });
 });
 
