@@ -2,30 +2,19 @@ import { ImageResponse } from 'next/og';
 import type { NextRequest } from 'next/server';
 
 import { fromSearchParams, type Slot } from '../../../lib/grid-state';
+import {
+  Brand,
+  OG_CACHE_HEADERS,
+  OG_PAGE as PAGE,
+  OG_TILE as TILE,
+  ogFonts,
+} from '../../../lib/og';
 import { gridHeading, type TileView, toTileView } from '../../../lib/tile-view';
 
 const FORMATS = {
   og: { height: 630, width: 1200 },
   square: { height: 1080, width: 1080 },
 } as const;
-
-const PAGE = '#09090b';
-const TILE = '#121215';
-const ACCENT = '#bef264';
-
-function loadFont(file: string) {
-  return fetch(`https://cdn.jsdelivr.net/npm/@fontsource/${file}.woff`).then(
-    (res) => res.arrayBuffer(),
-  );
-}
-
-// Module-level promises: fonts are fetched once per server instance.
-const fonts = Promise.all([
-  loadFont('inter/files/inter-latin-500-normal'),
-  loadFont('inter/files/inter-latin-800-normal'),
-  loadFont('jetbrains-mono/files/jetbrains-mono-latin-400-normal'),
-  loadFont('jetbrains-mono/files/jetbrains-mono-latin-700-normal'),
-]);
 
 export async function GET(request: NextRequest) {
   const params = Object.fromEntries(request.nextUrl.searchParams);
@@ -37,8 +26,6 @@ export async function GET(request: NextRequest) {
       ? 'Which 9 frameworks shaped you?'
       : gridHeading(state.title);
 
-  const [interMedium, interExtraBold, monoRegular, monoBold] = await fonts;
-
   const image = new ImageResponse(
     format === 'square' ? (
       <SquareLayout heading={heading} slots={state.slots} />
@@ -46,15 +33,8 @@ export async function GET(request: NextRequest) {
       <OgLayout heading={heading} slots={state.slots} />
     ),
     {
-      fonts: [
-        { data: interMedium, name: 'Inter', style: 'normal', weight: 500 },
-        { data: interExtraBold, name: 'Inter', style: 'normal', weight: 800 },
-        { data: monoRegular, name: 'Mono', style: 'normal', weight: 400 },
-        { data: monoBold, name: 'Mono', style: 'normal', weight: 700 },
-      ],
-      headers: {
-        'Cache-Control': 'public, max-age=31536000, immutable',
-      },
+      fonts: [...(await ogFonts())],
+      headers: OG_CACHE_HEADERS,
       height,
       width,
     },
@@ -149,42 +129,6 @@ function SquareLayout({ heading, slots }: { heading: string; slots: Slot[] }) {
         {heading}
       </div>
       <Grid gap={14} size={760} slots={slots} />
-    </div>
-  );
-}
-
-function Brand() {
-  return (
-    <div
-      style={{
-        alignItems: 'center',
-        color: '#e4e4e7',
-        display: 'flex',
-        fontFamily: 'Mono',
-        fontSize: 24,
-        fontWeight: 700,
-      }}
-    >
-      <svg
-        height="28"
-        style={{ marginRight: 12 }}
-        viewBox="0 0 20 20"
-        width="28"
-      >
-        {Array.from({ length: 9 }, (_, i) => (
-          <rect
-            fill={i === 4 ? ACCENT : '#e4e4e7'}
-            height="5"
-            key={i}
-            opacity={i === 4 ? 1 : 0.35}
-            rx="1.2"
-            width="5"
-            x={(i % 3) * 7 + 0.5}
-            y={Math.floor(i / 3) * 7 + 0.5}
-          />
-        ))}
-      </svg>
-      9frameworks
     </div>
   );
 }

@@ -54,12 +54,20 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Logo />
             {SITE_NAME}
           </Link>
-          <Link
-            className="rounded-full border border-white/10 px-4 py-1.5 text-sm font-medium text-zinc-100 transition-colors hover:border-accent hover:text-accent"
-            href="/create"
-          >
-            Build yours
-          </Link>
+          <nav className="flex items-center gap-4">
+            <Link
+              className="text-sm font-medium text-zinc-400 transition-colors hover:text-accent"
+              href="/years"
+            >
+              Year by year
+            </Link>
+            <Link
+              className="rounded-full border border-white/10 px-4 py-1.5 text-sm font-medium text-zinc-100 transition-colors hover:border-accent hover:text-accent"
+              href="/create"
+            >
+              Build yours
+            </Link>
+          </nav>
         </header>
         <main className="flex-1">{children}</main>
         <footer className="mx-auto w-full max-w-6xl px-5 py-10 font-mono text-xs text-zinc-600">

@@ -2,24 +2,42 @@
 
 import { useEffect, useState } from 'react';
 
-import { SHARE_TEXT } from '../lib/site';
+import {
+  blueskyPost,
+  linkedInPost,
+  type ShareCopy,
+  xPost,
+} from '../lib/share-text';
 
 interface ShareActionsProps {
+  /** Template for the prefilled social posts. */
+  copy: ShareCopy;
   disabled?: boolean;
-  /** Query string produced by `toSearchParams`. */
-  query: string;
+  /** File name of the downloaded image. */
+  filename?: string;
+  /** Path of the share image, e.g. `/api/og?…&format=square`. */
+  imagePath: string;
+  /** Path of the public page, e.g. `/g?…`. */
+  sharePath: string;
 }
 
 const buttonClass =
   'rounded-full border border-white/10 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors hover:border-white/30 hover:text-white aria-disabled:pointer-events-none aria-disabled:opacity-40';
 
-export function ShareActions({ disabled, query }: ShareActionsProps) {
+export function ShareActions({
+  copy,
+  disabled,
+  filename = 'my-9-frameworks.png',
+  imagePath,
+  sharePath,
+}: ShareActionsProps) {
   const [copied, setCopied] = useState(false);
   const [origin, setOrigin] = useState('');
   useEffect(() => setOrigin(window.location.origin), []);
-  const shareUrl = `${origin}/g?${query}`;
-  const text = encodeURIComponent(SHARE_TEXT);
-  const url = encodeURIComponent(shareUrl);
+  const shareUrl = `${origin}${sharePath}`;
+  const x = xPost(copy, shareUrl);
+  const linkedIn = linkedInPost(copy, shareUrl);
+  const bluesky = blueskyPost(copy, shareUrl);
 
   async function copyLink() {
     if (disabled) return;
@@ -34,8 +52,8 @@ export function ShareActions({ disabled, query }: ShareActionsProps) {
         aria-disabled={disabled}
         tabIndex={disabled ? -1 : undefined}
         className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-page transition-transform hover:-translate-y-0.5 aria-disabled:pointer-events-none aria-disabled:opacity-40"
-        download="my-9-frameworks.png"
-        href={`/api/og?${query}&format=square`}
+        download={filename}
+        href={imagePath}
       >
         Download PNG
       </a>
@@ -52,7 +70,7 @@ export function ShareActions({ disabled, query }: ShareActionsProps) {
         aria-disabled={disabled}
         tabIndex={disabled ? -1 : undefined}
         className={buttonClass}
-        href={`https://x.com/intent/post?text=${text}&url=${url}`}
+        href={`https://x.com/intent/post?text=${encodeURIComponent(x.text)}&url=${encodeURIComponent(x.url ?? '')}`}
         rel="noreferrer"
         target="_blank"
       >
@@ -62,7 +80,8 @@ export function ShareActions({ disabled, query }: ShareActionsProps) {
         aria-disabled={disabled}
         tabIndex={disabled ? -1 : undefined}
         className={buttonClass}
-        href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`}
+        // share-offsite ignores text; the feed composer accepts it.
+        href={`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(linkedIn.text)}`}
         rel="noreferrer"
         target="_blank"
       >
@@ -72,7 +91,7 @@ export function ShareActions({ disabled, query }: ShareActionsProps) {
         aria-disabled={disabled}
         tabIndex={disabled ? -1 : undefined}
         className={buttonClass}
-        href={`https://bsky.app/intent/compose?text=${encodeURIComponent(`${SHARE_TEXT} ${shareUrl}`)}`}
+        href={`https://bsky.app/intent/compose?text=${encodeURIComponent(bluesky.text)}`}
         rel="noreferrer"
         target="_blank"
       >

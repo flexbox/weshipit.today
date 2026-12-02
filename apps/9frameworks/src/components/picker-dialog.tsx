@@ -5,26 +5,32 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { CATEGORIES, type Category, FRAMEWORKS } from '../data/catalog';
 import { customId, sanitizeCustomName } from '../lib/grid-state';
-import { toTileView } from '../lib/tile-view';
+import { type TileView, toTileView } from '../lib/tile-view';
 import { FrameworkGlyph } from './framework-glyph';
 
 interface PickerDialogProps {
+  /** Overrides the default "Pick #01" heading. */
   open: boolean;
+  heading?: string;
   onClose: () => void;
   pickedIds: Set<string>;
   slotIndex: number | null;
+  /** One-tap shortcut shown above the results, e.g. "Same as 2014". */
   onPick: (id: string) => void;
+  suggestion?: { label: string; tile: TileView };
 }
 
 const normalize = (value: string) =>
   value.toLowerCase().replace(/[^a-z0-9#+]/g, '');
 
 export function PickerDialog({
+  heading,
   onClose,
   onPick,
   open,
   pickedIds,
   slotIndex,
+  suggestion,
 }: PickerDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -91,9 +97,10 @@ export function PickerDialog({
       >
         <div className="flex items-center justify-between">
           <h2 className="font-semibold text-zinc-100" id="picker-title">
-            {slotIndex === null
-              ? 'Add a framework'
-              : `Pick #${String(slotIndex + 1).padStart(2, '0')}`}
+            {heading ??
+              (slotIndex === null
+                ? 'Add a framework'
+                : `Pick #${String(slotIndex + 1).padStart(2, '0')}`)}
           </h2>
           <button
             aria-label="Close"
@@ -134,6 +141,22 @@ export function PickerDialog({
       </form>
 
       <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+        {suggestion && !query ? (
+          <button
+            className="mb-3 flex w-full items-center gap-3 rounded-xl border border-accent/40 bg-accent/5 px-4 py-3 text-left transition-colors hover:border-accent"
+            onClick={() => onPick(suggestion.tile.id)}
+            type="button"
+          >
+            <FrameworkGlyph
+              className="size-6 shrink-0"
+              tile={suggestion.tile}
+            />
+            <span>
+              <span className="text-zinc-500">{suggestion.label}: </span>
+              <strong className="text-zinc-100">{suggestion.tile.name}</strong>
+            </span>
+          </button>
+        ) : null}
         {canAddCustom ? (
           <button
             className="mb-3 flex w-full items-center gap-3 rounded-xl border border-dashed border-white/15 px-4 py-3 text-left transition-colors hover:border-accent"
