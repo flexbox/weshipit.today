@@ -10,5 +10,8 @@ export default {
     '@nx/react/plugins/storybook',
   ],
 
+  // Serves apps/web/public so local images (e.g. /images/logos) render.
+  staticDirs: ['../../../apps/web/public'],
+
   stories: [...rootMain.stories, '../src/lib/**/*.stories.@(js|jsx|ts|tsx)'],
 };

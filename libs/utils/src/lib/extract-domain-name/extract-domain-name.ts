@@ -16,7 +16,7 @@ function removeHttp(url: string): string {
 }
 
 /**
- * Transforms https://expo.dev/ to expo.dev to call an image from https://logo.dev
+ * Transforms https://expo.dev/ to expo.dev to find its logo in apps/web/public/images/logos
  * @param url
  * @returns domain without the slash and the rest of the url
  */
