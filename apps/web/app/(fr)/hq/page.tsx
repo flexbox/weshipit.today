@@ -4,6 +4,7 @@ import { LinkButton } from '@weshipit/ui/button/link-button';
 import { Card } from '@weshipit/ui/card/card';
 import { Text } from '@weshipit/ui/text/text';
 import Link from 'next/link';
+import { CopyLinkButton } from '../../../components/hq/copy-link-button';
 import { HqShell } from '../../../components/hq/hq-shell';
 import {
   LEAD_ROW_COLUMNS,
@@ -187,12 +188,17 @@ export default async function HqHome({
                     {rate(magnet.leads, magnet.views)}
                   </td>
                   <td className="py-3 max-sm:hidden">
-                    <Link
-                      href={`/r/${magnet.slug}`}
-                      className="text-blue-600 hover:underline dark:text-blue-400"
-                    >
-                      /r/{magnet.slug}
-                    </Link>
+                    <div className="flex items-center gap-1">
+                      <Link
+                        href={`/r/${magnet.slug}`}
+                        target="_blank"
+                        rel="noopener"
+                        className="text-blue-600 hover:underline dark:text-blue-400"
+                      >
+                        /r/{magnet.slug}
+                      </Link>
+                      <CopyLinkButton path={`/r/${magnet.slug}`} />
+                    </div>
                   </td>
                 </tr>
               ))}
