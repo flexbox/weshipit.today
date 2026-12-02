@@ -1,6 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { baseUrl } from '../../../utils/hq/base-url';
 import {
+  editedFollowupEmail,
+  FOLLOWUP_MAX_LENGTH,
   followupEmail,
   leadLocale,
   type FollowupStatus,
@@ -19,9 +21,32 @@ function safeReturnTo(value: unknown): string {
     : '/hq/leads';
 }
 
+/** The sheet's edited email: null when the form didn't send one. */
+function readEditedEmail(
+  body: Record<string, unknown> | undefined,
+): { subject: string; text: string } | null | 'invalid' {
+  const { subject, text } = body ?? {};
+  if (subject === undefined && text === undefined) return null;
+  if (typeof subject !== 'string' || typeof text !== 'string') {
+    return 'invalid';
+  }
+  const trimmed = { subject: subject.trim(), text: text.trim() };
+  if (
+    !trimmed.subject ||
+    !trimmed.text ||
+    trimmed.subject.length > FOLLOWUP_MAX_LENGTH.subject ||
+    trimmed.text.length > FOLLOWUP_MAX_LENGTH.text
+  ) {
+    return 'invalid';
+  }
+  return trimmed;
+}
+
 /**
  * The follow-up column in the leads tables posts here:
- * - send: sends the "Merci !" email, then marks the lead `sent`
+ * - send: sends the "Merci !" email, then marks the lead `sent`. The lead
+ *   sheet posts its edited `subject` and `text`; without them the default
+ *   copy goes out.
  * - replied: marks the lead `replied`, by hand, once they answer
  */
 export default async function handler(
@@ -72,14 +97,23 @@ export default async function handler(
     if (lead.followup_status !== 'to_contact') {
       return back('Relance déjà envoyée.');
     }
+    const edited = readEditedEmail(req.body);
+    if (edited === 'invalid') {
+      return back(
+        `Objet (${FOLLOWUP_MAX_LENGTH.subject} caractères max) et message (${FOLLOWUP_MAX_LENGTH.text} max) obligatoires.`,
+      );
+    }
+    const locale = leadLocale(lead);
     const unsubscribeUrl = `${baseUrl(req.headers)}/api/lm/unsubscribe?t=${lead.unsubscribe_token}`;
     try {
       await sendEmail({
-        ...followupEmail({
-          locale: leadLocale(lead),
-          magnetTitle: lead.lead_magnets?.title,
-          source: lead.source,
-        }),
+        ...(edited
+          ? editedFollowupEmail({ locale, ...edited })
+          : followupEmail({
+              locale,
+              magnetTitle: lead.lead_magnets?.title,
+              source: lead.source,
+            })),
         // One follow-up per lead, even on a double click.
         idempotencyKey: `followup:${lead.id}`,
         metadata: { kind: 'followup', lead_id: lead.id },

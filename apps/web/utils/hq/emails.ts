@@ -12,6 +12,8 @@ import {
 } from '../audits/answers';
 import type { SelfAudit, SelfAuditMeta } from '../audits/types';
 
+export { FOLLOWUP_MAX_LENGTH } from './email-limits';
+
 export interface EmailContent {
   html: string;
   text: string;
@@ -245,6 +247,33 @@ export function followupEmail({
     html: wrapHtml([escapeHtml(ask)], undefined, locale),
     subject: copy.followupSubject,
     text: ask,
+  };
+}
+
+export interface EditedFollowupInput {
+  locale?: EmailLocale;
+  subject: string;
+  /** Plain text: a blank line starts a new paragraph. */
+  text: string;
+}
+
+/**
+ * The "Merci !" after I edited it in the HQ lead sheet. Same bare layout as
+ * followupEmail(); the HTML is built from the escaped text, never taken as is.
+ */
+export function editedFollowupEmail({
+  locale = 'fr',
+  subject,
+  text,
+}: EditedFollowupInput): EmailContent {
+  const body = text.replace(/\r\n/g, '\n').trim();
+  const paragraphs = body
+    .split(/\n\s*\n/)
+    .map((paragraph) => escapeHtml(paragraph.trim()).replace(/\n/g, '<br>'));
+  return {
+    html: wrapHtml(paragraphs, undefined, locale),
+    subject: subject.trim(),
+    text: body,
   };
 }
 
