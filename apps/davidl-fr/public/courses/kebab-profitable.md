@@ -451,7 +451,14 @@ Dix places à la table. Trois kebabs la place.
 
 --
 
-🎨 Ton portrait en pixel art · 🃏 Ta carte, jouable par tout le monde · 💡 Ton produit en idée fétiche · 📣 Ton @ sur la carte
+.perks[
+
+- 🎨 Ton portrait en pixel art
+- 🃏 Ta carte, jouable par tout le monde
+- 💡 Ton produit en idée fétiche
+- 📣 Ton @ sur la carte
+
+]
 
 ???
 Chaque acheteur devient un personnage, et partage le jeu pour le montrer. La carte vend autant de reach qu'une place.
@@ -508,21 +515,28 @@ Le leaderboard repart à zéro chaque lundi. Jeudi, il est encore plein.
 
 ## Le film de lancement
 
-.row[
-.left-column[
+La même partie, jouée deux fois. Une seule différence : poster.
+
+.pull-left.center[
+
+**❌ Ne poste jamais**
+
 ![Film de lancement : à sec au jour 59](./images/kebab-profitable/film-broke.png)
+
+À sec au jour 59 · **9 parties gagnées sur 100**
 ]
-.right-column[
+
+.pull-right.center[
+
+**✅ Poste**
+
 ![Film de lancement : kebab profitable au jour 43](./images/kebab-profitable/film-win.png)
-]
-]
 
-- 🎬 48 secondes : la même partie, jouée deux fois. Ne poste jamais → à sec au jour 59. Poste → profitable au jour 43.
-
-- 📐 Formats 16:9, 9:16 et 1:1, plus une version reduced motion
+Profitable au jour 43 · **96 parties gagnées sur 100**
+]
 
 ???
-À couper si besoin. Chaque chiffre du film sort du vrai rules engine. Le message du film, c'est celui du jeu : distribution beats code.
+À couper si besoin. Un film de 48 secondes, en 16:9, 9:16 et 1:1, plus une version reduced motion. Chaque chiffre du film sort du vrai rules engine : sur 100 parties, celui qui ne poste jamais en gagne 9, celui qui poste en gagne 96. Le message du film, c'est celui du jeu : distribution beats code.
 
 ---
 

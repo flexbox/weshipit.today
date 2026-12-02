@@ -459,3 +459,19 @@ a:hover {
   width: auto;
   max-width: none;
 }
+
+/* short list of perks under a centred headline: a 2 x 2 grid of equal cells,
+   each item kept whole instead of one run-on line that wraps mid-phrase */
+.perks ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+  max-width: 40em;
+  margin: 1.5em auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+.perks li {
+  margin: 0;
+}
