@@ -14,6 +14,7 @@ import {
   type Slot,
   toSearchParams,
 } from '../lib/grid-state';
+import { nineShareCopy } from '../lib/share-text';
 import { gridHeading, toTileView } from '../lib/tile-view';
 import { FrameworkGlyph } from './framework-glyph';
 import { FrameworkTile, TileIndex } from './framework-tile';
@@ -288,6 +289,7 @@ export function Builder({ fromUrl, initialState }: BuilderProps) {
           <h2 className="font-mono text-xs text-zinc-500">{'// share it'}</h2>
           <div className="mt-3">
             <ShareActions
+              copy={nineShareCopy(state)}
               disabled={filled === 0}
               imagePath={`/api/og?${query}&format=square`}
               sharePath={`/g?${query}`}

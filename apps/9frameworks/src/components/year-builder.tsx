@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
-import { YEARS_SHARE_TEXT } from '../lib/site';
+import { yearsShareCopy } from '../lib/share-text';
 import { toTileView } from '../lib/tile-view';
 import {
   countPicked,
@@ -180,11 +180,11 @@ export function YearBuilder({ fromUrl, initialState }: YearBuilderProps) {
         <h2 className="font-mono text-xs text-zinc-500">{'// share it'}</h2>
         <div className="mt-3">
           <ShareActions
+            copy={yearsShareCopy(state)}
             disabled={picked === 0}
             filename="my-framework-of-the-year.png"
             imagePath={`/api/og/years?${query}&format=full`}
             sharePath={`/y?${query}`}
-            text={YEARS_SHARE_TEXT}
           />
         </div>
       </section>
