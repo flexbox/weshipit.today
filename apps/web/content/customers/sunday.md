@@ -57,13 +57,15 @@ faq:
       Hire them after the cleanup, to scale.
   - question: How do you measure whether a React Native optimization really improved performance?
     answer: >-
-      With precise metrics, not impressions. Use the React Native Performance
-      Monitor (built into the dev menu) to measure FPS, Flipper to track down
-      useless re-renders, and Xcode Instruments / Android Profiler for cold
-      start load time. If you don't measure before and after, you're optimizing
-      blind. The 2 seconds saved at sunday, I measured them with Xcode
-      Instruments over 10 consecutive cold starts, average calculated. No
-      bullshit.
+      With precise metrics, not impressions. Turn on the Perf Monitor from the
+      Dev Menu to watch JS and UI frame rates live. Use the Profiler in React
+      Native DevTools (press j in Metro) to track down useless re-renders.
+      Measure cold start with Xcode Instruments on iOS and the Android Studio
+      profilers or Perfetto on Android. Always time a release build on a real
+      device: a debug build runs extra checks, so its numbers mislead. If you
+      don't measure before and after, you're optimizing blind. The 2 seconds
+      saved at sunday, I measured them with Xcode Instruments over 10
+      consecutive cold starts, average calculated. No bullshit.
 ---
 
 Your React Native app works. It ships, and your users can do what they came for. But it doesn't feel like the rest of your product, and nobody in the team has the React Native expertise to take it further.
