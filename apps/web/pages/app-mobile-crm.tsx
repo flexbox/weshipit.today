@@ -24,6 +24,7 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
@@ -37,6 +38,12 @@ const PRICE_ESSENTIAL = '2 500 €';
 const PAGE_URL = 'https://weshipit.today/app-mobile-crm';
 
 const faqs = [
+  {
+    answer:
+      'Parce que le premier mois livre ton app : elle est dans les mains de ton équipe en 2 semaines, et le reste du mois sert aux retours du terrain et à la publication. Tu peux arrêter juste après et tout garder. Tu continues seulement si tu veux de nouvelles fonctionnalités.',
+    id: 'faq-crm-0',
+    question: 'Pourquoi un abonnement et pas un prix fixe ?',
+  },
   {
     answer:
       "Oui. Lovable, Bolt, Replit ou Cursor génèrent presque tous une app web branchée sur Supabase. L'app mobile se connecte à la même base et au même Supabase Auth : tes équipes gardent leurs identifiants, tes données restent au même endroit.",
@@ -69,6 +76,12 @@ const faqs = [
   },
   {
     answer:
+      "Un compte Apple Developer (99 $/an) et un compte Google Play Console (25 $, une seule fois), au nom de ta société. Côté Apple, une entreprise a besoin d'un numéro D-U-N-S, qui peut prendre plusieurs jours : on lance la création des comptes dès le diagnostic pour ne pas perdre de temps. Il me faut aussi un accès à ton projet Supabase.",
+    id: 'faq-crm-5b',
+    question: 'De quoi tu as besoin de mon côté ?',
+  },
+  {
+    answer:
       "À toi. Le repo, les comptes Apple et Google, le projet Expo : tout est à ton nom dès le premier jour. Si tu arrêtes l'abonnement, tu repars avec tout.",
     id: 'faq-crm-6',
     question: 'À qui appartient le code ?',
@@ -80,81 +93,99 @@ const faqs = [
   },
   {
     answer:
-      "C'est la première chose que je vérifie. Beaucoup de CRM générés par IA ont des règles Row Level Security (RLS) incomplètes : sur le web ça passe inaperçu, dans une app installée sur 20 téléphones ça devient un vrai risque. La semaine 1 commence par un contrôle de tes règles d'accès, et je corrige ce qui doit l'être avant de livrer.",
+      "C'est la première chose que je vérifie. Beaucoup de CRM générés par IA ont des règles Row Level Security (RLS) incomplètes : sur le web ça passe inaperçu, dans une app installée sur les téléphones de toute ton équipe ça devient un vrai risque. La semaine 1 commence par un contrôle de tes règles d'accès, et je corrige ce qui doit l'être avant de livrer.",
     id: 'faq-crm-8',
     question: 'Mes données sont-elles en sécurité ?',
   },
 ];
 
 function HeroSection() {
+  const proofs = [
+    'React Native depuis 2016',
+    'J’ai audité les apps terrain de Kizeo Forms et GAC Technology',
+    'Ton code web reste intact',
+  ];
+
   return (
     <Section
       variant="plain"
       spacing="hero"
-      className="relative overflow-hidden"
+      className="relative overflow-hidden !pb-0"
     >
-      <Container size="lg" className="relative text-center">
-        <Badge variant="accent" className="mb-6">
-          <DevicePhoneMobileIcon className="h-4 w-4" />
-          App iOS & Android · livrée en 2 semaines
-        </Badge>
+      <Container
+        size="xl"
+        className="relative grid items-end gap-12 lg:grid-cols-[1fr_minmax(0,420px)]"
+      >
+        <div className="pb-12 text-center lg:pb-24 lg:text-left">
+          <Badge variant="accent" className="mb-6">
+            <DevicePhoneMobileIcon className="h-4 w-4" />
+            App iOS & Android · livrée en 2 semaines
+          </Badge>
 
-        <Text variant="h1" as="h1" className="mb-6 text-balance">
-          Ton CRM maison, <br />
-          <span className="text-accent">dans la poche de tes commerciaux</span>
-        </Text>
+          <Text variant="h1" as="h1" className="mb-6 text-balance">
+            Ton CRM maison,{' '}
+            <span className="text-accent">
+              dans la poche de tes commerciaux
+            </span>
+          </Text>
 
-        <Text
-          variant="lead"
-          tone="muted"
-          className="mx-auto mb-10 max-w-2xl text-pretty leading-relaxed"
-        >
-          Tu as codé ton propre CRM avec Lovable, Bolt ou Cursor. Ton équipe
-          terrain l&apos;utilise depuis le navigateur de son téléphone. Je crée
-          la vraie app mobile iOS et Android, branchée sur ton Supabase, sans
-          toucher à ton code web.
-        </Text>
-
-        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Button
-            href={CTA_URL}
-            as="a"
-            size="xl"
-            variant="primary"
-            isExternalLink
-            withExternalLinkIcon={false}
+          <Text
+            variant="lead"
+            tone="muted"
+            className="mx-auto mb-10 max-w-2xl text-pretty leading-relaxed lg:mx-0"
           >
-            {CTA_LABEL}
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
-          </Button>
-          <Button as="a" href="#comment" size="xl" variant="outline">
-            Comment ça marche
-          </Button>
+            Tu as codé ton propre CRM avec Lovable, Bolt ou Cursor. Ton équipe
+            terrain l&apos;utilise depuis le navigateur de son téléphone. Je
+            crée la vraie app mobile iOS et Android, branchée sur ton Supabase,
+            sans toucher à ton code web.
+          </Text>
+
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
+            <Button
+              href={CTA_URL}
+              as="a"
+              size="xl"
+              variant="primary"
+              isExternalLink
+              withExternalLinkIcon={false}
+            >
+              {CTA_LABEL}
+              <ArrowRightIcon className="ml-2 h-4 w-4" />
+            </Button>
+            <Button as="a" href="#comment" size="xl" variant="outline">
+              Comment ça marche
+            </Button>
+          </div>
+
+          <Text as="div" variant="small" tone="muted" className="mt-4">
+            {PRICE_MONTHLY} HT/mois · tu peux arrêter après le 1er mois · le
+            code est à toi
+          </Text>
+
+          <Text
+            as="ul"
+            variant="small"
+            tone="muted"
+            className="mt-8 flex flex-col items-center gap-2 lg:items-start"
+          >
+            {proofs.map((proof) => (
+              <li key={proof} className="flex items-center gap-2">
+                <CheckIcon className="h-4 w-4 shrink-0 text-accent" />
+                {proof}
+              </li>
+            ))}
+          </Text>
         </div>
 
-        <Text as="div" variant="small" tone="muted" className="mt-4">
-          {PRICE_MONTHLY} HT/mois · sans engagement · le code est à toi
-        </Text>
-
-        <Text
-          as="div"
-          variant="small"
-          tone="muted"
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
-        >
-          <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
-            React Native depuis 2016
-          </span>
-          <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
-            Audits d&apos;apps terrain : Kizeo Forms, GAC Technology
-          </span>
-          <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
-            Ton code web reste intact
-          </span>
-        </Text>
+        <Image
+          src="/images/app-mobile-crm-phone.webp"
+          alt="Une main tient un téléphone : l’emplacement de ta future app mobile"
+          width={800}
+          height={1148}
+          priority
+          sizes="(min-width: 1024px) 420px, 320px"
+          className="mx-auto h-auto w-[320px] lg:w-[420px]"
+        />
       </Container>
     </Section>
   );
@@ -226,7 +257,7 @@ function CommentSection() {
     },
     {
       description:
-        'Contrôle de tes règles d’accès Supabase (RLS), choix des écrans avec toi, premiers écrans branchés sur tes vraies données.',
+        'Vérification de qui peut voir quelles données dans ton Supabase, choix des écrans avec toi, premiers écrans branchés sur tes vraies données.',
       title: 'Sécurité et premiers écrans',
       when: 'Semaine 1',
     },
@@ -289,7 +320,7 @@ function EcransSection() {
       title: 'Connexion',
     },
     {
-      description: 'Liste et recherche instantanée dans tes contacts.',
+      description: 'Tous tes contacts, avec une recherche.',
       icon: MagnifyingGlassIcon,
       title: 'Contacts',
     },
@@ -299,7 +330,8 @@ function EcransSection() {
       title: 'Fiche contact',
     },
     {
-      description: 'Note de rendez-vous ou d’appel, saisie en 10 secondes.',
+      description:
+        'Une note de rendez-vous ou d’appel, juste après le rendez-vous.',
       icon: PencilSquareIcon,
       title: 'Ajouter une note',
     },
@@ -347,7 +379,7 @@ function EcransSection() {
             </Text>
             <Text variant="small" tone="muted" className="leading-relaxed">
               Je vérifie que tes données sont protégées avant de les mettre dans
-              la poche de 20 commerciaux.
+              la poche de toute ton équipe terrain.
             </Text>
           </Surface>
         </div>
@@ -432,7 +464,7 @@ function PrixSection() {
     'App iOS et Android (Expo), à ton nom',
     'Connexion avec ton Supabase Auth existant',
     '5 écrans adaptés à ton CRM',
-    'Contrôle de tes règles d’accès Supabase (RLS)',
+    'Vérification de qui peut voir quelles données',
     'Distribution TestFlight et Google Play, puis soumission aux stores',
     'Le code, le repo et les comptes t’appartiennent',
   ];
@@ -455,14 +487,14 @@ function PrixSection() {
           <div className="grid md:grid-cols-2">
             <div className="border-b border-border p-8 md:border-b-0 md:border-r">
               <div className="mb-2 text-sm font-medium text-accent">
-                Abonnement Growth
+                Ton app mobile, puis la suite
               </div>
               <div className="mb-1 text-4xl font-bold text-neutral-950 dark:text-neutral-100">
                 {PRICE_MONTHLY}{' '}
                 <span className="text-lg font-normal">HT/mois</span>
               </div>
               <Text as="div" variant="small" tone="muted" className="mb-6">
-                résiliable à tout moment
+                le 1er mois livre ton app · arrête juste après si tu veux
               </Text>
               <Button
                 href={CTA_URL}
@@ -519,8 +551,8 @@ function QuiSection() {
       <p>
         Je suis David Leuliette, fondateur de weshipit.today. Depuis 2016, je
         conçois, répare et ship des apps React Native pour des équipes qui ne
-        peuvent pas se permettre un crash de plus, dont les apps terrain de
-        Kizeo Forms et GAC Technology, que j&apos;ai auditées.
+        peuvent pas se permettre un crash de plus. J&apos;ai notamment audité
+        les apps terrain de Kizeo Forms et GAC Technology.
       </p>
       <p>
         Je publie aussi{' '}
