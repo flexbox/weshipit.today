@@ -629,7 +629,7 @@ Un seul chiffre : les euros encaissés.
   ]
 
 ???
-Du 18 novembre au 2 décembre. paywalls a aussi servi à chiffrer un partenariat avec le Triplex. product-marketing écrit un fichier de contexte, `.agents/product-marketing.md`, que marketing-plan, launch et les autres relisent : je n'ai expliqué le jeu qu'une fois. Le plan GTM de ce talk sort de marketing-plan.
+Du 18 novembre au 2 décembre. product-marketing écrit un fichier de contexte, `.agents/product-marketing.md`, que marketing-plan, launch et les autres relisent : je n'ai expliqué le jeu qu'une fois. Le plan GTM de ce talk sort de marketing-plan.
 
 ---
 
