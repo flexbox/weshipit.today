@@ -125,15 +125,6 @@ function ProblemAgitation() {
         basis, or we can enhance your team’s skills with a one-off workshop. We
         are flexible to suit your needs.
       </p>
-
-      <p>
-        We are going to present the details of our partnership below. However,
-        if you’re interested in workshops, you can directly{' '}
-        <Hyperlink href="https://davidl.fr/bootcamp">
-          jump to workshops
-        </Hyperlink>
-        .
-      </p>
     </>
   );
 }

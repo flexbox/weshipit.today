@@ -1,4 +1,25 @@
-import { conversionForUrl } from './analytics';
+import { conversionForUrl, sectionForUrl } from './analytics';
+
+describe('sectionForUrl', () => {
+  const page = 'https://weshipit.today/?utm_source=x';
+
+  it('returns the section id for an anchor on the current page', () => {
+    expect(sectionForUrl('https://weshipit.today/#pricing', page)).toBe(
+      'pricing',
+    );
+    expect(sectionForUrl('#faq', page)).toBe('faq');
+  });
+
+  it('ignores anchors on other pages or sites', () => {
+    expect(sectionForUrl('https://weshipit.today/about#team', page)).toBeNull();
+    expect(sectionForUrl('https://davidl.fr/#pricing', page)).toBeNull();
+  });
+
+  it('ignores links without a section', () => {
+    expect(sectionForUrl('https://weshipit.today/', page)).toBeNull();
+    expect(sectionForUrl('https://weshipit.today/#', page)).toBeNull();
+  });
+});
 
 describe('conversionForUrl', () => {
   it('maps cal.com links to a booked call with the calendar slug', () => {
