@@ -38,7 +38,7 @@ import { linksApi } from '../utils/links';
 
 const CTA_LABEL = 'Réserver un diagnostic de 20 min';
 const CTA_LABEL_SHORT = 'Réserver un diagnostic';
-const CTA_URL = linksApi.cal.APP_CRM;
+const CTA_URL = linksApi.cal.ONBOARDING;
 
 const LAUNCH_PRICE = 5000;
 const PAGE_URL = 'https://weshipit.today/app-mobile-crm';
