@@ -43,6 +43,11 @@ const faqs = [
   },
   {
     answer:
+      "Oui. L'app se branche directement sur ta base Supabase, avec les mêmes comptes et les mêmes données que ton CRM web. Si ta base est ailleurs, on te le dit franchement au premier appel.",
+    question: 'Mon CRM doit être sur Supabase ?',
+  },
+  {
+    answer:
       'Non. Elle est construite pour ton CRM et ton métier, à ton nom. Elle t’appartient.',
     question: "C'est une app générique avec mon logo ?",
   },
@@ -241,7 +246,7 @@ function Hero() {
             <div>
               <span className={s.badge}>
                 <span className={s.dot} />
-                Pour les CRM faits avec Lovable, Bolt ou Cursor
+                Pour les CRM codés avec Claude, sur Supabase
               </span>
               <h1>
                 Tu as vibe codé ton CRM.
@@ -443,7 +448,7 @@ function Probleme() {
     [
       '0',
       'app dans la poche',
-      'Lovable t’a fait un super CRM web. Mais une vraie app sur le téléphone de ton équipe, c’est un autre métier.',
+      'Avec Claude, tu as codé un super CRM web. Mais une vraie app sur le téléphone de ton équipe, c’est un autre métier.',
     ],
   ];
 
@@ -1099,7 +1104,7 @@ function Propriete() {
         <path d="M8 6l-6 6 6 6M16 6l6 6-6 6" />
       </svg>,
       'Tes données',
-      'Les mêmes que ton CRM. Rien à migrer, rien à ressaisir.',
+      'Ta base Supabase, celle de ton CRM. Rien à migrer, rien à ressaisir.',
     ],
     [
       <svg key="crm" {...iconProps}>
@@ -1172,7 +1177,7 @@ function Process() {
   const needs = [
     'ton SIRET',
     '~125 € de frais Apple et Google',
-    'un accès à ton CRM',
+    'un accès à ton projet Supabase',
     '2–3 commerciaux pour tester',
   ];
 
@@ -1456,7 +1461,7 @@ export default function AppMobileCrmPage() {
       </Head>
       <Layout
         seoTitle="App compagnon pour ton CRM maison"
-        seoDescription="Tu as vibe codé ton CRM avec Lovable, Bolt ou Cursor ? Je fais l'app compagnon iPhone et Android de ton équipe terrain, à ton nom, en 2 semaines. 5 000 € HT une fois, garantie 2 semaines."
+        seoDescription="Tu as codé ton CRM avec Claude, sur Supabase ? Je fais l'app compagnon iPhone et Android de ton équipe terrain, à ton nom, en 2 semaines. 5 000 € HT une fois, garantie 2 semaines."
         ogImageTitle="Tu as vibe codé ton CRM. Je te fais l'app compagnon."
         ogImageKicker="App iPhone & Android en 2 semaines"
         ogImageAlt="weshipit.today — l'app compagnon iPhone et Android de ton CRM maison, à ton nom, en 2 semaines"
