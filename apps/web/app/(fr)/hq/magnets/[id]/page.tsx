@@ -1,5 +1,6 @@
 import { Button } from '@weshipit/ui/button/button';
 import { Input, Label, LabelHint, Textarea } from '@weshipit/ui/field/field';
+import { Hyperlink } from '@weshipit/ui/hyperlink/hyperlink';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -45,12 +46,6 @@ export async function generateMetadata({
   const magnet = await loadMagnet((await params).id);
   return hqMetadata(magnet ? magnet.title : 'Nouveau magnet');
 }
-
-const STARTER = `## Avant de commencer
-
-- [ ] Première étape
-- [ ] Deuxième étape
-`;
 
 async function countLeads(magnetId: string) {
   const { count } = await getHqAdmin()
@@ -146,14 +141,24 @@ export default async function MagnetPage({
         <div>
           <Label htmlFor="content_md" className="mb-1">
             Contenu en markdown{' '}
-            <LabelHint>(- [ ] pour une checklist)</LabelHint>
+            <LabelHint>
+              (
+              <Hyperlink
+                href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"
+                isExternal
+                className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white"
+              >
+                guide
+              </Hyperlink>
+              )
+            </LabelHint>
           </Label>
           <Textarea
             id="content_md"
             name="content_md"
             required
             rows={18}
-            defaultValue={magnet?.content_md ?? STARTER}
+            defaultValue={magnet?.content_md}
             className="font-mono text-sm"
           />
         </div>
