@@ -1,4 +1,4 @@
-import { Button } from '@weshipit/ui';
+import { Avatar, Button } from '@weshipit/ui';
 
 import Head from 'next/head';
 import { useState, type ReactNode } from 'react';
@@ -11,6 +11,8 @@ const CTA_LABEL_SHORT = 'Réserver un diagnostic';
 const CTA_URL = linksApi.cal.ONBOARDING;
 
 const LAUNCH_PRICE = 5000;
+/** Same Gravatar as the home page. */
+const DAVID_EMAIL = 'dleuliette@gmail.com';
 const PAGE_URL = 'https://weshipit.today/app-mobile-crm';
 
 /** Joins CSS module class names: cx('card', 'pain') */
@@ -277,7 +279,12 @@ function Hero() {
                 </Button>
               </div>
               <div className={s.trust}>
-                <span className={s.avatar}>DL</span>
+                <Avatar
+                  className={s.avatar}
+                  email={DAVID_EMAIL}
+                  name="David Leuliette"
+                  size={40}
+                />
                 <span>
                   <b>David Leuliette</b>, 10 ans à créer des apps mobiles.
                   <br />
@@ -1325,7 +1332,12 @@ function Auteur() {
     <section className={cx('section', 'alt')}>
       <div className={s.narrow}>
         <figure className={cx('card', 'author')} style={{ margin: 0 }}>
-          <span className={s.avatar}>DL</span>
+          <Avatar
+            className={cx('avatar', 'avatarLarge')}
+            email={DAVID_EMAIL}
+            name="David Leuliette"
+            size={96}
+          />
           <div>
             <blockquote>
               « Tu as fait le plus dur&nbsp;: un CRM taillé pour ton métier.

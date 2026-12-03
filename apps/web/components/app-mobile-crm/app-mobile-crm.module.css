@@ -220,12 +220,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #155dfc, #0f172b);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-family: var(--display);
+  object-fit: cover;
+  background: var(--secondary);
   flex: none;
   box-shadow: 0 0 0 3px var(--bg);
 }
@@ -1360,10 +1356,9 @@
     grid-template-columns: 1fr;
   }
 }
-.author .avatar {
+.avatarLarge {
   width: 96px;
   height: 96px;
-  font-size: 32px;
 }
 .author blockquote {
   margin: 0;
