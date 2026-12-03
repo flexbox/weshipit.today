@@ -55,15 +55,15 @@ apps/web/
 │       ├── lm/subscribe.ts            public: validate → insert → 2 emails → { token? }
 │       ├── lm/view.ts                 public: increment_views(slug)
 │       ├── lm/unsubscribe.ts          GET (email link) → redirect /desabonnement; POST (one-click header)
-│       ├── hq/login.ts                signInWithOtp, only for HQ_OWNER_EMAIL
-│       ├── hq/auth/callback.ts        exchangeCodeForSession → cookies → redirect /hq
+│       ├── hq/login.ts                generateLink → Shipmail, only for HQ_OWNER_EMAIL, 1 a minute
+│       ├── hq/auth/callback.ts        verifyOtp(token_hash) → cookies → redirect /hq
 │       ├── hq/magnets.ts              owner: upsert from the form → 303 back to /hq
 │       └── hq/leads-csv.ts            owner: CSV download
 ├── utils/hq/
 │   ├── supabase.ts                    getHqAdmin() (secret key) + createHqAuthClient(req, res) via @supabase/ssr
 │   ├── require-owner.ts               getOwner() / requireOwnerPage(): getUser() + email === HQ_OWNER_EMAIL
 │   ├── shipmail.ts                    sendEmail(): one transactional send, logs instead when Shipmail isn't set (dev)
-│   ├── emails.ts                      visitorEmail(), followupEmail(): pure { subject, html, text }
+│   ├── emails.ts                      visitorEmail(), followupEmail(), signInEmail(): pure { subject, html, text }
 │   ├── slack.ts                       newLeadMessage() (pure) + notifySlack(): the per-lead ping to me
 │   ├── audience.ts                    addToAudience() / unsubscribeFromAudience(): the Shipmail newsletter audience
 │   ├── schemas.ts                     zod: subscribeSchema, magnetFormSchema
@@ -114,7 +114,7 @@ Conversion is `count(leads) / views` per magnet, computed in the `/hq` query wit
 - Create a **new project** in an EU region (it holds personal data). Turn **sign-ups off** and create the single user by hand. Add `https://weshipit.today/api/hq/auth/callback` (and the localhost one) to the allowed redirect URLs.
 - `/api/hq/login` ignores any email other than `HQ_OWNER_EMAIL` but answers the same way, so it doesn't reveal which address is the owner's.
 - `requireOwner(ctx)` runs in the `getServerSideProps` of every `/hq` page (redirecting to `/hq/login` when it fails) and at the top of every `/api/hq/*` route (401).
-- Supabase's built-in mailer allows only a few auth emails per hour. That is plenty for one person, so no custom SMTP is needed.
+- The sign-in email doesn't go through Supabase's mailer (_revised 2026-12-03_). `/api/hq/login` makes the link with `auth.admin.generateLink` and sends it through Shipmail with `signInEmail()`; the callback redeems the token hash with `verifyOtp`. Why: the PKCE flow failed with `bad_code_verifier` as soon as a second link was asked for (each request overwrote the verifier cookie), the free tier locks Supabase's email templates, and its mailer allows 2 emails an hour. The link works in any browser, once, for 1 hour (`mailer_otp_exp`), and a new link voids the previous one. `claim_login_slot()` (migration `20261203120000_hq_login_cooldown.sql`) allows one email a minute, so nobody can flood the inbox or keep voiding the link.
 - **Free tier:** a project pauses after about a week without activity, and a paused project can't take signups. Either use the Pro plan, or add a daily Vercel cron (`/api/cron/keepalive`, protected by `CRON_SECRET`) that runs one query. Check Supabase's current free-tier rules when creating the project.
 
 ## 6. Emails (Shipmail)

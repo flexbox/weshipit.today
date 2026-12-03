@@ -454,3 +454,19 @@ export function selfAuditReportEmail({
   );
   return { html, subject, text };
 }
+
+/**
+ * The HQ sign-in link, sent to the owner only. The link comes first; the two
+ * lines under it are the only things worth knowing about it.
+ */
+export function signInEmail(url: string): EmailContent {
+  const notes = [
+    'Il ne marche qu’une fois, pendant 1 heure.',
+    'Tu n’as rien demandé ? Ignore cet email : sans ce lien, personne ne peut se connecter.',
+  ];
+  return {
+    html: wrapHtml([link(url, 'Se connecter à HQ'), ...notes.map(escapeHtml)]),
+    subject: 'Ton lien de connexion HQ',
+    text: [`Se connecter à HQ : ${url}`, ...notes].join('\n\n'),
+  };
+}

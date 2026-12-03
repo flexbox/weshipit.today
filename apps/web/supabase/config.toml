@@ -246,12 +246,6 @@ otp_expiry = 86400
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
-# HQ sign-in email. Production is set by hand from the same file (Management
-# API PATCH /config/auth, mailer_templates_magic_link_content).
-[auth.email.template.magic_link]
-subject = "Ton lien de connexion HQ"
-content_path = "./supabase/templates/magic-link.html"
-
 # Uncomment to customize email template
 # [auth.email.template.invite]
 # subject = "You have been invited"

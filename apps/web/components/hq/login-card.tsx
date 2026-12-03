@@ -42,7 +42,7 @@ export function LoginCard({
       {sent ? (
         <p role="status" className="text-slate-700 dark:text-slate-300">
           Si cette adresse est la bonne, le lien de connexion vient de partir.
-          Ouvre-le dans ce navigateur.
+          Rien reçu dans une minute ? Recommence.
         </p>
       ) : (
         <form

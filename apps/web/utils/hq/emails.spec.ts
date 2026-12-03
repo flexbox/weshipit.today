@@ -6,6 +6,7 @@ import {
   newsletterEmail,
   NEWSLETTER_LINKS,
   selfAuditReportEmail,
+  signInEmail,
   visitorEmail,
   type EmailContent,
 } from './emails';
@@ -336,4 +337,15 @@ describe('selfAuditReportEmail', () => {
       expect(email).toMatchSnapshot();
     },
   );
+});
+
+describe('signInEmail', () => {
+  it('opens with the escaped link', () => {
+    const url =
+      'https://weshipit.today/api/hq/auth/callback?token_hash=a&type=magiclink';
+    const email = signInEmail(url);
+    expect(email.subject).toBe('Ton lien de connexion HQ');
+    expect(email.html).toContain('token_hash=a&amp;type=magiclink');
+    expect(email.text.startsWith(`Se connecter à HQ : ${url}`)).toBe(true);
+  });
 });

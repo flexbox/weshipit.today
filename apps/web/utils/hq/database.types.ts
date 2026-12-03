@@ -179,11 +179,31 @@ export type Database = {
           },
         ];
       };
+      login_cooldown: {
+        Row: {
+          id: boolean;
+          last_sent_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: boolean;
+          last_sent_at?: string;
+        };
+        Update: {
+          id?: boolean;
+          last_sent_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
     };
     Functions: {
+      claim_login_slot: {
+        Args: { cooldown_seconds?: number };
+        Returns: boolean;
+      };
       increment_views: { Args: { p_slug: string }; Returns: undefined };
     };
     Enums: {
