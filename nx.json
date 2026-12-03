@@ -4,7 +4,16 @@
     "build": [
       {
         "dependsOn": ["^build"],
-        "inputs": ["production", "^production"],
+        "inputs": [
+          "production",
+          "^production",
+          { "env": "POSTHOG_API_KEY" },
+          { "env": "POSTHOG_PROJECT_ID" },
+          { "env": "POSTHOG_HOST" },
+          { "env": "NEXT_PUBLIC_POSTHOG_KEY" },
+          { "env": "NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN" },
+          { "env": "NEXT_PUBLIC_POSTHOG_HOST" }
+        ],
         "cache": true
       },
       {

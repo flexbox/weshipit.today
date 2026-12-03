@@ -70,3 +70,4 @@ vitest.config.*.timestamp*
 
 # Local TLS certificates and keys (mkcert, etc.) — never commit
 *.pem
+.env.local

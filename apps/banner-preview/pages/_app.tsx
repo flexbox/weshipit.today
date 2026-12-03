@@ -2,6 +2,9 @@ import { AppProps } from 'next/app';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 
+import { PostHogErrorBoundary } from '../components/PostHogErrorBoundary';
+import { PostHogInit } from '../components/PostHogInit';
+
 import './styles.css';
 
 const inter = Inter({
@@ -21,10 +24,15 @@ const spaceGrotesk = Space_Grotesk({
 
 function CustomApp({ Component, pageProps }: AppProps) {
   return (
-    <div className={`${inter.className} ${spaceGrotesk.variable} antialiased`}>
-      <Component {...pageProps} />
-      <Analytics />
-    </div>
+    <PostHogErrorBoundary>
+      <div
+        className={`${inter.className} ${spaceGrotesk.variable} antialiased`}
+      >
+        <PostHogInit />
+        <Component {...pageProps} />
+        <Analytics />
+      </div>
+    </PostHogErrorBoundary>
   );
 }
 

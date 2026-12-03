@@ -4,6 +4,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 import { DefaultSeo } from 'next-seo';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
+import { PostHogErrorBoundary } from '../components/PostHogErrorBoundary';
 import { fontClassName } from '../utils/fonts';
 import { langForPage } from '../utils/page-lang';
 
@@ -27,7 +28,7 @@ function CustomApp({ Component, pageProps }: AppProps) {
   }, [pathname]);
 
   return (
-    <>
+    <PostHogErrorBoundary>
       <DefaultSeo
         titleTemplate="%s — weshipit.today"
         defaultTitle="React Native Development Agency — weshipit.today"
@@ -49,7 +50,7 @@ function CustomApp({ Component, pageProps }: AppProps) {
       </div>
       <Analytics />
       <SpeedInsights />
-    </>
+    </PostHogErrorBoundary>
   );
 }
 

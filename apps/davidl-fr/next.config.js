@@ -1,8 +1,9 @@
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const path = require('path');
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+
 const { PHASE_DEVELOPMENT_SERVER } = require('next/constants');
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+
+const { withPostHogConfig } = require('@posthog/nextjs-config');
+
 const withMDX = require('@next/mdx')({
   extension: /\.mdx?$/,
 });
@@ -24,15 +25,6 @@ const nextConfig = {
     ],
   },
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
-  typescript: {
-    // 281 errors, mostly styled-components v6 transient-prop typing under React 19.
-    // Remove once the styled-components → Tailwind refactor lands.
-    ignoreBuildErrors: true,
-  },
-  webpack: (config) => {
-    config.resolve.alias['~'] = path.resolve(__dirname, 'src');
-    return config;
-  },
   async redirects() {
     const archiveSlugs = [
       'openclassroom-integrateur-web',
@@ -77,40 +69,64 @@ const nextConfig = {
 
     return [
       {
-        source: '/linkedin',
         destination: 'https://www.linkedin.com/in/david-leuliette/',
         permanent: true,
+        source: '/linkedin',
       },
       {
-        source: '/twitter',
         destination: 'https://twitter.com/intent/follow?screen_name=flexbox_',
         permanent: true,
+        source: '/twitter',
       },
       {
-        source: '/reactnativechecklist',
         destination: 'https://flexbox.gumroad.com/l/expo-checklist',
         permanent: true,
+        source: '/reactnativechecklist',
       },
       {
-        source: '/view-source',
         destination: 'https://github.com/flexbox',
         permanent: true,
+        source: '/view-source',
       },
       ...archiveSlugs.map((slug) => ({
-        source: `/blog/${slug}.html`,
         destination: `https://archive.davidl.fr/blog/${slug}.html`,
         permanent: true,
+        source: `/blog/${slug}.html`,
       })),
     ];
+  },
+  typescript: {
+    // 281 errors, mostly styled-components v6 transient-prop typing under React 19.
+    // Remove once the styled-components → Tailwind refactor lands.
+    ignoreBuildErrors: true,
+  },
+  webpack: (config) => {
+    config.resolve.alias['~'] = path.resolve(__dirname, 'src');
+    return config;
   },
 };
 
 // Production builds and `next start` use dist/apps/davidl-fr/.next, the
 // outputDirectory in vercel.json. The dev server keeps .next in the app dir.
-module.exports = (phase) => ({
-  ...withMDX(nextConfig),
-  distDir:
-    phase === PHASE_DEVELOPMENT_SERVER
-      ? '.next'
-      : '../../dist/apps/davidl-fr/.next',
-});
+module.exports = (phase, { defaultConfig }) =>
+  withPostHogConfig(
+    {
+      ...withMDX(nextConfig),
+      distDir:
+        phase === PHASE_DEVELOPMENT_SERVER
+          ? '.next'
+          : '../../dist/apps/davidl-fr/.next',
+    },
+    {
+      host: process.env.POSTHOG_HOST,
+      personalApiKey: process.env.POSTHOG_API_KEY ?? '',
+      projectId: process.env.POSTHOG_PROJECT_ID,
+      sourcemaps: {
+        deleteAfterUpload: true,
+        enabled: Boolean(
+          process.env.POSTHOG_API_KEY && process.env.POSTHOG_PROJECT_ID,
+        ),
+        releaseName: 'davidl-fr',
+      },
+    },
+  )(phase, { defaultConfig });

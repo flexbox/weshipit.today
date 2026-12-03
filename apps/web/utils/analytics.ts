@@ -38,6 +38,7 @@ async function loadPostHog(key: string): Promise<PostHog> {
   posthog.init(key, {
     api_host: '/wsi',
     autocapture: false,
+    capture_exceptions: true,
     capture_pageleave: false,
     // Pageviews stay on so funnels can start from a landing page.
     capture_pageview: 'history_change',
@@ -68,6 +69,12 @@ export function track(
 ) {
   posthogReady
     ?.then((posthog) => posthog.capture(event, properties))
+    .catch(() => undefined);
+}
+
+export function captureException(error: Error) {
+  posthogReady
+    ?.then((posthog) => posthog.captureException(error))
     .catch(() => undefined);
 }
 

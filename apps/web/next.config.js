@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { PHASE_DEVELOPMENT_SERVER } = require('next/constants');
+const { withPostHogConfig } = require('@posthog/nextjs-config');
 
 /** Slug of the most recent weekly plan, e.g. `2026-W42`. */
 function latestPlanSlug() {
@@ -132,8 +133,25 @@ const nextConfig = {
 
 // Production builds and `next start` use dist/apps/web/.next, the
 // outputDirectory in vercel.json. The dev server keeps .next in the app dir.
-module.exports = (phase) => ({
-  ...nextConfig,
-  distDir:
-    phase === PHASE_DEVELOPMENT_SERVER ? '.next' : '../../dist/apps/web/.next',
-});
+module.exports = (phase, { defaultConfig }) =>
+  withPostHogConfig(
+    {
+      ...nextConfig,
+      distDir:
+        phase === PHASE_DEVELOPMENT_SERVER
+          ? '.next'
+          : '../../dist/apps/web/.next',
+    },
+    {
+      host: process.env.POSTHOG_HOST,
+      personalApiKey: process.env.POSTHOG_API_KEY ?? '',
+      projectId: process.env.POSTHOG_PROJECT_ID,
+      sourcemaps: {
+        deleteAfterUpload: true,
+        enabled: Boolean(
+          process.env.POSTHOG_API_KEY && process.env.POSTHOG_PROJECT_ID,
+        ),
+        releaseName: 'web',
+      },
+    },
+  )(phase, { defaultConfig });
