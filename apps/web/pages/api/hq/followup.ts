@@ -11,7 +11,7 @@ import { getOwner } from '../../../utils/hq/require-owner';
 import { sendEmail } from '../../../utils/hq/shipmail';
 import { getHqAdmin } from '../../../utils/hq/supabase';
 
-const ACTIONS = ['send', 'replied'] as const;
+const ACTIONS = ['send'] as const;
 type Action = (typeof ACTIONS)[number];
 
 /** Only HQ pages, so the redirect can't be pointed somewhere else. */
@@ -43,11 +43,9 @@ function readEditedEmail(
 }
 
 /**
- * The follow-up column in the leads tables posts here:
- * - send: sends the "Merci !" email, then marks the lead `sent`. The lead
- *   sheet posts its edited `subject` and `text`; without them the default
- *   copy goes out.
- * - replied: marks the lead `replied`, by hand, once they answer
+ * The lead sheet posts here (action `send`): sends the "Merci !" email, then
+ * marks the lead `sent`. It posts its edited `subject` and `text`; without
+ * them the default copy goes out.
  */
 export default async function handler(
   req: NextApiRequest,
@@ -90,47 +88,42 @@ export default async function handler(
       'Lead introuvable, il a peut-être été supprimé. Recharge la page.',
     );
 
-  let update: { followup_status: FollowupStatus; followup_sent_at?: string };
-
-  if (action === 'send') {
-    if (lead.unsubscribed_at) return back('Ce lead s’est désabonné.');
-    if (lead.followup_status !== 'to_contact') {
-      return back('Relance déjà envoyée.');
-    }
-    const edited = readEditedEmail(req.body);
-    if (edited === 'invalid') {
-      return back(
-        `Objet (${FOLLOWUP_MAX_LENGTH.subject} caractères max) et message (${FOLLOWUP_MAX_LENGTH.text} max) obligatoires.`,
-      );
-    }
-    const locale = leadLocale(lead);
-    const unsubscribeUrl = `${baseUrl(req.headers)}/api/lm/unsubscribe?t=${lead.unsubscribe_token}`;
-    try {
-      await sendEmail({
-        ...(edited
-          ? editedFollowupEmail({ locale, ...edited })
-          : followupEmail({
-              locale,
-              magnetTitle: lead.lead_magnets?.title,
-              source: lead.source,
-            })),
-        // One follow-up per lead, even on a double click.
-        idempotencyKey: `followup:${lead.id}`,
-        metadata: { kind: 'followup', lead_id: lead.id },
-        to: { address: lead.email, name: lead.first_name ?? undefined },
-        unsubscribeUrl,
-      });
-    } catch (sendError) {
-      console.error('[hq] followup: send failed', sendError);
-      return back('Envoi impossible, réessaie.');
-    }
-    update = {
+  if (lead.unsubscribed_at) return back('Ce lead s’est désabonné.');
+  if (lead.followup_status !== 'to_contact') {
+    return back('Relance déjà envoyée.');
+  }
+  const edited = readEditedEmail(req.body);
+  if (edited === 'invalid') {
+    return back(
+      `Objet (${FOLLOWUP_MAX_LENGTH.subject} caractères max) et message (${FOLLOWUP_MAX_LENGTH.text} max) obligatoires.`,
+    );
+  }
+  const locale = leadLocale(lead);
+  const unsubscribeUrl = `${baseUrl(req.headers)}/api/lm/unsubscribe?t=${lead.unsubscribe_token}`;
+  try {
+    await sendEmail({
+      ...(edited
+        ? editedFollowupEmail({ locale, ...edited })
+        : followupEmail({
+            locale,
+            magnetTitle: lead.lead_magnets?.title,
+            source: lead.source,
+          })),
+      // One follow-up per lead, even on a double click.
+      idempotencyKey: `followup:${lead.id}`,
+      metadata: { kind: 'followup', lead_id: lead.id },
+      to: { address: lead.email, name: lead.first_name ?? undefined },
+      unsubscribeUrl,
+    });
+  } catch (sendError) {
+    console.error('[hq] followup: send failed', sendError);
+    return back('Envoi impossible, réessaie.');
+  }
+  const update: { followup_status: FollowupStatus; followup_sent_at: string } =
+    {
       followup_sent_at: new Date().toISOString(),
       followup_status: 'sent',
     };
-  } else {
-    update = { followup_status: 'replied' };
-  }
 
   const result = await db.from('leads').update(update).eq('id', id);
   if (result.error) {

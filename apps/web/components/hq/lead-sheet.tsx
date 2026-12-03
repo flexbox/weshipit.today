@@ -19,7 +19,6 @@ import {
   dateFormat,
   FollowupBadge,
   followupStatus,
-  MarkRepliedForm,
   NewsletterBadge,
 } from './lead-format';
 import type { LeadWithDraft } from './leads-table';
@@ -241,9 +240,6 @@ export function LeadSheet({
               returnTo={returnTo}
             />
             <div className="flex items-center gap-3">
-              {status === 'sent' && (
-                <MarkRepliedForm id={lead.id} returnTo={returnTo} size="md" />
-              )}
               {canSend && (
                 <button
                   type="submit"

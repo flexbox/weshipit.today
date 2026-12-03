@@ -1,5 +1,6 @@
-import { ArrowDownTrayIcon } from '@heroicons/react/20/solid';
+import { ArrowDownTrayIcon, PlusIcon } from '@heroicons/react/20/solid';
 import { Button } from '@weshipit/ui/button/button';
+import { LinkButton } from '@weshipit/ui/button/link-button';
 import { Input, Select } from '@weshipit/ui/field/field';
 import Link from 'next/link';
 import { HqShell } from '../../../../components/hq/hq-shell';
@@ -70,7 +71,15 @@ export default async function HqLeads({
   ).toString();
 
   return (
-    <HqShell title="Leads">
+    <HqShell
+      title="Leads"
+      actions={
+        <LinkButton href="/hq/magnets/new" size="lg" className="gap-1.5">
+          <PlusIcon className="size-4" aria-hidden="true" />
+          Nouveau magnet
+        </LinkButton>
+      }
+    >
       <form
         method="get"
         className="mb-6 flex flex-wrap items-end gap-4 text-sm"

@@ -3,7 +3,7 @@
 import { TrashIcon } from '@heroicons/react/20/solid';
 import { Button } from '@weshipit/ui/button/button';
 
-/** The only interactive part of the leads table: it asks before deleting. */
+/** In the lead sheet footer: asks before deleting. */
 export function DeleteLeadButton({
   email,
   id,
@@ -28,12 +28,11 @@ export function DeleteLeadButton({
       <Button
         as="button"
         size="sm"
-        variant="ghost"
-        aria-label={`Supprimer ${email}`}
-        title="Supprimer"
-        className="text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400"
+        variant="outline"
+        className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
       >
         <TrashIcon className="size-4" aria-hidden="true" />
+        Supprimer le lead
       </Button>
     </form>
   );

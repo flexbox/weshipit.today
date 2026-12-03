@@ -2,12 +2,10 @@
 
 import { Button } from '@weshipit/ui/button/button';
 import { type MouseEvent, useState } from 'react';
-import { DeleteLeadButton } from './delete-lead-button';
 import {
   dateFormat,
   FollowupBadge,
   followupStatus,
-  MarkRepliedForm,
   NewsletterBadge,
 } from './lead-format';
 import { LeadSheet } from './lead-sheet';
@@ -21,8 +19,8 @@ const INTERACTIVE = 'a, button, input, select, textarea, label, form';
  * so keyboard users reach the sheet too. "Envoyer « Merci ! »" opens the
  * sheet as well: the email is always read, and maybe edited, before it goes.
  *
- * Below sm, each row stacks (email, then follow-up, date and delete), so no
- * action hides past a scroll edge. Prénom, Origine and UTM show from xl up.
+ * Below sm, each row stacks (email, then follow-up and date), so no action
+ * hides past a scroll edge. Deleting a lead happens in the sheet only. Prénom, Origine and UTM show from xl up.
  */
 export function LeadsRows({
   leads,
@@ -59,10 +57,7 @@ export function LeadsRows({
               <th className="py-2 pr-4 font-medium max-xl:hidden">UTM</th>
               <th className="py-2 pr-4 font-medium">Newsletter</th>
               <th className="py-2 pr-4 font-medium">Suivi</th>
-              <th className="py-2 pr-4 font-medium">Date</th>
-              <th className="py-2">
-                <span className="sr-only">Actions</span>
-              </th>
+              <th className="py-2 font-medium">Date</th>
             </tr>
           </thead>
           <tbody className="text-slate-800 max-sm:block dark:text-slate-200">
@@ -112,20 +107,10 @@ export function LeadsRows({
                           Envoyer « Merci ! »
                         </Button>
                       )}
-                      {status === 'sent' && (
-                        <MarkRepliedForm id={lead.id} returnTo={returnTo} />
-                      )}
                     </div>
                   </td>
-                  <td className="py-2 pr-4 tabular-nums max-sm:p-0 max-sm:text-slate-500 dark:max-sm:text-slate-400">
+                  <td className="py-2 tabular-nums max-sm:p-0 max-sm:text-slate-500 dark:max-sm:text-slate-400">
                     {dateFormat.format(new Date(lead.created_at))}
-                  </td>
-                  <td className="py-2 text-right max-sm:ml-auto max-sm:p-0">
-                    <DeleteLeadButton
-                      email={lead.email}
-                      id={lead.id}
-                      returnTo={returnTo}
-                    />
                   </td>
                 </tr>
               );

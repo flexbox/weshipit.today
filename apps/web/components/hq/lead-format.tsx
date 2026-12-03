@@ -1,5 +1,4 @@
 import { Badge } from '@weshipit/ui/badge/badge';
-import { Button } from '@weshipit/ui/button/button';
 import type { FollowupStatus } from '../../utils/hq/emails';
 import type { LeadRow } from './leads-table';
 
@@ -58,27 +57,5 @@ export function NewsletterBadge({ lead }: { lead: LeadRow }) {
     <Badge size="sm" variant="gray-light">
       Non
     </Badge>
-  );
-}
-
-/** Posts the follow-up `replied` status, by hand, once they answer. */
-export function MarkRepliedForm({
-  id,
-  returnTo,
-  size = 'sm',
-}: {
-  id: string;
-  returnTo: string;
-  size?: 'sm' | 'md';
-}) {
-  return (
-    <form method="post" action="/api/hq/followup">
-      <input type="hidden" name="id" value={id} />
-      <input type="hidden" name="action" value="replied" />
-      <input type="hidden" name="returnTo" value={returnTo} />
-      <Button as="button" size={size} variant="outline">
-        Marquer comme répondu
-      </Button>
-    </form>
   );
 }
