@@ -2,7 +2,9 @@ import type { PostHog } from 'posthog-js';
 
 /**
  * Conversion tracking. Vercel Analytics handles traffic (pageviews,
- * referrers); PostHog only records the moments a visitor converts.
+ * referrers); PostHog records the moments a visitor converts, plus page
+ * leaves and in-page section clicks so bounce rate and time on page mean
+ * something on one-page funnels like the homepage.
  *
  * Cookieless on purpose: no cookie or localStorage, so no consent banner.
  * Events go through the `/wsi` rewrite in next.config.js so ad blockers
@@ -12,6 +14,11 @@ const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 
 export type ConversionEvent =
   'audit_requested' | 'book_call_clicked' | 'checkout_clicked';
+
+/** Clicks on links to a section of the same page (`#pricing`, `#faq`). */
+export type EngagementEvent = 'section_link_clicked';
+
+export type AnalyticsEvent = ConversionEvent | EngagementEvent;
 
 /**
  * posthog-js is about 120 kB gzipped, more than React and Next.js together.
@@ -39,7 +46,9 @@ async function loadPostHog(key: string): Promise<PostHog> {
     api_host: '/wsi',
     autocapture: false,
     capture_exceptions: true,
-    capture_pageleave: false,
+    // Without page leaves, every one-pageview visit lasts 0 s and counts as
+    // a bounce, however long it was read. They also carry scroll depth.
+    capture_pageleave: true,
     // Pageviews stay on so funnels can start from a landing page.
     capture_pageview: 'history_change',
     cookieless_mode: 'always',
@@ -58,13 +67,13 @@ export function initAnalytics() {
   // A blocked or failed chunk must not surface as an unhandled rejection.
   posthogReady.catch(() => undefined);
 
-  document.addEventListener('click', trackOutboundConversion, {
+  document.addEventListener('click', trackLinkClick, {
     capture: true,
   });
 }
 
 export function track(
-  event: ConversionEvent,
+  event: AnalyticsEvent,
   properties?: Record<string, string>,
 ) {
   posthogReady
@@ -81,14 +90,40 @@ export function captureException(error: Error) {
 /**
  * Every conversion ends on another site (Cal, Stripe, Gumroad), and the
  * links live in many components, some in libs/ui. One delegated listener
- * catches them all instead of wiring each CTA by hand.
+ * catches them all instead of wiring each CTA by hand. It also records
+ * in-page section links, which never trigger a pageview.
  */
-function trackOutboundConversion(event: MouseEvent) {
+function trackLinkClick(event: MouseEvent) {
   const link = (event.target as Element | null)?.closest?.('a[href]');
   if (!(link instanceof HTMLAnchorElement)) return;
 
   const conversion = conversionForUrl(link.href);
-  if (conversion) track(conversion.event, conversion.properties);
+  if (conversion) {
+    track(conversion.event, conversion.properties);
+    return;
+  }
+
+  const section = sectionForUrl(link.href, window.location.href);
+  if (section) track('section_link_clicked', { section });
+}
+
+/** The section id when `href` points to an anchor on the current page. */
+export function sectionForUrl(href: string, pageHref: string): string | null {
+  let url: URL;
+  let page: URL;
+  try {
+    url = new URL(href, pageHref);
+    page = new URL(pageHref);
+  } catch {
+    return null;
+  }
+
+  const section = decodeURIComponent(url.hash.slice(1));
+  if (!section) return null;
+  if (url.origin !== page.origin || url.pathname !== page.pathname) {
+    return null;
+  }
+  return section;
 }
 
 export function conversionForUrl(href: string): {
