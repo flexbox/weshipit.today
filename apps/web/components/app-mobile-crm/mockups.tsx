@@ -1,0 +1,510 @@
+import { CheckCircleIcon, CheckIcon } from '@heroicons/react/24/outline';
+import { Badge } from '@weshipit/ui';
+import type { ReactNode } from 'react';
+
+/**
+ * Illustrations for /app-mobile-crm: phones, lock screen, call screen and the
+ * small app screens of the day timeline. Decorative only (aria-hidden or
+ * labelled by the caller).
+ */
+
+const display = 'font-display tracking-tight';
+
+export function CrmAppIcon({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
+  const sizes = {
+    lg: 'size-11 rounded-xl text-lg',
+    md: 'size-8 rounded-[9px] text-[13px]',
+    sm: 'size-7 rounded-lg text-xs',
+  };
+  return (
+    <span
+      className={`grid shrink-0 place-items-center bg-blue-600 font-display font-extrabold text-white ${sizes[size]}`}
+    >
+      C
+    </span>
+  );
+}
+
+function PhoneFrame({
+  children,
+  className = '',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`aspect-[9/19.4] w-[286px] rounded-[50px] bg-neutral-950 p-[11px] shadow-[0_40px_80px_-30px_rgba(15,23,43,0.55),0_0_0_1px_rgba(0,0,0,0.25),inset_0_0_0_2px_#2a2a2a] ${className}`}
+    >
+      <div className="relative flex h-full flex-col items-center overflow-hidden rounded-[40px] text-xs text-white">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function Island() {
+  return (
+    <div className="mt-2.5 h-[26px] w-[90px] shrink-0 rounded-full bg-black" />
+  );
+}
+
+function LockNotification({
+  body,
+  time,
+  title,
+}: {
+  body: string;
+  time: string;
+  title: string;
+}) {
+  return (
+    <div className="mt-2.5 flex w-[92%] items-start gap-2.5 rounded-[20px] bg-white/95 px-3 py-[11px] text-neutral-950 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.4)]">
+      <CrmAppIcon />
+      <div>
+        <div className="flex justify-between text-[10.5px] font-semibold text-neutral-500">
+          <span>TON CRM</span>
+          <span>{time}</span>
+        </div>
+        <b className="mt-px block text-[12.5px]">{title}</b>
+        <span className="text-xs leading-snug text-slate-700">{body}</span>
+      </div>
+    </div>
+  );
+}
+
+function FloatingChip({
+  className,
+  icon,
+  label,
+  sublabel,
+}: {
+  className: string;
+  icon: ReactNode;
+  label: string;
+  sublabel: string;
+}) {
+  return (
+    <div
+      className={`absolute z-10 flex items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 py-2.5 text-[13px] font-semibold text-neutral-950 shadow-[0_14px_34px_-14px_rgba(15,23,43,0.35)] dark:text-neutral-100 ${className}`}
+    >
+      <span className="grid size-[30px] place-items-center rounded-lg bg-accent/10 text-accent">
+        {icon}
+      </span>
+      <span>
+        {label}
+        <small className="block text-xs font-medium text-neutral-500">
+          {sublabel}
+        </small>
+      </span>
+    </div>
+  );
+}
+
+/** The two hero phones: an incoming call and the lock screen. */
+export function HeroPhones() {
+  return (
+    <div
+      role="img"
+      aria-label="Deux téléphones : un appel entrant de Pierre Dupont avec le contexte du CRM, et un écran verrouillé avec les rendez-vous du jour et les notifications de ton CRM."
+      className="relative flex h-[600px] items-center justify-center lg:h-[620px]"
+    >
+      <div className="absolute size-[480px] max-w-full rounded-full bg-[radial-gradient(circle,rgba(21,93,252,0.28),transparent_65%)] blur-[10px]" />
+
+      <PhoneFrame className="absolute hidden -translate-x-[118px] translate-y-[26px] -rotate-[7deg] scale-[0.88] sm:block">
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-800 to-neutral-950" />
+        <div className="relative flex h-full w-full flex-col items-center">
+          <Island />
+          <div className="mt-10 text-[13px] opacity-70">
+            Appel entrant · mobile
+          </div>
+          <div className={`mt-1.5 text-[28px] font-semibold ${display}`}>
+            Pierre Dupont
+          </div>
+          <div className="mt-0.5 text-[13px] opacity-85">
+            Boulangerie Dupont · Lille
+          </div>
+          <div className="mt-[18px] w-[84%] rounded-2xl border border-white/10 bg-white/10 px-3.5 py-3 leading-relaxed">
+            <div className="text-[10px] font-bold uppercase tracking-widest opacity-60">
+              Depuis ton CRM
+            </div>
+            Devis de 4 800 € envoyé le 2/12.
+            <br />
+            Relance prévue jeudi.
+          </div>
+          <div className="mt-auto mb-12 flex gap-[70px]">
+            <span className="size-[62px] rounded-full bg-red-500" />
+            <span className="size-[62px] rounded-full bg-green-500" />
+          </div>
+        </div>
+      </PhoneFrame>
+
+      <PhoneFrame className="relative sm:translate-x-[70px] sm:-translate-y-1.5 sm:rotate-3">
+        <div className="absolute inset-0 bg-[linear-gradient(165deg,#3b6cf6_0%,#1c398e_45%,#0f172b_100%)]" />
+        <div className="relative flex h-full w-full flex-col items-center">
+          <Island />
+          <div
+            className={`mt-5 text-[66px] font-semibold leading-none ${display}`}
+          >
+            9:41
+          </div>
+          <div className="mt-1 text-[13px] font-medium opacity-85">
+            mardi 8 décembre
+          </div>
+          <div className="mt-4 w-[88%] rounded-[20px] bg-white/15 px-3.5 py-3 backdrop-blur-md">
+            <div className="flex justify-between text-[10px] font-bold uppercase tracking-widest opacity-80">
+              <span>Ton CRM</span>
+              <span>Aujourd’hui</span>
+            </div>
+            {[
+              [
+                '10:00 · Boulangerie Dupont',
+                'Lille · relance devis',
+                'bg-green-300',
+              ],
+              ['14:30 · Sophie Martin', 'Roubaix · démo', 'bg-blue-300'],
+            ].map(([title, place, bar]) => (
+              <div key={title} className="mt-2 flex items-center gap-2.5">
+                <span
+                  className={`h-[26px] w-[3px] shrink-0 rounded-sm ${bar}`}
+                />
+                <div>
+                  <b className="block text-[12.5px]">{title}</b>
+                  <span className="text-[11px] opacity-75">{place}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <LockNotification
+            time="maintenant"
+            title="Tu es chez Boulangerie Dupont"
+            body="Dernier échange : devis envoyé le 2/12. Ouvrir la fiche ?"
+          />
+          <LockNotification
+            time="il y a 2 min"
+            title="3 notes synchronisées ✓"
+            body="Prises sans réseau, envoyées dès le retour de la 4G."
+          />
+        </div>
+      </PhoneFrame>
+
+      <FloatingChip
+        className="top-2.5 right-0 sm:top-[300px] xl:-right-12"
+        icon={<CheckCircleIcon className="size-[18px]" />}
+        label="+6 notes par jour"
+        sublabel="saisies sur le terrain"
+      />
+      <FloatingChip
+        className="bottom-5 left-0 sm:bottom-[60px] xl:-left-5"
+        icon={<CheckIcon className="size-[18px]" />}
+        label="0 relance oubliée"
+        sublabel="rappel au bon moment"
+      />
+    </div>
+  );
+}
+
+const mini =
+  'rounded-[20px] p-3.5 text-[13px] shadow-[0_20px_40px_-20px_rgba(15,23,43,0.5)]';
+const miniLight = `${mini} border border-border bg-card text-neutral-950 dark:text-neutral-100`;
+const miniKey = 'text-[10px] font-bold uppercase tracking-widest';
+const blueGradient = 'bg-[linear-gradient(160deg,#3b6cf6,#1c398e)]';
+const callGradient = 'bg-gradient-to-b from-slate-800 to-neutral-950';
+
+function Row({
+  children,
+  className = 'bg-white/10',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`mt-2 flex items-center justify-between rounded-[10px] px-2.5 py-2 ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+function SentStatus() {
+  return (
+    <span className="rounded-full bg-green-500/20 px-2 py-0.5 text-[11px] font-bold text-green-300">
+      Envoyée
+    </span>
+  );
+}
+
+export function MiniSchedule() {
+  return (
+    <div className={`${mini} ${blueGradient} text-white`}>
+      <div className={`${miniKey} opacity-70`}>Ton CRM · Aujourd’hui</div>
+      {[
+        ['10:00', 'Boulangerie Dupont', 'Lille'],
+        ['14:30', 'Sophie Martin', 'Roubaix'],
+        ['16:00', 'Garage Lemaire', 'Tourcoing'],
+      ].map(([time, name, city]) => (
+        <Row key={time} className="bg-white/15">
+          <span>
+            <b>{time}</b> {name}
+          </span>
+          <span className="opacity-70">{city}</span>
+        </Row>
+      ))}
+    </div>
+  );
+}
+
+export function MapIllustration({
+  className = 'block w-full',
+  withDot = false,
+}: {
+  className?: string;
+  withDot?: boolean;
+}) {
+  return (
+    <svg
+      viewBox="0 0 340 150"
+      preserveAspectRatio="xMidYMid slice"
+      className={`bg-background ${className}`}
+      aria-hidden="true"
+    >
+      <g className="stroke-border" strokeWidth="10" fill="none">
+        <path d="M0 40H340M0 110H340M80 0V150M240 0V150" />
+      </g>
+      <circle
+        cx="160"
+        cy="75"
+        r="52"
+        fill="rgba(21,93,252,.10)"
+        stroke="rgba(21,93,252,.45)"
+        strokeDasharray="5 5"
+      />
+      <circle cx="160" cy="75" r="26" fill="rgba(21,93,252,.15)" />
+      <path
+        d="M160 52c-10 0-17 7-17 16 0 12 17 27 17 27s17-15 17-27c0-9-7-16-17-16z"
+        fill="#155dfc"
+      />
+      <circle cx="160" cy="68" r="6" fill="#fff" />
+      {withDot && (
+        <circle
+          cx="205"
+          cy="92"
+          r="8"
+          fill="#00c758"
+          stroke="#fff"
+          strokeWidth="3"
+        />
+      )}
+    </svg>
+  );
+}
+
+export function MiniArrival() {
+  return (
+    <div className={`${miniLight} overflow-hidden !p-0`}>
+      <MapIllustration withDot />
+      <div className="flex items-center gap-2.5 px-3.5 py-3">
+        <CrmAppIcon size="sm" />
+        <span>
+          <b>Tu es chez Boulangerie Dupont</b>
+          <br />
+          <span className="text-xs text-neutral-500">
+            Devis 4 800 € · relance jeudi
+          </span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function MiniOutbox() {
+  return (
+    <div className={`${mini} bg-neutral-900 text-white`}>
+      <div className="flex justify-between">
+        <span className={`${miniKey} opacity-70`}>File d’envoi</span>
+        <span className="text-[11px] opacity-60">📶 réseau revenu</span>
+      </div>
+      {[
+        'Note · Boulangerie Dupont',
+        'Photo vitrine',
+        'Tâche · rappeler jeudi',
+      ].map((row) => (
+        <Row key={row}>
+          <span>{row}</span>
+          <SentStatus />
+        </Row>
+      ))}
+    </div>
+  );
+}
+
+export function MiniCall({ subtitle }: { subtitle: string }) {
+  return (
+    <div className={`${mini} ${callGradient} p-5 text-center text-white`}>
+      <div className="text-[11px] opacity-60">Appel entrant</div>
+      <div className={`mt-1 text-2xl font-semibold ${display}`}>
+        Pierre Dupont
+      </div>
+      <div className="text-xs opacity-80">{subtitle}</div>
+      <div className="mt-4 flex justify-center gap-12">
+        <span className="size-11 rounded-full bg-red-500" />
+        <span className="size-11 rounded-full bg-green-500" />
+      </div>
+    </div>
+  );
+}
+
+export function ShareSheet({ second }: { second: [string, string] }) {
+  const targets: Array<[string, string]> = [
+    ['✉️', 'Mail'],
+    second,
+    ['C', 'Ton CRM'],
+    ['📁', 'Fichiers'],
+  ];
+  return (
+    <div className="flex gap-3.5">
+      {targets.map(([icon, label]) =>
+        label === 'Ton CRM' ? (
+          <div
+            key={label}
+            className="flex flex-col items-center gap-1.5 text-[11px] font-bold text-blue-600 dark:text-blue-400"
+          >
+            <span className="grid size-[46px] place-items-center rounded-xl bg-blue-600 font-display text-xl font-bold text-white ring-4 ring-blue-600/10">
+              C
+            </span>
+            {label}
+          </div>
+        ) : (
+          <div
+            key={label}
+            className="flex flex-col items-center gap-1.5 text-[11px] text-neutral-500"
+          >
+            <span
+              className="grid size-[46px] place-items-center rounded-xl border border-border bg-card text-xl"
+              aria-hidden="true"
+            >
+              {icon}
+            </span>
+            {label}
+          </div>
+        ),
+      )}
+    </div>
+  );
+}
+
+export function MiniShare() {
+  return (
+    <div className={miniLight}>
+      <div className={`${miniKey} text-neutral-500`}>
+        Partager « Devis-signé.pdf »
+      </div>
+      <div className="mt-3">
+        <ShareSheet second={['💬', 'Messages']} />
+      </div>
+    </div>
+  );
+}
+
+export function MiniSummary() {
+  return (
+    <div className={`${miniLight} flex items-center gap-3.5`}>
+      <span className="grid size-[46px] shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+        <CheckIcon className="size-6" />
+      </span>
+      <span>
+        <b className={`text-lg ${display}`}>6 notes · 2 tâches · 1 devis</b>
+        <br />
+        <span className="text-[13px] text-neutral-500">
+          saisis sur le terrain aujourd’hui
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/** Small illustration boxes used at the top of the benefit cards. */
+export function BentoIllustration({
+  children,
+  tone = 'default',
+}: {
+  children: ReactNode;
+  tone?: 'default' | 'blue' | 'call';
+}) {
+  const tones = {
+    blue: `${blueGradient} border-0 flex-col items-stretch justify-center gap-1.5 p-4 text-white`,
+    call: `${callGradient} border-0 flex-col text-white`,
+    default: 'border border-border bg-background',
+  };
+  return (
+    <div
+      aria-hidden="true"
+      className={`relative flex min-h-[150px] items-center justify-center overflow-hidden rounded-xl ${tones[tone]}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function CallIllustration() {
+  return (
+    <BentoIllustration tone="call">
+      <div className="text-[11px] opacity-60">Appel entrant</div>
+      <div className={`text-[26px] font-semibold ${display}`}>
+        Pierre Dupont
+      </div>
+      <div className="text-xs opacity-80">
+        Boulangerie Dupont · client depuis 2023
+      </div>
+    </BentoIllustration>
+  );
+}
+
+export function QueueIllustration() {
+  return (
+    <BentoIllustration>
+      <div className="flex w-full flex-col gap-2 p-3.5 text-[13px]">
+        <div className="flex justify-between">
+          <span>Note Dupont</span>
+          <Badge variant="yellow" size="sm">
+            En attente
+          </Badge>
+        </div>
+        <div className="flex justify-between">
+          <span>Photo vitrine</span>
+          <Badge variant="accent" size="sm">
+            Envoyée
+          </Badge>
+        </div>
+      </div>
+    </BentoIllustration>
+  );
+}
+
+export function ScheduleIllustration() {
+  return (
+    <BentoIllustration tone="blue">
+      <div className={`${miniKey} opacity-80`}>Aujourd’hui</div>
+      <div className="text-sm">
+        <b>10:00</b> Dupont
+      </div>
+      <div className="text-sm">
+        <b>14:30</b> Martin
+      </div>
+    </BentoIllustration>
+  );
+}
+
+export function VoiceIllustration() {
+  return (
+    <BentoIllustration>
+      <div className="relative size-[84px] rounded-full bg-[conic-gradient(from_0deg,#155dfc,#a13ed1,#fb2c36,#fac800,#00c758,#155dfc)] blur-[1px] motion-safe:animate-spin motion-safe:[animation-duration:6s]">
+        <div className="absolute inset-2.5 rounded-full bg-background opacity-85" />
+      </div>
+      <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-xl border border-border bg-card px-3 py-1.5 text-[13px] font-medium">
+        « Note pour Dupont… »
+      </div>
+    </BentoIllustration>
+  );
+}

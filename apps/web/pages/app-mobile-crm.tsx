@@ -1,8 +1,46 @@
-import { Avatar, Button } from '@weshipit/ui';
+import {
+  Avatar,
+  Badge,
+  Button,
+  Container,
+  Faq,
+  Section,
+  Surface,
+  Text,
+} from '@weshipit/ui';
 
+import {
+  CheckIcon,
+  CircleStackIcon,
+  ClockIcon,
+  CodeBracketIcon,
+  DevicePhoneMobileIcon,
+  LifebuoyIcon,
+  LinkIcon,
+  LockClosedIcon,
+  PaperAirplaneIcon,
+  PlusCircleIcon,
+  ShieldCheckIcon,
+  XMarkIcon,
+} from '@heroicons/react/24/outline';
 import Head from 'next/head';
-import { useState, type ReactNode } from 'react';
-import s from '../components/app-mobile-crm/app-mobile-crm.module.css';
+import { useState, type ComponentType, type ReactNode } from 'react';
+import {
+  BentoIllustration,
+  CallIllustration,
+  HeroPhones,
+  MapIllustration,
+  MiniArrival,
+  MiniCall,
+  MiniOutbox,
+  MiniSchedule,
+  MiniShare,
+  MiniSummary,
+  QueueIllustration,
+  ScheduleIllustration,
+  ShareSheet,
+  VoiceIllustration,
+} from '../components/app-mobile-crm/mockups';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
 
@@ -15,13 +53,6 @@ const LAUNCH_PRICE = 5000;
 const DAVID_EMAIL = 'dleuliette@gmail.com';
 const PAGE_URL = 'https://weshipit.today/app-mobile-crm';
 
-/** Joins CSS module class names: cx('card', 'pain') */
-const cx = (...names: Array<string | false | undefined>) =>
-  names
-    .filter(Boolean)
-    .map((name) => s[name as string])
-    .join(' ');
-
 const eur = (n: number) =>
   `${Math.round(n).toLocaleString('fr-FR').replace(/ /g, ' ')} €`;
 
@@ -29,204 +60,119 @@ const faqs = [
   {
     answer:
       "Au bureau, ton CRM web suffit. Sur le terrain, il faut un outil qui te prévient au bon moment, garde tes notes sans réseau et s'ouvre d'un regard. C'est ça, l'app compagnon. Et si on pense qu'elle ne t'apportera rien, on te le dit au premier appel.",
+    id: 'faq-crm-1',
     question: 'Pourquoi pas juste mon CRM sur le téléphone ?',
   },
   {
     answer:
       "Justement. Trois boutons, un lien pour l'installer, cinq minutes pour la prendre en main. Si c'est plus compliqué que d'envoyer un SMS, on l'a mal faite.",
+    id: 'faq-crm-2',
     question: "Mon équipe n'est pas très « appli »…",
   },
   {
     answer:
       'Presque rien : ouvrir tes comptes Apple et Google à ton nom, et on le fait ensemble en 30 minutes de visio. Le reste, on s’en charge.',
+    id: 'faq-crm-3',
     question: "J'ai quelque chose à faire de technique ?",
   },
   {
     answer:
       "Oui. L'app se branche directement sur ta base Supabase, avec les mêmes comptes et les mêmes données que ton CRM web. Si ta base est ailleurs, on te le dit franchement au premier appel.",
+    id: 'faq-crm-4',
     question: 'Mon CRM doit être sur Supabase ?',
   },
   {
     answer:
       'Non. Elle est construite pour ton CRM et ton métier, à ton nom. Elle t’appartient.',
+    id: 'faq-crm-5',
     question: "C'est une app générique avec mon logo ?",
   },
   {
     answer: 'Non. Elle est privée : seule ton équipe peut l’installer.',
+    id: 'faq-crm-6',
     question: 'Tout le monde pourra la télécharger ?',
   },
   {
     answer:
       "L'app lit les mêmes données. Une nouveauté côté CRM, un nouvel écran dans l'app : c'est compris dans l'abonnement.",
+    id: 'faq-crm-7',
     question: 'Et si je fais évoluer mon CRM ?',
   },
   {
     answer:
       "Tu gardes tout, l'app continue de tourner. Il faudra juste quelqu'un pour une mise à jour une à deux fois par an.",
+    id: 'faq-crm-8',
     question: "Et si j'arrête après le lancement ?",
   },
 ];
 
-function CheckMark({ size = 16 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12.5l4.5 4.5L19 7.5" />
-    </svg>
-  );
-}
-
-function CrossMark() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M7 7l10 10M17 7L7 17" />
-    </svg>
-  );
-}
-
-function CircleCheck() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M8 12.5l2.7 2.7L16 9.8" />
-    </svg>
-  );
-}
-
-function ShieldCheck() {
-  return (
-    <svg
-      width="40"
-      height="40"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z" />
-      <path d="M8.5 12l2.5 2.5 4.5-5" />
-    </svg>
-  );
-}
-
-function SectionHead({
-  center = true,
+function SectionHeader({
+  align = 'center',
   eyebrow,
   lead,
   title,
 }: {
-  center?: boolean;
+  align?: 'center' | 'left';
   eyebrow: string;
   lead?: string;
   title: ReactNode;
 }) {
+  const centered = align === 'center';
   return (
-    <div className={center ? s.center : undefined}>
-      <div className={s.eyebrow}>{eyebrow}</div>
-      <h2 className={s.title}>{title}</h2>
-      {lead && <p className={s.lead}>{lead}</p>}
-    </div>
-  );
-}
-
-function ShareSheet({ second }: { second: [string, string] }) {
-  const targets: Array<[string, string]> = [
-    ['✉️', 'Mail'],
-    second,
-    ['C', 'Ton CRM'],
-    ['📁', 'Fichiers'],
-  ];
-  return (
-    <div className={s.share}>
-      {targets.map(([icon, label]) => (
-        <div
-          key={label}
-          className={cx('shareTarget', label === 'Ton CRM' && 'shareMe')}
+    <div className={`mb-12 ${centered ? 'text-center' : ''}`}>
+      <Text variant="eyebrow" tone="accent" className="mb-3">
+        {eyebrow}
+      </Text>
+      <Text variant="h2" as="h2" className="mb-4">
+        {title}
+      </Text>
+      {lead && (
+        <Text
+          variant="lead"
+          tone="muted"
+          className={`max-w-2xl ${centered ? 'mx-auto' : ''}`}
         >
-          <span className={s.shareIcon} aria-hidden="true">
-            {icon}
-          </span>
-          {label}
-        </div>
-      ))}
+          {lead}
+        </Text>
+      )}
     </div>
   );
 }
 
-function MapIllustration({
-  height,
-  withDot,
+function IconTile({
+  icon: Icon,
 }: {
-  height?: number;
-  withDot?: boolean;
+  icon: ComponentType<{ className?: string }>;
 }) {
   return (
-    <svg
-      viewBox="0 0 340 150"
-      width="100%"
-      height={height}
-      style={{ background: 'var(--bg)', display: 'block' }}
-      aria-hidden="true"
-    >
-      <g stroke="var(--line)" strokeWidth="10" fill="none">
-        <path d="M0 40H340M0 110H340M80 0V150M240 0V150" />
-      </g>
-      <circle
-        cx="160"
-        cy="75"
-        r="52"
-        fill="rgba(21,93,252,.10)"
-        stroke="rgba(21,93,252,.45)"
-        strokeDasharray="5 5"
-      />
-      <circle cx="160" cy="75" r="26" fill="rgba(21,93,252,.15)" />
-      <path
-        d="M160 52c-10 0-17 7-17 16 0 12 17 27 17 27s17-15 17-27c0-9-7-16-17-16z"
-        fill="#155dfc"
-      />
-      <circle cx="160" cy="68" r="6" fill="#fff" />
-      {withDot && (
-        <circle
-          cx="205"
-          cy="92"
-          r="8"
-          fill="#00c758"
-          stroke="#fff"
-          strokeWidth="3"
-        />
-      )}
-    </svg>
+    <span className="mb-4 grid size-10 place-items-center rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400">
+      <Icon className="size-5" />
+    </span>
+  );
+}
+
+function CheckList({
+  items,
+  tone = 'default',
+}: {
+  items: string[];
+  tone?: 'default' | 'muted';
+}) {
+  return (
+    <ul className="space-y-3">
+      {items.map((item) => (
+        <Text
+          as="li"
+          variant="c1"
+          tone={tone}
+          key={item}
+          className="flex items-start gap-3"
+        >
+          <CheckIcon className="mt-0.5 size-5 shrink-0 text-accent" />
+          {item}
+        </Text>
+      ))}
+    </ul>
   );
 }
 
@@ -240,195 +186,90 @@ function Hero() {
 
   return (
     <>
-      <header className={s.gridBg}>
-        <div className={s.wrap}>
-          <div className={s.hero}>
-            <div>
-              <span className={s.badge}>
-                <span className={s.dot} />
-                Pour les CRM codés avec Claude, sur Supabase
+      <Section
+        variant="grid"
+        spacing="hero"
+        className="overflow-hidden !pt-24 !pb-16"
+      >
+        <Container className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <Badge variant="accent" className="mb-6">
+              <span className="size-[7px] rounded-full bg-current" />
+              Pour les CRM codés avec Claude, sur Supabase
+            </Badge>
+            <Text variant="h1" as="h1" className="mb-6">
+              Tu as vibe codé ton CRM.
+              <br />
+              Je te fais{' '}
+              <span className="relative whitespace-nowrap">
+                l’app compagnon.
+                <svg
+                  viewBox="0 0 200 12"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="absolute -bottom-[0.12em] left-0 h-[0.3em] w-full text-accent"
+                >
+                  <path
+                    d="M2 9C50 3 150 2 198 7"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </span>
-              <h1>
-                Tu as vibe codé ton CRM.
-                <br />
-                Je te fais{' '}
-                <span className={s.underline}>
-                  l’app compagnon.
-                  <svg
-                    viewBox="0 0 200 12"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M2 9C50 3 150 2 198 7"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </h1>
-              <p className={s.sub}>
-                Ton CRM est parfait au bureau. Ton app compagnon l’emmène sur le
-                terrain&nbsp;: tes commerciaux préparent chaque rendez-vous,
-                notent tout sur le moment et n’oublient plus une relance.
-                Résultat&nbsp;: plus de deals signés.
-              </p>
-              <div className={s.ctas}>
-                <Button as="a" href="#roi" size="xl" variant="primary">
-                  Calculer mon ROI
-                </Button>
-                <Button as="a" href="#journee" size="xl" variant="outline">
-                  Voir une journée avec l’app
-                </Button>
-              </div>
-              <div className={s.trust}>
-                <Avatar
-                  className={s.avatar}
-                  email={DAVID_EMAIL}
-                  name="David Leuliette"
-                  size={40}
-                />
-                <span>
-                  <b>David Leuliette</b>, 10 ans à créer des apps mobiles.
-                  <br />
-                  Ton app, ta marque, toute ton équipe équipée en 2 semaines.
-                </span>
-              </div>
+            </Text>
+            <Text variant="lead" tone="muted" className="mb-8 max-w-xl">
+              Ton CRM est parfait au bureau. Ton app compagnon l’emmène sur le
+              terrain&nbsp;: tes commerciaux préparent chaque rendez-vous,
+              notent tout sur le moment et n’oublient plus une relance.
+              Résultat&nbsp;: plus de deals signés.
+            </Text>
+            <div className="flex flex-wrap gap-3">
+              <Button as="a" href="#roi" size="xl" variant="primary">
+                Calculer mon ROI
+              </Button>
+              <Button as="a" href="#journee" size="xl" variant="outline">
+                Voir une journée avec l’app
+              </Button>
             </div>
-
-            <div
-              className={s.stage}
-              role="img"
-              aria-label="Deux téléphones : un appel entrant de Pierre Dupont avec le contexte du CRM, et un écran verrouillé avec les rendez-vous du jour et les notifications de ton CRM."
-            >
-              <div className={s.glow} />
-              <div className={cx('phone', 'phoneBack')}>
-                <div className={cx('screen', 'callScreen')}>
-                  <div className={s.island} />
-                  <div className={s.callLabel}>Appel entrant · mobile</div>
-                  <div className={s.callName}>Pierre Dupont</div>
-                  <div className={s.callCompany}>
-                    Boulangerie Dupont · Lille
-                  </div>
-                  <div className={s.callContext}>
-                    <div className={s.callContextKey}>Depuis ton CRM</div>
-                    Devis de 4 800 € envoyé le 2/12.
-                    <br />
-                    Relance prévue jeudi.
-                  </div>
-                  <div className={s.callButtons}>
-                    <div className={cx('callButton', 'callDecline')}>
-                      <svg
-                        width="26"
-                        height="26"
-                        viewBox="0 0 24 24"
-                        fill="#fff"
-                      >
-                        <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85a.98.98 0 0 1-1.4-.03L.29 13.08a1 1 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a1 1 0 0 1 0 1.41l-2.48 2.46a.98.98 0 0 1-1.4.03c-.79-.73-1.69-1.36-2.67-1.85a1 1 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z" />
-                      </svg>
-                    </div>
-                    <div className={cx('callButton', 'callAccept')}>
-                      <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="#fff"
-                      >
-                        <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className={cx('phone', 'phoneFront')}>
-                <div className={cx('screen', 'lock')}>
-                  <div className={s.island} />
-                  <div className={s.clock}>9:41</div>
-                  <div className={s.date}>mardi 8 décembre</div>
-                  <div className={s.widget}>
-                    <div className={s.widgetHead}>
-                      <span>Ton CRM</span>
-                      <span>Aujourd’hui</span>
-                    </div>
-                    <div className={s.widgetRow}>
-                      <span className={s.widgetBar} />
-                      <div>
-                        <b>10:00 · Boulangerie Dupont</b>
-                        <span>Lille · relance devis</span>
-                      </div>
-                    </div>
-                    <div className={s.widgetRow}>
-                      <span className={cx('widgetBar', 'widgetBarBlue')} />
-                      <div>
-                        <b>14:30 · Sophie Martin</b>
-                        <span>Roubaix · démo</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className={s.notif}>
-                    <div className={s.appIcon}>C</div>
-                    <div>
-                      <div className={s.notifTop}>
-                        <span>TON CRM</span>
-                        <span>maintenant</span>
-                      </div>
-                      <b>Tu es chez Boulangerie Dupont</b>
-                      <span className={s.notifBody}>
-                        Dernier échange : devis envoyé le 2/12. Ouvrir la fiche
-                        ?
-                      </span>
-                    </div>
-                  </div>
-                  <div className={cx('notif', 'notifLate')}>
-                    <div className={s.appIcon}>C</div>
-                    <div>
-                      <div className={s.notifTop}>
-                        <span>TON CRM</span>
-                        <span>il y a 2 min</span>
-                      </div>
-                      <b>3 notes synchronisées ✓</b>
-                      <span className={s.notifBody}>
-                        Prises sans réseau, envoyées dès le retour de la 4G.
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className={cx('float', 'floatOne')}>
-                <span className={s.floatIcon}>
-                  <CircleCheck />
-                </span>
-                <span>
-                  +6 notes par jour<small>saisies sur le terrain</small>
-                </span>
-              </div>
-              <div className={cx('float', 'floatTwo')}>
-                <span className={s.floatIcon}>
-                  <CheckMark size={18} />
-                </span>
-                <span>
-                  0 relance oubliée<small>rappel au bon moment</small>
-                </span>
-              </div>
+            <div className="mt-8 flex items-center gap-3">
+              <Avatar
+                className="size-10 shrink-0 rounded-full ring-4 ring-background"
+                email={DAVID_EMAIL}
+                name="David Leuliette"
+                size={40}
+              />
+              <Text variant="small" tone="muted">
+                <strong className="text-neutral-950 dark:text-neutral-100">
+                  David Leuliette
+                </strong>
+                , 10 ans à créer des apps mobiles.
+                <br />
+                Ton app, ta marque, toute ton équipe équipée en 2 semaines.
+              </Text>
             </div>
           </div>
-        </div>
-      </header>
+          <HeroPhones />
+        </Container>
+      </Section>
 
-      <div className={s.proofbar}>
-        <div className={cx('wrap', 'proofbarInner')}>
-          {proofs.map(([value, label]) => (
-            <div key={value} className={s.proof}>
-              <b>{value}</b>
-              {label}
-            </div>
-          ))}
-        </div>
-      </div>
+      <Section variant="tinted" spacing="md" className="!py-6">
+        <Container>
+          <dl className="flex flex-wrap justify-between gap-x-8 gap-y-4">
+            {proofs.map(([value, label]) => (
+              <div key={value} className="flex items-center gap-2.5">
+                <Text as="dt" variant="h5">
+                  {value}
+                </Text>
+                <Text as="dd" variant="small" tone="muted">
+                  {label}
+                </Text>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </Section>
     </>
   );
 }
@@ -453,9 +294,9 @@ function Probleme() {
   ];
 
   return (
-    <section className={s.section}>
-      <div className={s.wrap}>
-        <SectionHead
+    <Section>
+      <Container>
+        <SectionHeader
           eyebrow="Le problème"
           title={
             <>
@@ -466,17 +307,23 @@ function Probleme() {
           }
           lead="Tu l’as construit en quelques semaines. Il fait exactement ce dont ton équipe a besoin… tant qu’elle est derrière un écran."
         />
-        <div className={s.pains}>
+        <div className="grid gap-4 md:grid-cols-3">
           {pains.map(([value, title, text]) => (
-            <div key={value} className={cx('card', 'pain')}>
-              <div className={s.painNumber}>{value}</div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
+            <Surface key={value} elevation="raised">
+              <Text variant="h2" as="div" tone="destructive">
+                {value}
+              </Text>
+              <Text variant="h6" as="h3" className="mt-3 mb-2">
+                {title}
+              </Text>
+              <Text variant="c1" tone="muted">
+                {text}
+              </Text>
+            </Surface>
           ))}
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }
 
@@ -493,152 +340,49 @@ function Journee() {
       text: 'Café en main, Julie voit ses rendez-vous du jour sur l’écran verrouillé. Rien à ouvrir, rien à chercher.',
       time: '8:45',
       title: 'Sa journée, sans déverrouiller',
-      visual: (
-        <div className={cx('mini', 'miniBlue')}>
-          <div className={s.miniKey}>Ton CRM · Aujourd’hui</div>
-          {[
-            ['10:00', 'Boulangerie Dupont', 'Lille'],
-            ['14:30', 'Sophie Martin', 'Roubaix'],
-            ['16:00', 'Garage Lemaire', 'Tourcoing'],
-          ].map(([time, name, city]) => (
-            <div key={time} className={cx('queueRow', 'queueRowBright')}>
-              <span>
-                <b>{time}</b> {name}
-              </span>
-              <span style={{ opacity: 0.7 }}>{city}</span>
-            </div>
-          ))}
-        </div>
-      ),
+      visual: <MiniSchedule />,
     },
     {
       tag: 'Elle arrive préparée',
       text: 'Devant la boulangerie, une notification lui rappelle le contexte : devis de 4 800 € envoyé le 2/12, relance prévue. Elle entre préparée.',
       time: '9:58',
       title: 'Elle arrive, la fiche l’attend',
-      visual: (
-        <div
-          className={cx('mini', 'miniLight')}
-          style={{ overflow: 'hidden', padding: 0 }}
-        >
-          <MapIllustration withDot />
-          <div
-            style={{
-              alignItems: 'center',
-              display: 'flex',
-              gap: 10,
-              padding: '12px 14px',
-            }}
-          >
-            <span className={s.appIcon} style={{ height: 28, width: 28 }}>
-              C
-            </span>
-            <span>
-              <b>Tu es chez Boulangerie Dupont</b>
-              <br />
-              <span className={s.slate} style={{ fontSize: 12 }}>
-                Devis 4 800 € · relance jeudi
-              </span>
-            </span>
-          </div>
-        </div>
-      ),
+      visual: <MiniArrival />,
     },
     {
       tag: 'Rien ne se perd',
       text: 'Pas de réseau dans le parking ? Elle dicte sa note et range le téléphone. Elle arrive dans le CRM toute seule, dès que le réseau revient.',
       time: '10:40',
       title: 'Note prise au sous-sol, envoyée toute seule',
-      visual: (
-        <div className={cx('mini', 'miniDark')}>
-          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span className={s.miniKey}>File d’envoi</span>
-            <span style={{ fontSize: 11, opacity: 0.6 }}>📶 réseau revenu</span>
-          </div>
-          {[
-            'Note · Boulangerie Dupont',
-            'Photo vitrine',
-            'Tâche · rappeler jeudi',
-          ].map((row) => (
-            <div key={row} className={s.queueRow}>
-              <span>{row}</span>
-              <span className={cx('status', 'statusOk')}>Envoyée</span>
-            </div>
-          ))}
-        </div>
-      ),
+      visual: <MiniOutbox />,
     },
     {
       tag: 'Elle reconnaît chaque client',
       text: 'Un numéro inconnu sonne. Sur l’écran d’appel : Pierre Dupont, Boulangerie Dupont, devis en cours. Elle décroche par son prénom.',
       time: '14:10',
       title: 'Le client rappelle, elle sait qui c’est',
-      visual: (
-        <div className={cx('mini', 'miniCall')}>
-          <div style={{ fontSize: 11, opacity: 0.6 }}>Appel entrant</div>
-          <div className={s.callName} style={{ fontSize: 24, marginTop: 4 }}>
-            Pierre Dupont
-          </div>
-          <div style={{ fontSize: 12, opacity: 0.8 }}>
-            Boulangerie Dupont · devis 4 800 €
-          </div>
-          <div className={s.callDots}>
-            <span style={{ background: '#fb2c36' }} />
-            <span style={{ background: '#00c758' }} />
-          </div>
-        </div>
-      ),
+      visual: <MiniCall subtitle="Boulangerie Dupont · devis 4 800 €" />,
     },
     {
       tag: 'Tout est au même endroit',
       text: 'Le client renvoie le devis signé par mail. Bouton Partager, choix de la fiche Dupont : il est dans le CRM.',
       time: '16:20',
       title: 'Le devis signé, rangé en deux taps',
-      visual: (
-        <div className={cx('mini', 'miniLight')}>
-          <div className={cx('miniKey', 'slate')}>
-            Partager « Devis-signé.pdf »
-          </div>
-          <div style={{ marginTop: 12 }}>
-            <ShareSheet second={['💬', 'Messages']} />
-          </div>
-        </div>
-      ),
+      visual: <MiniShare />,
     },
     {
       tag: 'Zéro ressaisie',
       text: 'Tout est déjà dans le CRM. Elle rentre chez elle. Toi, tu as un pipeline à jour et tu sais exactement où en est chaque deal.',
       time: '18:00',
       title: '18:00. Rien à ressaisir.',
-      visual: (
-        <div
-          className={cx('mini', 'miniLight')}
-          style={{ alignItems: 'center', display: 'flex', gap: 14 }}
-        >
-          <span
-            className={s.floatIcon}
-            style={{ borderRadius: 12, height: 46, width: 46 }}
-          >
-            <CheckMark size={24} />
-          </span>
-          <span>
-            <b className={s.callName} style={{ fontSize: 18 }}>
-              6 notes · 2 tâches · 1 devis
-            </b>
-            <br />
-            <span className={s.slate} style={{ fontSize: 13 }}>
-              saisis sur le terrain aujourd’hui
-            </span>
-          </span>
-        </div>
-      ),
+      visual: <MiniSummary />,
     },
   ];
 
   return (
-    <section className={cx('section', 'alt')} id="journee">
-      <div className={s.wrap}>
-        <SectionHead
+    <Section variant="tinted" id="journee">
+      <Container>
+        <SectionHeader
           eyebrow="Une journée avec ton app"
           title={
             <>
@@ -649,30 +393,85 @@ function Journee() {
           }
           lead="Voici la journée de Julie, commerciale terrain, avec ton app compagnon dans la poche."
         />
-        <ol className={s.day}>
-          {moments.map((moment) => (
-            <li key={moment.time} className={s.slot}>
-              <div className={s.slotText}>
-                <h3>{moment.title}</h3>
-                <p>{moment.text}</p>
-                <span className={s.tag}>{moment.tag}</span>
-              </div>
-              <span className={s.time}>{moment.time}</span>
-              <div className={s.visual}>{moment.visual}</div>
-            </li>
-          ))}
+        <ol className="relative mt-14 before:absolute before:inset-y-0 before:left-[18px] before:w-0.5 before:bg-gradient-to-b before:from-border before:via-accent/30 before:to-border md:before:left-1/2 md:before:-translate-x-px">
+          {moments.map((moment, index) => {
+            const textLeft = index % 2 === 0;
+            return (
+              <li
+                key={moment.time}
+                className="mb-10 grid grid-cols-[44px_1fr] items-center gap-x-3.5 gap-y-3 md:mb-9 md:grid-cols-[1fr_80px_1fr] md:gap-0"
+              >
+                <span className="relative z-10 col-start-1 row-start-1 justify-self-start rounded-full border-2 border-accent bg-card px-1.5 py-1 font-display text-xs font-bold text-accent md:col-start-2 md:justify-self-center md:px-2.5 md:py-1.5 md:text-sm">
+                  {moment.time}
+                </span>
+                <div
+                  className={`col-start-2 row-start-1 md:row-start-1 ${
+                    textLeft
+                      ? 'md:col-start-1 md:pr-2 md:text-right'
+                      : 'md:col-start-3 md:pl-2'
+                  }`}
+                >
+                  <Text variant="h5" as="h3" className="mb-2">
+                    {moment.title}
+                  </Text>
+                  <Text variant="c1" tone="muted">
+                    {moment.text}
+                  </Text>
+                  <Badge variant="blue" size="sm" className="mt-3">
+                    {moment.tag}
+                  </Badge>
+                </div>
+                <div
+                  className={`col-start-2 row-start-2 w-full max-w-[340px] md:row-start-1 ${
+                    textLeft
+                      ? 'md:col-start-3'
+                      : 'md:col-start-1 md:justify-self-end'
+                  }`}
+                >
+                  {moment.visual}
+                </div>
+              </li>
+            );
+          })}
         </ol>
-      </div>
-    </section>
+      </Container>
+    </Section>
+  );
+}
+
+function BentoCard({
+  children,
+  className = '',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Surface elevation="raised" className={`flex flex-col ${className}`}>
+      {children}
+    </Surface>
+  );
+}
+
+function BentoText({ text, title }: { text: string; title: string }) {
+  return (
+    <>
+      <Text variant="h6" as="h3" className="mt-4 mb-1">
+        {title}
+      </Text>
+      <Text variant="c1" tone="muted">
+        {text}
+      </Text>
+    </>
   );
 }
 
 function Benefices() {
   return (
-    <section className={s.section}>
-      <div className={s.wrap}>
-        <SectionHead
-          center={false}
+    <Section>
+      <Container>
+        <SectionHeader
+          align="left"
           eyebrow="Ce que ça change pour ton équipe"
           title={
             <>
@@ -682,101 +481,72 @@ function Benefices() {
             </>
           }
         />
-        <div className={s.bento}>
-          <div className={cx('card', 'bentoItem', 'span3')}>
-            <div className={cx('illustration', 'illustrationCall')}>
-              <div style={{ fontSize: 11, opacity: 0.6 }}>Appel entrant</div>
-              <div className={s.callName} style={{ fontSize: 26 }}>
-                Pierre Dupont
-              </div>
-              <div style={{ fontSize: 12, opacity: 0.8 }}>
-                Boulangerie Dupont · client depuis 2023
-              </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          <BentoCard className="lg:col-span-3">
+            <CallIllustration />
+            <BentoText
+              title="Il appelle, tu sais qui c’est"
+              text="Nom, société et dernier échange s’affichent avant de décrocher. Plus jamais de « euh… c’est de la part de ? »."
+            />
+          </BentoCard>
+          <BentoCard className="lg:col-span-3">
+            <BentoIllustration>
+              <MapIllustration className="block h-[150px] w-full" />
+            </BentoIllustration>
+            <BentoText
+              title="Chaque rendez-vous préparé"
+              text="En arrivant chez un client, l’app rappelle le contexte : dernier échange, devis en cours, prochaine étape."
+            />
+          </BentoCard>
+          <BentoCard className="lg:col-span-2">
+            <QueueIllustration />
+            <BentoText
+              title="Zéro note perdue"
+              text="Même sans réseau, tout est gardé puis envoyé."
+            />
+          </BentoCard>
+          <BentoCard className="lg:col-span-2">
+            <ScheduleIllustration />
+            <BentoText
+              title="La journée en un coup d’œil"
+              text="Les rendez-vous du jour, directement sur l’écran du téléphone."
+            />
+          </BentoCard>
+          <BentoCard className="lg:col-span-2">
+            <VoiceIllustration />
+            <BentoText
+              title="Les mains sur le volant"
+              text="« Dis Siri, note pour Dupont. » La note est rangée."
+            />
+          </BentoCard>
+          <BentoCard className="items-center gap-6 sm:flex-row lg:col-span-4">
+            <div className="w-full flex-1">
+              <BentoIllustration>
+                <ShareSheet second={['🖼️', 'Photos']} />
+              </BentoIllustration>
             </div>
-            <h3>Il appelle, tu sais qui c’est</h3>
-            <p>
-              Nom, société et dernier échange s’affichent avant de décrocher.
-              Plus jamais de « euh… c’est de la part de ? ».
-            </p>
-          </div>
-
-          <div className={cx('card', 'bentoItem', 'span3')}>
-            <div className={s.illustration}>
-              <MapIllustration height={150} />
-            </div>
-            <h3>Chaque rendez-vous préparé</h3>
-            <p>
-              En arrivant chez un client, l’app rappelle le contexte : dernier
-              échange, devis en cours, prochaine étape.
-            </p>
-          </div>
-
-          <div className={cx('card', 'bentoItem', 'span2')}>
-            <div className={cx('illustration', 'illustrationQueue')}>
-              <div>
-                <span>Note Dupont</span>
-                <span className={cx('status', 'statusWait')}>En attente</span>
-              </div>
-              <div>
-                <span>Photo vitrine</span>
-                <span className={cx('status', 'statusOkLight')}>Envoyée</span>
-              </div>
-            </div>
-            <h3>Zéro note perdue</h3>
-            <p>Même sans réseau, tout est gardé puis envoyé.</p>
-          </div>
-
-          <div className={cx('card', 'bentoItem', 'span2')}>
-            <div className={cx('illustration', 'illustrationBlue')}>
-              <div className={s.miniKey} style={{ opacity: 0.8 }}>
-                Aujourd’hui
-              </div>
-              <div style={{ fontSize: 14 }}>
-                <b>10:00</b> Dupont
-              </div>
-              <div style={{ fontSize: 14 }}>
-                <b>14:30</b> Martin
-              </div>
-            </div>
-            <h3>La journée en un coup d’œil</h3>
-            <p>
-              Les rendez-vous du jour, directement sur l’écran du téléphone.
-            </p>
-          </div>
-
-          <div className={cx('card', 'bentoItem', 'span2')}>
-            <div className={s.illustration}>
-              <div className={s.orb} />
-              <div className={s.bubble}>« Note pour Dupont… »</div>
-            </div>
-            <h3>Les mains sur le volant</h3>
-            <p>« Dis Siri, note pour Dupont. » La note est rangée.</p>
-          </div>
-
-          <div className={cx('card', 'bentoItem', 'span4', 'bentoWide')}>
-            <div className={s.illustration}>
-              <ShareSheet second={['🖼️', 'Photos']} />
-            </div>
-            <div>
-              <h3>Tout finit dans le CRM</h3>
-              <p>
+            <div className="flex-1">
+              <Text variant="h6" as="h3" className="mb-1">
+                Tout finit dans le CRM
+              </Text>
+              <Text variant="c1" tone="muted">
                 Un mail, un devis signé, une photo de chantier : un bouton,
                 c’est rangé dans la bonne fiche.
-              </p>
+              </Text>
             </div>
-          </div>
-
-          <div
-            className={cx('card', 'bentoItem', 'span2', 'bentoStat')}
-            style={{ justifyContent: 'center' }}
-          >
-            <div className={s.bigStat}>1 regard</div>
-            <h3>Et c’est ouvert</h3>
-            <p>Face ID : plus jamais de mot de passe retapé sur un parking.</p>
-          </div>
+          </BentoCard>
+          <BentoCard className="justify-center lg:col-span-2">
+            <Text variant="h2" as="div" tone="primary">
+              1 regard
+            </Text>
+            <BentoText
+              title="Et c’est ouvert"
+              text="Face ID : plus jamais de mot de passe retapé sur un parking."
+            />
+          </BentoCard>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }
 
@@ -803,9 +573,9 @@ function Comparaison() {
   ];
 
   return (
-    <section className={cx('section', 'alt')}>
-      <div className={s.wrap}>
-        <SectionHead
+    <Section variant="tinted">
+      <Container>
+        <SectionHeader
           eyebrow="On est honnêtes"
           title={
             <>
@@ -816,65 +586,83 @@ function Comparaison() {
           }
           lead="Parfois, si. Si ton équipe travaille surtout au bureau, garde ton CRM web : on te le dira dès le premier appel. Mais sur le terrain, la différence est nette."
         />
-        <div className={s.compare}>
-          <div className={cx('card', 'column', 'columnWeb')}>
-            <h3>
-              Ton CRM web <span className={s.pill}>parfait au bureau</span>
-            </h3>
-            <ul>
+        <div className="grid gap-4 md:grid-cols-2">
+          <Surface tone="muted" padding="lg">
+            <div className="mb-5 flex flex-wrap items-center gap-2.5">
+              <Text variant="h5" as="h3">
+                Ton CRM web
+              </Text>
+              <Badge variant="neutral" size="sm">
+                parfait au bureau
+              </Badge>
+            </div>
+            <ul className="space-y-3">
               {web.map(([ok, text]) => (
-                <li key={text}>
-                  <span className={ok ? s.acc : s.danger}>
-                    {ok ? <CheckMark /> : <CrossMark />}
-                  </span>
+                <Text
+                  as="li"
+                  variant="c1"
+                  tone="muted"
+                  key={text}
+                  className="flex items-start gap-3"
+                >
+                  {ok ? (
+                    <CheckIcon className="mt-0.5 size-5 shrink-0 text-accent" />
+                  ) : (
+                    <XMarkIcon className="mt-0.5 size-5 shrink-0 text-destructive" />
+                  )}
                   {text}
-                </li>
+                </Text>
               ))}
             </ul>
-          </div>
-          <div className={cx('card', 'column', 'columnApp')}>
-            <h3>
-              Ton app compagnon{' '}
-              <span className={cx('pill', 'pillBlue')}>
+          </Surface>
+          <Surface tone="primary" elevation="raised" padding="lg">
+            <div className="mb-5 flex flex-wrap items-center gap-2.5">
+              <Text variant="h5" as="h3">
+                Ton app compagnon
+              </Text>
+              <Badge variant="blue" size="sm">
                 faite pour le terrain
-              </span>
-            </h3>
-            <ul>
-              {app.map((text) => (
-                <li key={text}>
-                  <span className={s.acc}>
-                    <CheckMark />
-                  </span>
-                  {text}
-                </li>
-              ))}
-            </ul>
-          </div>
+              </Badge>
+            </div>
+            <CheckList items={app} />
+          </Surface>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
+  );
+}
+
+function CardGrid({
+  columns,
+  items,
+}: {
+  columns: 3 | 4;
+  items: Array<[ComponentType<{ className?: string }>, string, string]>;
+}) {
+  return (
+    <div
+      className={`grid gap-4 sm:grid-cols-2 ${columns === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}
+    >
+      {items.map(([icon, title, text]) => (
+        <Surface key={title} elevation="raised" padding="sm">
+          <IconTile icon={icon} />
+          <Text variant="h6" as="h3" className="mb-1">
+            {title}
+          </Text>
+          <Text variant="c1" tone="muted">
+            {text}
+          </Text>
+        </Surface>
+      ))}
+    </div>
   );
 }
 
 function Adoption() {
-  const items = [
-    [
-      '🔗',
-      '1 lien',
-      'Chaque commercial reçoit un lien et installe l’app en une minute.',
-    ],
-    ['⏱️', '5 minutes', 'De prise en main. Trois boutons, pas de formation.'],
-    [
-      '🛟',
-      'On s’en occupe',
-      'Mises à jour, nouveaux iPhone, petits soucis : tu n’as rien à gérer.',
-    ],
-  ];
-
   return (
-    <section className={s.section} id="adoption">
-      <div className={s.wrap}>
-        <SectionHead
+    <Section id="adoption">
+      <Container>
+        <SectionHeader
           eyebrow="Adoption"
           title={
             <>
@@ -885,19 +673,28 @@ function Adoption() {
           }
           lead="Le meilleur CRM du monde ne sert à rien s’il reste fermé. L’app compagnon est pensée pour des commerciaux pressés, pas pour des informaticiens."
         />
-        <div className={cx('own', 'ownThree')}>
-          {items.map(([icon, title, text]) => (
-            <div key={title} className={cx('card', 'ownCard')}>
-              <span className={s.ownIcon} aria-hidden="true">
-                {icon}
-              </span>
-              <b>{title}</b>
-              <span>{text}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+        <CardGrid
+          columns={3}
+          items={[
+            [
+              LinkIcon,
+              '1 lien',
+              'Chaque commercial reçoit un lien et installe l’app en une minute.',
+            ],
+            [
+              ClockIcon,
+              '5 minutes',
+              'De prise en main. Trois boutons, pas de formation.',
+            ],
+            [
+              LifebuoyIcon,
+              'On s’en occupe',
+              'Mises à jour, nouveaux iPhone, petits soucis : tu n’as rien à gérer.',
+            ],
+          ]}
+        />
+      </Container>
+    </Section>
   );
 }
 
@@ -987,9 +784,9 @@ function Roi() {
   ];
 
   return (
-    <section className={cx('section', 'alt')} id="roi">
-      <div className={s.wrap}>
-        <SectionHead
+    <Section variant="tinted" id="roi">
+      <Container>
+        <SectionHeader
           eyebrow="Le calcul"
           title={
             <>
@@ -1000,13 +797,19 @@ function Roi() {
           }
           lead="Bouge les curseurs. Au premier appel, on refait ce calcul ensemble avec tes vrais chiffres."
         />
-        <div className={s.roi}>
-          <div className={cx('card', 'roiInputs')}>
+        <div className="grid gap-5 lg:grid-cols-2">
+          <Surface elevation="raised" padding="lg" className="space-y-5">
             {roiFields.map((field) => (
-              <div key={field.id} className={s.field}>
-                <label htmlFor={`roi-${field.id}`}>
+              <div key={field.id}>
+                <label
+                  htmlFor={`roi-${field.id}`}
+                  className="mb-2 flex justify-between gap-3 text-sm font-semibold text-neutral-950 dark:text-neutral-100"
+                >
                   {field.label}
-                  <output htmlFor={`roi-${field.id}`}>
+                  <output
+                    htmlFor={`roi-${field.id}`}
+                    className="font-bold tabular-nums text-blue-600 dark:text-blue-400"
+                  >
                     {field.format(values[field.id])}
                   </output>
                 </label>
@@ -1023,32 +826,40 @@ function Roi() {
                       [field.id]: Number(event.target.value),
                     }))
                   }
+                  className="w-full accent-blue-600"
                 />
               </div>
             ))}
-          </div>
+          </Surface>
 
-          <div className={s.roiOutput} aria-live="polite">
-            <div className={s.roiSmall}>
+          <Surface
+            tone="inverse"
+            padding="lg"
+            className="flex flex-col gap-4"
+            aria-live="polite"
+          >
+            <div className="text-sm text-slate-400">
               Ce que l’app te rapporte chaque mois
             </div>
-            <div className={s.roiTotal}>{eur(total)}</div>
-            <dl className={s.roiLines}>
+            <div className="font-display text-6xl font-bold tracking-tight tabular-nums">
+              {eur(total)}
+            </div>
+            <dl className="space-y-3">
               {lines.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{eur(value)}</dd>
+                <div key={label} className="flex justify-between gap-3">
+                  <dt className="text-slate-300">{label}</dt>
+                  <dd className="font-bold">{eur(value)}</dd>
                 </div>
               ))}
             </dl>
-            <div className={s.payback}>
+            <div className="rounded-lg bg-green-500/15 px-4 py-3 text-lg font-bold text-green-300 ring-1 ring-green-500/35 ring-inset">
               {days > 0
                 ? `Lancement à ${eur(LAUNCH_PRICE)} remboursé en ${days} jour${
                     days > 1 ? 's' : ''
                   } ouvré${days > 1 ? 's' : ''}`
                 : 'Ajuste les curseurs'}
             </div>
-            <div className={s.roiSmall}>
+            <div className="text-[13px] text-slate-400">
               Pour comparer&nbsp;: {n} sièges dans un CRM du marché ≈{' '}
               {eur(n * 100 * 12)} par an, chaque année. Ici&nbsp;: 0 € par
               utilisateur.
@@ -1065,61 +876,18 @@ function Roi() {
                 Refaire ce calcul avec mes chiffres
               </Button>
             </div>
-          </div>
+          </Surface>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }
 
-const iconProps = {
-  fill: 'none',
-  height: 20,
-  stroke: 'currentColor',
-  strokeWidth: 2,
-  viewBox: '0 0 24 24',
-  width: 20,
-} as const;
-
 function Propriete() {
-  const items: Array<[ReactNode, string, string]> = [
-    [
-      <svg key="brand" {...iconProps}>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v10M7 12h10" />
-      </svg>,
-      'Ta marque',
-      'Ton nom, ton icône, tes couleurs sur l’écran d’accueil.',
-    ],
-    [
-      <svg key="accounts" {...iconProps}>
-        <rect x="4" y="10" width="16" height="11" rx="2" />
-        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-      </svg>,
-      'Tes comptes',
-      'Publiée sur ton compte Apple et ton compte Google.',
-    ],
-    [
-      <svg key="data" {...iconProps}>
-        <path d="M8 6l-6 6 6 6M16 6l6 6-6 6" />
-      </svg>,
-      'Tes données',
-      'Ta base Supabase, celle de ton CRM. Rien à migrer, rien à ressaisir.',
-    ],
-    [
-      <svg key="crm" {...iconProps}>
-        <ellipse cx="12" cy="6" rx="8" ry="3" />
-        <path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
-      </svg>,
-      'Ton CRM intact',
-      'On ne touche pas à ce que tu as construit.',
-    ],
-  ];
-
   return (
-    <section className={s.section}>
-      <div className={s.wrap}>
-        <SectionHead
+    <Section>
+      <Container>
+        <SectionHeader
           eyebrow="Pas du white label"
           title={
             <>
@@ -1130,19 +898,33 @@ function Propriete() {
           }
           lead="Ton logo sur l’écran d’accueil de toute ton équipe. Et si on s’arrête un jour, tu gardes tout."
         />
-        <div className={s.own}>
-          {items.map(([icon, title, text]) => (
-            <div key={title} className={cx('card', 'ownCard')}>
-              <span className={s.ownIcon} aria-hidden="true">
-                {icon}
-              </span>
-              <b>{title}</b>
-              <span>{text}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+        <CardGrid
+          columns={4}
+          items={[
+            [
+              PlusCircleIcon,
+              'Ta marque',
+              'Ton nom, ton icône, tes couleurs sur l’écran d’accueil.',
+            ],
+            [
+              LockClosedIcon,
+              'Tes comptes',
+              'Publiée sur ton compte Apple et ton compte Google.',
+            ],
+            [
+              CodeBracketIcon,
+              'Tes données',
+              'Ta base Supabase, celle de ton CRM. Rien à migrer, rien à ressaisir.',
+            ],
+            [
+              CircleStackIcon,
+              'Ton CRM intact',
+              'On ne touche pas à ce que tu as construit.',
+            ],
+          ]}
+        />
+      </Container>
+    </Section>
   );
 }
 
@@ -1180,61 +962,100 @@ function Process() {
     'un accès à ton projet Supabase',
     '2–3 commerciaux pour tester',
   ];
+  const notes: Array<[ComponentType<{ className?: string }>, string, string]> =
+    [
+      [
+        PaperAirplaneIcon,
+        'Privée, pas publique',
+        'Ton app n’apparaît pas dans les recherches de l’App Store : seule ton équipe peut l’installer.',
+      ],
+      [
+        DevicePhoneMobileIcon,
+        'iPhone et Android',
+        'Tout le monde est équipé, quel que soit son téléphone.',
+      ],
+    ];
 
   return (
-    <section className={cx('section', 'alt')} id="comment">
-      <div className={s.wrap}>
-        <SectionHead
-          center={false}
+    <Section variant="tinted" id="comment">
+      <Container>
+        <SectionHeader
+          align="left"
           eyebrow="Comment ça se passe"
           title="De l’appel à l’équipe équipée."
         />
-        <ol className={s.process}>
+        <ol className="grid gap-3 lg:grid-cols-5">
           {steps.map(([when, title, text], index) => (
-            <li key={title} className={cx('card', 'step')}>
-              <span className={s.stepNumber} aria-hidden="true">
+            <Surface
+              as="li"
+              key={title}
+              elevation="raised"
+              padding="sm"
+              className="relative"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute top-4 right-4 font-display text-4xl leading-none font-bold text-border"
+              >
                 {index + 1}
               </span>
-              <div className={s.stepWhen}>{when}</div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
+              <Text variant="eyebrow" tone="accent" className="pr-8">
+                {when}
+              </Text>
+              <Text variant="h6" as="h3" className="mt-2 mb-1.5">
+                {title}
+              </Text>
+              <Text variant="small" tone="muted">
+                {text}
+              </Text>
+            </Surface>
           ))}
         </ol>
-        <div className={s.distribution}>
-          <div className={cx('card', 'distributionCard')}>
-            <span className={s.distributionIcon} aria-hidden="true">
-              ✈️
-            </span>
-            <div>
-              <h3>Privée, pas publique</h3>
-              <p>
-                Ton app n’apparaît pas dans les recherches de l’App Store :
-                seule ton équipe peut l’installer.
-              </p>
-            </div>
-          </div>
-          <div className={cx('card', 'distributionCard')}>
-            <span className={s.distributionIcon} aria-hidden="true">
-              📱
-            </span>
-            <div>
-              <h3>iPhone et Android</h3>
-              <p>Tout le monde est équipé, quel que soit son téléphone.</p>
-            </div>
-          </div>
-        </div>
-        <div className={cx('card', 'needs')}>
-          <b>Ce qu’il te faut&nbsp;:</b>
-          {needs.map((need) => (
-            <span key={need}>
-              <CheckMark />
-              {need}
-            </span>
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
+          {notes.map(([Icon, title, text]) => (
+            <Surface
+              key={title}
+              elevation="raised"
+              padding="sm"
+              className="flex items-start gap-3.5"
+            >
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary">
+                <Icon className="size-5 text-neutral-700 dark:text-neutral-300" />
+              </span>
+              <div>
+                <Text variant="h6" as="h3" className="mb-0.5">
+                  {title}
+                </Text>
+                <Text variant="small" tone="muted">
+                  {text}
+                </Text>
+              </div>
+            </Surface>
           ))}
         </div>
-      </div>
-    </section>
+        <Surface
+          elevation="raised"
+          padding="sm"
+          className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5"
+        >
+          <Text variant="h6" as="div">
+            Ce qu’il te faut&nbsp;:
+          </Text>
+          {needs.map((need) => (
+            <Text
+              as="span"
+              variant="c1"
+              tone="muted"
+              key={need}
+              className="inline-flex items-center gap-2"
+            >
+              <CheckIcon className="size-4 text-accent" />
+              {need}
+            </Text>
+          ))}
+        </Surface>
+      </Container>
+    </Section>
   );
 }
 
@@ -1256,9 +1077,9 @@ function Tarif() {
   ];
 
   return (
-    <section className={s.section} id="tarif">
-      <div className={s.wrap}>
-        <SectionHead
+    <Section id="tarif">
+      <Container>
+        <SectionHeader
           eyebrow="Tarif"
           title={
             <>
@@ -1268,136 +1089,150 @@ function Tarif() {
             </>
           }
         />
-        <div className={s.plans}>
-          <div className={cx('card', 'plan', 'planMain')}>
-            <span className={s.badge}>Lancement</span>
-            <div className={s.amount}>
-              {eur(LAUNCH_PRICE)} <small>HT · une fois</small>
+        <div className="grid gap-5 md:grid-cols-[1.1fr_0.9fr]">
+          <Surface tone="primary" elevation="raised" padding="xl">
+            <Badge variant="accent">Lancement</Badge>
+            <div className="mt-4 font-display text-6xl leading-none font-bold tracking-tight text-neutral-950 dark:text-neutral-100">
+              {eur(LAUNCH_PRICE)}{' '}
+              <Text
+                as="small"
+                variant="c1"
+                tone="muted"
+                className="font-sans tracking-normal"
+              >
+                HT · une fois
+              </Text>
             </div>
-            <p className={s.planDescription}>
+            <Text variant="c1" tone="muted" className="mt-3 mb-6">
               Ton app compagnon, dans la poche de toute ton équipe, en 2
               semaines.
-            </p>
-            <ul>
-              {launch.map((item) => (
-                <li key={item}>
-                  <CheckMark size={18} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Button
-              href={CTA_URL}
-              as="a"
-              size="lg"
-              variant="primary"
-              isExternalLink
-              withExternalLinkIcon={false}
-            >
-              Réserver mon diagnostic
-            </Button>
-          </div>
-          <div className={cx('card', 'plan')}>
-            <span className={cx('badge', 'badgeMuted')}>
-              Exploitation · optionnel
-            </span>
-            <div className={s.amount}>
-              2 500 € <small>HT / mois</small>
+            </Text>
+            <CheckList items={launch} />
+            <div className="mt-8">
+              <Button
+                href={CTA_URL}
+                as="a"
+                size="xl"
+                variant="primary"
+                isExternalLink
+                withExternalLinkIcon={false}
+              >
+                Réserver mon diagnostic
+              </Button>
             </div>
-            <p className={s.planDescription}>
+          </Surface>
+          <Surface elevation="raised" padding="xl">
+            <Badge variant="neutral">Exploitation · optionnel</Badge>
+            <div className="mt-4 font-display text-6xl leading-none font-bold tracking-tight text-neutral-950 dark:text-neutral-100">
+              2 500 €{' '}
+              <Text
+                as="small"
+                variant="c1"
+                tone="muted"
+                className="font-sans tracking-normal"
+              >
+                HT / mois
+              </Text>
+            </div>
+            <Text variant="c1" tone="muted" className="mt-3 mb-6">
               Sans engagement. Tu arrêtes quand tu veux, l’app reste à toi.
-            </p>
-            <ul>
-              {run.map((item) => (
-                <li key={item}>
-                  <CheckMark size={18} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+            </Text>
+            <CheckList items={run} />
+          </Surface>
         </div>
-        <div className={s.guarantee}>
-          <ShieldCheck />
+        <Surface
+          tone="accent"
+          padding="lg"
+          className="mt-5 flex items-center gap-4"
+        >
+          <ShieldCheckIcon className="size-10 shrink-0 text-accent" />
           <div>
-            <b>Garantie 2 semaines</b>
-            <span>
+            <Text variant="h5" as="div">
+              Garantie 2 semaines
+            </Text>
+            <Text variant="c1" tone="muted">
               Ton équipe n’a pas l’app dans les mains en 2 semaines&nbsp;? Tu ne
               paies pas le lancement.
-            </span>
+            </Text>
           </div>
-        </div>
-      </div>
-    </section>
+        </Surface>
+      </Container>
+    </Section>
   );
 }
 
 function Auteur() {
   return (
-    <section className={cx('section', 'alt')}>
-      <div className={s.narrow}>
-        <figure className={cx('card', 'author')} style={{ margin: 0 }}>
+    <Section variant="tinted">
+      <Container size="md">
+        <Surface
+          as="figure"
+          elevation="raised"
+          padding="lg"
+          className="m-0 grid items-center gap-7 sm:grid-cols-[auto_1fr]"
+        >
           <Avatar
-            className={cx('avatar', 'avatarLarge')}
+            className="size-24 rounded-full ring-4 ring-background"
             email={DAVID_EMAIL}
             name="David Leuliette"
             size={96}
           />
           <div>
-            <blockquote>
+            <Text as="blockquote" variant="h5" className="leading-snug">
               « Tu as fait le plus dur&nbsp;: un CRM taillé pour ton métier.
               Moi, je le mets dans la poche de ton équipe, là où se signent les
               deals. »
-            </blockquote>
-            <figcaption className={s.who}>
-              <b>David Leuliette</b> · fondateur de weshipit.today · 10 ans à
-              créer des apps mobiles
-            </figcaption>
+            </Text>
+            <Text as="figcaption" variant="small" tone="muted" className="mt-3">
+              <strong className="text-neutral-950 dark:text-neutral-100">
+                David Leuliette
+              </strong>{' '}
+              · fondateur de weshipit.today · 10 ans à créer des apps mobiles
+            </Text>
           </div>
-        </figure>
-      </div>
-    </section>
+        </Surface>
+      </Container>
+    </Section>
   );
 }
 
 function Questions() {
   return (
-    <section className={s.section} id="faq">
-      <div className={s.narrow}>
-        <SectionHead
-          center={false}
+    <Section id="faq" spacing="md">
+      <Container size="sm">
+        <SectionHeader
+          align="left"
           eyebrow="Questions"
           title="Les vraies questions."
         />
-        <div className={s.faq}>
-          {faqs.map((faq, index) => (
-            <details key={faq.question} open={index === 0}>
-              <summary>{faq.question}</summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
+        {/* Faq brings its own py-24; the section already sets the rhythm. */}
+        <div className="-mx-4 [&>div]:py-0">
+          <Faq faqs={faqs} title="" />
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }
 
 function Final() {
   return (
-    <div className={cx('final', 'gridBg')} id="cta">
-      <div className={s.wrap}>
-        <span className={s.badge}>
-          <span className={s.dot} />
+    <Section variant="grid" id="cta" className="!py-28 text-center">
+      <Container size="lg">
+        <Badge variant="accent" className="mb-6">
+          <span className="size-[7px] rounded-full bg-current" />
           Garantie 2 semaines
-        </span>
-        <h2 style={{ marginTop: 22 }}>
-          Ton CRM, tu l’as. <span className={s.blue}>L’app compagnon</span>,
-          c’est dans 2 semaines.
-        </h2>
-        <p className={s.lead}>
+        </Badge>
+        <Text variant="h1" as="h2" className="mx-auto mb-6 max-w-3xl">
+          Ton CRM, tu l’as.{' '}
+          <Text as="span" variant="inherit" tone="primary">
+            L’app compagnon
+          </Text>
+          , c’est dans 2 semaines.
+        </Text>
+        <Text variant="lead" tone="muted" className="mx-auto mb-8 max-w-xl">
           20 minutes pour voir ce que ton équipe y gagnerait. Réponse franche,
           même si c’est non.
-        </p>
+        </Text>
         <Button
           href={CTA_URL}
           as="a"
@@ -1408,8 +1243,8 @@ function Final() {
         >
           {CTA_LABEL}
         </Button>
-      </div>
-    </div>
+      </Container>
+    </Section>
   );
 }
 
@@ -1474,21 +1309,19 @@ export default function AppMobileCrmPage() {
           name: CTA_LABEL_SHORT,
         }}
       >
-        <div className={s.page}>
-          <Hero />
-          <Probleme />
-          <Journee />
-          <Benefices />
-          <Comparaison />
-          <Adoption />
-          <Roi />
-          <Propriete />
-          <Process />
-          <Tarif />
-          <Auteur />
-          <Questions />
-          <Final />
-        </div>
+        <Hero />
+        <Probleme />
+        <Journee />
+        <Benefices />
+        <Comparaison />
+        <Adoption />
+        <Roi />
+        <Propriete />
+        <Process />
+        <Tarif />
+        <Auteur />
+        <Questions />
+        <Final />
       </Layout>
     </>
   );

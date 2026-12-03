@@ -22,7 +22,7 @@ const VARIANTS = [
   { as: 'p', variant: 'eyebrow' },
 ] as const;
 
-const TONES = ['default', 'muted', 'accent', 'primary'] as const;
+const TONES = ['default', 'muted', 'accent', 'primary', 'destructive'] as const;
 
 const meta: Meta<typeof Text> = {
   argTypes: {
@@ -30,7 +30,7 @@ const meta: Meta<typeof Text> = {
     tone: {
       control: 'inline-radio',
       description:
-        'Colour. `default` for body copy, `muted` for secondary copy, `accent` for landing pages, `primary` (brand blue) for agency pages. Defaults to `accent` on `eyebrow`, `default` elsewhere.',
+        'Colour. `default` for body copy, `muted` for secondary copy, `accent` for landing pages, `primary` (brand blue) for agency pages, `destructive` for a cost or a pain point. Defaults to `accent` on `eyebrow`, `default` elsewhere.',
       options: TONES,
     },
     variant: {

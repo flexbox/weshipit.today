@@ -29,8 +29,9 @@ const meta: Meta<typeof Section> = {
     },
     variant: {
       control: 'inline-radio',
-      description: '`divided` draws a hairline on top of the band.',
-      options: ['divided', 'plain'],
+      description:
+        '`divided` draws a hairline on top of the band. `tinted` adds the card fill, `grid` a blueprint grid.',
+      options: ['divided', 'plain', 'tinted', 'grid'],
       table: { defaultValue: { summary: 'divided' } },
     },
   },
@@ -93,6 +94,34 @@ export const Plain: Story = {
     ),
     spacing: 'md',
     variant: 'plain',
+  },
+};
+
+export const Tinted: Story = {
+  args: {
+    children: (
+      <Container size="md">
+        <SectionHeading
+          title="Une bande sur deux"
+          lede='variant="tinted": hairline plus the card fill, to alternate bands on a long landing page.'
+        />
+      </Container>
+    ),
+    variant: 'tinted',
+  },
+};
+
+export const Grid: Story = {
+  args: {
+    children: (
+      <Container size="md">
+        <SectionHeading
+          title="Appel final"
+          lede='variant="grid": hairline plus a 2rem blueprint grid, for a hero or a closing call to action.'
+        />
+      </Container>
+    ),
+    variant: 'grid',
   },
 };
 

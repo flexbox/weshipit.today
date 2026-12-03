@@ -15,6 +15,12 @@ const meta: Meta<typeof Surface> = {
       control: 'text',
       description: 'Element to render (`div`, `li`, `article`, `a`…).',
     },
+    elevation: {
+      control: 'inline-radio',
+      description: '`raised` adds a soft shadow, for cards on a tinted band.',
+      options: ['flat', 'raised'],
+      table: { defaultValue: { summary: 'flat' } },
+    },
     interactive: {
       control: 'boolean',
       description: 'Accent border on hover, for surfaces that link somewhere.',
@@ -29,8 +35,15 @@ const meta: Meta<typeof Surface> = {
     tone: {
       control: 'inline-radio',
       description:
-        '`default` card · `accent` highlight · `destructive` warning · `muted` recessed box inside another surface',
-      options: ['default', 'accent', 'destructive', 'muted'],
+        '`default` card · `accent` highlight · `destructive` warning · `muted` recessed box inside another surface · `primary` blue outline for the recommended option · `inverse` dark panel for a result',
+      options: [
+        'default',
+        'accent',
+        'destructive',
+        'muted',
+        'primary',
+        'inverse',
+      ],
       table: { defaultValue: { summary: 'default' } },
     },
     radius: {
@@ -68,6 +81,14 @@ export default meta;
 type Story = StoryObj<typeof Surface>;
 
 export const Default: Story = {};
+
+export const Raised: Story = {
+  args: { elevation: 'raised' },
+};
+
+export const Primary: Story = {
+  args: { elevation: 'raised', tone: 'primary' },
+};
 
 export const Interactive: Story = {
   args: { interactive: true },

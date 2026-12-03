@@ -16,6 +16,13 @@ export const sectionVariants = cva('', {
       /** Hairline on top, the default rhythm of landing pages. */
       divided: 'border-t border-border',
       plain: '',
+      /** Hairline plus the card fill, to alternate bands on long pages. */
+      tinted: 'border-t border-border bg-card',
+      /** Hairline plus a 2rem blueprint grid, for a hero or a closing call to action. */
+      grid: [
+        'border-t border-border',
+        'bg-[linear-gradient(to_right,hsl(var(--border)/0.6)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.6)_1px,transparent_1px)] bg-[size:2rem_2rem]',
+      ],
     },
   },
 });
