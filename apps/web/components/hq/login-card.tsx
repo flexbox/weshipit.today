@@ -54,6 +54,13 @@ export function LoginCard({
             if (pending) event.preventDefault();
             else setPending(true);
           }}
+          // ⌘/Ctrl + Enter submits too; requestSubmit keeps validation and onSubmit.
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+              event.preventDefault();
+              event.currentTarget.requestSubmit();
+            }
+          }}
         >
           <label
             htmlFor="hq-email"
