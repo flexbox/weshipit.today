@@ -1,501 +1,860 @@
 import {
-  AuthorDisclosure,
+  Avatar,
   Badge,
   Button,
   Container,
   Faq,
+  Highlight,
   Section,
   Surface,
   Text,
 } from '@weshipit/ui';
 
 import {
-  ArrowRightIcon,
-  CalendarDaysIcon,
   CheckIcon,
+  CircleStackIcon,
+  ClockIcon,
+  CodeBracketIcon,
   DevicePhoneMobileIcon,
-  KeyIcon,
-  MagnifyingGlassIcon,
-  PencilSquareIcon,
-  RocketLaunchIcon,
+  LifebuoyIcon,
+  LinkIcon,
+  LockClosedIcon,
+  PaperAirplaneIcon,
+  PlusCircleIcon,
   ShieldCheckIcon,
-  UserCircleIcon,
-  ClipboardDocumentListIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
-import Image from 'next/image';
-import Link from 'next/link';
+import { useState, type ComponentType, type ReactNode } from 'react';
+import {
+  BentoIllustration,
+  CallIllustration,
+  HeroPhones,
+  MapIllustration,
+  MiniArrival,
+  MiniCall,
+  MiniOutbox,
+  MiniSchedule,
+  MiniShare,
+  MiniSummary,
+  QueueIllustration,
+  ScheduleIllustration,
+  ShareSheet,
+  VoiceIllustration,
+} from '../components/app-mobile-crm/mockups';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
 
 const CTA_LABEL = 'Réserver un diagnostic de 20 min';
 const CTA_LABEL_SHORT = 'Réserver un diagnostic';
-const CTA_URL = linksApi.cal.APP_CRM;
+const CTA_URL = linksApi.cal.ONBOARDING;
 
-const PRICE_MONTHLY = '5 000 €';
-const PRICE_ESSENTIAL = '2 500 €';
+const LAUNCH_PRICE = 5000;
+/** Same Gravatar as the home page. */
+const DAVID_EMAIL = 'dleuliette@gmail.com';
 const PAGE_URL = 'https://weshipit.today/app-mobile-crm';
+
+const eur = (n: number) =>
+  `${Math.round(n).toLocaleString('fr-FR').replace(/ /g, ' ')} €`;
 
 const faqs = [
   {
     answer:
-      'Parce que le premier mois livre ton app : elle est dans les mains de ton équipe en 2 semaines, et le reste du mois sert aux retours du terrain et à la publication. Tu peux arrêter juste après et tout garder. Tu continues seulement si tu veux de nouvelles fonctionnalités.',
-    id: 'faq-crm-0',
-    question: 'Pourquoi un abonnement et pas un prix fixe ?',
-  },
-  {
-    answer:
-      "Oui. Lovable, Bolt, Replit ou Cursor génèrent presque tous une app web branchée sur Supabase. L'app mobile se connecte à la même base et au même Supabase Auth : tes équipes gardent leurs identifiants, tes données restent au même endroit.",
+      "Au bureau, ton CRM web suffit. Sur le terrain, il faut un outil qui te prévient au bon moment, garde tes notes sans réseau et s'ouvre d'un regard. C'est ça, l'app compagnon. Et si on pense qu'elle ne t'apportera rien, on te le dit au premier appel.",
     id: 'faq-crm-1',
-    question: 'Mon CRM est fait avec Lovable ou Bolt, ça marche ?',
+    question: 'Pourquoi pas juste mon CRM sur le téléphone ?',
   },
   {
     answer:
-      "Supabase, c'est le cas idéal. Si ton CRM tourne sur Firebase, Airtable ou une API REST maison, on en parle pendant le diagnostic : je te dis franchement si c'est faisable en 2 semaines ou pas.",
+      "Justement. Trois boutons, un lien pour l'installer, cinq minutes pour la prendre en main. Si c'est plus compliqué que d'envoyer un SMS, on l'a mal faite.",
     id: 'faq-crm-2',
-    question: "Mon CRM n'est pas sur Supabase ?",
+    question: "Mon équipe n'est pas très « appli »…",
   },
   {
     answer:
-      "Non. L'app mobile est un projet séparé qui lit et écrit dans ta base existante. Ton app web continue de tourner exactement comme aujourd'hui.",
+      'Presque rien : ouvrir tes comptes Apple et Google à ton nom, et on le fait ensemble en 30 minutes de visio. Le reste, on s’en charge.',
     id: 'faq-crm-3',
-    question: 'Tu touches à mon code web ?',
+    question: "J'ai quelque chose à faire de technique ?",
   },
   {
     answer:
-      "Pas dans la première version : le hors-ligne demande d'adapter ta base de données, et les notifications ont besoin de règles métier claires. Les deux sont possibles les mois suivants, dans le même abonnement.",
+      "Oui. L'app se branche directement sur ta base Supabase, avec les mêmes comptes et les mêmes données que ton CRM web. Si ta base est ailleurs, on te le dit franchement au premier appel.",
     id: 'faq-crm-4',
-    question: 'Et le mode hors-ligne, les notifications ?',
+    question: 'Mon CRM doit être sur Supabase ?',
   },
   {
     answer:
-      "En 2 semaines, l'app est dans les mains de ton équipe via TestFlight (iOS) et Google Play en test interne. La publication publique dépend ensuite de la review d'Apple et de Google, en général quelques jours. Je gère la soumission, mais je ne promets pas le calendrier d'Apple.",
+      'Non. Elle est construite pour ton CRM et ton métier, à ton nom. Elle t’appartient.',
     id: 'faq-crm-5',
-    question: "Combien de temps pour être sur l'App Store ?",
+    question: "C'est une app générique avec mon logo ?",
   },
   {
-    answer:
-      "Un compte Apple Developer (99 $/an) et un compte Google Play Console (25 $, une seule fois), au nom de ta société. Côté Apple, une entreprise a besoin d'un numéro D-U-N-S, qui peut prendre plusieurs jours : on lance la création des comptes dès le diagnostic pour ne pas perdre de temps. Il me faut aussi un accès à ton projet Supabase.",
-    id: 'faq-crm-5b',
-    question: 'De quoi tu as besoin de mon côté ?',
-  },
-  {
-    answer:
-      "À toi. Le repo, les comptes Apple et Google, le projet Expo : tout est à ton nom dès le premier jour. Si tu arrêtes l'abonnement, tu repars avec tout.",
+    answer: 'Non. Elle est privée : seule ton équipe peut l’installer.',
     id: 'faq-crm-6',
-    question: 'À qui appartient le code ?',
-  },
-  {
-    answer: `Quand tu veux. L'abonnement est mensuel, sans engagement. Tu peux aussi passer à Essential (${PRICE_ESSENTIAL}/mois) pour la maintenance seule, une fois l'app livrée.`,
-    id: 'faq-crm-7',
-    question: 'Je peux arrêter quand ?',
+    question: 'Tout le monde pourra la télécharger ?',
   },
   {
     answer:
-      "C'est la première chose que je vérifie. Beaucoup de CRM générés par IA ont des règles Row Level Security (RLS) incomplètes : sur le web ça passe inaperçu, dans une app installée sur les téléphones de toute ton équipe ça devient un vrai risque. La semaine 1 commence par un contrôle de tes règles d'accès, et je corrige ce qui doit l'être avant de livrer.",
+      "L'app lit les mêmes données. Une nouveauté côté CRM, un nouvel écran dans l'app : c'est compris dans l'abonnement.",
+    id: 'faq-crm-7',
+    question: 'Et si je fais évoluer mon CRM ?',
+  },
+  {
+    answer:
+      "Tu gardes tout, l'app continue de tourner. Il faudra juste quelqu'un pour une mise à jour une à deux fois par an.",
     id: 'faq-crm-8',
-    question: 'Mes données sont-elles en sécurité ?',
+    question: "Et si j'arrête après le lancement ?",
   },
 ];
 
-function HeroSection() {
+function SectionHeader({
+  align = 'center',
+  eyebrow,
+  lead,
+  title,
+}: {
+  align?: 'center' | 'left';
+  eyebrow: string;
+  lead?: string;
+  title: ReactNode;
+}) {
+  const centered = align === 'center';
+  return (
+    <div className={`mb-12 ${centered ? 'text-center' : ''}`}>
+      <Text variant="eyebrow" tone="accent" className="mb-3">
+        {eyebrow}
+      </Text>
+      <Text variant="h2" as="h2" className="mb-4">
+        {title}
+      </Text>
+      {lead && (
+        <Text
+          variant="lead"
+          tone="muted"
+          className={`max-w-2xl ${centered ? 'mx-auto' : ''}`}
+        >
+          {lead}
+        </Text>
+      )}
+    </div>
+  );
+}
+
+function IconTile({
+  icon: Icon,
+}: {
+  icon: ComponentType<{ className?: string }>;
+}) {
+  return (
+    <span className="mb-4 grid size-10 place-items-center rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400">
+      <Icon className="size-5" />
+    </span>
+  );
+}
+
+function CheckList({
+  items,
+  tone = 'default',
+}: {
+  items: string[];
+  tone?: 'default' | 'muted';
+}) {
+  return (
+    <ul className="space-y-3">
+      {items.map((item) => (
+        <Text
+          as="li"
+          variant="c1"
+          tone={tone}
+          key={item}
+          className="flex items-start gap-3"
+        >
+          <CheckIcon className="mt-0.5 size-5 shrink-0 text-accent" />
+          {item}
+        </Text>
+      ))}
+    </ul>
+  );
+}
+
+function Hero() {
   const proofs = [
-    'React Native depuis 2016',
-    'J’ai audité les apps terrain de Kizeo Forms et GAC Technology',
-    'Ton code web reste intact',
+    ['2 sem.', 'toute l’équipe équipée'],
+    ['0 €', 'par utilisateur'],
+    ['100 %', 'à ton nom : code, comptes, marque'],
+    ['5 min', 'de prise en main'],
   ];
 
   return (
-    <Section
-      variant="plain"
-      spacing="hero"
-      className="relative overflow-hidden !pb-0"
-    >
-      <Container
-        size="xl"
-        className="relative grid items-end gap-12 lg:grid-cols-[1fr_minmax(0,420px)]"
+    <>
+      <Section
+        variant="grid"
+        spacing="hero"
+        className="overflow-hidden !pt-24 !pb-16"
       >
-        <div className="pb-12 text-center lg:pb-24 lg:text-left">
-          <Badge variant="accent" className="mb-6">
-            <DevicePhoneMobileIcon className="h-4 w-4" />
-            App iOS & Android · livrée en 2 semaines
-          </Badge>
-
-          <Text variant="h1" as="h1" className="mb-6 text-balance">
-            Ton CRM maison,{' '}
-            <span className="text-accent">
-              dans la poche de tes commerciaux
-            </span>
-          </Text>
-
-          <Text
-            variant="lead"
-            tone="muted"
-            className="mx-auto mb-10 max-w-2xl text-pretty leading-relaxed lg:mx-0"
-          >
-            Tu as codé ton propre CRM avec Lovable, Bolt ou Cursor. Ton équipe
-            terrain l&apos;utilise depuis le navigateur de son téléphone. Je
-            crée la vraie app mobile iOS et Android, branchée sur ton Supabase,
-            sans toucher à ton code web.
-          </Text>
-
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
-            <Button
-              href={CTA_URL}
-              as="a"
-              size="xl"
-              variant="primary"
-              isExternalLink
-              withExternalLinkIcon={false}
-            >
-              {CTA_LABEL}
-              <ArrowRightIcon className="ml-2 h-4 w-4" />
-            </Button>
-            <Button as="a" href="#comment" size="xl" variant="outline">
-              Comment ça marche
-            </Button>
+        <Container className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <Text variant="c2" tone="muted" className="mb-6">
+              Pour les CRM codés avec{' '}
+              <Highlight as="span" tone="purple">
+                Claude
+              </Highlight>
+              , sur{' '}
+              <Highlight as="span" tone="accent">
+                Supabase
+              </Highlight>
+            </Text>
+            <Text variant="h1" as="h1" className="mb-6">
+              Tu as vibe codé ton CRM.
+              <br />
+              Je te fais <Highlight tone="blue">l’app compagnon</Highlight>.
+            </Text>
+            <Text variant="lead" tone="muted" className="mb-8 max-w-xl">
+              Ton CRM est parfait au bureau. Ton app compagnon l’emmène sur le
+              terrain&nbsp;: tes commerciaux préparent chaque rendez-vous,
+              notent tout sur le moment et n’oublient plus une relance.
+              Résultat&nbsp;: plus de deals signés.
+            </Text>
+            <div className="flex flex-wrap gap-3">
+              <Button as="a" href="#roi" size="xl" variant="primary">
+                Calculer mon ROI
+              </Button>
+              <Button as="a" href="#journee" size="xl" variant="outline">
+                Voir une journée avec l’app
+              </Button>
+            </div>
+            <div className="mt-8 flex items-center gap-3">
+              <Avatar
+                className="size-10 shrink-0 rounded-full ring-4 ring-background"
+                email={DAVID_EMAIL}
+                name="David Leuliette"
+                size={40}
+              />
+              <Text variant="small" tone="muted">
+                <strong className="text-neutral-950 dark:text-neutral-100">
+                  David Leuliette
+                </strong>
+                , 10 ans à créer des apps mobiles.
+                <br />
+                Ton app, ta marque, toute ton équipe équipée en 2 semaines.
+              </Text>
+            </div>
           </div>
+          <HeroPhones />
+        </Container>
+      </Section>
 
-          <Text as="div" variant="small" tone="muted" className="mt-4">
-            {PRICE_MONTHLY} HT/mois · tu peux arrêter après le 1er mois · le
-            code est à toi
-          </Text>
-
-          <Text
-            as="ul"
-            variant="small"
-            tone="muted"
-            className="mt-8 flex flex-col items-center gap-2 lg:items-start"
-          >
-            {proofs.map((proof) => (
-              <li key={proof} className="flex items-center gap-2">
-                <CheckIcon className="h-4 w-4 shrink-0 text-accent" />
-                {proof}
-              </li>
+      <Section variant="tinted" spacing="md" className="!py-6">
+        <Container>
+          <dl className="flex flex-wrap justify-between gap-x-8 gap-y-4">
+            {proofs.map(([value, label]) => (
+              <div key={value} className="flex items-center gap-2.5">
+                <Text as="dt" variant="h5">
+                  {value}
+                </Text>
+                <Text as="dd" variant="small" tone="muted">
+                  {label}
+                </Text>
+              </div>
             ))}
-          </Text>
-        </div>
+          </dl>
+        </Container>
+      </Section>
+    </>
+  );
+}
 
-        <Image
-          src="/images/app-mobile-crm-phone.webp"
-          alt="Une main tient un téléphone : l’emplacement de ta future app mobile"
-          width={800}
-          height={1148}
-          priority
-          sizes="(min-width: 1024px) 420px, 320px"
-          className="mx-auto h-auto w-[320px] lg:w-[420px]"
+function Probleme() {
+  const pains = [
+    [
+      '20 min',
+      'de ressaisie chaque soir',
+      'Les notes du jour restent sur un carnet ou dans la tête. Une partie n’arrive jamais dans le CRM.',
+    ],
+    [
+      '3 taps',
+      'pour retrouver une fiche… quand ça marche',
+      'Zoom, session expirée, mot de passe à retaper sur un parking. Résultat : on n’ouvre pas la fiche avant d’entrer.',
+    ],
+    [
+      '0',
+      'app dans la poche',
+      'Avec Claude, tu as codé un super CRM web. Mais une vraie app sur le téléphone de ton équipe, c’est un autre métier.',
+    ],
+  ];
+
+  return (
+    <Section>
+      <Container>
+        <SectionHeader
+          eyebrow="Le problème"
+          title={
+            <>
+              Ton CRM est taillé pour ton métier.
+              <br />
+              Sur le terrain, il ne suit pas.
+            </>
+          }
+          lead="Tu l’as construit en quelques semaines. Il fait exactement ce dont ton équipe a besoin… tant qu’elle est derrière un écran."
+        />
+        <div className="grid gap-4 md:grid-cols-3">
+          {pains.map(([value, title, text]) => (
+            <Surface key={value} elevation="raised">
+              <Text variant="h2" as="div" tone="destructive">
+                {value}
+              </Text>
+              <Text variant="h6" as="h3" className="mt-3 mb-2">
+                {title}
+              </Text>
+              <Text variant="c1" tone="muted">
+                {text}
+              </Text>
+            </Surface>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+function Journee() {
+  const moments: Array<{
+    tag: string;
+    text: string;
+    time: string;
+    title: string;
+    visual: ReactNode;
+  }> = [
+    {
+      tag: 'Elle sait où elle va',
+      text: 'Café en main, Julie voit ses rendez-vous du jour sur l’écran verrouillé. Rien à ouvrir, rien à chercher.',
+      time: '8:45',
+      title: 'Sa journée, sans déverrouiller',
+      visual: <MiniSchedule />,
+    },
+    {
+      tag: 'Elle arrive préparée',
+      text: 'Devant la boulangerie, une notification lui rappelle le contexte : devis de 4 800 € envoyé le 2/12, relance prévue. Elle entre préparée.',
+      time: '9:58',
+      title: 'Elle arrive, la fiche l’attend',
+      visual: <MiniArrival />,
+    },
+    {
+      tag: 'Rien ne se perd',
+      text: 'Pas de réseau dans le parking ? Elle dicte sa note et range le téléphone. Elle arrive dans le CRM toute seule, dès que le réseau revient.',
+      time: '10:40',
+      title: 'Note prise au sous-sol, envoyée toute seule',
+      visual: <MiniOutbox />,
+    },
+    {
+      tag: 'Elle reconnaît chaque client',
+      text: 'Un numéro inconnu sonne. Sur l’écran d’appel : Pierre Dupont, Boulangerie Dupont, devis en cours. Elle décroche par son prénom.',
+      time: '14:10',
+      title: 'Le client rappelle, elle sait qui c’est',
+      visual: <MiniCall subtitle="Boulangerie Dupont · devis 4 800 €" />,
+    },
+    {
+      tag: 'Tout est au même endroit',
+      text: 'Le client renvoie le devis signé par mail. Bouton Partager, choix de la fiche Dupont : il est dans le CRM.',
+      time: '16:20',
+      title: 'Le devis signé, rangé en deux taps',
+      visual: <MiniShare />,
+    },
+    {
+      tag: 'Zéro ressaisie',
+      text: 'Tout est déjà dans le CRM. Elle rentre chez elle. Toi, tu as un pipeline à jour et tu sais exactement où en est chaque deal.',
+      time: '18:00',
+      title: '18:00. Rien à ressaisir.',
+      visual: <MiniSummary />,
+    },
+  ];
+
+  return (
+    <Section variant="tinted" id="journee">
+      <Container>
+        <SectionHeader
+          eyebrow="Une journée avec ton app"
+          title={
+            <>
+              Le téléphone travaille.
+              <br />
+              Ton commercial vend.
+            </>
+          }
+          lead="Voici la journée de Julie, commerciale terrain, avec ton app compagnon dans la poche."
+        />
+        <ol className="relative mt-14 before:absolute before:inset-y-0 before:left-[18px] before:w-0.5 before:bg-gradient-to-b before:from-border before:via-accent/30 before:to-border md:before:left-1/2 md:before:-translate-x-px">
+          {moments.map((moment, index) => {
+            const textLeft = index % 2 === 0;
+            return (
+              <li
+                key={moment.time}
+                className="mb-10 grid grid-cols-[44px_1fr] items-center gap-x-3.5 gap-y-3 md:mb-9 md:grid-cols-[1fr_80px_1fr] md:gap-0"
+              >
+                <span className="relative z-10 col-start-1 row-start-1 justify-self-start rounded-full border-2 border-accent bg-card px-1.5 py-1 font-display text-xs font-bold text-accent md:col-start-2 md:justify-self-center md:px-2.5 md:py-1.5 md:text-sm">
+                  {moment.time}
+                </span>
+                <div
+                  className={`col-start-2 row-start-1 md:row-start-1 ${
+                    textLeft
+                      ? 'md:col-start-1 md:pr-2 md:text-right'
+                      : 'md:col-start-3 md:pl-2'
+                  }`}
+                >
+                  <Text variant="h5" as="h3" className="mb-2">
+                    {moment.title}
+                  </Text>
+                  <Text variant="c1" tone="muted">
+                    {moment.text}
+                  </Text>
+                  <Badge variant="blue" size="sm" className="mt-3">
+                    {moment.tag}
+                  </Badge>
+                </div>
+                <div
+                  className={`col-start-2 row-start-2 w-full max-w-[340px] md:row-start-1 ${
+                    textLeft
+                      ? 'md:col-start-3'
+                      : 'md:col-start-1 md:justify-self-end'
+                  }`}
+                >
+                  {moment.visual}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </Container>
+    </Section>
+  );
+}
+
+function BentoCard({
+  children,
+  className = '',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Surface elevation="raised" className={`flex flex-col ${className}`}>
+      {children}
+    </Surface>
+  );
+}
+
+function BentoText({ text, title }: { text: string; title: string }) {
+  return (
+    <>
+      <Text variant="h6" as="h3" className="mt-4 mb-1">
+        {title}
+      </Text>
+      <Text variant="c1" tone="muted">
+        {text}
+      </Text>
+    </>
+  );
+}
+
+function Benefices() {
+  return (
+    <Section>
+      <Container>
+        <SectionHeader
+          align="left"
+          eyebrow="Ce que ça change pour ton équipe"
+          title={
+            <>
+              Plus de temps à vendre.
+              <br />
+              Moins de temps à saisir.
+            </>
+          }
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          <BentoCard className="lg:col-span-3">
+            <CallIllustration />
+            <BentoText
+              title="Il appelle, tu sais qui c’est"
+              text="Nom, société et dernier échange s’affichent avant de décrocher. Plus jamais de « euh… c’est de la part de ? »."
+            />
+          </BentoCard>
+          <BentoCard className="lg:col-span-3">
+            <BentoIllustration>
+              <MapIllustration className="block h-[150px] w-full" />
+            </BentoIllustration>
+            <BentoText
+              title="Chaque rendez-vous préparé"
+              text="En arrivant chez un client, l’app rappelle le contexte : dernier échange, devis en cours, prochaine étape."
+            />
+          </BentoCard>
+          <BentoCard className="lg:col-span-2">
+            <QueueIllustration />
+            <BentoText
+              title="Zéro note perdue"
+              text="Même sans réseau, tout est gardé puis envoyé."
+            />
+          </BentoCard>
+          <BentoCard className="lg:col-span-2">
+            <ScheduleIllustration />
+            <BentoText
+              title="La journée en un coup d’œil"
+              text="Les rendez-vous du jour, directement sur l’écran du téléphone."
+            />
+          </BentoCard>
+          <BentoCard className="lg:col-span-2">
+            <VoiceIllustration />
+            <BentoText
+              title="Les mains sur le volant"
+              text="« Dis Siri, note pour Dupont. » La note est rangée."
+            />
+          </BentoCard>
+          <BentoCard className="items-center gap-6 sm:flex-row lg:col-span-4">
+            <div className="w-full flex-1">
+              <BentoIllustration>
+                <ShareSheet second={['🖼️', 'Photos']} />
+              </BentoIllustration>
+            </div>
+            <div className="flex-1">
+              <Text variant="h6" as="h3" className="mb-1">
+                Tout finit dans le CRM
+              </Text>
+              <Text variant="c1" tone="muted">
+                Un mail, un devis signé, une photo de chantier : un bouton,
+                c’est rangé dans la bonne fiche.
+              </Text>
+            </div>
+          </BentoCard>
+          <BentoCard className="justify-center lg:col-span-2">
+            <Text variant="h2" as="div" tone="primary">
+              1 regard
+            </Text>
+            <BentoText
+              title="Et c’est ouvert"
+              text="Face ID : plus jamais de mot de passe retapé sur un parking."
+            />
+          </BentoCard>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+function Comparaison() {
+  const web: Array<[boolean, string]> = [
+    [true, 'Toutes tes données, toutes tes vues'],
+    [true, 'Notifications, même en version « ajoutée à l’écran d’accueil »'],
+    [
+      false,
+      'Sur le téléphone : zoom, session qui saute, mot de passe à retaper',
+    ],
+    [false, 'Ne fait rien tant qu’on ne l’ouvre pas'],
+    [
+      false,
+      'Ne reconnaît pas l’appel du client, ne rappelle rien en arrivant chez lui',
+    ],
+  ];
+  const app = [
+    'Les mêmes données, branchées sur ton CRM',
+    'Installée en un lien par toute l’équipe',
+    'Te prévient au bon moment : en arrivant chez le client, quand il appelle',
+    'Notes dictées, envoyées même sans réseau',
+    'Ouverte d’un regard, rapide, agréable',
+  ];
+
+  return (
+    <Section variant="tinted">
+      <Container>
+        <SectionHeader
+          eyebrow="On est honnêtes"
+          title={
+            <>
+              « Mon CRM sur le téléphone,
+              <br />
+              ça ne suffit pas&nbsp;? »
+            </>
+          }
+          lead="Parfois, si. Si ton équipe travaille surtout au bureau, garde ton CRM web : on te le dira dès le premier appel. Mais sur le terrain, la différence est nette."
+        />
+        <div className="grid gap-4 md:grid-cols-2">
+          <Surface tone="muted" padding="lg">
+            <div className="mb-5 flex flex-wrap items-center gap-2.5">
+              <Text variant="h5" as="h3">
+                Ton CRM web
+              </Text>
+              <Badge variant="neutral" size="sm">
+                parfait au bureau
+              </Badge>
+            </div>
+            <ul className="space-y-3">
+              {web.map(([ok, text]) => (
+                <Text
+                  as="li"
+                  variant="c1"
+                  tone="muted"
+                  key={text}
+                  className="flex items-start gap-3"
+                >
+                  {ok ? (
+                    <CheckIcon className="mt-0.5 size-5 shrink-0 text-accent" />
+                  ) : (
+                    <XMarkIcon className="mt-0.5 size-5 shrink-0 text-destructive" />
+                  )}
+                  {text}
+                </Text>
+              ))}
+            </ul>
+          </Surface>
+          <Surface tone="primary" elevation="raised" padding="lg">
+            <div className="mb-5 flex flex-wrap items-center gap-2.5">
+              <Text variant="h5" as="h3">
+                Ton app compagnon
+              </Text>
+              <Badge variant="blue" size="sm">
+                faite pour le terrain
+              </Badge>
+            </div>
+            <CheckList items={app} />
+          </Surface>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+function CardGrid({
+  columns,
+  items,
+}: {
+  columns: 3 | 4;
+  items: Array<[ComponentType<{ className?: string }>, string, string]>;
+}) {
+  return (
+    <div
+      className={`grid gap-4 sm:grid-cols-2 ${columns === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}
+    >
+      {items.map(([icon, title, text]) => (
+        <Surface key={title} elevation="raised" padding="sm">
+          <IconTile icon={icon} />
+          <Text variant="h6" as="h3" className="mb-1">
+            {title}
+          </Text>
+          <Text variant="c1" tone="muted">
+            {text}
+          </Text>
+        </Surface>
+      ))}
+    </div>
+  );
+}
+
+function Adoption() {
+  return (
+    <Section id="adoption">
+      <Container>
+        <SectionHeader
+          eyebrow="Adoption"
+          title={
+            <>
+              Une app que ton équipe
+              <br />
+              va vraiment utiliser.
+            </>
+          }
+          lead="Le meilleur CRM du monde ne sert à rien s’il reste fermé. L’app compagnon est pensée pour des commerciaux pressés, pas pour des informaticiens."
+        />
+        <CardGrid
+          columns={3}
+          items={[
+            [
+              LinkIcon,
+              '1 lien',
+              'Chaque commercial reçoit un lien et installe l’app en une minute.',
+            ],
+            [
+              ClockIcon,
+              '5 minutes',
+              'De prise en main. Trois boutons, pas de formation.',
+            ],
+            [
+              LifebuoyIcon,
+              'On s’en occupe',
+              'Mises à jour, nouveaux iPhone, petits soucis : tu n’as rien à gérer.',
+            ],
+          ]}
         />
       </Container>
     </Section>
   );
 }
 
-function ProblemeSection() {
-  const pains = [
-    {
-      description:
-        'Ils zooment, ils perdent leur session, ils retapent leur mot de passe entre deux rendez-vous.',
-      icon: DevicePhoneMobileIcon,
-      title: 'Ton CRM sur mobile, c’est un site rétréci',
-    },
-    {
-      description:
-        'Les notes de rendez-vous attendent le retour au bureau. Ou disparaissent.',
-      icon: PencilSquareIcon,
-      title: 'Les infos arrivent le soir, ou jamais',
-    },
-    {
-      description:
-        'Une app mobile, c’est un autre métier : Expo, builds natifs, App Store Connect, review Apple.',
-      icon: RocketLaunchIcon,
-      title: 'Le vibe coding s’arrête aux stores',
-    },
+type RoiKey = 'n' | 'r' | 'v' | 'c' | 'd' | 'm';
+
+const roiFields: Array<{
+  format: (v: number) => string;
+  id: RoiKey;
+  label: string;
+  max: number;
+  min: number;
+  step: number;
+}> = [
+  {
+    format: String,
+    id: 'n',
+    label: 'Commerciaux terrain',
+    max: 50,
+    min: 2,
+    step: 1,
+  },
+  {
+    format: (v) => `${v} min`,
+    id: 'r',
+    label: 'Minutes de ressaisie par jour',
+    max: 60,
+    min: 0,
+    step: 5,
+  },
+  {
+    format: String,
+    id: 'v',
+    label: 'Rendez-vous ou appels par jour',
+    max: 15,
+    min: 0,
+    step: 1,
+  },
+  {
+    format: (v) => `${v} €/h`,
+    id: 'c',
+    label: 'Coût chargé horaire',
+    max: 100,
+    min: 25,
+    step: 5,
+  },
+  {
+    format: String,
+    id: 'd',
+    label: 'Deals sauvés par mois',
+    max: 10,
+    min: 0,
+    step: 1,
+  },
+  {
+    format: eur,
+    id: 'm',
+    label: 'Marge moyenne par deal',
+    max: 20000,
+    min: 500,
+    step: 500,
+  },
+];
+
+const WORKING_DAYS = 20;
+
+function Roi() {
+  const [values, setValues] = useState<Record<RoiKey, number>>({
+    c: 45,
+    d: 1,
+    m: 3000,
+    n: 10,
+    r: 20,
+    v: 4,
+  });
+  const { c, d, m, n, r, v } = values;
+
+  const resaisie = (n * WORKING_DAYS * r * c) / 60;
+  const preparation = (n * WORKING_DAYS * v * 5 * c) / 60;
+  const deals = d * m;
+  const total = resaisie + preparation + deals;
+  const days = total > 0 ? Math.ceil(LAUNCH_PRICE / (total / WORKING_DAYS)) : 0;
+
+  const lines: Array<[string, number]> = [
+    ['Ressaisie du soir supprimée', resaisie],
+    ['Rendez-vous préparés plus vite', preparation],
+    ['Deals sauvés (relance pas oubliée)', deals],
   ];
 
   return (
-    <Section>
-      <Container size="md">
-        <Text variant="h2" as="h2" className="mb-6 text-balance text-center">
-          Ton CRM est taillé pour ton métier. Sur le terrain, il ne suit pas.
-        </Text>
-        <Text
-          variant="inherit"
-          tone="muted"
-          className="mx-auto mb-12 max-w-2xl text-center text-pretty leading-relaxed"
-        >
-          Tu as fait baisser la facture HubSpot et construit l&apos;outil de tes
-          rêves. Mais tes commerciaux, tes agents et tes techniciens vivent sur
-          leur téléphone&nbsp;:
-        </Text>
-
-        <div className="grid gap-4 md:grid-cols-3">
-          {pains.map((pain) => (
-            <Surface padding="sm" key={pain.title}>
-              <pain.icon className="mb-3 h-6 w-6 text-accent" />
-              <div className="mb-1 text-sm font-semibold text-neutral-950 dark:text-neutral-100">
-                {pain.title}
-              </div>
-              <Text variant="small" tone="muted" className="leading-relaxed">
-                {pain.description}
-              </Text>
-            </Surface>
-          ))}
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
-function CommentSection() {
-  const steps = [
-    {
-      description:
-        'On regarde ton CRM, ta base Supabase et ce que ton équipe fait sur le terrain. Je te dis si ça rentre en 2 semaines.',
-      title: 'Diagnostic de 20 min',
-      when: 'Avant de signer',
-    },
-    {
-      description:
-        'Vérification de qui peut voir quelles données dans ton Supabase, choix des écrans avec toi, premiers écrans branchés sur tes vraies données.',
-      title: 'Sécurité et premiers écrans',
-      when: 'Semaine 1',
-    },
-    {
-      description:
-        'Les écrans restants, les tests avec 2-3 personnes de ton équipe, puis l’app dans leurs mains via TestFlight et Google Play.',
-      title: 'L’app dans les mains de ton équipe',
-      when: 'Semaine 2',
-    },
-    {
-      description:
-        'Corrections après les retours du terrain, soumission sur l’App Store et le Play Store. Ensuite, tu continues ou tu arrêtes.',
-      title: 'Retours terrain et publication',
-      when: 'Fin du mois',
-    },
-  ];
-
-  return (
-    <Section id="comment">
-      <Container size="lg">
-        <div className="mb-16 text-center">
-          <Text variant="h2" as="h2" className="mb-4 text-balance">
-            Ton app mobile en 2 semaines, branchée sur ton CRM
-          </Text>
-          <Text variant="inherit" tone="muted" className="mx-auto max-w-2xl">
-            L&apos;app parle directement à ton Supabase. Pas de nouveau backend,
-            pas de migration, pas de double saisie.
-          </Text>
-        </div>
-
-        <div className="space-y-4">
-          {steps.map((step) => (
-            <Surface
-              interactive
-              key={step.title}
-              className="grid gap-4 md:grid-cols-[180px_1fr]"
-            >
-              <div className="font-semibold text-accent">{step.when}</div>
-              <div>
-                <Text variant="h4" as="h3" className="mb-2">
-                  {step.title}
-                </Text>
-                <Text variant="small" tone="muted" className="leading-relaxed">
-                  {step.description}
-                </Text>
-              </div>
-            </Surface>
-          ))}
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
-function EcransSection() {
-  const screens = [
-    {
-      description: 'Avec tes identifiants Supabase existants.',
-      icon: KeyIcon,
-      title: 'Connexion',
-    },
-    {
-      description: 'Tous tes contacts, avec une recherche.',
-      icon: MagnifyingGlassIcon,
-      title: 'Contacts',
-    },
-    {
-      description: 'Historique, coordonnées, un tap pour appeler.',
-      icon: UserCircleIcon,
-      title: 'Fiche contact',
-    },
-    {
-      description:
-        'Une note de rendez-vous ou d’appel, juste après le rendez-vous.',
-      icon: PencilSquareIcon,
-      title: 'Ajouter une note',
-    },
-    {
-      description: 'Les rappels et rendez-vous du jour.',
-      icon: ClipboardDocumentListIcon,
-      title: 'Mes tâches du jour',
-    },
-  ];
-
-  return (
-    <Section>
+    <Section variant="tinted" id="roi">
       <Container>
-        <div className="mb-16 text-center">
-          <Text variant="h2" as="h2" className="mb-4 text-balance">
-            Ce que ton équipe a dans la poche
-          </Text>
-          <Text variant="inherit" tone="muted" className="mx-auto max-w-2xl">
-            Une première version volontairement courte&nbsp;: les 5 écrans que
-            ton équipe ouvre 20 fois par jour. On les adapte à ton CRM pendant
-            la semaine 1.
-          </Text>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {screens.map((screen) => (
-            <Surface interactive key={screen.title}>
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                <screen.icon className="h-5 w-5 text-accent" />
+        <SectionHeader
+          eyebrow="Le calcul"
+          title={
+            <>
+              Combien te coûte une note
+              <br />
+              saisie le soir&nbsp;?
+            </>
+          }
+          lead="Bouge les curseurs. Au premier appel, on refait ce calcul ensemble avec tes vrais chiffres."
+        />
+        <div className="grid gap-5 lg:grid-cols-2">
+          <Surface elevation="raised" padding="lg" className="space-y-5">
+            {roiFields.map((field) => (
+              <div key={field.id}>
+                <label
+                  htmlFor={`roi-${field.id}`}
+                  className="mb-2 flex justify-between gap-3 text-sm font-semibold text-neutral-950 dark:text-neutral-100"
+                >
+                  {field.label}
+                  <output
+                    htmlFor={`roi-${field.id}`}
+                    className="font-bold tabular-nums text-blue-600 dark:text-blue-400"
+                  >
+                    {field.format(values[field.id])}
+                  </output>
+                </label>
+                <input
+                  id={`roi-${field.id}`}
+                  type="range"
+                  min={field.min}
+                  max={field.max}
+                  step={field.step}
+                  value={values[field.id]}
+                  onChange={(event) =>
+                    setValues((previous) => ({
+                      ...previous,
+                      [field.id]: Number(event.target.value),
+                    }))
+                  }
+                  className="w-full accent-blue-600"
+                />
               </div>
-              <Text variant="h4" as="h3" className="mb-2">
-                {screen.title}
-              </Text>
-              <Text variant="small" tone="muted" className="leading-relaxed">
-                {screen.description}
-              </Text>
-            </Surface>
-          ))}
-          <Surface tone="accent">
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-              <ShieldCheckIcon className="h-5 w-5 text-accent" />
+            ))}
+          </Surface>
+
+          <Surface
+            tone="inverse"
+            padding="lg"
+            className="flex flex-col gap-4"
+            aria-live="polite"
+          >
+            <div className="text-sm text-slate-400">
+              Ce que l’app te rapporte chaque mois
             </div>
-            <Text variant="h4" as="h3" className="mb-2">
-              Contrôle sécurité inclus
-            </Text>
-            <Text variant="small" tone="muted" className="leading-relaxed">
-              Je vérifie que tes données sont protégées avant de les mettre dans
-              la poche de toute ton équipe terrain.
-            </Text>
-          </Surface>
-        </div>
-
-        <Text variant="small" tone="muted" className="mt-8 text-center">
-          Pas dans la première version, dit franchement&nbsp;: le mode
-          hors-ligne et les notifications push. Possibles les mois suivants.
-        </Text>
-      </Container>
-    </Section>
-  );
-}
-
-function PourQuiSection() {
-  const yes = [
-    'Tu as construit ton propre CRM (Lovable, Bolt, Replit, Cursor…) et ton équipe s’en sert tous les jours.',
-    'Ta base tourne sur Supabase. Sinon, on en parle pendant le diagnostic.',
-    'Tes commerciaux, agents ou techniciens passent leurs journées en déplacement.',
-    'Tu veux une app à ton nom sur les stores, et garder la main sur le code.',
-  ];
-
-  const no = [
-    'Ton CRM est encore un prototype que personne n’utilise.',
-    'Tu cherches à remplacer ton app web. Ici on la complète.',
-    'Tu as besoin du hors-ligne dès le premier jour.',
-  ];
-
-  return (
-    <Section>
-      <Container size="lg">
-        <div className="mb-12 text-center">
-          <Text variant="h2" as="h2" className="mb-4 text-balance">
-            C&apos;est pour toi si…
-          </Text>
-        </div>
-
-        <div className="grid gap-8 md:grid-cols-2">
-          <Surface tone="accent">
-            <Text tone="accent" variant="h4" as="h3" className="mb-4">
-              ✅ Oui, parlons-en
-            </Text>
-            <ul className="space-y-3">
-              {yes.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 text-sm text-neutral-950 dark:text-neutral-200"
-                >
-                  <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                  {item}
-                </li>
+            <div className="font-display text-6xl font-bold tracking-tight tabular-nums">
+              {eur(total)}
+            </div>
+            <dl className="space-y-3">
+              {lines.map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-3">
+                  <dt className="text-slate-300">{label}</dt>
+                  <dd className="font-bold">{eur(value)}</dd>
+                </div>
               ))}
-            </ul>
-          </Surface>
-
-          <Surface>
-            <Text tone="muted" variant="h4" as="h3" className="mb-4">
-              ❌ Pas encore
-            </Text>
-            <ul className="space-y-3">
-              {no.map((item) => (
-                <Text
-                  as="li"
-                  variant="small"
-                  tone="muted"
-                  key={item}
-                  className="flex items-start gap-3"
-                >
-                  <XMarkIcon className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
-                  {item}
-                </Text>
-              ))}
-            </ul>
-          </Surface>
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
-function PrixSection() {
-  const included = [
-    'App iOS et Android (Expo), à ton nom',
-    'Connexion avec ton Supabase Auth existant',
-    '5 écrans adaptés à ton CRM',
-    'Vérification de qui peut voir quelles données',
-    'Distribution TestFlight et Google Play, puis soumission aux stores',
-    'Le code, le repo et les comptes t’appartiennent',
-  ];
-
-  return (
-    <Section id="prix">
-      <Container size="md">
-        <div className="mb-12 text-center">
-          <Text variant="h2" as="h2" className="mb-4 text-balance">
-            {PRICE_MONTHLY} HT par mois. Sans engagement.
-          </Text>
-          <Text variant="inherit" tone="muted" className="mx-auto max-w-2xl">
-            Un abonnement, pas un devis. Le premier mois, ton app est livrée en
-            2 semaines. Les mois suivants, on ajoute ce dont ton équipe a
-            besoin&nbsp;: notifications, hors-ligne, nouveaux écrans.
-          </Text>
-        </div>
-
-        <Surface padding="none" radius="2xl" className="overflow-hidden">
-          <div className="grid md:grid-cols-2">
-            <div className="border-b border-border p-8 md:border-b-0 md:border-r">
-              <div className="mb-2 text-sm font-medium text-accent">
-                Ton app mobile, puis la suite
-              </div>
-              <div className="mb-1 text-4xl font-bold text-neutral-950 dark:text-neutral-100">
-                {PRICE_MONTHLY}{' '}
-                <span className="text-lg font-normal">HT/mois</span>
-              </div>
-              <Text as="div" variant="small" tone="muted" className="mb-6">
-                le 1er mois livre ton app · arrête juste après si tu veux
-              </Text>
+            </dl>
+            <div className="rounded-lg bg-green-500/15 px-4 py-3 text-lg font-bold text-green-300 ring-1 ring-green-500/35 ring-inset">
+              {days > 0
+                ? `Lancement à ${eur(LAUNCH_PRICE)} remboursé en ${days} jour${
+                    days > 1 ? 's' : ''
+                  } ouvré${days > 1 ? 's' : ''}`
+                : 'Ajuste les curseurs'}
+            </div>
+            <div className="text-[13px] text-slate-400">
+              Pour comparer&nbsp;: {n} sièges dans un CRM du marché ≈{' '}
+              {eur(n * 100 * 12)} par an, chaque année. Ici&nbsp;: 0 € par
+              utilisateur.
+            </div>
+            <div>
               <Button
                 href={CTA_URL}
                 as="a"
@@ -503,41 +862,288 @@ function PrixSection() {
                 variant="primary"
                 isExternalLink
                 withExternalLinkIcon={false}
-                className="w-full justify-center"
               >
-                {CTA_LABEL_SHORT}
-                <ArrowRightIcon className="ml-2 h-4 w-4" />
+                Refaire ce calcul avec mes chiffres
               </Button>
-              <Text as="div" variant="small" tone="muted" className="mt-4">
-                App livrée, tu veux juste la maintenance&nbsp;? Passe à{' '}
-                <Link
-                  href="/pricing"
-                  className="font-medium text-accent underline-offset-2 hover:underline"
-                >
-                  Essential
-                </Link>{' '}
-                à {PRICE_ESSENTIAL} HT/mois.
+            </div>
+          </Surface>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+function Propriete() {
+  return (
+    <Section>
+      <Container>
+        <SectionHeader
+          eyebrow="Pas du white label"
+          title={
+            <>
+              Ce n’est pas « notre app ».
+              <br />
+              C’est la tienne.
+            </>
+          }
+          lead="Ton logo sur l’écran d’accueil de toute ton équipe. Et si on s’arrête un jour, tu gardes tout."
+        />
+        <CardGrid
+          columns={4}
+          items={[
+            [
+              PlusCircleIcon,
+              'Ta marque',
+              'Ton nom, ton icône, tes couleurs sur l’écran d’accueil.',
+            ],
+            [
+              LockClosedIcon,
+              'Tes comptes',
+              'Publiée sur ton compte Apple et ton compte Google.',
+            ],
+            [
+              CodeBracketIcon,
+              'Tes données',
+              'Ta base Supabase, celle de ton CRM. Rien à migrer, rien à ressaisir.',
+            ],
+            [
+              CircleStackIcon,
+              'Ton CRM intact',
+              'On ne touche pas à ce que tu as construit.',
+            ],
+          ]}
+        />
+      </Container>
+    </Section>
+  );
+}
+
+function Process() {
+  const steps = [
+    [
+      'Avant de signer',
+      'Diagnostic de 20 min',
+      'On regarde ton CRM et ton équipe, on calcule ce que tu vas gagner. Réponse franche : on y va, ou pas.',
+    ],
+    [
+      'Jour 1',
+      'Tes comptes, ensemble',
+      '30 min de visio pour ouvrir tes comptes Apple et Google à ton nom. On te guide.',
+    ],
+    [
+      'Semaine 1',
+      'On construit',
+      'On vérifie que chacun ne voit que ses clients, puis l’app prend forme avec tes vraies données.',
+    ],
+    [
+      'Semaine 2',
+      'L’équipe a l’app',
+      'Toute l’équipe l’installe via un simple lien et l’utilise en vrai.',
+    ],
+    [
+      'Semaines 3–4',
+      'On ajuste',
+      'On écoute les retours du terrain, on peaufine, et l’app est là pour durer.',
+    ],
+  ];
+  const needs = [
+    'ton SIRET',
+    '~125 € de frais Apple et Google',
+    'un accès à ton projet Supabase',
+    '2–3 commerciaux pour tester',
+  ];
+  const notes: Array<[ComponentType<{ className?: string }>, string, string]> =
+    [
+      [
+        PaperAirplaneIcon,
+        'Privée, pas publique',
+        'Ton app n’apparaît pas dans les recherches de l’App Store : seule ton équipe peut l’installer.',
+      ],
+      [
+        DevicePhoneMobileIcon,
+        'iPhone et Android',
+        'Tout le monde est équipé, quel que soit son téléphone.',
+      ],
+    ];
+
+  return (
+    <Section variant="tinted" id="comment">
+      <Container>
+        <SectionHeader
+          align="left"
+          eyebrow="Comment ça se passe"
+          title="De l’appel à l’équipe équipée."
+        />
+        <ol className="grid gap-3 lg:grid-cols-5">
+          {steps.map(([when, title, text], index) => (
+            <Surface
+              as="li"
+              key={title}
+              elevation="raised"
+              padding="sm"
+              className="relative"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute top-4 right-4 font-display text-4xl leading-none font-bold text-border"
+              >
+                {index + 1}
+              </span>
+              <Text variant="eyebrow" tone="accent" className="pr-8">
+                {when}
+              </Text>
+              <Text variant="h6" as="h3" className="mt-2 mb-1.5">
+                {title}
+              </Text>
+              <Text variant="small" tone="muted">
+                {text}
+              </Text>
+            </Surface>
+          ))}
+        </ol>
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
+          {notes.map(([Icon, title, text]) => (
+            <Surface
+              key={title}
+              elevation="raised"
+              padding="sm"
+              className="flex items-start gap-3.5"
+            >
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary">
+                <Icon className="size-5 text-neutral-700 dark:text-neutral-300" />
+              </span>
+              <div>
+                <Text variant="h6" as="h3" className="mb-0.5">
+                  {title}
+                </Text>
+                <Text variant="small" tone="muted">
+                  {text}
+                </Text>
+              </div>
+            </Surface>
+          ))}
+        </div>
+        <Surface
+          elevation="raised"
+          padding="sm"
+          className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5"
+        >
+          <Text variant="h6" as="div">
+            Ce qu’il te faut&nbsp;:
+          </Text>
+          {needs.map((need) => (
+            <Text
+              as="span"
+              variant="c1"
+              tone="muted"
+              key={need}
+              className="inline-flex items-center gap-2"
+            >
+              <CheckIcon className="size-4 text-accent" />
+              {need}
+            </Text>
+          ))}
+        </Surface>
+      </Container>
+    </Section>
+  );
+}
+
+function Tarif() {
+  const launch = [
+    'Ton app iPhone et Android, à ton nom et à ta marque',
+    'Contacts, fiches, notes dictées, tâches du jour',
+    'Rendez-vous du jour sur l’écran du téléphone',
+    'Notes gardées même sans réseau',
+    'Chaque commercial ne voit que ses clients',
+    'Toute l’équipe équipée, en privé',
+    'Tout est à toi',
+  ];
+  const run = [
+    'Ton app toujours à jour, tu n’as rien à gérer',
+    'Elle suit les évolutions de ton CRM',
+    'Un souci ? Réglé sous 48 h',
+    '1 nouveauté par mois : nom du client à l’appel, rappel en arrivant, Siri…',
+  ];
+
+  return (
+    <Section id="tarif">
+      <Container>
+        <SectionHeader
+          eyebrow="Tarif"
+          title={
+            <>
+              Un prix fixe pour lancer.
+              <br />
+              Un abonnement seulement si tu veux.
+            </>
+          }
+        />
+        <div className="grid gap-5 md:grid-cols-[1.1fr_0.9fr]">
+          <Surface tone="primary" elevation="raised" padding="xl">
+            <Badge variant="accent">Lancement</Badge>
+            <div className="mt-4 font-display text-6xl leading-none font-bold tracking-tight text-neutral-950 dark:text-neutral-100">
+              {eur(LAUNCH_PRICE)}{' '}
+              <Text
+                as="small"
+                variant="c1"
+                tone="muted"
+                className="font-sans tracking-normal"
+              >
+                HT · une fois
               </Text>
             </div>
-            <div className="p-8">
-              <div className="mb-4 text-sm font-medium text-neutral-950 dark:text-neutral-200">
-                Le premier mois&nbsp;:
-              </div>
-              <ul className="space-y-3">
-                {included.map((item) => (
-                  <Text
-                    as="li"
-                    variant="small"
-                    tone="muted"
-                    key={item}
-                    className="flex items-start gap-3"
-                  >
-                    <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                    {item}
-                  </Text>
-                ))}
-              </ul>
+            <Text variant="c1" tone="muted" className="mt-3 mb-6">
+              Ton app compagnon, dans la poche de toute ton équipe, en 2
+              semaines.
+            </Text>
+            <CheckList items={launch} />
+            <div className="mt-8">
+              <Button
+                href={CTA_URL}
+                as="a"
+                size="xl"
+                variant="primary"
+                isExternalLink
+                withExternalLinkIcon={false}
+              >
+                Réserver mon diagnostic
+              </Button>
             </div>
+          </Surface>
+          <Surface elevation="raised" padding="xl">
+            <Badge variant="neutral">Exploitation · optionnel</Badge>
+            <div className="mt-4 font-display text-6xl leading-none font-bold tracking-tight text-neutral-950 dark:text-neutral-100">
+              2 500 €{' '}
+              <Text
+                as="small"
+                variant="c1"
+                tone="muted"
+                className="font-sans tracking-normal"
+              >
+                HT / mois
+              </Text>
+            </div>
+            <Text variant="c1" tone="muted" className="mt-3 mb-6">
+              Sans engagement. Tu arrêtes quand tu veux, l’app reste à toi.
+            </Text>
+            <CheckList items={run} />
+          </Surface>
+        </div>
+        <Surface
+          tone="accent"
+          padding="lg"
+          className="mt-5 flex items-center gap-4"
+        >
+          <ShieldCheckIcon className="size-10 shrink-0 text-accent" />
+          <div>
+            <Text variant="h5" as="div">
+              Garantie 2 semaines
+            </Text>
+            <Text variant="c1" tone="muted">
+              Ton équipe n’a pas l’app dans les mains en 2 semaines&nbsp;? Tu ne
+              paies pas le lancement.
+            </Text>
           </div>
         </Surface>
       </Container>
@@ -545,82 +1151,84 @@ function PrixSection() {
   );
 }
 
-function QuiSection() {
+function Auteur() {
   return (
-    <AuthorDisclosure title="Qui va construire ton app">
-      <p>
-        Je suis David Leuliette, fondateur de weshipit.today. Depuis 2016, je
-        conçois, répare et ship des apps React Native pour des équipes qui ne
-        peuvent pas se permettre un crash de plus. J&apos;ai notamment audité
-        les apps terrain de Kizeo Forms et GAC Technology.
-      </p>
-      <p>
-        Je publie aussi{' '}
-        <Link
-          href="/podcast"
-          className="font-semibold text-accent underline-offset-2 hover:underline"
+    <Section variant="tinted">
+      <Container size="md">
+        <Surface
+          as="figure"
+          elevation="raised"
+          padding="lg"
+          className="m-0 grid items-center gap-7 sm:grid-cols-[auto_1fr]"
         >
-          Le Cross Platform Show
-        </Link>
-        , le podcast où les équipes mobile d&apos;Alan, Cdiscount ou Swan
-        racontent comment elles travaillent.
-      </p>
-      <p>
-        Tu as fait le plus dur&nbsp;: construire un outil que ton équipe
-        utilise. Je m&apos;occupe de la partie que le vibe coding ne couvre pas
-        encore&nbsp;: Expo, les builds natifs et les stores.
-      </p>
-    </AuthorDisclosure>
+          <Avatar
+            className="size-24 rounded-full ring-4 ring-background"
+            email={DAVID_EMAIL}
+            name="David Leuliette"
+            size={96}
+          />
+          <div>
+            <Text as="blockquote" variant="h5" className="leading-snug">
+              « Tu as fait le plus dur&nbsp;: un CRM taillé pour ton métier.
+              Moi, je le mets dans la poche de ton équipe, là où se signent les
+              deals. »
+            </Text>
+            <Text as="figcaption" variant="small" tone="muted" className="mt-3">
+              <strong className="text-neutral-950 dark:text-neutral-100">
+                David Leuliette
+              </strong>{' '}
+              · fondateur de weshipit.today · 10 ans à créer des apps mobiles
+            </Text>
+          </div>
+        </Surface>
+      </Container>
+    </Section>
   );
 }
 
-function CtaFinalSection() {
+function Questions() {
   return (
-    <Section>
-      <Container>
-        <Surface
-          padding="none"
-          radius="2xl"
-          className="relative overflow-hidden"
+    <Section id="faq" spacing="md">
+      <Container size="sm">
+        <SectionHeader
+          align="left"
+          eyebrow="Questions"
+          title="Les vraies questions."
+        />
+        {/* Faq brings its own py-24; the section already sets the rhythm. */}
+        <div className="-mx-4 [&>div]:py-0">
+          <Faq faqs={faqs} title="" />
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+function Final() {
+  return (
+    <Section variant="grid" id="cta" className="!py-28 text-center">
+      <Container size="lg">
+        <Text variant="h6" className="mb-6">
+          <Highlight tone="yellow">Garantie 2 semaines</Highlight>
+        </Text>
+        <Text variant="h1" as="h2" className="mx-auto mb-6 max-w-3xl">
+          Ton CRM, tu l’as. <Highlight tone="blue">L’app compagnon</Highlight>,
+          c’est dans 2 semaines.
+        </Text>
+        <Text variant="lead" tone="muted" className="mx-auto mb-8 max-w-xl">
+          20 minutes pour voir ce que ton équipe y gagnerait. Réponse franche,
+          même si c’est non.
+        </Text>
+        <Button
+          href={CTA_URL}
+          as="a"
+          size="xl"
+          variant="primary"
+          isExternalLink
+          withExternalLinkIcon={false}
         >
-          <div className="pointer-events-none absolute inset-0">
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:2rem_2rem] opacity-30" />
-          </div>
-
-          <div className="relative px-8 py-16 text-center md:py-24">
-            <Badge variant="accent" className="mb-6">
-              <CalendarDaysIcon className="h-4 w-4" />
-              20 minutes · gratuit · sans engagement
-            </Badge>
-            <Text variant="h2" as="h2" className="mb-6 text-balance">
-              Dans 2 semaines, ton équipe ouvre ton CRM{' '}
-              <span className="text-accent">
-                depuis son écran d&apos;accueil.
-              </span>
-            </Text>
-            <Text
-              variant="lead"
-              tone="muted"
-              className="mx-auto mb-10 max-w-xl"
-            >
-              On regarde ton CRM ensemble, et je te dis en 20 minutes si ton app
-              mobile tient en 2 semaines.
-            </Text>
-
-            <Button
-              href={CTA_URL}
-              as="a"
-              size="xxl"
-              variant="primary"
-              isExternalLink
-              withExternalLinkIcon={false}
-              className="mx-auto justify-center"
-            >
-              {CTA_LABEL}
-              <ArrowRightIcon className="ml-2 h-4 w-4" />
-            </Button>
-          </div>
-        </Surface>
+          {CTA_LABEL}
+        </Button>
       </Container>
     </Section>
   );
@@ -650,7 +1258,7 @@ export default function AppMobileCrmPage() {
       {
         '@type': 'ListItem',
         item: PAGE_URL,
-        name: 'App mobile pour ton CRM maison',
+        name: 'App compagnon pour ton CRM',
         position: 2,
       },
     ],
@@ -673,11 +1281,11 @@ export default function AppMobileCrmPage() {
         />
       </Head>
       <Layout
-        seoTitle="App mobile pour ton CRM maison"
-        seoDescription="Tu as codé ton propre CRM ? Je crée l'app iOS et Android de tes équipes terrain en 2 semaines, branchée sur ton Supabase. 5 000 € HT/mois, sans engagement."
-        ogImageTitle="Ton CRM maison, dans la poche de tes commerciaux"
-        ogImageKicker="App iOS & Android en 2 semaines"
-        ogImageAlt="weshipit.today — l'app mobile iOS et Android de ton CRM maison, branchée sur ton Supabase, en 2 semaines"
+        seoTitle="App compagnon pour ton CRM maison"
+        seoDescription="Tu as codé ton CRM avec Claude, sur Supabase ? Je fais l'app compagnon iPhone et Android de ton équipe terrain, à ton nom, en 2 semaines. 5 000 € HT une fois, garantie 2 semaines."
+        ogImageTitle="Tu as vibe codé ton CRM. Je te fais l'app compagnon."
+        ogImageKicker="App iPhone & Android en 2 semaines"
+        ogImageAlt="weshipit.today — l'app compagnon iPhone et Android de ton CRM maison, à ton nom, en 2 semaines"
         locale="fr_FR"
         withHeader
         withFooter
@@ -687,26 +1295,19 @@ export default function AppMobileCrmPage() {
           name: CTA_LABEL_SHORT,
         }}
       >
-        <HeroSection />
-        <ProblemeSection />
-        <CommentSection />
-        <EcransSection />
-        <PourQuiSection />
-        <PrixSection />
-
-        <Section id="faq">
-          <Container size="sm">
-            <div className="mb-12 text-center">
-              <Text variant="h3" as="h2" className="mb-4 text-balance">
-                Questions fréquentes
-              </Text>
-            </div>
-            <Faq faqs={faqs} title="" headingId="faq-crm-heading" />
-          </Container>
-        </Section>
-
-        <QuiSection />
-        <CtaFinalSection />
+        <Hero />
+        <Probleme />
+        <Journee />
+        <Benefices />
+        <Comparaison />
+        <Adoption />
+        <Roi />
+        <Propriete />
+        <Process />
+        <Tarif />
+        <Auteur />
+        <Questions />
+        <Final />
       </Layout>
     </>
   );

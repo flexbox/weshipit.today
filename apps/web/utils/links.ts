@@ -20,7 +20,6 @@ export const linksApi = {
   },
   cal: {
     ONBOARDING: 'https://cal.com/davidl/weshipit-onboarding',
-    APP_CRM: 'https://cal.com/davidl/app-crm',
     PARTNER: 'https://cal.com/davidl/partner',
   },
   notion: {

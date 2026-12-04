@@ -22,6 +22,8 @@ export const TextVariants = cva([], {
       accent: ['text-accent'],
       /** Brand blue, the colour of primary buttons and agency pages. */
       primary: ['text-blue-600', 'dark:text-blue-400'],
+      /** Theme destructive (`--destructive`): a cost, a pain point, a "don't". */
+      destructive: ['text-destructive'],
     },
     variant: {
       h1: [

@@ -23,6 +23,25 @@ describe('Surface', () => {
     expect(element.className).not.toContain('p-6');
   });
 
+  it('adds a shadow when raised', () => {
+    const { getByText } = render(<Surface elevation="raised">Content</Surface>);
+    expect(getByText('Content').className).toContain('shadow-');
+  });
+
+  it('outlines the primary tone in blue', () => {
+    const { getByText } = render(<Surface tone="primary">Content</Surface>);
+    const { className } = getByText('Content');
+    expect(className).toContain('ring-blue-600');
+    expect(className).toContain('bg-card');
+  });
+
+  it('renders the inverse tone as a dark panel', () => {
+    const { getByText } = render(<Surface tone="inverse">Content</Surface>);
+    const { className } = getByText('Content');
+    expect(className).toContain('bg-slate-900');
+    expect(className).toContain('text-white');
+  });
+
   it('swaps the fill with tone', () => {
     const { getByText } = render(<Surface tone="accent">Content</Surface>);
     const { className } = getByText('Content');

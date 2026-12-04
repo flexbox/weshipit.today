@@ -11,6 +11,19 @@ describe('Section', () => {
     expect(section?.className).toContain('py-24');
   });
 
+  it('adds the card fill when tinted', () => {
+    const { container } = render(<Section variant="tinted" />);
+    const { className } = container.querySelector('section') as HTMLElement;
+    expect(className).toContain('border-t');
+    expect(className).toContain('bg-card');
+  });
+
+  it('draws the blueprint grid', () => {
+    const { container } = render(<Section variant="grid" />);
+    const { className } = container.querySelector('section') as HTMLElement;
+    expect(className).toContain('bg-[size:2rem_2rem]');
+  });
+
   it('lets className override the spacing', () => {
     const { container } = render(<Section className="py-10" />);
     const section = container.querySelector('section');

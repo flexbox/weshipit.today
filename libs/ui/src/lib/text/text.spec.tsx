@@ -22,6 +22,11 @@ describe('Text', () => {
     expect(className).toContain('text-sm');
   });
 
+  it('applies the destructive tone', () => {
+    const { getByText } = render(<Text tone="destructive">20 min</Text>);
+    expect(getByText('20 min').className).toContain('text-destructive');
+  });
+
   it('gives eyebrows the accent tone by default', () => {
     const { getByText } = render(<Text variant="eyebrow">Étape 1</Text>);
     const { className } = getByText('Étape 1');
