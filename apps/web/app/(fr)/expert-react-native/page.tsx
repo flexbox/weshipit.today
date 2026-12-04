@@ -1,6 +1,7 @@
 import { LinkButton } from '@weshipit/ui/button/link-button';
 import { Card } from '@weshipit/ui/card/card';
 import { Container } from '@weshipit/ui/container/container';
+import { Pricing } from '@weshipit/ui/pricing/pricing';
 import { Prose } from '@weshipit/ui/prose/prose';
 import { Section } from '@weshipit/ui/section/section';
 import { Text } from '@weshipit/ui/text/text';
@@ -41,33 +42,6 @@ const CUSTOMERS = [
   'Karnott',
   'Mahalo Banking',
   'sunday',
-];
-
-const PRICING_ROWS = [
-  {
-    commitment: 'Mission au temps passé',
-    mode: 'Développeur freelance',
-    price: '200 à 590 €/jour (profils Malt, relevé de décembre 2026)',
-    start: 'Selon sa disponibilité',
-  },
-  {
-    commitment: 'Contrat de projet',
-    mode: 'Agence au forfait',
-    price: 'Devis au projet',
-    start: 'Après la phase de cadrage',
-  },
-  {
-    commitment: 'CDI',
-    mode: 'Recrutement d’un senior',
-    price: '60 000 à 90 000 €/an, plus les charges',
-    start: '3 à 6 mois de recrutement et d’onboarding',
-  },
-  {
-    commitment: 'Aucun : tu arrêtes quand tu veux',
-    mode: 'weshipit.today',
-    price: '5 000 €/mois, deux développeurs seniors',
-    start: 'La première semaine',
-  },
 ];
 
 const FAQ_ITEMS = [
@@ -166,7 +140,7 @@ const structuredData = {
       makesOffer: {
         '@type': 'Offer',
         description:
-          'Développement, audit, tests, CI/CD et performance d’une app React Native. Sans engagement.',
+          '80 heures de développement React Native senior par mois : features, audit, tests, CI/CD et performance. Sans engagement.',
         price: '5000',
         priceCurrency: 'EUR',
         priceSpecification: {
@@ -265,57 +239,12 @@ export default function ExpertReactNativePage() {
         </Container>
       </Section>
 
-      <Section variant="tinted">
-        <Container size="md">
-          <Prose>
-            <h2>Combien coûte un expert React Native en France ?</h2>
-            <p>
-              Un développeur React Native freelance coûte entre 200 et 590 € par
-              jour sur Malt (relevé de décembre 2026). Un senior en CDI coûte 60
-              000 à 90 000 € par an, plus les charges. weshipit.today coûte 5
-              000 € par mois pour deux développeurs seniors, sans engagement.
-            </p>
-          </Prose>
-          <div className="mt-8 overflow-x-auto">
-            <table className="w-full min-w-[40rem] text-left text-sm">
-              <caption className="sr-only">
-                Prix, délai et engagement de chaque façon de faire appel à un
-                expert React Native
-              </caption>
-              <thead>
-                <tr className="text-neutral-950 dark:text-neutral-100">
-                  <th scope="col" className="py-3 pr-4 font-semibold">
-                    Option
-                  </th>
-                  <th scope="col" className="py-3 pr-4 font-semibold">
-                    Prix
-                  </th>
-                  <th scope="col" className="py-3 pr-4 font-semibold">
-                    Premier impact
-                  </th>
-                  <th scope="col" className="py-3 font-semibold">
-                    Engagement
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="text-neutral-600 dark:text-neutral-400">
-                {PRICING_ROWS.map((row) => (
-                  <tr key={row.mode}>
-                    <th
-                      scope="row"
-                      className="py-3 pr-4 font-medium text-neutral-950 dark:text-neutral-100"
-                    >
-                      {row.mode}
-                    </th>
-                    <td className="py-3 pr-4">{row.price}</td>
-                    <td className="py-3 pr-4">{row.start}</td>
-                    <td className="py-3">{row.commitment}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Container>
+      <Section variant="tinted" spacing={null}>
+        <Pricing
+          lang="fr"
+          title="Combien coûte un expert React Native en France ?"
+          description="Un développeur React Native freelance coûte entre 200 et 590 € par jour sur Malt (relevé de décembre 2026). Un senior en CDI coûte 60 000 à 90 000 € par an, plus les charges. Chez weshipit.today, 80 heures de développement senior coûtent 5 000 € par mois, sans engagement."
+        />
       </Section>
 
       <Section>

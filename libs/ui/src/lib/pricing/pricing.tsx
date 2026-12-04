@@ -168,6 +168,140 @@ export const pricingTiers: Tier[] = [
   },
 ];
 
+type TierCopy = Pick<
+  Tier,
+  | 'name'
+  | 'description'
+  | 'audience'
+  | 'features'
+  | 'highlights'
+  | 'deliveredBy'
+  | 'cta'
+> & { price?: Tier['price'] };
+
+/** French copy of each plan. Prices, links and spots stay in `pricingTiers`. */
+const tierCopyFr: Record<PlanKey, TierCopy> = {
+  kickstart: {
+    name: 'Audit Kickstart',
+    description:
+      'Un audit React Native de niveau senior qui t’évite 6 mois d’essais-erreurs et 50 k€ de dette technique.',
+    audience: 'Avant ta prochaine levée de fonds.',
+    features: [
+      'Audit complet de la codebase et analyse de performance',
+      'Évaluation de la dette technique avec matrice de priorités',
+      'Recommandations DX et outillage',
+      'Stratégie de mise à jour des librairies et d’architecture',
+      'Feuille de route d’optimisation (4 à 12 semaines)',
+      'Indicateurs de succès et phases de mise en œuvre',
+      '2 calls de suivi stratégique sous 3 mois',
+      'Accès Slack pour les questions critiques',
+    ],
+    highlights: ['Bilan de la stack', 'Feuille de route', '3 mois de suivi'],
+    deliveredBy: 'David Leuliette (expert React Native)',
+    cta: 'Réserver',
+  },
+  essential: {
+    name: 'Essential',
+    description:
+      'Du développement React Native fiable, avec un point stratégique chaque semaine. Ton partenaire d’exécution pour livrer en continu.',
+    audience: 'Startups après le product-market fit qui livrent en continu.',
+    features: [
+      '40 heures de développement',
+      'Développement de features et correction de bugs',
+      'Code reviews et documentation technique',
+      'Optimisations de performance',
+      'Point backlog chaque semaine',
+      'Planification des sprints et des priorités',
+      'Réponse Slack sous 24 h',
+      'Recommandations proactives',
+    ],
+    highlights: ['40 h de dev', 'Point hebdo', 'Slack sous 24 h'],
+    deliveredBy: 'Matthys Ducrocq (lead developer)',
+    cta: 'Réserver',
+  },
+  growth: {
+    name: 'Growth',
+    description:
+      'Deux fois plus de capacité de développement, avec un point chaque jour. Fais grandir ton app plus vite avec un accompagnement dédié.',
+    audience: 'Scale-ups en forte croissance.',
+    features: [
+      '80 heures de développement',
+      'Développement de features complexes',
+      'Améliorations d’architecture',
+      'Projets de migration et de refactoring',
+      'Point backlog chaque jour',
+      'Alignement continu des priorités',
+      'Réponse Slack sous 12 h',
+      'Rapport de performance mensuel',
+    ],
+    highlights: ['80 h de dev', 'Point quotidien', 'Slack sous 12 h'],
+    deliveredBy: 'Matthys Ducrocq (lead developer)',
+    cta: 'Commencer',
+  },
+  enterprise: {
+    name: 'Enterprise',
+    price: 'Sur mesure',
+    description:
+      'Travaille directement avec notre expert senior primé. Un partenariat stratégique pour les projets React Native critiques.',
+    audience: 'Entreprises en série A et plus, avec une app mobile complexe.',
+    features: [
+      '4 jours par semaine d’expertise senior (David)',
+      'Architecture et leadership technique',
+      'Code reviews et mentorat de l’équipe',
+      'Feuille de route technique à long terme',
+      'Un call chaque jour',
+      'Accès direct au décideur',
+      'Temps de réponse dédié d’1 h',
+      'Une session stratégique par mois',
+      'David parle de ton entreprise dans son podcast',
+    ],
+    highlights: ['4 j/semaine avec David', 'Call quotidien', 'Réponse en 1 h'],
+    deliveredBy: 'David Leuliette (expert primé, 10+ ans)',
+    cta: 'Voir la proposition',
+  },
+};
+
+export const pricingTiersFr: Tier[] = pricingTiers.map((tier) => ({
+  ...tier,
+  ...tierCopyFr[tier.key],
+}));
+
+const pricingCopy = {
+  en: {
+    eyebrow: 'Pricing',
+    title: 'Pricing that scales with you',
+    description:
+      'Choose your entry point, upgrade anytime. No contracts, no BS.',
+    monthly: '/monthly',
+    oneTime: '/one time',
+    or: 'or',
+    bookCall: 'book a call',
+    deliveredBy: 'Delivered by',
+    noContracts: 'No contracts, cancel anytime',
+  },
+  fr: {
+    eyebrow: 'Tarifs',
+    title: 'Des tarifs qui suivent ta croissance',
+    description:
+      'Choisis ton point d’entrée, change de formule quand tu veux. Sans engagement.',
+    monthly: '/mois',
+    oneTime: '/une fois',
+    or: 'ou',
+    bookCall: 'prendre rendez-vous',
+    deliveredBy: 'Réalisé par',
+    noContracts: 'Sans engagement, résiliable à tout moment',
+  },
+};
+
+export interface PricingProps {
+  /** Language of the plans and labels. Defaults to English. */
+  lang?: 'en' | 'fr';
+  /** Replaces the default heading, e.g. with the question the page answers. */
+  title?: string;
+  /** Replaces the default line under the heading. */
+  description?: string;
+}
+
 // Derived from tiers — do not edit directly
 type PlanInfo = {
   name: string;
@@ -652,21 +786,26 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
 }
 
 /** The plan cards. The plan quiz is a separate section: `PlanFinderSection`. */
-export function Pricing() {
+export function Pricing({ description, lang = 'en', title }: PricingProps) {
+  const copy = pricingCopy[lang];
+  const tiers = lang === 'fr' ? pricingTiersFr : pricingTiers;
+
   return (
     <div className="py-24 sm:py-32" id="pricing">
       <div className="mx-auto max-w-8xl px-6 lg:px-8">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="text-base/7 font-semibold text-blue-600">Pricing</p>
-          <Text as="h2" variant="h2" className="mt-2">
-            Pricing that scales with you
+          <p className="text-base/7 font-semibold text-blue-600">
+            {copy.eyebrow}
+          </p>
+          <Text as="h2" variant="h2" className="mt-2 text-balance">
+            {title ?? copy.title}
           </Text>
         </div>
         <p className="mx-auto mt-6 max-w-2xl text-pretty text-center text-lg font-medium text-gray-600 sm:text-xl/8">
-          Choose your entry point, upgrade anytime. No contracts, no BS.
+          {description ?? copy.description}
         </p>
         <div className="isolate mx-auto mt-10 grid max-w-md grid-cols-1 gap-8 lg:mx-0 lg:max-w-none lg:grid-cols-3">
-          {pricingTiers.map((tier) => {
+          {tiers.map((tier) => {
             if (tier.key === 'essential') return null;
             return (
               <Card
@@ -691,6 +830,7 @@ export function Pricing() {
                     <SpotLeft
                       spotsLeft={tier.spotsLeft}
                       invert={tier.featured}
+                      lang={lang}
                     />
                   )}
                   <div className="md:min-h-32">
@@ -739,7 +879,7 @@ export function Pricing() {
                             : 'text-gray-600 dark:text-gray-300',
                         )}
                       >
-                        {tier.price.monthly ? '/monthly' : '/one time'}
+                        {tier.price.monthly ? copy.monthly : copy.oneTime}
                       </span>
                     )}
                   </p>
@@ -757,12 +897,12 @@ export function Pricing() {
                   </a>
                   {!tier.featured && (
                     <div className="mt-4 flex items-center justify-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                      <span>or</span>
+                      <span>{copy.or}</span>
                       <a
                         href="https://cal.com/davidl/weshipit-onboarding"
                         className="underline hover:text-gray-900 dark:hover:text-white"
                       >
-                        book a call
+                        {copy.bookCall}
                       </a>
                     </div>
                   )}
@@ -799,7 +939,7 @@ export function Pricing() {
                       : 'text-gray-500 dark:text-gray-400',
                   )}
                 >
-                  Delivered by {tier.deliveredBy}
+                  {copy.deliveredBy} {tier.deliveredBy}
                 </p>
                 <p
                   className={clsx(
@@ -809,7 +949,7 @@ export function Pricing() {
                       : 'text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700',
                   )}
                 >
-                  No contracts, cancel anytime
+                  {copy.noContracts}
                 </p>
               </Card>
             );
