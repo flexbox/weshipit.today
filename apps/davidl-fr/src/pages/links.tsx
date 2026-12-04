@@ -1,12 +1,13 @@
 import React from 'react';
+import Link from 'next/link';
 import Page from '~/components/Page';
 import Avatar from '~/components/Avatar';
 import { H4, H5, P } from '~/components/Typography';
-import { Button } from '~/components/Button/style';
-import { NativeLink } from '~/components/Link/NativeLink';
+import {
+  Button,
+  PrimaryButton as PrimaryButtonStyle,
+} from '~/components/Button/style';
 import GlobalSeo from '~/components/SEO/GlobalSeo';
-import Link from 'next/link';
-import PrimaryButton from '~/components/Button/PrimaryButton';
 
 const SEO_DATA = {
   seo_title: 'Automating React Native stuff to build more.',
@@ -16,63 +17,113 @@ const SEO_DATA = {
   },
 };
 
+type LinkItem = { label: string; href: string; primary?: boolean };
+
+const SECTIONS: { title: string; links: LinkItem[] }[] = [
+  {
+    title: 'Products',
+    links: [
+      {
+        label: 'The Road to React Native',
+        href: 'https://flexbox.gumroad.com/l/road-react-native/HELLO_FRIEND',
+      },
+      {
+        label: 'Job Hunt Automation',
+        href: 'https://flexbox.gumroad.com/l/job-hunt-automation/HELLO_FRIEND',
+      },
+      {
+        label: 'Best French Artists Punchlines',
+        href: 'https://displate.com/flexbox?art=5de0d8e5f393a',
+      },
+      {
+        label: 'Office Hours Des Pirates',
+        href: 'https://www.youtube.com/channel/UCO0X5b0mQ4eIHitXHXSFUyw?sub_confirmation=1',
+      },
+    ],
+  },
+  {
+    title: 'Story',
+    links: [
+      { label: 'Talks and Workshops', href: '/talks' },
+      {
+        label: 'How David Develops with Mind Maps',
+        href: 'https://mindnode.com/post/user-story-david',
+      },
+      {
+        label: 'Q&A with David Leuliette',
+        href: 'https://workspiration.org/david-leuliette',
+      },
+    ],
+  },
+  {
+    title: 'Find me',
+    links: [
+      { label: 'Work with David', href: '/onboarding', primary: true },
+      {
+        label: 'X',
+        href: 'https://twitter.com/intent/follow?screen_name=flexbox_',
+      },
+      { label: 'GitHub', href: 'https://github.com/flexbox' },
+      { label: 'ProductHunt', href: 'https://www.producthunt.com/@flexbox' },
+    ],
+  },
+];
+
+// The global reset sets `button { margin: 0 }` outside any cascade layer, so
+// it beats Tailwind's margin utilities. Spacing here comes from `gap` on the
+// wrappers instead, and each link is an anchor styled as a button rather than
+// a <button> nested inside an <a>.
+// `!` because the shared button style (unlayered) sets nowrap and line-height 1.
+const LINK_CLASS = 'min-h-12 w-full whitespace-normal! leading-tight!';
+
+function LinkButton({ label, href, primary }: LinkItem) {
+  const Styled = primary ? PrimaryButtonStyle : Button;
+  if (href.startsWith('/')) {
+    return (
+      <Styled as={Link} href={href} className={LINK_CLASS}>
+        {label}
+      </Styled>
+    );
+  }
+  return (
+    <Styled
+      as="a"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={LINK_CLASS}
+    >
+      {label}
+    </Styled>
+  );
+}
+
 export default function LinksPage() {
   return (
     <Page>
       <GlobalSeo data={SEO_DATA} slug="links" title="David Leuliette Links" />
 
-      <div className="mb-4">
-        <Avatar />
-      </div>
-      <H4>David Leuliette ⚡</H4>
-      <P>Automating stuff to build more.</P>
-      <div className="mt-12 text-center">
-        <H5>Products</H5>
-        <NativeLink href="https://flexbox.gumroad.com/l/road-react-native/HELLO_FRIEND">
-          <Button className="mt-4 h-12 w-80">The Road to React Native</Button>
-        </NativeLink>
-        <NativeLink href="https://flexbox.gumroad.com/l/job-hunt-automation/HELLO_FRIEND">
-          <Button className="mt-4 h-12 w-80">Job Hunt Automation</Button>
-        </NativeLink>
-        <NativeLink href="https://displate.com/flexbox?art=5de0d8e5f393a">
-          <Button className="mt-4 h-12 w-80">
-            Best French Artists Punchlines
-          </Button>
-        </NativeLink>
-        <NativeLink href="https://www.youtube.com/channel/UCO0X5b0mQ4eIHitXHXSFUyw?sub_confirmation=1">
-          <Button className="mb-12 mt-4 h-12 w-80">
-            Office Hours Des Pirates
-          </Button>
-        </NativeLink>
-        <H5 className="mt-4">Story</H5>
-        <Link href="/talks">
-          <Button className="mt-4 h-12 w-80">Talks and Workshops</Button>
-        </Link>
-        <NativeLink href="https://mindnode.com/post/user-story-david">
-          <Button className="mt-4 h-12 w-80">
-            How David Develops with Mind Maps
-          </Button>
-        </NativeLink>
-        <NativeLink href="https://workspiration.org/david-leuliette">
-          <Button className="mb-12 mt-4 h-12 w-80">
-            Q&A with David Leuliette
-          </Button>
-        </NativeLink>
-        <H5 className="mt-4">Find me</H5>
-        <Link href="/onboarding">
-          <PrimaryButton className="mt-4 h-12 w-80">
-            Work with David
-          </PrimaryButton>
-        </Link>
-        <NativeLink href="https://twitter.com/intent/follow?screen_name=flexbox_">
-          <Button className="mt-4 h-12 w-80">X</Button>
-        </NativeLink>
-        <NativeLink href="https://github.com/flexbox">
-          <Button className="mt-4 h-12 w-80">GitHub</Button>
-        </NativeLink>
-        <NativeLink href="https://www.producthunt.com/@flexbox">
-          <Button className="mt-4 h-12 w-80">ProductHunt</Button>
-        </NativeLink>
+      <div className="flex w-full max-w-xs flex-col items-center px-4 pb-16 box-content">
+        <div className="mb-4">
+          <Avatar />
+        </div>
+        <H4 className="text-center">David Leuliette ⚡</H4>
+        <P className="text-center">Automating stuff to build more.</P>
+
+        <nav className="mt-10 flex w-full flex-col gap-10">
+          {SECTIONS.map((section) => (
+            <section key={section.title} className="flex flex-col gap-3">
+              <H5 className="text-center">{section.title}</H5>
+              <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                {section.links.map((link) => (
+                  <li key={link.label} className="m-0">
+                    <LinkButton {...link} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </nav>
       </div>
     </Page>
   );
