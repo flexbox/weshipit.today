@@ -6,3 +6,5 @@ export default {
 };
 
 export const Default = () => <Pricing />;
+
+export const French = () => <Pricing lang="fr" />;

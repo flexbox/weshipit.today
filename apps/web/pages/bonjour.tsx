@@ -10,6 +10,7 @@ import {
 
 import { Customer, homepageCustomers } from '../content/customers';
 import Head from 'next/head';
+import Link from 'next/link';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
 import LiteYouTubeEmbed from 'react-lite-youtube-embed';
@@ -137,6 +138,11 @@ function HeroSection() {
             <span className="font-semibold text-accent">
               shipper. Tous les jours.
             </span>
+          </Text>
+          <Text variant="small" tone="muted" className="mt-4">
+            <Link href="/expert-react-native" className="underline">
+              Qui sont nos experts React Native, et combien ça coûte
+            </Link>
           </Text>
         </div>
       </Container>
@@ -552,7 +558,7 @@ function ComparisonSection() {
     {
       category: 'Délai premier impact',
       without: '3-6 mois de recrutement + onboarding',
-      withUs: 'Première semaine',
+      withUs: 'Premier jour',
     },
     {
       category: 'Risque',
@@ -785,7 +791,7 @@ const faqs = [
   },
   {
     answer:
-      'Premier livrable en quelques jours, pas en quelques mois. Dès la première semaine, on identifie et corrige les blockers les plus critiques. En un mois, ton pipeline de release est en place.',
+      'Dès le premier jour : on shippe le jour même, pas dans quelques mois. On corrige d’abord les blockers les plus critiques, et en un mois ton pipeline de release est en place.',
     id: 'faq-fr-5',
     question: 'Combien de temps avant de voir des résultats concrets ?',
   },
@@ -797,7 +803,7 @@ const faqs = [
   },
   {
     answer:
-      "Directement avec David et Matthys, les deux développeurs seniors de l'équipe. Pas d'account managers, pas de junior qui découvre React Native sur ton projet.",
+      "Avec Matthys Ducrocq, notre lead developer : c'est lui qui réalise le développement de l'abonnement à 5 000 €/mois. Pas d'account manager, pas de junior qui découvre React Native sur ton projet.",
     id: 'faq-fr-7',
     question: 'Avec qui je travaille concrètement ?',
   },
@@ -884,12 +890,6 @@ export default function BonjourPage({ customers }: BonjourPageProps) {
           rel="alternate"
           hrefLang="fr"
           href="https://weshipit.today/bonjour"
-        />
-        <link rel="alternate" hrefLang="en" href="https://weshipit.today/" />
-        <link
-          rel="alternate"
-          hrefLang="x-default"
-          href="https://weshipit.today/"
         />
         <script
           type="application/ld+json"

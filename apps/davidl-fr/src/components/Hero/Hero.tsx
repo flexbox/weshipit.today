@@ -25,9 +25,17 @@ export default function Hero() {
             </H1>
           </AnimatedText>
           <LargeSubheading>
-            I’m a french <strong>freelance designer and developer</strong>.
-            <br />I help companies to ship quality software for happy customers.
-            <br />I am offering monthly engagement options to fit your project.
+            I’m a French <strong>freelance React Native developer</strong>,
+            building React Native apps since 2016.
+            <br />
+            Today I work with Matthys Ducrocq at{' '}
+            <a
+              href="https://weshipit.today/expert-react-native"
+              className="underline"
+            >
+              weshipit.today
+            </a>
+            , where we take over React Native apps in production.
           </LargeSubheading>
 
           <HeroGrid>

@@ -54,7 +54,7 @@ const TEAM = [
     email: 'ducrocq.matthys@gmail.com',
     github: 'https://github.com/MatthysDev',
     handle: '@MatthysDev',
-    name: 'Matthys Ducroq',
+    name: 'Matthys Ducrocq',
     role: 'React Native developer · since 2021',
     text: 'Like Spider-Man, Matthys adapts to the situation to find the right way to solve your problem.',
   },
@@ -496,7 +496,7 @@ export default function AboutPage({ customers }: { customers: Customer[] }) {
   return (
     <Layout
       seoTitle="About weshipit.today"
-      seoDescription="Meet the React Native development agency behind weshipit.today — David Leuliette and Matthys Ducroq, a remote team helping companies ship high-quality mobile apps faster."
+      seoDescription="Meet the React Native development agency behind weshipit.today — David Leuliette and Matthys Ducrocq, a remote team helping companies ship high-quality mobile apps faster."
       ogImageTitle="Meet our React Native team"
       withHeader
       callToActionLink={{

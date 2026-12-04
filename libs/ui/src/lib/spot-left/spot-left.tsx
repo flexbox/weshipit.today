@@ -5,6 +5,8 @@ import { useSyncExternalStore } from 'react';
 export interface SpotLeftProps {
   spotsLeft: number;
   invert?: boolean;
+  /** Language of the badge text. Defaults to English. */
+  lang?: 'en' | 'fr';
 }
 
 export const SPOT_AVAILABILITY = {
@@ -15,12 +17,15 @@ export const SPOT_AVAILABILITY = {
   enterprise: 1,
 } as const;
 
-const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'long' });
+const monthFormatters = {
+  en: new Intl.DateTimeFormat('en-US', { month: 'long' }),
+  fr: new Intl.DateTimeFormat('fr-FR', { month: 'long' }),
+};
 
-function nextMonthName() {
+function nextMonthName(lang: 'en' | 'fr') {
   const today = new Date();
   // Day 1, so a 31st does not overflow past the next month.
-  return monthFormatter.format(
+  return monthFormatters[lang].format(
     new Date(today.getFullYear(), today.getMonth() + 1, 1),
   );
 }
@@ -36,14 +41,20 @@ const isServer = typeof window === 'undefined';
  * `suppressHydrationWarning` below) and let React write today's month in the
  * same pass.
  */
-function useNextMonthName() {
-  return useSyncExternalStore(subscribe, nextMonthName, () =>
-    isServer ? nextMonthName() : '',
+function useNextMonthName(lang: 'en' | 'fr') {
+  return useSyncExternalStore(
+    subscribe,
+    () => nextMonthName(lang),
+    () => (isServer ? nextMonthName(lang) : ''),
   );
 }
 
-export function SpotLeft({ spotsLeft = 2, invert = false }: SpotLeftProps) {
-  const nextMonthInText = useNextMonthName();
+export function SpotLeft({
+  spotsLeft = 2,
+  invert = false,
+  lang = 'en',
+}: SpotLeftProps) {
+  const nextMonthInText = useNextMonthName(lang);
 
   const wrapperClass = invert
     ? 'inline-block rounded-lg bg-white/10 px-3 py-1 text-sm text-gray-200'
@@ -61,7 +72,9 @@ export function SpotLeft({ spotsLeft = 2, invert = false }: SpotLeftProps) {
             {/* One text node: the parent is a flex row, where a nested
                 element would become its own item and lose the space. */}
             <span suppressHydrationWarning>
-              {`Fully booked for ${nextMonthInText}`}
+              {lang === 'fr'
+                ? `Complet pour ${nextMonthInText}`
+                : `Fully booked for ${nextMonthInText}`}
             </span>
           </span>
         </div>
@@ -78,7 +91,9 @@ export function SpotLeft({ spotsLeft = 2, invert = false }: SpotLeftProps) {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
           </span>
           <span suppressHydrationWarning>
-            {`${spotsLeft} spot${spotsLeft > 1 ? 's' : ''} left in ${nextMonthInText} ✨`}
+            {lang === 'fr'
+              ? `${spotsLeft} place${spotsLeft > 1 ? 's' : ''} disponible${spotsLeft > 1 ? 's' : ''} en ${nextMonthInText} ✨`
+              : `${spotsLeft} spot${spotsLeft > 1 ? 's' : ''} left in ${nextMonthInText} ✨`}
           </span>
         </span>
       </div>
