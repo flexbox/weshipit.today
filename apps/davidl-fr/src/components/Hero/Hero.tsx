@@ -28,7 +28,7 @@ export default function Hero() {
             I’m a French <strong>freelance React Native developer</strong>,
             building React Native apps since 2016.
             <br />
-            Today I work with Matthys Ducroq at{' '}
+            Today I work with Matthys Ducrocq at{' '}
             <a
               href="https://weshipit.today/expert-react-native"
               className="underline"

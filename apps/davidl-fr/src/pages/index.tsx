@@ -39,7 +39,7 @@ const personSchema = {
   '@id': 'https://davidl.fr/#person',
   '@type': 'Person',
   description:
-    'French freelance React Native developer, building React Native apps since 2016. Co-founder of weshipit.today with Matthys Ducroq.',
+    'French freelance React Native developer, building React Native apps since 2016. Co-founder of weshipit.today with Matthys Ducrocq.',
   jobTitle: 'Freelance React Native Developer',
   knowsAbout: ['React Native', 'Expo', 'iOS', 'Android', 'TypeScript'],
   name: 'David Leuliette',

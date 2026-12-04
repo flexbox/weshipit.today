@@ -1,6 +1,6 @@
 # weshipit.today
 
-> weshipit.today is a remote React Native agency run by David Leuliette and Matthys Ducroq. We help funded startups and product teams ship, audit, test, and maintain their mobile apps — on a flat monthly fee instead of billable hours.
+> weshipit.today is a remote React Native agency run by David Leuliette and Matthys Ducrocq. We help funded startups and product teams ship, audit, test, and maintain their mobile apps — on a flat monthly fee instead of billable hours.
 
 Site content is bilingual: service and reference pages are mostly in English, the podcast and a few offers are in French. The canonical host is https://weshipit.today. The full URL list lives at https://weshipit.today/sitemap.xml.
 
@@ -11,7 +11,7 @@ Site content is bilingual: service and reference pages are mostly in English, th
 - [React Native E2E Testing with Maestro](https://weshipit.today/react-native-testing): Done-for-you end-to-end testing. We write YAML flows for your 5 core user journeys, wire CI/CD, and hand off in 2 weeks. A simpler alternative to Detox.
 - [Migrate to Expo](https://weshipit.today/react-native-migration): Migration package to move an existing React Native codebase to Expo, with EAS Build and EAS Update.
 - [React Native Consulting](https://weshipit.today/consulting): Consulting for engineering teams that want to ship faster, cut technical debt, and level up their mobile practices.
-- [Expert React Native en France (FR)](https://weshipit.today/expert-react-native): Qui sont David Leuliette et Matthys Ducroq, développeurs React Native seniors en France depuis 2016, et combien coûte un expert React Native : freelance (200 à 590 €/jour), CDI, agence ou abonnement weshipit.today à 5 000 €/mois sans engagement.
+- [Expert React Native en France (FR)](https://weshipit.today/expert-react-native): Qui sont David Leuliette et Matthys Ducrocq, développeurs React Native seniors en France depuis 2016, et combien coûte un expert React Native : freelance (200 à 590 €/jour), CDI, agence ou abonnement weshipit.today à 5 000 €/mois sans engagement.
 - [Machine à shipper (FR)](https://weshipit.today/bonjour): 5k€/mois sans engagement — on reprend ton app React Native : fondations, observabilité, CI/CD, performance.
 
 ## Free tools and resources
@@ -76,7 +76,7 @@ Plain-English definitions of 40 React Native terms, written for developers new t
 
 ## Company
 
-- [About](https://weshipit.today/about): The team behind weshipit.today — David Leuliette and Matthys Ducroq.
+- [About](https://weshipit.today/about): The team behind weshipit.today — David Leuliette and Matthys Ducrocq.
 - [Customer stories](https://weshipit.today/customers): Funded startups and scale-ups we helped build, improve, and maintain React Native apps.
 - [How I updated sunday's React Native app without a full rewrite](https://weshipit.today/customers/sunday): Case study. 8 weeks of Storybook inventory, dead code removal and a typed data layer: cold start from 4.2s to 2.1s, zero production crashes over 3 releases.
 - [React Native usage among French companies](https://weshipit.today/french-react-native-apps): How BlaBlaCar, Doctolib, Ledger, Shine, and others use React Native.

@@ -803,7 +803,7 @@ const faqs = [
   },
   {
     answer:
-      "Directement avec David et Matthys, les deux développeurs seniors de l'équipe. Pas d'account managers, pas de junior qui découvre React Native sur ton projet.",
+      "Avec Matthys Ducrocq, notre lead developer : c'est lui qui réalise le développement de l'abonnement à 5 000 €/mois. Pas d'account manager, pas de junior qui découvre React Native sur ton projet.",
     id: 'faq-fr-7',
     question: 'Avec qui je travaille concrètement ?',
   },

@@ -17,7 +17,7 @@ export const faqs: FaqProps[] = [
   },
   {
     answer:
-      'You work directly with David Leuliette, a top 20 Stack Overflow contributor with 10+ years of React Native experience, and Matthys Ducroq, our lead developer. No account managers, no rotating junior contractors. The same senior developers who scope your tasks are the ones writing your production code.',
+      'You work directly with David Leuliette, a top 20 Stack Overflow contributor with 10+ years of React Native experience, and Matthys Ducrocq, our lead developer. No account managers, no rotating junior contractors. The same senior developers who scope your tasks are the ones writing your production code.',
     id: 'faq-3',
     question: 'Who will be working on our React Native codebase?',
   },
