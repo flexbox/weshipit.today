@@ -10,6 +10,7 @@ import {
 
 import { Customer, homepageCustomers } from '../content/customers';
 import Head from 'next/head';
+import Link from 'next/link';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
 import LiteYouTubeEmbed from 'react-lite-youtube-embed';
@@ -137,6 +138,11 @@ function HeroSection() {
             <span className="font-semibold text-accent">
               shipper. Tous les jours.
             </span>
+          </Text>
+          <Text variant="small" tone="muted" className="mt-4">
+            <Link href="/expert-react-native" className="underline">
+              Qui sont nos experts React Native, et combien ça coûte
+            </Link>
           </Text>
         </div>
       </Container>
@@ -884,12 +890,6 @@ export default function BonjourPage({ customers }: BonjourPageProps) {
           rel="alternate"
           hrefLang="fr"
           href="https://weshipit.today/bonjour"
-        />
-        <link rel="alternate" hrefLang="en" href="https://weshipit.today/" />
-        <link
-          rel="alternate"
-          hrefLang="x-default"
-          href="https://weshipit.today/"
         />
         <script
           type="application/ld+json"

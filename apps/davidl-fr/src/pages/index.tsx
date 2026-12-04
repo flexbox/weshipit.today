@@ -30,6 +30,35 @@ const SEO_DATA = {
   },
 };
 
+/**
+ * Who David is, for search engines and AI answers. Same `@id` as the Person
+ * on weshipit.today/expert-react-native, so both sites describe one person.
+ */
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@id': 'https://davidl.fr/#person',
+  '@type': 'Person',
+  description:
+    'French freelance React Native developer, building React Native apps since 2016. Co-founder of weshipit.today with Matthys Ducroq.',
+  jobTitle: 'Freelance React Native Developer',
+  knowsAbout: ['React Native', 'Expo', 'iOS', 'Android', 'TypeScript'],
+  name: 'David Leuliette',
+  nationality: { '@type': 'Country', name: 'France' },
+  sameAs: [
+    'https://weshipit.today/expert-react-native',
+    'https://www.linkedin.com/in/david-leuliette',
+    'https://github.com/flexbox',
+    'https://x.com/flexbox_',
+  ],
+  url: 'https://davidl.fr',
+  worksFor: {
+    '@id': 'https://weshipit.today/#organization',
+    '@type': 'Organization',
+    name: 'weshipit.today',
+    url: 'https://weshipit.today',
+  },
+};
+
 export const HomeFaq = () => {
   return (
     <div className="py-24">
@@ -65,6 +94,11 @@ function Home({ posts }: HomeProps) {
         type="application/ld+json"
         key="jsonld"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+      />
+      <script
+        type="application/ld+json"
+        key="jsonld-person"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
       <GlobalSeo
         data={SEO_DATA}
