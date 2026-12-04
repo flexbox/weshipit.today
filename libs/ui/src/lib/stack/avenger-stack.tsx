@@ -9,30 +9,42 @@ import TanstackLogo from './tanstack-logo';
 export function AvengerStack() {
   return (
     <div className="m-auto mt-12 max-w-3xl text-center">
-      <div className="grid grid-flow-col grid-rows-3 gap-2 md:grid-rows-2 md:gap-4">
+      <div className="grid grid-cols-2 gap-x-2 gap-y-6 sm:grid-cols-4 md:gap-4">
         <div>
           <TypeScriptLogo />
-          <p className="px-8 py-2 font-bold">Typescript</p>
+          <p className="px-2 py-2 font-bold text-neutral-950 dark:text-neutral-100">
+            Typescript
+          </p>
         </div>
         <div>
           <AndroidLogo />
-          <p className="px-8 py-2 font-bold">Android</p>
+          <p className="px-2 py-2 font-bold text-neutral-950 dark:text-neutral-100">
+            Android
+          </p>
         </div>
         <div>
           <ReactNativeLogo />
-          <p className="px-8 py-2 font-bold">React Native</p>
+          <p className="px-2 py-2 font-bold text-neutral-950 dark:text-neutral-100">
+            React Native
+          </p>
         </div>
         <div>
           <IosLogo />
-          <p className="px-8 py-2 font-bold">iOS</p>
+          <p className="px-2 py-2 font-bold text-neutral-950 dark:text-neutral-100">
+            iOS
+          </p>
         </div>
         <div>
           <StorybookLogo />
-          <p className="px-8 py-2 font-bold">Storybook</p>
+          <p className="px-2 py-2 font-bold text-neutral-950 dark:text-neutral-100">
+            Storybook
+          </p>
         </div>
         <div>
           <ExpoLogo />
-          <p className="px-8 py-2 font-bold">Expo</p>
+          <p className="px-2 py-2 font-bold text-neutral-950 dark:text-neutral-100">
+            Expo
+          </p>
         </div>
         <div>
           <img
@@ -40,11 +52,15 @@ export function AvengerStack() {
             src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg"
             alt="Logo of GraphQL in svg format"
           />
-          <p className="px-8 py-2 font-bold">GraphQL</p>
+          <p className="px-2 py-2 font-bold text-neutral-950 dark:text-neutral-100">
+            GraphQL
+          </p>
         </div>
         <div>
           <TanstackLogo />
-          <p className="px-8 py-2 font-bold">TanStack</p>
+          <p className="px-2 py-2 font-bold text-neutral-950 dark:text-neutral-100">
+            TanStack
+          </p>
         </div>
       </div>
     </div>
