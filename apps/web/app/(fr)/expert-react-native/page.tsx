@@ -1,12 +1,4 @@
-import {
-  ArrowPathIcon,
-  BugAntIcon,
-  CheckIcon,
-  ClockIcon,
-  QuestionMarkCircleIcon,
-} from '@heroicons/react/24/outline';
 import { Avatar } from '@weshipit/ui/avatar/avatar';
-import { Badge } from '@weshipit/ui/badge/badge';
 import { LinkButton } from '@weshipit/ui/button/link-button';
 import { Container } from '@weshipit/ui/container/container';
 import { Highlight } from '@weshipit/ui/highlight/highlight';
@@ -16,7 +8,7 @@ import { Surface } from '@weshipit/ui/surface/surface';
 import { Text } from '@weshipit/ui/text/text';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { ComponentType, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { JsonLd } from '../../../components/json-ld';
 import { LinkedInOgImage } from '../../../components/linkedin-og-image';
 import { PageShell } from '../../../components/page-shell';
@@ -74,13 +66,23 @@ const FAQ_ITEMS = [
   },
   {
     answer:
-      'Oui, c’est notre cœur de métier. On commence par les fondations : audit des dépendances et de l’architecture, suppression du code mort, mise à jour des versions critiques. Ensuite on installe l’observabilité, les tests sur les chemins critiques et la CI/CD.',
+      'Un freelance convient pour renforcer une équipe sur une app en bonne santé. Une agence au forfait convient pour créer une nouvelle app à partir d’un cahier des charges figé. Notre abonnement convient quand ton app est en production et ralentit : il faut un diagnostic et des correctifs, pas plus de bras.',
+    question: 'Freelance, agence ou abonnement : que choisir ?',
+  },
+  {
+    answer:
+      'Oui, c’est notre cœur de métier. D’abord les fondations : audit des dépendances et de l’architecture, suppression du code mort, mise à jour de React Native et d’Expo. Ensuite l’observabilité, les tests de bout en bout avec Maestro et la CI/CD. Enfin la performance : démarrage, FPS, taille du bundle.',
     question: 'Pouvez-vous reprendre une app React Native existante ?',
   },
   {
     answer:
       'Dès le premier jour : on shippe le jour même, c’est le nom de la boîte. On corrige d’abord les blocages les plus critiques, et en un mois ton pipeline de release est en place.',
     question: 'En combien de temps voit-on des résultats ?',
+  },
+  {
+    answer:
+      'Si ton équipe fait déjà du React ou du TypeScript, React Native : même langage, même écosystème npm, et Expo gère le build, les mises à jour over-the-air et la publication sur les stores. Flutter impose d’apprendre Dart et un autre écosystème.',
+    question: 'React Native ou Flutter ?',
   },
   {
     answer:
@@ -216,37 +218,6 @@ function SectionHeader({
   );
 }
 
-function CheckList({ items }: { items: ReactNode[] }) {
-  return (
-    <ul className="space-y-3">
-      {items.map((item, index) => (
-        <Text
-          as="li"
-          variant="c1"
-          tone="muted"
-          key={index}
-          className="flex items-start gap-3"
-        >
-          <CheckIcon className="mt-0.5 size-5 shrink-0 text-accent" />
-          <span>{item}</span>
-        </Text>
-      ))}
-    </ul>
-  );
-}
-
-function IconTile({
-  icon: Icon,
-}: {
-  icon: ComponentType<{ className?: string }>;
-}) {
-  return (
-    <span className="mb-4 grid size-10 place-items-center rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400">
-      <Icon className="size-5" />
-    </span>
-  );
-}
-
 const inlineLink =
   'font-medium text-neutral-950 underline decoration-border underline-offset-4 hover:decoration-accent dark:text-neutral-100';
 
@@ -345,85 +316,6 @@ function Hero() {
   );
 }
 
-function Proofs() {
-  const proofs: Array<[string, string]> = [
-    ['2016', 'React Native, et rien d’autre'],
-    ['Jour 1', 'premiers correctifs livrés'],
-    ['0', 'junior, 0 account manager'],
-    ['100 %', 'du code t’appartient'],
-  ];
-
-  return (
-    <Section variant="tinted" spacing="md" className="!py-6">
-      <Container>
-        <dl className="flex flex-wrap justify-between gap-x-8 gap-y-4">
-          {proofs.map(([value, label]) => (
-            <div key={value} className="flex items-center gap-2.5">
-              <Text as="dt" variant="h5">
-                {value}
-              </Text>
-              <Text as="dd" variant="small" tone="muted">
-                {label}
-              </Text>
-            </div>
-          ))}
-        </dl>
-      </Container>
-    </Section>
-  );
-}
-
-function Probleme() {
-  const pains: Array<[ComponentType<{ className?: string }>, string, string]> =
-    [
-      [
-        ClockIcon,
-        'Chaque feature prend plus de temps',
-        'Des dépendances jamais mises à jour, des librairies incohérentes : la vélocité baisse release après release.',
-      ],
-      [
-        BugAntIcon,
-        'Les bugs s’accumulent',
-        'Sans observabilité, personne ne sait vraiment pourquoi ça casse, ni combien d’utilisateurs sont touchés.',
-      ],
-      [
-        ArrowPathIcon,
-        'Les releases font peur',
-        'Vendredi soir, release prévue, tout casse. Il reste deux options : tout réécrire ou patcher en croisant les doigts.',
-      ],
-    ];
-
-  return (
-    <Section>
-      <Container>
-        <SectionHeader
-          eyebrow="Le problème"
-          title={
-            <>
-              Ton app React Native ralentit
-              <br />à chaque feature.
-            </>
-          }
-          lead="Une bonne app devient plus rapide à faire évoluer avec le temps. Si la tienne te ralentit, le problème n’est pas ton équipe : ce sont les fondations."
-        />
-        <div className="grid gap-4 md:grid-cols-3">
-          {pains.map(([Icon, title, text]) => (
-            <Surface key={title} elevation="raised">
-              <IconTile icon={Icon} />
-              <Text variant="h6" as="h3" className="mb-2">
-                {title}
-              </Text>
-              <Text variant="c1" tone="muted">
-                {text}
-              </Text>
-            </Surface>
-          ))}
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
 function Experts() {
   const people = [
     {
@@ -467,7 +359,6 @@ function Experts() {
           align="left"
           eyebrow="L’équipe"
           title="Qui sont nos experts React Native ?"
-          lead="Deux développeurs seniors, et personne d’autre. Pas d’account manager, pas de junior qui découvre React Native sur ton projet."
         />
         <div className="grid gap-4 md:grid-cols-2">
           {people.map((person) => (
@@ -525,158 +416,6 @@ function Tarifs() {
   );
 }
 
-function Comparaison() {
-  const options = [
-    {
-      badge: 'renfort ponctuel',
-      fit: 'Pour renforcer une équipe sur une app en bonne santé, quand tu sais déjà quoi construire.',
-      items: [
-        '200 à 590 €/jour sur Malt',
-        'Démarre selon sa disponibilité',
-        'Facturé au temps passé',
-      ],
-      name: 'Un freelance',
-      primary: false,
-    },
-    {
-      badge: 'nouvelle app',
-      fit: 'Pour créer une nouvelle app à partir d’un cahier des charges figé.',
-      items: [
-        'Devis au projet',
-        'Démarre après la phase de cadrage',
-        'Contrat de projet',
-      ],
-      name: 'Une agence au forfait',
-      primary: false,
-    },
-    {
-      badge: 'app en production',
-      fit: 'Quand ton app est en production et ralentit : il te faut un diagnostic et des correctifs, pas plus de bras.',
-      items: [
-        '5 000 €/mois pour 80 h de dev senior',
-        'Premiers correctifs dès le premier jour',
-        'Sans engagement, le code t’appartient',
-      ],
-      name: 'weshipit.today',
-      primary: true,
-    },
-  ];
-
-  return (
-    <Section variant="tinted">
-      <Container>
-        <SectionHeader
-          eyebrow="On est honnêtes"
-          title="Freelance, agence ou abonnement : que choisir ?"
-          lead="Chaque option a son cas d’usage. Si un freelance te suffit, on te le dira au premier appel."
-        />
-        <div className="grid gap-4 lg:grid-cols-3">
-          {options.map((option) => (
-            <Surface
-              key={option.name}
-              tone={option.primary ? 'primary' : 'muted'}
-              elevation={option.primary ? 'raised' : 'flat'}
-              padding="lg"
-            >
-              <div className="mb-4 flex flex-wrap items-center gap-2.5">
-                <Text variant="h5" as="h3">
-                  {option.name}
-                </Text>
-                <Badge variant={option.primary ? 'blue' : 'neutral'} size="sm">
-                  {option.badge}
-                </Badge>
-              </div>
-              <Text variant="c1" tone="muted" className="mb-5">
-                {option.fit}
-              </Text>
-              <CheckList items={option.items} />
-            </Surface>
-          ))}
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
-function Methode() {
-  const steps: Array<[string, string, ReactNode]> = [
-    [
-      'Jour 1',
-      'Fondations',
-      <>
-        Audit des dépendances et de l’architecture, suppression du code mort,
-        mise à jour de React Native et d’Expo. Notre{' '}
-        <Link href="/audit" className={inlineLink}>
-          audit complet
-        </Link>{' '}
-        (en anglais) dure 2 semaines.
-      </>,
-    ],
-    [
-      'Semaines 1 à 4',
-      'Outils pour shipper',
-      <>
-        Crash reports et suivi de performance, tests de bout en bout avec{' '}
-        <Link href="/react-native-testing" className={inlineLink}>
-          Maestro
-        </Link>{' '}
-        sur les parcours critiques, CI/CD pour livrer sans stress.
-      </>,
-    ],
-    [
-      'Ensuite',
-      'Accélération',
-      <>
-        FPS, temps de démarrage, taille du bundle, cache et mode hors ligne. Et
-        si besoin, la{' '}
-        <Link href="/react-native-migration" className={inlineLink}>
-          migration vers Expo
-        </Link>{' '}
-        avec EAS Build et EAS Update.
-      </>,
-    ],
-  ];
-
-  return (
-    <Section>
-      <Container>
-        <SectionHeader
-          align="left"
-          eyebrow="Comment on travaille"
-          title="Ce qu’on fait sur une app React Native existante"
-        />
-        <ol className="grid gap-3 lg:grid-cols-3">
-          {steps.map(([when, title, text], index) => (
-            <Surface
-              as="li"
-              key={title as string}
-              elevation="raised"
-              padding="md"
-              className="relative"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute top-4 right-4 font-display text-4xl leading-none font-bold text-border"
-              >
-                {index + 1}
-              </span>
-              <Text variant="eyebrow" tone="accent" className="pr-8">
-                {when}
-              </Text>
-              <Text variant="h6" as="h3" className="mt-2 mb-1.5">
-                {title}
-              </Text>
-              <Text variant="c1" tone="muted">
-                {text}
-              </Text>
-            </Surface>
-          ))}
-        </ol>
-      </Container>
-    </Section>
-  );
-}
-
 function Preuve() {
   const figures: Array<[string, string]> = [
     ['4,2 → 2,1 s', 'de démarrage à froid'],
@@ -698,9 +437,7 @@ function Preuve() {
             <Text variant="c1" className="mb-8 text-slate-300">
               En 8 semaines, sans réécriture, David a fait passer le démarrage à
               froid de l’app React Native de sunday de 4,2 à 2,1 secondes, avec
-              zéro crash en production sur 3 releases. La méthode : inventaire
-              des composants dans Storybook, suppression du code mort et une
-              couche de données typée.
+              zéro crash en production sur 3 releases.
             </Text>
             <dl className="mb-8 grid gap-4 sm:grid-cols-3">
               {figures.map(([value, label]) => (
@@ -750,64 +487,6 @@ function Preuve() {
   );
 }
 
-function Contexte() {
-  return (
-    <Section>
-      <Container>
-        <div className="grid gap-4 md:grid-cols-2">
-          <Surface elevation="raised" padding="lg">
-            <IconTile icon={QuestionMarkCircleIcon} />
-            <Text variant="h5" as="h2" className="mb-3">
-              React Native ou Flutter ?
-            </Text>
-            <Text variant="c1" tone="muted">
-              Si ton équipe fait déjà du React ou du TypeScript, choisis React
-              Native : même langage, même écosystème npm, et{' '}
-              <Link href="/react-native-glossary/expo" className={inlineLink}>
-                Expo
-              </Link>{' '}
-              gère le build, les mises à jour over-the-air et la publication sur
-              les stores. Flutter impose d’apprendre Dart et un autre
-              écosystème.
-            </Text>
-          </Surface>
-          <Surface elevation="raised" padding="lg">
-            <Badge variant="accent" size="sm">
-              Podcast en français
-            </Badge>
-            <Text variant="h5" as="h2" className="mt-4 mb-3">
-              Le Cross Platform Show
-            </Text>
-            <Text variant="c1" tone="muted">
-              David reçoit les équipes mobiles d’entreprises françaises pour
-              parler de React Native en production. Parmi les épisodes :{' '}
-              <Link href="/podcast/alan" className={inlineLink}>
-                Alan
-              </Link>
-              ,{' '}
-              <Link href="/podcast/doctolib" className={inlineLink}>
-                Doctolib
-              </Link>
-              ,{' '}
-              <Link href="/podcast/swan" className={inlineLink}>
-                Swan
-              </Link>{' '}
-              et{' '}
-              <Link href="/podcast/cdiscount" className={inlineLink}>
-                Cdiscount
-              </Link>
-              .{' '}
-              <Link href="/podcast" className={inlineLink}>
-                Tous les épisodes
-              </Link>
-            </Text>
-          </Surface>
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
 function Questions() {
   return (
     <Section variant="tinted" id="faq">
@@ -830,32 +509,29 @@ function Questions() {
             </div>
           ))}
         </div>
-      </Container>
-    </Section>
-  );
-}
-
-function Final() {
-  return (
-    <Section variant="grid" id="cta" className="!py-28 text-center">
-      <Container size="lg">
-        <Text variant="h6" className="mb-6">
-          <Highlight tone="yellow">Dès le premier jour</Highlight>
-        </Text>
-        <Text variant="h1" as="h2" className="mx-auto mb-6 max-w-3xl">
-          Ton app React Native ralentit ?{' '}
-          <Highlight tone="blue">On la reprend.</Highlight>
-        </Text>
-        <Text variant="lead" tone="muted" className="mx-auto mb-8 max-w-xl">
-          Prends rendez-vous avec David pour en parler, ou découvre{' '}
-          <Link href="/bonjour" className={inlineLink}>
-            notre offre en détail
-          </Link>
-          .
-        </Text>
-        <LinkButton href={CTA_URL} isExternalLink variant="primary" size="xl">
-          {CTA_LABEL}
-        </LinkButton>
+        <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <LinkButton href={CTA_URL} isExternalLink variant="primary" size="xl">
+            {CTA_LABEL}
+          </LinkButton>
+          <Text variant="small" tone="muted">
+            Voir aussi&nbsp;:{' '}
+            <Link href="/audit-gratuit" className={inlineLink}>
+              audit gratuit
+            </Link>
+            ,{' '}
+            <Link href="/react-native-testing" className={inlineLink}>
+              tests Maestro
+            </Link>
+            ,{' '}
+            <Link href="/react-native-migration" className={inlineLink}>
+              migration Expo
+            </Link>
+            ,{' '}
+            <Link href="/podcast" className={inlineLink}>
+              podcast
+            </Link>
+          </Text>
+        </div>
       </Container>
     </Section>
   );
@@ -876,16 +552,10 @@ export default function ExpertReactNativePage() {
       <JsonLd data={structuredData} />
 
       <Hero />
-      <Proofs />
-      <Probleme />
       <Experts />
       <Tarifs />
-      <Comparaison />
-      <Methode />
       <Preuve />
-      <Contexte />
       <Questions />
-      <Final />
     </PageShell>
   );
 }
