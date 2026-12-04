@@ -21,7 +21,8 @@
   --animate-shine: shine 1s;
   --animate-marquee: marquee 20s linear infinite;
   --animate-glyph-draw: glyph-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) both;
-  --animate-line-draw: glyph-draw 1.8s cubic-bezier(0.2, 0, 0, 1) 0.3s both;
+  --animate-leader-draw: glyph-draw 500ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-label-in: label-in 300ms ease-out both;
 
   --color-primary: hsl(var(--primary));
   --color-background: hsl(var(--background));
@@ -48,6 +49,11 @@
     }
   }
   /* Traces an SVG path that has `pathLength="1"` and `stroke-dasharray: 1`. */
+  @keyframes label-in {
+    from {
+      opacity: 0;
+    }
+  }
   @keyframes glyph-draw {
     0% {
       stroke-dashoffset: 1;

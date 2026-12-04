@@ -101,46 +101,140 @@ function FloatingChip({
   );
 }
 
-const SYNC_PATH =
-  'M 95 580 C 110 680, 420 700, 560 620 C 640 570, 610 300, 600 150 C 590 20, 540 -85, 420 -100 C 300 -115, 160 -95, 100 -45 C 60 -10, 70 25, 100 15 C 125 6, 115 -30, 85 -25';
-
-/**
- * A line that draws itself behind the phones, then carries a dot along it:
- * data leaving the CRM for the phone. Static under reduced motion.
+/*
+ * Blueprint callouts over the hero phones, after the homepage's phone
+ * drawing: anchor dots, leader lines with an elbow and mono part labels, and
+ * a dimension line. Drawn once on load, one callout after another.
+ *
+ * Coordinates live in a 540 × 620 box centred on the phones, the same centre
+ * the phones are laid out from. `onPhone` maps a point on a phone (in its own
+ * 286 × 617 frame) to that box, following the phone's offset, tilt and scale.
  */
-function SyncLine() {
+const BOX = { h: 620, w: 540 };
+const FRAME = { h: 617, w: 286 };
+const FRONT = { angle: 3, dx: 70, dy: -6, scale: 1 };
+const BACK = { angle: -7, dx: -118, dy: 26, scale: 0.88 };
+
+function onPhone(phone: typeof FRONT, x: number, y: number): [number, number] {
+  const rad = (phone.angle * Math.PI) / 180;
+  const lx = (x - FRAME.w / 2) * phone.scale;
+  const ly = (y - FRAME.h / 2) * phone.scale;
+  return [
+    BOX.w / 2 + phone.dx + lx * Math.cos(rad) - ly * Math.sin(rad),
+    BOX.h / 2 + phone.dy + lx * Math.sin(rad) + ly * Math.cos(rad),
+  ];
+}
+
+const RUN = 22;
+const ink = 'text-[#2f5fe0] dark:text-[#7a9eff]';
+
+function Callout({
+  anchor,
+  delay,
+  elbow,
+  label,
+  side,
+}: {
+  anchor: [number, number];
+  delay: number;
+  elbow: [number, number];
+  label: string;
+  /** Which way the label runs from the elbow. */
+  side: 'left' | 'right';
+}) {
+  const end = elbow[0] + (side === 'right' ? RUN : -RUN);
+  return (
+    <g>
+      <circle
+        cx={anchor[0]}
+        cy={anchor[1]}
+        r={2.6}
+        fill="currentColor"
+        className="motion-safe:animate-label-in"
+        style={{ animationDelay: `${delay}ms` }}
+      />
+      <path
+        d={`M ${anchor[0]} ${anchor[1]} L ${elbow[0]} ${elbow[1]} L ${end} ${elbow[1]}`}
+        pathLength={1}
+        stroke="currentColor"
+        strokeOpacity={0.55}
+        strokeDasharray={1}
+        className="motion-safe:animate-leader-draw"
+        style={{ animationDelay: `${delay}ms` }}
+      />
+      <text
+        x={end + (side === 'right' ? 6 : -6)}
+        y={elbow[1]}
+        dominantBaseline="middle"
+        textAnchor={side === 'right' ? 'start' : 'end'}
+        fill="currentColor"
+        className="font-mono text-[11.5px] font-semibold tracking-wide motion-safe:animate-label-in"
+        style={{ animationDelay: `${delay + 450}ms` }}
+      >
+        {label}
+      </text>
+    </g>
+  );
+}
+
+function BlueprintCallouts() {
+  const gap = 30;
+  const dimX = FRAME.w + 20;
+  const mid = FRAME.h * 0.78;
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 540 620"
+      viewBox={`0 0 ${BOX.w} ${BOX.h}`}
       fill="none"
-      className="pointer-events-none absolute inset-0 hidden size-full overflow-visible text-blue-500 sm:block dark:text-blue-400"
+      strokeWidth={1}
+      className={`pointer-events-none absolute top-1/2 left-1/2 z-20 hidden h-[620px] w-[540px] -translate-x-1/2 -translate-y-1/2 overflow-visible lg:block ${ink}`}
     >
-      <path
-        d={SYNC_PATH}
-        pathLength={1}
-        stroke="currentColor"
-        strokeOpacity={0.6}
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeDasharray={1}
-        className="motion-safe:animate-line-draw"
+      <Callout
+        anchor={onPhone(BACK, 40, 180)}
+        delay={500}
+        elbow={[40, -22]}
+        label="APPEL ENTRANT · FICHE CRM"
+        side="right"
       />
-      <circle
-        r={5}
-        className="fill-white stroke-current motion-reduce:hidden"
-        strokeWidth={2.5}
-        opacity={0}
+      <Callout
+        anchor={onPhone(FRONT, 252, 196)}
+        delay={850}
+        elbow={[500, -44]}
+        label="AGENDA DU JOUR"
+        side="left"
+      />
+      <Callout
+        anchor={onPhone(FRONT, 143, 600)}
+        delay={1200}
+        elbow={[330, 662]}
+        label="IPHONE + ANDROID"
+        side="right"
+      />
+
+      {/* Height dimension, tilted with the front phone. */}
+      <g
+        transform={`translate(${BOX.w / 2 + FRONT.dx} ${BOX.h / 2 + FRONT.dy}) rotate(${FRONT.angle}) translate(${-FRAME.w / 2} ${-FRAME.h / 2})`}
       >
-        <set attributeName="opacity" to="1" begin="2.1s" />
-        <animateMotion
-          dur="6s"
-          begin="2.1s"
-          repeatCount="indefinite"
-          calcMode="linear"
-          path={SYNC_PATH}
+        <path
+          d={`M ${dimX} 0 V ${mid - gap} M ${dimX} ${FRAME.h} V ${mid + gap} M ${dimX - 5} 0 H ${dimX + 5} M ${dimX - 5} ${FRAME.h} H ${dimX + 5}`}
+          pathLength={1}
+          stroke="currentColor"
+          strokeOpacity={0.55}
+          strokeDasharray={1}
+          className="motion-safe:animate-leader-draw"
+          style={{ animationDelay: '200ms' }}
         />
-      </circle>
+        <text
+          transform={`translate(${dimX} ${mid}) rotate(-90)`}
+          dominantBaseline="middle"
+          textAnchor="middle"
+          fill="currentColor"
+          className="font-mono text-[11px] font-semibold motion-safe:animate-label-in"
+          style={{ animationDelay: '650ms' }}
+        >
+          844 PT
+        </text>
+      </g>
     </svg>
   );
 }
@@ -154,7 +248,6 @@ export function HeroPhones() {
       className="relative flex h-[600px] items-center justify-center lg:h-[620px]"
     >
       <div className="absolute size-[480px] max-w-full rounded-full bg-[radial-gradient(circle,rgba(21,93,252,0.28),transparent_65%)] blur-[10px]" />
-      <SyncLine />
 
       <PhoneFrame className="absolute hidden -translate-x-[118px] translate-y-[26px] -rotate-[7deg] scale-[0.88] sm:block">
         <div className="absolute inset-0 bg-gradient-to-b from-slate-800 to-neutral-950" />
@@ -245,6 +338,7 @@ export function HeroPhones() {
         label="0 relance oubliée"
         sublabel="rappel au bon moment"
       />
+      <BlueprintCallouts />
     </div>
   );
 }
