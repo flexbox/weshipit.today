@@ -1,6 +1,6 @@
 import { CheckCircleIcon, CheckIcon } from '@heroicons/react/24/outline';
 import { Badge } from '@weshipit/ui';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 /**
  * Illustrations for /app-mobile-crm: phones, lock screen, call screen and the
@@ -28,12 +28,15 @@ export function CrmAppIcon({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
 function PhoneFrame({
   children,
   className = '',
+  style,
 }: {
   children: ReactNode;
   className?: string;
+  style?: CSSProperties;
 }) {
   return (
     <div
+      style={style}
       className={`aspect-[9/19.4] w-[286px] rounded-[50px] bg-neutral-950 p-[11px] shadow-[0_40px_80px_-30px_rgba(15,23,43,0.55),0_0_0_1px_rgba(0,0,0,0.25),inset_0_0_0_2px_#2a2a2a] ${className}`}
     >
       <div className="relative flex h-full flex-col items-center overflow-hidden rounded-[40px] text-xs text-white">
@@ -75,18 +78,22 @@ function LockNotification({
 
 function FloatingChip({
   className,
+  delay,
   icon,
   label,
   sublabel,
 }: {
   className: string;
+  /** Entrance delay in ms, desktop only. */
+  delay: number;
   icon: ReactNode;
   label: string;
   sublabel: string;
 }) {
   return (
     <div
-      className={`absolute z-10 flex items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 py-2.5 text-[13px] font-semibold text-neutral-950 shadow-[0_14px_34px_-14px_rgba(15,23,43,0.35)] dark:text-neutral-100 ${className}`}
+      style={{ animationDelay: `${delay}ms` }}
+      className={`absolute z-10 flex items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 py-2.5 text-[13px] font-semibold text-neutral-950 shadow-[0_14px_34px_-14px_rgba(15,23,43,0.35)] lg:motion-safe:animate-chip-in dark:text-neutral-100 ${className}`}
     >
       <span className="grid size-[30px] place-items-center rounded-lg bg-accent/10 text-accent">
         {icon}
@@ -111,7 +118,7 @@ function FloatingChip({
  * 286 × 617 frame) to that box, following the phone's offset, tilt and scale.
  */
 const BOX = { h: 620, w: 540 };
-const FRAME = { h: 617, w: 286 };
+const FRAME = { h: 616, w: 286 };
 const FRONT = { angle: 3, dx: 70, dy: -6, scale: 1 };
 const BACK = { angle: -7, dx: -118, dy: 26, scale: 0.88 };
 
@@ -191,21 +198,21 @@ function BlueprintCallouts() {
     >
       <Callout
         anchor={onPhone(BACK, 40, 180)}
-        delay={500}
+        delay={CALLOUTS + 200}
         elbow={[40, -22]}
         label="APPEL ENTRANT · FICHE CRM"
         side="right"
       />
       <Callout
         anchor={onPhone(FRONT, 252, 196)}
-        delay={850}
+        delay={CALLOUTS + 450}
         elbow={[500, -44]}
         label="AGENDA DU JOUR"
         side="left"
       />
       <Callout
         anchor={onPhone(FRONT, 143, 600)}
-        delay={1200}
+        delay={CALLOUTS + 700}
         elbow={[330, 662]}
         label="IPHONE + ANDROID"
         side="right"
@@ -222,7 +229,7 @@ function BlueprintCallouts() {
           strokeOpacity={0.55}
           strokeDasharray={1}
           className="motion-safe:animate-leader-draw"
-          style={{ animationDelay: '200ms' }}
+          style={{ animationDelay: `${CALLOUTS}ms` }}
         />
         <text
           transform={`translate(${dimX} ${mid}) rotate(-90)`}
@@ -230,11 +237,147 @@ function BlueprintCallouts() {
           textAnchor="middle"
           fill="currentColor"
           className="font-mono text-[11px] font-semibold motion-safe:animate-label-in"
-          style={{ animationDelay: '650ms' }}
+          style={{ animationDelay: `${CALLOUTS + 450}ms` }}
         >
           844 PT
         </text>
       </g>
+    </svg>
+  );
+}
+
+/*
+ * The hero entrance, after the homepage's blueprint phone: both phones are
+ * first drawn as a wireframe in blueprint ink, then the real phones are
+ * revealed over it from top to bottom, and the wireframe fades away. The
+ * floating chips and the callouts land last. Desktop only, and skipped under
+ * reduced motion: the phones are then simply there.
+ *
+ * Every time below is in ms from page load.
+ */
+/** The front phone goes first, so the back one never covers its wireframe. */
+const REVEAL = { back: 1450, front: 1300 };
+const WIRE_OUT = 2250;
+const CHIPS = [2350, 2450];
+/** Callouts start once the real phones are in. */
+const CALLOUTS = 2400;
+
+type Wire =
+  | { kind: 'rect'; x: number; y: number; w: number; h: number; r: number }
+  | { kind: 'line'; x1: number; x2: number; y: number; weight: number }
+  | { kind: 'circle'; cx: number; cy: number; r: number };
+
+/** Measured from the phones' layout, in the 286 × 616 frame. */
+const SHELL: Wire[] = [
+  { h: 616, kind: 'rect', r: 50, w: 286, x: 0, y: 0 },
+  { h: 594, kind: 'rect', r: 40, w: 264, x: 11, y: 11 },
+  { h: 26, kind: 'rect', r: 13, w: 90, x: 98, y: 21 },
+];
+const BACK_WIRES: Wire[] = [
+  ...SHELL,
+  { kind: 'line', weight: 3, x1: 92, x2: 194, y: 96 },
+  { kind: 'line', weight: 8, x1: 64, x2: 222, y: 128 },
+  { kind: 'line', weight: 3, x1: 72, x2: 214, y: 158 },
+  { h: 81, kind: 'rect', r: 16, w: 222, x: 32, y: 185 },
+  { kind: 'line', weight: 3, x1: 47, x2: 140, y: 206 },
+  { kind: 'line', weight: 3, x1: 47, x2: 228, y: 229 },
+  { kind: 'line', weight: 3, x1: 47, x2: 170, y: 248 },
+  { cx: 77, cy: 526, kind: 'circle', r: 31 },
+  { cx: 209, cy: 526, kind: 'circle', r: 31 },
+];
+const FRONT_WIRES: Wire[] = [
+  ...SHELL,
+  { kind: 'line', weight: 10, x1: 92, x2: 194, y: 100 },
+  { kind: 'line', weight: 3, x1: 100, x2: 187, y: 146 },
+  { h: 119, kind: 'rect', r: 20, w: 232, x: 27, y: 170 },
+  { kind: 'line', weight: 3, x1: 41, x2: 110, y: 189 },
+  { kind: 'line', weight: 3, x1: 56, x2: 190, y: 216 },
+  { kind: 'line', weight: 3, x1: 56, x2: 165, y: 257 },
+  { h: 120, kind: 'rect', r: 20, w: 243, x: 22, y: 299 },
+  { h: 32, kind: 'rect', r: 9, w: 32, x: 34, y: 310 },
+  { kind: 'line', weight: 3, x1: 76, x2: 200, y: 318 },
+  { kind: 'line', weight: 3, x1: 76, x2: 245, y: 342 },
+  { kind: 'line', weight: 3, x1: 76, x2: 220, y: 360 },
+  { h: 87, kind: 'rect', r: 20, w: 243, x: 22, y: 429 },
+  { h: 32, kind: 'rect', r: 9, w: 32, x: 34, y: 440 },
+  { kind: 'line', weight: 3, x1: 76, x2: 210, y: 448 },
+  { kind: 'line', weight: 3, x1: 76, x2: 235, y: 472 },
+];
+
+function WireShape({ delay, wire }: { delay: number; wire: Wire }) {
+  const draw = {
+    className: 'animate-wire-draw',
+    pathLength: 1,
+    stroke: 'currentColor',
+    strokeDasharray: 1,
+    style: { animationDelay: `${delay}ms` },
+  };
+  if (wire.kind === 'rect') {
+    return (
+      <rect
+        {...draw}
+        x={wire.x}
+        y={wire.y}
+        width={wire.w}
+        height={wire.h}
+        rx={wire.r}
+        strokeWidth={wire.r >= 40 ? 2 : 1.25}
+      />
+    );
+  }
+  if (wire.kind === 'circle') {
+    return <circle {...draw} cx={wire.cx} cy={wire.cy} r={wire.r} />;
+  }
+  return (
+    <path
+      {...draw}
+      d={`M ${wire.x1} ${wire.y} H ${wire.x2}`}
+      strokeOpacity={0.4}
+      strokeWidth={wire.weight}
+    />
+  );
+}
+
+function phoneTransform(phone: typeof FRONT) {
+  return `translate(${BOX.w / 2 + phone.dx} ${BOX.h / 2 + phone.dy}) rotate(${phone.angle}) scale(${phone.scale}) translate(${-FRAME.w / 2} ${-FRAME.h / 2})`;
+}
+
+function WireframePhones() {
+  const phones = [
+    { start: 0, phone: BACK, wires: BACK_WIRES },
+    { start: 150, phone: FRONT, wires: FRONT_WIRES },
+  ];
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={`0 0 ${BOX.w} ${BOX.h}`}
+      fill="none"
+      className={`pointer-events-none absolute top-1/2 left-1/2 hidden h-[620px] w-[540px] -translate-x-1/2 -translate-y-1/2 overflow-visible motion-safe:lg:block motion-safe:lg:animate-wire-out ${ink}`}
+      style={{ animationDelay: `${WIRE_OUT}ms` }}
+    >
+      {phones.map(({ phone, start, wires }) => (
+        <g key={start} transform={phoneTransform(phone)}>
+          {/* Paper under the outline, so the front phone hides the back one. */}
+          <rect
+            width={FRAME.w}
+            height={FRAME.h}
+            rx={50}
+            className="animate-label-in fill-background"
+            style={{ animationDelay: `${start}ms` }}
+          />
+          {wires.map((wire, index) => (
+            <WireShape
+              key={index}
+              wire={wire}
+              delay={
+                index < SHELL.length
+                  ? start + index * 150
+                  : 550 + start + (index - SHELL.length) * 60
+              }
+            />
+          ))}
+        </g>
+      ))}
     </svg>
   );
 }
@@ -249,7 +392,12 @@ export function HeroPhones() {
     >
       <div className="absolute size-[480px] max-w-full rounded-full bg-[radial-gradient(circle,rgba(21,93,252,0.28),transparent_65%)] blur-[10px]" />
 
-      <PhoneFrame className="absolute hidden -translate-x-[118px] translate-y-[26px] -rotate-[7deg] scale-[0.88] sm:block">
+      <WireframePhones />
+
+      <PhoneFrame
+        className="absolute hidden -translate-x-[118px] translate-y-[26px] -rotate-[7deg] scale-[0.88] sm:block lg:motion-safe:animate-phone-reveal"
+        style={{ animationDelay: `${REVEAL.back}ms` }}
+      >
         <div className="absolute inset-0 bg-gradient-to-b from-slate-800 to-neutral-950" />
         <div className="relative flex h-full w-full flex-col items-center">
           <Island />
@@ -277,7 +425,10 @@ export function HeroPhones() {
         </div>
       </PhoneFrame>
 
-      <PhoneFrame className="relative sm:translate-x-[70px] sm:-translate-y-1.5 sm:rotate-3">
+      <PhoneFrame
+        className="relative sm:translate-x-[70px] sm:-translate-y-1.5 sm:rotate-3 lg:motion-safe:animate-phone-reveal"
+        style={{ animationDelay: `${REVEAL.front}ms` }}
+      >
         <div className="absolute inset-0 bg-[linear-gradient(165deg,#3b6cf6_0%,#1c398e_45%,#0f172b_100%)]" />
         <div className="relative flex h-full w-full flex-col items-center">
           <Island />
@@ -328,12 +479,14 @@ export function HeroPhones() {
 
       <FloatingChip
         className="top-2.5 right-0 sm:top-[300px] xl:-right-12"
+        delay={CHIPS[0]}
         icon={<CheckCircleIcon className="size-[18px]" />}
         label="+6 notes par jour"
         sublabel="saisies sur le terrain"
       />
       <FloatingChip
         className="bottom-5 left-0 sm:bottom-[60px] xl:-left-5"
+        delay={CHIPS[1]}
         icon={<CheckIcon className="size-[18px]" />}
         label="0 relance oubliée"
         sublabel="rappel au bon moment"

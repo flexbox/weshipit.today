@@ -23,6 +23,10 @@
   --animate-glyph-draw: glyph-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) both;
   --animate-leader-draw: glyph-draw 500ms cubic-bezier(0.2, 0, 0, 1) both;
   --animate-label-in: label-in 300ms ease-out both;
+  --animate-wire-draw: glyph-draw 700ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-wire-out: wire-out 300ms ease-out both;
+  --animate-phone-reveal: phone-reveal 900ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-chip-in: chip-in 300ms ease-out both;
 
   --color-primary: hsl(var(--primary));
   --color-background: hsl(var(--background));
@@ -49,6 +53,27 @@
     }
   }
   /* Traces an SVG path that has `pathLength="1"` and `stroke-dasharray: 1`. */
+  /* The real phone sweeps in from the top over its wireframe. The negative
+     inset leaves room for the shadow. */
+  @keyframes phone-reveal {
+    from {
+      clip-path: inset(-80px -80px 100% -80px);
+    }
+    to {
+      clip-path: inset(-80px -80px -80px -80px);
+    }
+  }
+  @keyframes wire-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes chip-in {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
   @keyframes label-in {
     from {
       opacity: 0;
