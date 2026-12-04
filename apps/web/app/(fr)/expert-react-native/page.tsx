@@ -62,7 +62,7 @@ const FAQ_ITEMS = [
   },
   {
     answer:
-      'Dès la première semaine, on identifie et on corrige les blocages les plus critiques. En un mois, ton pipeline de release est en place.',
+      'Dès le premier jour : on shippe le jour même, c’est le nom de la boîte. On corrige d’abord les blocages les plus critiques, et en un mois ton pipeline de release est en place.',
     question: 'En combien de temps voit-on des résultats ?',
   },
   {

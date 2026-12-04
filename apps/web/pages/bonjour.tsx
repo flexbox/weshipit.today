@@ -558,7 +558,7 @@ function ComparisonSection() {
     {
       category: 'Délai premier impact',
       without: '3-6 mois de recrutement + onboarding',
-      withUs: 'Première semaine',
+      withUs: 'Premier jour',
     },
     {
       category: 'Risque',
@@ -791,7 +791,7 @@ const faqs = [
   },
   {
     answer:
-      'Premier livrable en quelques jours, pas en quelques mois. Dès la première semaine, on identifie et corrige les blockers les plus critiques. En un mois, ton pipeline de release est en place.',
+      'Dès le premier jour : on shippe le jour même, pas dans quelques mois. On corrige d’abord les blockers les plus critiques, et en un mois ton pipeline de release est en place.',
     id: 'faq-fr-5',
     question: 'Combien de temps avant de voir des résultats concrets ?',
   },
