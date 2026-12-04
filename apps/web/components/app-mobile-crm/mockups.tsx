@@ -101,6 +101,50 @@ function FloatingChip({
   );
 }
 
+const SYNC_PATH =
+  'M 95 580 C 110 680, 420 700, 560 620 C 640 570, 610 300, 600 150 C 590 20, 540 -85, 420 -100 C 300 -115, 160 -95, 100 -45 C 60 -10, 70 25, 100 15 C 125 6, 115 -30, 85 -25';
+
+/**
+ * A line that draws itself behind the phones, then carries a dot along it:
+ * data leaving the CRM for the phone. Static under reduced motion.
+ */
+function SyncLine() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 540 620"
+      fill="none"
+      className="pointer-events-none absolute inset-0 hidden size-full overflow-visible text-blue-500 sm:block dark:text-blue-400"
+    >
+      <path
+        d={SYNC_PATH}
+        pathLength={1}
+        stroke="currentColor"
+        strokeOpacity={0.6}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeDasharray={1}
+        className="motion-safe:animate-line-draw"
+      />
+      <circle
+        r={5}
+        className="fill-white stroke-current motion-reduce:hidden"
+        strokeWidth={2.5}
+        opacity={0}
+      >
+        <set attributeName="opacity" to="1" begin="2.1s" />
+        <animateMotion
+          dur="6s"
+          begin="2.1s"
+          repeatCount="indefinite"
+          calcMode="linear"
+          path={SYNC_PATH}
+        />
+      </circle>
+    </svg>
+  );
+}
+
 /** The two hero phones: an incoming call and the lock screen. */
 export function HeroPhones() {
   return (
@@ -110,6 +154,7 @@ export function HeroPhones() {
       className="relative flex h-[600px] items-center justify-center lg:h-[620px]"
     >
       <div className="absolute size-[480px] max-w-full rounded-full bg-[radial-gradient(circle,rgba(21,93,252,0.28),transparent_65%)] blur-[10px]" />
+      <SyncLine />
 
       <PhoneFrame className="absolute hidden -translate-x-[118px] translate-y-[26px] -rotate-[7deg] scale-[0.88] sm:block">
         <div className="absolute inset-0 bg-gradient-to-b from-slate-800 to-neutral-950" />

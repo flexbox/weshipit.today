@@ -21,6 +21,7 @@
   --animate-shine: shine 1s;
   --animate-marquee: marquee 20s linear infinite;
   --animate-glyph-draw: glyph-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-line-draw: glyph-draw 1.8s cubic-bezier(0.2, 0, 0, 1) 0.3s both;
 
   --color-primary: hsl(var(--primary));
   --color-background: hsl(var(--background));
