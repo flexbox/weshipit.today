@@ -21,7 +21,6 @@ import {
   LockClosedIcon,
   PaperAirplaneIcon,
   PlusCircleIcon,
-  ShieldCheckIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
@@ -72,9 +71,9 @@ const faqs = [
   },
   {
     answer:
-      'Presque rien : ouvrir tes comptes Apple et Google à ton nom, et on le fait ensemble en 30 minutes de visio. Le reste, on s’en charge.',
+      'Oui, et c’est voulu : on la fait avec toi, pas à ta place. Tu ouvres tes comptes Apple et Google en 30 minutes de visio avec moi, tu me donnes accès à ton projet Supabase, et quelqu’un chez toi valide les écrans au fil de l’eau. Le code, c’est moi.',
     id: 'faq-crm-3',
-    question: "J'ai quelque chose à faire de technique ?",
+    question: "J'ai quelque chose à faire de mon côté ?",
   },
   {
     answer:
@@ -104,6 +103,12 @@ const faqs = [
       "Tu gardes tout, l'app continue de tourner. Il faudra juste quelqu'un pour une mise à jour une à deux fois par an.",
     id: 'faq-crm-8',
     question: "Et si j'arrête après le lancement ?",
+  },
+  {
+    answer:
+      "Les 2 semaines, c'est le temps de développement. Elles démarrent quand j'ai tes accès Supabase et tes comptes Apple et Google ouverts. Si j'attends un accès ou une validation de ton côté, le chrono attend aussi. Le lancement se règle à la commande, avant qu'on démarre.",
+    id: 'faq-crm-9',
+    question: 'Quand est-ce que je paie, et quand les 2 semaines commencent ?',
   },
 ];
 
@@ -236,7 +241,7 @@ function Hero() {
                 </strong>
                 , 10 ans à créer des apps mobiles.
                 <br />
-                Ton app, ta marque, toute ton équipe équipée en 2 semaines.
+                Ton app, ta marque, 2 semaines de dev dès que j’ai tes accès.
               </Text>
             </div>
           </div>
@@ -844,7 +849,7 @@ function Roi() {
             </dl>
             <div className="rounded-lg bg-green-500/15 px-4 py-3 text-lg font-bold text-green-300 ring-1 ring-green-500/35 ring-inset">
               {days > 0
-                ? `Lancement à ${eur(LAUNCH_PRICE)} remboursé en ${days} jour${
+                ? `Lancement à ${eur(LAUNCH_PRICE)} rentabilisé en ${days} jour${
                     days > 1 ? 's' : ''
                   } ouvré${days > 1 ? 's' : ''}`
                 : 'Ajuste les curseurs'}
@@ -926,9 +931,9 @@ function Process() {
       'On regarde ton CRM et ton équipe, on calcule ce que tu vas gagner. Réponse franche : on y va, ou pas.',
     ],
     [
-      'Jour 1',
-      'Tes comptes, ensemble',
-      '30 min de visio pour ouvrir tes comptes Apple et Google à ton nom. On te guide.',
+      'À la commande',
+      'Paiement et comptes',
+      'Tu règles le lancement, puis 30 min de visio pour ouvrir tes comptes Apple et Google à ton nom. Les 2 semaines démarrent quand j’ai tous les accès.',
     ],
     [
       'Semaine 1',
@@ -951,6 +956,7 @@ function Process() {
     '~125 € de frais Apple et Google',
     'un accès à ton projet Supabase',
     '2–3 commerciaux pour tester',
+    'une personne qui valide sous 24 h',
   ];
   const notes: Array<[ComponentType<{ className?: string }>, string, string]> =
     [
@@ -1094,8 +1100,8 @@ function Tarif() {
               </Text>
             </div>
             <Text variant="c1" tone="muted" className="mt-3 mb-6">
-              Ton app compagnon, dans la poche de toute ton équipe, en 2
-              semaines.
+              Payé à la commande. Ton app compagnon dans la poche de toute ton
+              équipe, en 2 semaines de développement.
             </Text>
             <CheckList items={launch} />
             <div className="mt-8">
@@ -1135,14 +1141,17 @@ function Tarif() {
           padding="lg"
           className="mt-5 flex items-center gap-4"
         >
-          <ShieldCheckIcon className="size-10 shrink-0 text-accent" />
+          <ClockIcon className="size-10 shrink-0 text-accent" />
           <div>
             <Text variant="h5" as="div">
-              Garantie 2 semaines
+              2 semaines, en le faisant avec toi
             </Text>
             <Text variant="c1" tone="muted">
-              Ton équipe n’a pas l’app dans les mains en 2 semaines&nbsp;? Tu ne
-              paies pas le lancement.
+              On la fait avec toi, pas à ta place. Tu ouvres les accès dès le
+              premier jour, une personne chez toi valide sous 24 h et 2–3
+              commerciaux testent dès la semaine 2. Les 2 semaines avancent à ce
+              rythme-là&nbsp;: si j’attends un accès ou une validation, le
+              chrono attend aussi.
             </Text>
           </div>
         </Surface>
@@ -1209,11 +1218,11 @@ function Final() {
     <Section variant="grid" id="cta" className="!py-28 text-center">
       <Container size="lg">
         <Text variant="h6" className="mb-6">
-          <Highlight tone="yellow">Garantie 2 semaines</Highlight>
+          <Highlight tone="yellow">2 semaines de dev</Highlight>
         </Text>
         <Text variant="h1" as="h2" className="mx-auto mb-6 max-w-3xl">
           Ton CRM, tu l’as. <Highlight tone="blue">L’app compagnon</Highlight>,
-          c’est dans 2 semaines.
+          c’est 2 semaines de dev.
         </Text>
         <Text variant="lead" tone="muted" className="mx-auto mb-8 max-w-xl">
           20 minutes pour voir ce que ton équipe y gagnerait. Réponse franche,
@@ -1282,7 +1291,7 @@ export default function AppMobileCrmPage() {
       </Head>
       <Layout
         seoTitle="App compagnon pour ton CRM maison"
-        seoDescription="Tu as codé ton CRM avec Claude, sur Supabase ? Je fais l'app compagnon iPhone et Android de ton équipe terrain, à ton nom, en 2 semaines. 5 000 € HT une fois, garantie 2 semaines."
+        seoDescription="Ton CRM tourne sur Supabase ? On fait ensemble l'app compagnon iPhone et Android de ton équipe terrain, à ton nom, en 2 semaines. 5 000 € HT à la commande."
         ogImageTitle="Tu as vibe codé ton CRM. Je te fais l'app compagnon."
         ogImageKicker="App iPhone & Android en 2 semaines"
         ogImageAlt="weshipit.today — l'app compagnon iPhone et Android de ton CRM maison, à ton nom, en 2 semaines"
