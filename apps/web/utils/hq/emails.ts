@@ -171,12 +171,20 @@ export const NEWSLETTER_LINKS: Record<'podcast' | 'youtube', NewsletterLink> = {
 /** Source sent by the davidl.fr newsletter form (English speakers). */
 export const NEWSLETTER_SOURCE = 'davidl-newsletter';
 
+/** Source sent by the weshipit.today/newsletter page (English speakers). */
+export const NEWSLETTER_PAGE_SOURCE = 'newsletter-page';
+
+/** Forms that sign up to the newsletter itself, not to a magnet or audit. */
+export function isNewsletterSource(source: string): boolean {
+  return source === NEWSLETTER_SOURCE || source === NEWSLETTER_PAGE_SOURCE;
+}
+
 export interface NewsletterEmailInput {
   unsubscribeUrl: string;
 }
 
 /**
- * Welcome email for the davidl.fr newsletter form. The form is in English,
+ * Welcome email for the newsletter forms (davidl.fr and /newsletter). The form is in English,
  * so this one is too.
  */
 export function newsletterEmail({
@@ -290,7 +298,7 @@ export function leadLocale(lead: {
       ? (lead.meta as Record<string, unknown>).locale
       : undefined;
   if (saved === 'en' || saved === 'fr') return saved;
-  return lead.source === NEWSLETTER_SOURCE ? 'en' : 'fr';
+  return isNewsletterSource(lead.source) ? 'en' : 'fr';
 }
 
 export const FOLLOWUP_STATUSES = ['to_contact', 'sent', 'replied'] as const;

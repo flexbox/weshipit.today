@@ -21,4 +21,10 @@ describe('consentLabelFor', () => {
   it('describes the form for the davidl.fr newsletter', () => {
     expect(consentLabelFor('davidl-newsletter', 'en')).toMatch(/davidl\.fr/);
   });
+
+  it('describes the form for the /newsletter page', () => {
+    expect(consentLabelFor('newsletter-page', 'en')).toMatch(
+      /weshipit\.today\/newsletter/,
+    );
+  });
 });

@@ -17,6 +17,8 @@ export type ConsentLocale = keyof typeof MARKETING_CONSENT_LABELS;
 export const FORM_CONSENT_LABELS: Record<string, string> = {
   'davidl-newsletter':
     'Subscribed through the davidl.fr newsletter form (“Subscribe?”): signing up is the opt-in.',
+  'newsletter-page':
+    'Subscribed through the weshipit.today/newsletter form: signing up is the opt-in.',
 };
 
 /**

@@ -1,10 +1,10 @@
 import { NotFoundError } from 'shipmail';
-import { NEWSLETTER_SOURCE } from './emails';
+import { isNewsletterSource } from './emails';
 import { getShipmail } from './shipmail';
 
 /**
  * Opted-in leads go to one of two Shipmail audiences:
- * - Newsletter (SHIPMAIL_NEWSLETTER_AUDIENCE_ID): the davidl.fr newsletter form.
+ * - Newsletter (SHIPMAIL_NEWSLETTER_AUDIENCE_ID): the newsletter forms (davidl.fr, /newsletter).
  * - Leads (SHIPMAIL_LEADS_AUDIENCE_ID): lead magnets (/r/) and self-audits.
  * An HQ unsubscribe link removes them from both. Shipmail handles its own
  * unsubscribes and bounces, and never re-adds someone who left an audience.
@@ -19,7 +19,7 @@ const ENV: Record<AudienceName, string> = {
 
 /** Which audience a signup belongs to, from the form it came from. */
 export function audienceFor(source: string): AudienceName {
-  return source === NEWSLETTER_SOURCE ? 'newsletter' : 'leads';
+  return isNewsletterSource(source) ? 'newsletter' : 'leads';
 }
 
 function audienceId(name: AudienceName): string | undefined {

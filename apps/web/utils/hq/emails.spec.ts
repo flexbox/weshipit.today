@@ -159,6 +159,7 @@ describe('leadLocale', () => {
 
   it('guesses English for older newsletter leads and French otherwise', () => {
     expect(leadLocale({ meta: {}, source: 'davidl-newsletter' })).toBe('en');
+    expect(leadLocale({ meta: {}, source: 'newsletter-page' })).toBe('en');
     expect(leadLocale({ meta: null, source: 'audit:security' })).toBe('fr');
   });
 });

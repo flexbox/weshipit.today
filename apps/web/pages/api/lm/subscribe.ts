@@ -7,7 +7,7 @@ import { parseGaps } from '../../../utils/audits/answers';
 import { SELF_AUDITS, selfAuditIdFrom } from '../../../utils/audits/registry';
 import {
   type EmailContent,
-  NEWSLETTER_SOURCE,
+  isNewsletterSource,
   newsletterEmail,
   selfAuditReportEmail,
   visitorEmail,
@@ -147,7 +147,7 @@ export default async function handler(
   const answers = input.meta?.answers;
 
   let content: EmailContent;
-  if (lead.source === NEWSLETTER_SOURCE && !magnet) {
+  if (isNewsletterSource(lead.source) && !magnet) {
     content = newsletterEmail({ unsubscribeUrl });
   } else if (audit && score !== null && typeof answers === 'string') {
     // The Report is built here from the Check ids: the browser only sends
