@@ -4,6 +4,7 @@ import {
   Button,
   Container,
   Faq,
+  Highlight,
   Section,
   Surface,
   Text,
@@ -193,31 +194,20 @@ function Hero() {
       >
         <Container className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <Badge variant="accent" className="mb-6">
-              <span className="size-[7px] rounded-full bg-current" />
-              Pour les CRM codés avec Claude, sur Supabase
-            </Badge>
+            <Text variant="c2" tone="muted" className="mb-6">
+              Pour les CRM codés avec{' '}
+              <Highlight as="span" tone="purple">
+                Claude
+              </Highlight>
+              , sur{' '}
+              <Highlight as="span" tone="accent">
+                Supabase
+              </Highlight>
+            </Text>
             <Text variant="h1" as="h1" className="mb-6">
               Tu as vibe codé ton CRM.
               <br />
-              Je te fais{' '}
-              <span className="relative whitespace-nowrap">
-                l’app compagnon.
-                <svg
-                  viewBox="0 0 200 12"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  className="absolute -bottom-[0.12em] left-0 h-[0.3em] w-full text-accent"
-                >
-                  <path
-                    d="M2 9C50 3 150 2 198 7"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                    fill="none"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+              Je te fais <Highlight tone="blue">l’app compagnon</Highlight>.
             </Text>
             <Text variant="lead" tone="muted" className="mb-8 max-w-xl">
               Ton CRM est parfait au bureau. Ton app compagnon l’emmène sur le
@@ -1218,16 +1208,12 @@ function Final() {
   return (
     <Section variant="grid" id="cta" className="!py-28 text-center">
       <Container size="lg">
-        <Badge variant="accent" className="mb-6">
-          <span className="size-[7px] rounded-full bg-current" />
-          Garantie 2 semaines
-        </Badge>
+        <Text variant="h6" className="mb-6">
+          <Highlight tone="yellow">Garantie 2 semaines</Highlight>
+        </Text>
         <Text variant="h1" as="h2" className="mx-auto mb-6 max-w-3xl">
-          Ton CRM, tu l’as.{' '}
-          <Text as="span" variant="inherit" tone="primary">
-            L’app compagnon
-          </Text>
-          , c’est dans 2 semaines.
+          Ton CRM, tu l’as. <Highlight tone="blue">L’app compagnon</Highlight>,
+          c’est dans 2 semaines.
         </Text>
         <Text variant="lead" tone="muted" className="mx-auto mb-8 max-w-xl">
           20 minutes pour voir ce que ton équipe y gagnerait. Réponse franche,
