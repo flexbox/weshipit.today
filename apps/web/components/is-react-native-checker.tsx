@@ -229,7 +229,7 @@ function Result({ result }: { result: AndroidAppInspection }) {
   return (
     <Card
       size="lg"
-      variant={result.isReactNative ? 'gradient-blue' : undefined}
+      variant={result.isReactNative ? 'primary' : undefined}
       className="flex flex-col gap-6"
     >
       <div className="flex items-center gap-4">

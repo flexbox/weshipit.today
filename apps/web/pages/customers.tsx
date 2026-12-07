@@ -48,7 +48,7 @@ export default function CustomersPage({ customers }: CustomersPageProps) {
           </p>
         </Prose>
         <GlobeSchematic
-          className="mx-auto max-w-[480px] text-primary dark:text-blue-400"
+          className="mx-auto max-w-[480px] text-primary"
           locations={customerLocations}
           title="Globe that spins, with a marker on each country where our customers are based: France, the UK, Germany and the USA"
         />

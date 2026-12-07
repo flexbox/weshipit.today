@@ -17,8 +17,8 @@ export const Variants = () => (
   <div className="grid gap-4">
     <Card>I am a card.</Card>
     <Card variant="link">I am a link card.</Card>
-    <Card variant="gradient-blue">I am a gradient-blue card.</Card>
-    <Card variant="gradient-pink">I am a gradient-pink card.</Card>
+    <Card variant="primary">I am a primary card.</Card>
+    <Card variant="accent">I am an accent card.</Card>
     <Card variant="gradient-purple">I am a gradient-purple card.</Card>
     <Card variant="green">I am a green card.</Card>
     <Card variant="red">I am a red card.</Card>
@@ -27,16 +27,16 @@ export const Variants = () => (
 
 export const Sizes = () => (
   <div className="grid gap-4">
-    <Card variant="gradient-blue" size="sm">
+    <Card variant="primary" size="sm">
       I am a sm card.
     </Card>
-    <Card variant="gradient-blue" size="md">
+    <Card variant="primary" size="md">
       I am a md card.
     </Card>
-    <Card variant="gradient-blue" size="lg">
+    <Card variant="primary" size="lg">
       I am a lg card.
     </Card>
-    <Card variant="gradient-blue" size="xl">
+    <Card variant="primary" size="xl">
       I am a xl card.
     </Card>
   </div>

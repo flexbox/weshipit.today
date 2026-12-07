@@ -445,7 +445,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
             <div className="max-w-2xl mx-auto space-y-8">
               {processSteps.map((step, index) => (
                 <div className="flex gap-4" key={index}>
-                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-primary text-black dark:text-white flex items-center justify-center font-bold">
+                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">
                     {index + 1}
                   </div>
                   <div>
@@ -597,7 +597,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
             <Card
               size="xl"
               className="my-24 flex flex-col items-center justify-center gap-8 text-center"
-              variant="gradient-blue"
+              variant="primary"
             >
               <Text
                 variant="h3"

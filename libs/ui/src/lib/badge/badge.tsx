@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 const badge = cva([''], {
   defaultVariants: {
     size: 'md',
-    variant: 'indigo',
+    variant: 'primary',
   },
   variants: {
     size: {
@@ -34,7 +34,9 @@ const badge = cva([''], {
       ],
     },
     variant: {
-      /** Theme accent, the pill above landing-page headings. */
+      /** Theme primary (`--primary`, blue), the default pill. */
+      primary: ['bg-primary/10', 'text-primary', 'outline-primary/30'],
+      /** Theme accent (`--accent`, purple), the pill above landing-page headings. */
       accent: ['bg-accent/10', 'text-accent', 'outline-accent/30'],
       /** Theme neutral, for quiet labels on `card` surfaces. */
       neutral: [

@@ -21,7 +21,7 @@ export function BookDiscoveryCta({
   className,
 }: BookDiscoveryCtaProps) {
   return (
-    <Card variant="gradient-blue" className={`md:p-10 ${className ?? ''}`}>
+    <Card variant="primary" className={`md:p-10 ${className ?? ''}`}>
       <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="text-center md:text-left">
           <Text as="h3" variant="h4" className="mb-2 text-white">

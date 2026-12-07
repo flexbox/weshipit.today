@@ -17,6 +17,7 @@ export const Primary = {
 
 const VariantExamples = () => (
   <div className="grid gap-4">
+    <Badge variant="primary">Primary</Badge>
     <Badge variant="accent">Accent</Badge>
     <Badge variant="neutral">Neutral</Badge>
     <Badge variant="lime">Analytics</Badge>
@@ -50,14 +51,20 @@ export const Size = {
 };
 
 /**
- * `accent` and `neutral` follow the theme tokens (`--accent`, `--border`,
- * `--secondary`) like `Surface`. `accent` is the pill above landing-page
- * headings; an icon sits next to the label with the built-in gap.
+ * `primary`, `accent` and `neutral` follow the theme tokens (`--primary`,
+ * `--accent`, `--border`, `--secondary`) like `Surface`. `primary` (blue) and
+ * `accent` (purple) are the same pair as Button and Card. `accent` is the pill
+ * above landing-page headings; an icon sits next to the label with the
+ * built-in gap.
  */
 export const ThemePills = {
   decorators: [withPageBackdrop],
   render: () => (
     <div className="grid justify-items-start gap-4">
+      <Badge variant="primary">
+        <SparklesIcon className="size-4" />
+        Primary · Audit gratuit
+      </Badge>
       <Badge variant="accent">
         <CalendarDaysIcon className="size-4" />
         Batch en ligne · 14 septembre – 9 octobre 2026

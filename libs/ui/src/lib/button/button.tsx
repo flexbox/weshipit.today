@@ -52,22 +52,32 @@ export const buttonVariants = cva(
           'dark:bg-white/10',
           'dark:hover:bg-white/20',
         ],
+        // Fills follow --primary / --accent in light mode. In dark mode those
+        // tokens are lifted for text on near-black (a white label on them
+        // drops under 4.5:1), so the fill steps back to the 700 shade.
         primary: [
           'shadow-xs',
-          'bg-blue-600',
+          'bg-primary',
           'text-white',
-          'hover:bg-blue-500',
-          'focus-visible:outline-blue-600',
+          'hover:bg-primary/90',
+          'focus-visible:outline-primary',
           'dark:bg-blue-700',
-          'dark:text-white',
           'dark:hover:bg-blue-800',
-          'dark:focus-visible:outline-blue-700',
+        ],
+        accent: [
+          'shadow-xs',
+          'bg-accent',
+          'text-white',
+          'hover:bg-accent/90',
+          'focus-visible:outline-accent',
+          'dark:bg-purple-700',
+          'dark:hover:bg-purple-800',
         ],
         secondary: [
           'shadow-xs',
-          'bg-blue-50',
-          'text-blue-600',
-          'hover:bg-blue-100',
+          'bg-primary/10',
+          'text-primary',
+          'hover:bg-primary/15',
         ],
         success: [
           'shadow-xs',

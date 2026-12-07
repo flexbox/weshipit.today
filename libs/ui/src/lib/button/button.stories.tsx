@@ -52,6 +52,9 @@ export const Variants = () => (
     <Button onClick={() => alert('click')} variant="primary">
       primary
     </Button>
+    <Button onClick={() => alert('click')} variant="accent">
+      accent
+    </Button>
     <Button onClick={() => alert('click')} variant="secondary">
       secondary
     </Button>

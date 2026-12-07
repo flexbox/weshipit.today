@@ -7,7 +7,7 @@ import {
   starters,
 } from '../../fixtures/starters.fixture';
 
-import { Hyperlink, Prose, TagList, Text } from '@weshipit/ui';
+import { Hyperlink, Prose, BadgeList, Text } from '@weshipit/ui';
 import {
   DirectoryHero,
   DirectoryHeroHighlight,
@@ -89,7 +89,7 @@ function StarterCard({ record }: { record: StarterRecord }) {
               >
                 Scope
               </Text>
-              <TagList tags={scope} size="sm" />
+              <BadgeList tags={scope} size="sm" />
             </div>
           )}
           {stack && (
@@ -101,7 +101,7 @@ function StarterCard({ record }: { record: StarterRecord }) {
               >
                 Stack included
               </Text>
-              <TagList tags={stack} size="sm" />
+              <BadgeList tags={stack} size="sm" />
             </div>
           )}
         </div>

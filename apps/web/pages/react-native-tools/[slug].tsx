@@ -1,6 +1,6 @@
 import {
   Button,
-  TagList,
+  BadgeList,
   Text,
   CompanyLogo,
   ToolTypeBadge,
@@ -266,7 +266,7 @@ export function ReactNativeSlugPage({
                   <Text as="h3" variant="p2" className="mb-4">
                     Platforms
                   </Text>
-                  <TagList tags={platform} />
+                  <BadgeList tags={platform} />
                 </div>
               )}
               {features && features.length > 0 && (
@@ -274,7 +274,7 @@ export function ReactNativeSlugPage({
                   <Text as="h3" variant="p2" className="mb-4">
                     Features
                   </Text>
-                  <TagList tags={features} />
+                  <BadgeList tags={features} />
                 </div>
               )}
               {pricing && pricing.length > 0 && (
@@ -282,7 +282,7 @@ export function ReactNativeSlugPage({
                   <Text as="h3" variant="p2" className="mb-4">
                     Pricing
                   </Text>
-                  <TagList tags={pricing} />
+                  <BadgeList tags={pricing} />
                 </div>
               )}
             </Card>

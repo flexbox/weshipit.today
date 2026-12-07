@@ -134,16 +134,16 @@
     --foreground: 0 0% 3.9%;
     --muted: 0 0% 96.1%;
     --muted-foreground: 0 0% 45.1%;
-    --primary: 220 90% 56%;
+    /* Brand pair: primary is the blue of the CTAs, accent the purple of the
+       `accent` Card gradient. Each light value is the lightest that still
+       clears 4.5:1 for text on --card, --background and its own /10 tint
+       (Badge pills): primary 4.6–5.3:1, accent 4.9–5.9:1. Dark mode lifts both
+       for text on near-black: primary 5.2:1, accent 7.0:1. */
+    --primary: 221 83% 50%;
     --card: 0 0% 98%;
     --border: 0 0% 89.8%;
     --secondary: 0 0% 96.1%;
-    /* Light mode needs a deeper green: the vivid 45% lightness reads at 2.2:1
-       against --card, well under the 4.5:1 AA floor for the accent-coloured
-       links, metrics and badge labels. 25% clears 4.5:1 on --card,
-       --background and the accent/5 + accent/10 tints. Dark mode keeps the
-       vivid value, where it already measures 8.2:1. */
-    --accent: 142 80% 25%;
+    --accent: 271 76% 53%;
     --destructive: 0 84% 60%;
   }
   @media (prefers-color-scheme: dark) {
@@ -152,11 +152,11 @@
       --foreground: 0 0% 98%;
       --muted: 0 0% 14.9%;
       --muted-foreground: 0 0% 63.9%;
-      --primary: 220 90% 56%;
+      --primary: 217 91% 60%;
       --card: 0 0% 7%;
       --border: 0 0% 14.9%;
       --secondary: 0 0% 14.9%;
-      --accent: 142 71% 45%;
+      --accent: 270 95% 75%;
       --destructive: 0 62% 50%;
     }
   }

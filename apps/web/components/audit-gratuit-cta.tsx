@@ -2,7 +2,7 @@ import { Card, LinkButton, Text } from '@weshipit/ui';
 
 export function AuditGratuitCta() {
   return (
-    <Card variant="gradient-blue" className="md:p-10">
+    <Card variant="primary" className="md:p-10">
       <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
         <div className="text-center md:text-left">
           <Text

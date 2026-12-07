@@ -349,7 +349,7 @@ export default function IsReactNative({ results }: IsReactNativeProps) {
             <Card
               size="xl"
               className="flex flex-col items-center justify-center gap-6 text-center"
-              variant="gradient-blue"
+              variant="primary"
             >
               <Text as="h2" variant="h4" className="text-white">
                 Building your app with React Native?

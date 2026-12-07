@@ -117,7 +117,7 @@ function RatingStars({ rating }: { rating: number }) {
           key={i}
           className={`h-5 w-5 ${
             filled
-              ? 'fill-accent text-accent'
+              ? 'fill-yellow-500 text-yellow-500'
               : 'text-neutral-300 dark:text-neutral-700'
           }`}
         />

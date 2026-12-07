@@ -185,7 +185,7 @@ export function IphoneDuoReadiness({
             <Card
               size="lg"
               className="mt-8 flex flex-col items-center gap-6 text-center"
-              variant="gradient-blue"
+              variant="primary"
             >
               <Text as="h3" variant="h4" className="text-white">
                 Rather do it with us?

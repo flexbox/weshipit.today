@@ -159,7 +159,7 @@ function HeroSection() {
           </div>
 
           <div className="flex items-center justify-center">
-            <PodcastPhonePreview className="max-w-[570px] text-primary dark:text-blue-400" />
+            <PodcastPhonePreview className="max-w-[570px] text-primary" />
           </div>
         </div>
       </div>

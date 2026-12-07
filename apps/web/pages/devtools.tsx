@@ -1,4 +1,4 @@
-import { AppBadge, Button, Card, TagList, Text } from '@weshipit/ui';
+import { AppBadge, Button, Card, BadgeList, Text } from '@weshipit/ui';
 import { Layout } from '../components/layout';
 import {
   DirectoryHero,
@@ -138,7 +138,9 @@ function DevToolCard({ tool }: { tool: DevToolWithIcon }) {
           {description || description_success}
         </Text>
       )}
-      {features && features.length > 0 && <TagList tags={features} size="sm" />}
+      {features && features.length > 0 && (
+        <BadgeList tags={features} size="sm" />
+      )}
       <div className="flex gap-4 flex-wrap mt-auto">
         {website_url && <AppBadge link={website_url} platform="web" />}
         {ios_url && <AppBadge link={ios_url} platform="iOS" />}
@@ -241,7 +243,7 @@ export default function DevToolsPage({
         </div>
 
         <div className="m-auto max-w-4xl py-24 flex flex-col gap-6">
-          <Card variant="gradient-pink" size="lg">
+          <Card variant="accent" size="lg">
             <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="text-center md:text-left">
                 <Text as="h2" variant="h4" className="mb-2 text-white">

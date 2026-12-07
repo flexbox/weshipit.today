@@ -1,17 +1,17 @@
 import { getVariantFromType } from '../tool-list/get-variant-from-type';
 import { Badge } from '../badge/badge';
 
-export interface TagListProps {
+export interface BadgeListProps {
   tags: string[];
   size?: 'sm' | 'md';
 }
 
-interface TagListItemProps {
+interface BadgeListItemProps {
   item: string;
   size?: 'sm' | 'md';
 }
 
-function TagListItem({ item, size }: TagListItemProps) {
+function BadgeListItem({ item, size }: BadgeListItemProps) {
   const variant = getVariantFromType(item);
 
   return (
@@ -21,16 +21,16 @@ function TagListItem({ item, size }: TagListItemProps) {
   );
 }
 
-export function TagList({ size, tags }: TagListProps) {
+export function BadgeList({ size, tags }: BadgeListProps) {
   return (
     <ul className="flex list-none flex-wrap pl-0">
       {tags?.map((item, index) => (
         <li key={`platform-${index}`} className="mb-2 mr-2">
-          <TagListItem item={item} size={size} />
+          <BadgeListItem item={item} size={size} />
         </li>
       ))}
     </ul>
   );
 }
 
-export default TagList;
+export default BadgeList;

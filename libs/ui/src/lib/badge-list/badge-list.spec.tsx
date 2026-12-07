@@ -1,15 +1,15 @@
 import { render } from '@testing-library/react';
 
-import TagList from './tag-list';
+import BadgeList from './badge-list';
 
-describe('TagList', () => {
+describe('BadgeList', () => {
   it('should render successfully when its an empty array', () => {
-    const { baseElement } = render(<TagList tags={[]} />);
+    const { baseElement } = render(<BadgeList tags={[]} />);
     expect(baseElement).toBeTruthy();
   });
 
   it('should render successfully', () => {
-    const { baseElement } = render(<TagList tags={['iOS', 'Android']} />);
+    const { baseElement } = render(<BadgeList tags={['iOS', 'Android']} />);
     expect(baseElement).toBeTruthy();
   });
 });

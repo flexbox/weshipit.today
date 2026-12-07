@@ -1,9 +1,9 @@
 import type { Meta } from '@storybook/react';
-import { TagList } from './tag-list';
+import { BadgeList } from './badge-list';
 
-const Story: Meta<typeof TagList> = {
-  component: TagList,
-  title: 'TagList',
+const Story: Meta<typeof BadgeList> = {
+  component: BadgeList,
+  title: 'BadgeList',
 };
 export default Story;
 

@@ -43,13 +43,15 @@ const card = cva(
           '!ring-slate-800 dark:!ring-slate-700',
           '!text-white dark:!text-slate-900',
         ],
-        'gradient-blue': [
+        /** Brand primary (blue) gradient, for CTA blocks. */
+        primary: [
           'text-white',
           'bg-gradient-to-tr from-blue-600 to-cyan-300',
           'dark:bg-gradient-to-bl dark:from-blue-900 dark:to-slate-900',
           'ring-white/20 dark:ring-emerald-200/20',
         ],
-        'gradient-pink': [
+        /** Brand accent (purple) gradient; `--accent` is its middle stop. */
+        accent: [
           'text-white',
           'bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-400',
           'dark:bg-gradient-to-bl dark:from-pink-900 dark:via-purple-900 dark:to-slate-900',

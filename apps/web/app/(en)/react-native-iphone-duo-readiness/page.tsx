@@ -164,7 +164,7 @@ export default function IphoneDuoReadinessPage() {
         <Card
           size="xl"
           className="flex flex-col items-center justify-center gap-6 text-center"
-          variant="gradient-blue"
+          variant="primary"
         >
           <Text as="h2" variant="h4" className="text-white">
             Want your whole codebase checked?

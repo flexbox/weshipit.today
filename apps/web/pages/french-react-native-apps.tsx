@@ -210,7 +210,7 @@ export default function FrenchReactNativePage({
         <Card
           size="lg"
           className="my-24 flex flex-col items-center justify-center gap-8 text-center"
-          variant="gradient-blue"
+          variant="primary"
         >
           <Text
             variant="h4"
