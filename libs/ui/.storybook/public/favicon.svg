@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Blueprint of the weshipit.today ship (🚢), for design.weshipit.today. -->
+  <defs>
+    <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M8 0H0V8" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width=".75"/>
+    </pattern>
+    <clipPath id="tile"><rect width="64" height="64" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="#0b3b8f"/>
+    <rect width="64" height="64" fill="url(#grid)"/>
+    <g fill="none" stroke="#fff" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <!-- funnels -->
+      <path d="M40 21V8h7v13M52 21V8h7v13"/>
+      <!-- superstructure -->
+      <path d="M34 29v-8h32M29 37v-8h37"/>
+      <!-- hull, bow to the left, cut at the stern like the logo -->
+      <path d="M66 37H24l-4-3H7l-3 1c1 10 6 18 14 21h48"/>
+      <path d="M9 44.5h57" stroke-width="1.5"/>
+    </g>
+    <g fill="#fff">
+      <!-- windows -->
+      <rect x="37" y="23.5" width="2.5" height="2.5" rx=".5"/>
+      <rect x="43" y="23.5" width="2.5" height="2.5" rx=".5"/>
+      <rect x="49" y="23.5" width="2.5" height="2.5" rx=".5"/>
+      <rect x="55" y="23.5" width="2.5" height="2.5" rx=".5"/>
+      <rect x="33" y="31.5" width="2.5" height="2.5" rx=".5"/>
+      <rect x="39" y="31.5" width="2.5" height="2.5" rx=".5"/>
+      <rect x="45" y="31.5" width="2.5" height="2.5" rx=".5"/>
+      <rect x="51" y="31.5" width="2.5" height="2.5" rx=".5"/>
+      <rect x="57" y="31.5" width="2.5" height="2.5" rx=".5"/>
+      <!-- portholes -->
+      <circle cx="25" cy="49.5" r="1.4"/>
+      <circle cx="31" cy="49.5" r="1.4"/>
+      <circle cx="37" cy="49.5" r="1.4"/>
+      <circle cx="43" cy="49.5" r="1.4"/>
+      <circle cx="49" cy="49.5" r="1.4"/>
+      <circle cx="55" cy="49.5" r="1.4"/>
+      <circle cx="61" cy="49.5" r="1.4"/>
+    </g>
+  </g>
+</svg>

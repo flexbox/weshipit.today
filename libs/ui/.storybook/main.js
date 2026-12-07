@@ -11,7 +11,9 @@ export default {
   ],
 
   // Serves apps/web/public so local images (e.g. /images/logos) render.
-  staticDirs: ['../../../apps/web/public'],
+  // ./public comes last so its favicon (a blueprint of the logo) wins over
+  // the site's favicon.
+  staticDirs: ['../../../apps/web/public', './public'],
 
   stories: [...rootMain.stories, '../src/lib/**/*.stories.@(js|jsx|ts|tsx)'],
 };
