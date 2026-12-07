@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { ANIMATE_ICONS_ATTRIBUTE } from '../icon/icon';
 import { cn } from '../utils/cn';
 
 export const surfaceVariants = cva('border', {
@@ -70,6 +71,7 @@ export function Surface({
 }: SurfaceProps) {
   return (
     <Element
+      {...{ [ANIMATE_ICONS_ATTRIBUTE]: '' }}
       className={cn(
         surfaceVariants({ elevation, interactive, padding, radius, tone }),
         className,

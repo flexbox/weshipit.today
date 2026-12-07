@@ -29,6 +29,9 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
+import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
+import { AcademicCapIcon as AnimatedAcademicCapIcon } from '@heroicons-animated/react/academic-cap';
+import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
 
 const AFFILIATE_URL = linksApi.affiliate.INCUBATEUR_SOLOPRENEUR;
 const AVIS_URL = '/avis-incubateur-solopreneur';
@@ -274,7 +277,7 @@ function VueDensembleSection() {
       focus:
         'IA (Custom GPT’s, Claude), automation, SaaS solo, actifs (podcast, newsletter, sponsoring, offre) — +50 experts, 50+ templates',
       format: 'Programme long, format atelier',
-      icon: UsersIcon,
+      icon: AnimatedUsersIcon,
       name: 'Incubateur Solopreneur',
       price: '1 490 € HT (affilié) / 2 400 € HT (public)',
       rythme: '1 à 3h / semaine',
@@ -286,7 +289,7 @@ function VueDensembleSection() {
       duration: '6 à 8 semaines',
       focus: 'Copywriting, persuasion, funnels, YouTube',
       format: 'Cohorte structurée, contenus vidéo',
-      icon: AcademicCapIcon,
+      icon: AnimatedAcademicCapIcon,
       name: 'Bootcamp Marketing Mania',
       price: '~1 000 à 1 500 € HT (variable selon édition)',
       rythme: 'Intensif, plusieurs heures / semaine',
@@ -311,6 +314,7 @@ function VueDensembleSection() {
           {products.map((p) => (
             <div
               key={p.name}
+              data-animate-icons=""
               className={`flex flex-col rounded-2xl border p-6 md:p-8 ${
                 p.accent
                   ? 'border-accent/40 bg-accent/5'
@@ -319,7 +323,7 @@ function VueDensembleSection() {
             >
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary">
-                  <p.icon className="h-6 w-6 text-accent" />
+                  <AnimatedIcon icon={p.icon} size="lg" tone="accent" />
                 </div>
                 {p.accent && (
                   <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">

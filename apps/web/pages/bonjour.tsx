@@ -17,22 +17,23 @@ import { linksApi } from '../utils/links';
 import LiteYouTubeEmbed from 'react-lite-youtube-embed';
 import 'react-lite-youtube-embed/dist/LiteYouTubeEmbed.css';
 import {
-  ClockIcon,
-  BugAntIcon,
-  ExclamationTriangleIcon,
-  UsersIcon,
   CubeIcon,
   EyeSlashIcon,
   XMarkIcon,
-  MagnifyingGlassIcon,
-  CogIcon,
-  BoltIcon,
   CheckIcon,
   ArrowRightIcon,
   PlayIcon,
-  ArrowTrendingDownIcon,
-  CurrencyDollarIcon,
 } from '@heroicons/react/24/outline';
+import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
+import { ArrowTrendingDownIcon as AnimatedArrowTrendingDownIcon } from '@heroicons-animated/react/arrow-trending-down';
+import { BoltIcon as AnimatedBoltIcon } from '@heroicons-animated/react/bolt';
+import { BugAntIcon as AnimatedBugAntIcon } from '@heroicons-animated/react/bug-ant';
+import { ClockIcon as AnimatedClockIcon } from '@heroicons-animated/react/clock';
+import { CogIcon as AnimatedCogIcon } from '@heroicons-animated/react/cog';
+import { CurrencyDollarIcon as AnimatedCurrencyDollarIcon } from '@heroicons-animated/react/currency-dollar';
+import { ExclamationTriangleIcon as AnimatedExclamationTriangleIcon } from '@heroicons-animated/react/exclamation-triangle';
+import { MagnifyingGlassIcon as AnimatedMagnifyingGlassIcon } from '@heroicons-animated/react/magnifying-glass';
+import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
 
 interface BonjourPageProps {
   customers: Customer[];
@@ -155,16 +156,16 @@ function HeroSection() {
 function ProblemsSection() {
   const problems = [
     {
-      icon: ClockIcon,
+      icon: AnimatedClockIcon,
       text: 'Chaque feature prend plus de temps que la précédente',
     },
-    { icon: BugAntIcon, text: "Les bugs s'accumulent" },
+    { icon: AnimatedBugAntIcon, text: "Les bugs s'accumulent" },
     {
-      icon: ExclamationTriangleIcon,
+      icon: AnimatedExclamationTriangleIcon,
       text: 'Personne ne sait vraiment pourquoi ça casse',
     },
     {
-      icon: UsersIcon,
+      icon: AnimatedUsersIcon,
       text: "Tes devs n'ont même plus envie de travailler dessus",
     },
   ];
@@ -189,7 +190,7 @@ function ProblemsSection() {
               {problems.map((p, i) => (
                 <Surface as="li" key={i} className="flex items-start gap-4 p-4">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary">
-                    <p.icon className="h-5 w-5 text-neutral-500 dark:text-neutral-400" />
+                    <AnimatedIcon icon={p.icon} tone="muted" />
                   </div>
                   <span className="pt-2 text-neutral-950 dark:text-neutral-200">
                     {p.text}
@@ -214,7 +215,7 @@ function ProblemsSection() {
             <ul className="mb-8 space-y-3">
               {hiddenProblems.map((p, i) => (
                 <li key={i} className="flex items-center gap-3">
-                  <p.icon className="h-5 w-5 text-destructive" />
+                  <Icon icon={p.icon} tone="destructive" />
                   <span className="text-neutral-950 dark:text-neutral-200">
                     {p.text}
                   </span>
@@ -357,7 +358,7 @@ function ProcessSection() {
   const steps = [
     {
       description: 'On identifie ce qui bloque. On nettoie.',
-      icon: MagnifyingGlassIcon,
+      icon: AnimatedMagnifyingGlassIcon,
       items: [
         "Audit des dépendances et de l'architecture",
         'Suppression du code mort et des librairies inutiles',
@@ -368,7 +369,7 @@ function ProcessSection() {
     },
     {
       description: 'On met en place les outils pour ship.',
-      icon: CogIcon,
+      icon: AnimatedCogIcon,
       items: [
         'Observabilité (crash reports, performance monitoring)',
         'Tests automatisés sur les chemins critiques',
@@ -379,7 +380,7 @@ function ProcessSection() {
     },
     {
       description: 'On optimise perf, data, release.',
-      icon: BoltIcon,
+      icon: AnimatedBoltIcon,
       items: [
         'Optimisation des performances (FPS, TTI, bundle size)',
         'Data layer propre (cache, offline, sync)',
@@ -428,7 +429,7 @@ function ProcessSection() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-xl font-bold text-neutral-950 dark:text-neutral-200">
                   {step.number}
                 </div>
-                <step.icon className="h-6 w-6 text-accent" />
+                <AnimatedIcon icon={step.icon} size="lg" tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {step.title}
@@ -641,17 +642,17 @@ function ComparisonSection() {
 function UrgencySection() {
   const items = [
     {
-      icon: ArrowTrendingDownIcon,
+      icon: AnimatedArrowTrendingDownIcon,
       text: 'des users désinstallent une app instable chaque semaine',
       value: '40%',
     },
     {
-      icon: BoltIcon,
+      icon: AnimatedBoltIcon,
       text: 'Tes concurrents shippent pendant que ton app vieillit',
       value: '+',
     },
     {
-      icon: CurrencyDollarIcon,
+      icon: AnimatedCurrencyDollarIcon,
       text: 'Ta dette technique augmente chaque jour',
       value: '$$$',
     },
@@ -673,7 +674,7 @@ function UrgencySection() {
               className="flex flex-col items-center p-8 text-center"
             >
               <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-destructive/10">
-                <item.icon className="h-7 w-7 text-destructive" />
+                <AnimatedIcon icon={item.icon} size="xl" tone="destructive" />
               </div>
               <div className="mb-2 text-3xl font-bold text-neutral-950 dark:text-neutral-200">
                 {item.value}

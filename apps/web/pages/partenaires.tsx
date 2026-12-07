@@ -14,10 +14,7 @@ import {
 import {
   ArrowRightIcon,
   BriefcaseIcon,
-  CalendarDaysIcon,
-  ChatBubbleLeftRightIcon,
   CheckIcon,
-  CubeIcon,
   EnvelopeIcon,
   MegaphoneIcon,
   MicrophoneIcon,
@@ -30,6 +27,14 @@ import Link from 'next/link';
 import { Layout } from '../components/layout';
 import { PodcastPhonePreview } from '../components/podcast-phone-preview';
 import { linksApi } from '../utils/links';
+import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
+import { CalendarDaysIcon as AnimatedCalendarDaysIcon } from '@heroicons-animated/react/calendar-days';
+import { ChatBubbleLeftRightIcon as AnimatedChatBubbleLeftRightIcon } from '@heroicons-animated/react/chat-bubble-left-right';
+import { CubeIcon as AnimatedCubeIcon } from '@heroicons-animated/react/cube';
+import { EnvelopeIcon as AnimatedEnvelopeIcon } from '@heroicons-animated/react/envelope';
+import { MegaphoneIcon as AnimatedMegaphoneIcon } from '@heroicons-animated/react/megaphone';
+import { MicrophoneIcon as AnimatedMicrophoneIcon } from '@heroicons-animated/react/microphone';
+import { PlayCircleIcon as AnimatedPlayCircleIcon } from '@heroicons-animated/react/play-circle';
 
 const CTA_LABEL = 'Réserver un appel de 20 min';
 const CTA_URL = linksApi.cal.PARTNER;
@@ -382,28 +387,28 @@ function ChannelsSection() {
     {
       description:
         'Là où l’audience est la plus large. Un post sur un retour d’expérience React Native dépasse régulièrement les 30 000 impressions.',
-      icon: MegaphoneIcon,
+      icon: AnimatedMegaphoneIcon,
       metric: '20 000 abonnés',
       title: 'LinkedIn',
     },
     {
       description:
         'Deux épisodes par mois. Une audience plus petite que LinkedIn, mais qui écoute 45 minutes de retour d’expérience React Native. Spotify, Apple Podcasts, Deezer. Chaque épisode a sa page permanente sur weshipit.today, indexée par Google et les IA.',
-      icon: MicrophoneIcon,
+      icon: AnimatedMicrophoneIcon,
       metric: '200 écoutes par épisode',
       title: 'Podcast audio',
     },
     {
       description:
         'Version vidéo des épisodes, lives de code et shorts. Le format qui montre un produit au lieu d’en parler.',
-      icon: PlayCircleIcon,
+      icon: AnimatedPlayCircleIcon,
       metric: '1 100 abonnés',
       title: 'YouTube',
     },
     {
       description:
         '40 % d’ouverture. Plus le Slack React Native Connection et la présence en conférence : App.js, React Native Connection, next.app Berlin.',
-      icon: EnvelopeIcon,
+      icon: AnimatedEnvelopeIcon,
       metric: '600 contacts',
       title: 'Email et communauté',
     },
@@ -432,7 +437,7 @@ function ChannelsSection() {
             <Surface key={channel.title}>
               <div className="mb-3 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
-                  <channel.icon className="h-5 w-5 shrink-0 text-accent" />
+                  <AnimatedIcon icon={channel.icon} tone="accent" />
                   <Text variant="h4" as="h3">
                     {channel.title}
                   </Text>
@@ -474,37 +479,37 @@ function ActivationsSection() {
     {
       description:
         'Lu par l’hôte, en intro et en milieu d’épisode, à partir d’un usage réel du produit. Pas de script publicitaire. Lien permanent dans les descriptions Spotify, YouTube et sur la page épisode.',
-      icon: MicrophoneIcon,
+      icon: AnimatedMicrophoneIcon,
       title: 'Message sponsor dans un épisode',
     },
     {
       description:
         'Ton ingénieur ou ton DevRel vient parler d’un sujet de fond : une migration, un incident, une architecture. Tu repars avec le transcript, des extraits vidéo et des shorts réutilisables.',
-      icon: ChatBubbleLeftRightIcon,
+      icon: AnimatedChatBubbleLeftRightIcon,
       title: 'Épisode avec un expert de ta marque',
     },
     {
       description:
         'J’intègre ton SDK dans une vraie app React Native, en direct. Les questions des développeurs arrivent en temps réel. Le replay reste en ligne.',
-      icon: PlayCircleIcon,
+      icon: AnimatedPlayCircleIcon,
       title: 'Live code YouTube',
     },
     {
       description:
         'Retour d’expérience « j’ai intégré X dans une app en production » ou carrousel technique co-écrit. Le format qui touche l’audience la plus large.',
-      icon: MegaphoneIcon,
+      icon: AnimatedMegaphoneIcon,
       title: 'Posts LinkedIn',
     },
     {
       description:
         '« L’état de React Native en France » : sondage de l’audience, résultats publiés avec ton logo. Un actif que tes concurrents n’ont pas.',
-      icon: CubeIcon,
+      icon: AnimatedCubeIcon,
       title: 'Étude co-brandée',
     },
     {
       description:
         'Interviews tournées à React Native Connection ou App.js avec ta marque. Meetup ou afterwork sponsorisé à Lille, Paris ou Bordeaux.',
-      icon: CalendarDaysIcon,
+      icon: AnimatedCalendarDaysIcon,
       title: 'Contenus en conférence',
     },
   ];
@@ -531,7 +536,7 @@ function ActivationsSection() {
           {activations.map((item) => (
             <Surface key={item.title}>
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                <item.icon className="h-5 w-5 text-accent" />
+                <AnimatedIcon icon={item.icon} tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {item.title}

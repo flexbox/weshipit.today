@@ -72,7 +72,23 @@ export const iconVariants = cva(['shrink-0'], {
   },
 });
 
-type IconTone = NonNullable<VariantProps<typeof iconVariants>['tone']>;
+export type IconTone = NonNullable<VariantProps<typeof iconVariants>['tone']>;
+export type IconSize = NonNullable<VariantProps<typeof iconVariants>['size']>;
+
+/**
+ * Marks the hover area that plays the `AnimatedIcon`s inside it. `Card` and
+ * `Surface` set it, so a card's heading icon plays when the card is hovered.
+ * Lives here, not in animated-icon.tsx, so those components stay free of
+ * `motion`.
+ */
+export const ANIMATE_ICONS_ATTRIBUTE = 'data-animate-icons';
+
+/** Same defaults by component name, for `AnimatedIcon` (heroicons-animated). */
+export const DEFAULT_TONE_BY_NAME: Record<string, IconTone> = {
+  CheckCircleIcon: 'success',
+  CheckIcon: 'success',
+  SparklesIcon: 'highlight',
+};
 
 const withTone = (icons: unknown[], tone: IconTone) =>
   icons.map((icon) => [icon as HeroIcon, tone] as const);

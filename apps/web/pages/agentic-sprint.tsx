@@ -12,22 +12,25 @@ import {
 
 import {
   ArrowRightIcon,
-  BoltIcon,
-  BookOpenIcon,
   CalendarDaysIcon,
-  ChatBubbleLeftRightIcon,
   CheckIcon,
-  ClipboardDocumentCheckIcon,
-  CommandLineIcon,
-  RocketLaunchIcon,
   ShieldCheckIcon,
-  WrenchScrewdriverIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
+import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
+import { BoltIcon as AnimatedBoltIcon } from '@heroicons-animated/react/bolt';
+import { BookOpenIcon as AnimatedBookOpenIcon } from '@heroicons-animated/react/book-open';
+import { CalendarDaysIcon as AnimatedCalendarDaysIcon } from '@heroicons-animated/react/calendar-days';
+import { ChatBubbleLeftRightIcon as AnimatedChatBubbleLeftRightIcon } from '@heroicons-animated/react/chat-bubble-left-right';
+import { ClipboardDocumentCheckIcon as AnimatedClipboardDocumentCheckIcon } from '@heroicons-animated/react/clipboard-document-check';
+import { CommandLineIcon as AnimatedCommandLineIcon } from '@heroicons-animated/react/command-line';
+import { RocketLaunchIcon as AnimatedRocketLaunchIcon } from '@heroicons-animated/react/rocket-launch';
+import { ShieldCheckIcon as AnimatedShieldCheckIcon } from '@heroicons-animated/react/shield-check';
+import { WrenchScrewdriverIcon as AnimatedWrenchScrewdriverIcon } from '@heroicons-animated/react/wrench-screwdriver';
 
 const CTA_LABEL = 'Réserver ma place — 490 € HT';
 const CTA_LABEL_SHORT = 'Réserver ma place';
@@ -172,19 +175,19 @@ function ProblemeSection() {
     {
       description:
         'Et c’est toujours toi qui les triages, un par un, le lundi matin.',
-      icon: WrenchScrewdriverIcon,
+      icon: AnimatedWrenchScrewdriverIcon,
       title: 'Tes crashs Sentry s’empilent',
     },
     {
       description:
         'Ou plus personne ne les maintient depuis le dernier upgrade d’Expo.',
-      icon: ClipboardDocumentCheckIcon,
+      icon: AnimatedClipboardDocumentCheckIcon,
       title: 'Tes tests E2E n’existent pas',
     },
     {
       description:
         'Changelog, builds EAS, screenshots stores — à la main, à chaque fois.',
-      icon: RocketLaunchIcon,
+      icon: AnimatedRocketLaunchIcon,
       title: 'Chaque release est une demi-journée',
     },
   ];
@@ -208,7 +211,12 @@ function ProblemeSection() {
         <div className="mb-12 grid gap-4 md:grid-cols-3">
           {pains.map((pain) => (
             <Surface padding="sm" key={pain.title}>
-              <pain.icon className="mb-3 h-6 w-6 text-accent" />
+              <AnimatedIcon
+                icon={pain.icon}
+                size="lg"
+                tone="accent"
+                className="mb-3"
+              />
               <div className="mb-1 text-sm font-semibold text-neutral-950 dark:text-neutral-100">
                 {pain.title}
               </div>
@@ -250,7 +258,7 @@ function ProgrammeSection() {
       date: 'Live mardi 15 septembre · 12h30–14h',
       description:
         'Les 4 actifs IA appliqués à React Native : le CLAUDE.md de ton projet, tes skills, ton design system, tes tâches programmées. Le scaffolding se fait sur ton repo, en live. Objectif de la semaine — et condition de la garantie : ton agent ouvre sa première PR avant le vendredi 18.',
-      icon: CommandLineIcon,
+      icon: AnimatedCommandLineIcon,
       title: 'Ton repo, lisible par un agent',
       week: 'Semaine 1',
     },
@@ -258,7 +266,7 @@ function ProgrammeSection() {
       date: 'Live mardi 22 septembre · 12h30–14h',
       description:
         'Pipeline crash → fix : Sentry en entrée, PR de correctif en sortie. Tu configures le triage automatique sur tes vrais crashs et tu apprends à cadrer ce que l’agent a le droit de toucher.',
-      icon: WrenchScrewdriverIcon,
+      icon: AnimatedWrenchScrewdriverIcon,
       title: "L'agent qui répare",
       week: 'Semaine 2',
     },
@@ -266,7 +274,7 @@ function ProgrammeSection() {
       date: 'Live mardi 29 septembre · 12h30–14h',
       description:
         'L’agent Maestro : chaque bug corrigé génère son test E2E de non-régression. Ta suite de tests arrête de pourrir — elle grandit toute seule, à chaque fix.',
-      icon: ClipboardDocumentCheckIcon,
+      icon: AnimatedClipboardDocumentCheckIcon,
       title: "L'agent qui teste",
       week: 'Semaine 3',
     },
@@ -274,7 +282,7 @@ function ProgrammeSection() {
       date: 'Live mardi 6 octobre · 12h30–14h',
       description:
         'Upgrade Expo SDK assisté par agent, builds EAS, changelog et notes de version générés. Démo finale le vendredi 9 octobre : chaque participant montre une PR d’agent mergée sur son app.',
-      icon: RocketLaunchIcon,
+      icon: AnimatedRocketLaunchIcon,
       title: "L'agent qui release",
       week: 'Semaine 4',
     },
@@ -312,7 +320,7 @@ function ProgrammeSection() {
               </div>
               <div>
                 <div className="mb-2 flex items-center gap-2">
-                  <item.icon className="h-5 w-5 shrink-0 text-accent" />
+                  <AnimatedIcon icon={item.icon} tone="accent" />
                   <Text variant="h4" as="h3">
                     {item.title}
                   </Text>
@@ -456,31 +464,31 @@ function InclusSection() {
     {
       description:
         '4 lives de 1h30 (replays à vie), exercices guidés sur ton repo, review de repos en groupe, démo finale le 9 octobre.',
-      icon: CalendarDaysIcon,
+      icon: AnimatedCalendarDaysIcon,
       title: 'Le sprint complet',
     },
     {
       description:
         'Triage Sentry, tests Maestro, upgrade Expo, release EAS, revue de PR RN, et 5 autres. À installer tels quels, puis à adapter à ton app.',
-      icon: BoltIcon,
+      icon: AnimatedBoltIcon,
       title: 'Bonus 1 — 10 skills & agents RN prêts à l’emploi',
     },
     {
       description:
         'On score ton app ensemble en live : tu sais quoi automatiser en premier, et quoi laisser tranquille.',
-      icon: ShieldCheckIcon,
+      icon: AnimatedShieldCheckIcon,
       title: 'Bonus 2 — La Stability Checklist, version guidée',
     },
     {
       description:
         'Slack privé du batch, réponses de David & Matthys jusqu’au 9 novembre — le temps que tes agents tournent sans nous.',
-      icon: ChatBubbleLeftRightIcon,
+      icon: AnimatedChatBubbleLeftRightIcon,
       title: 'Bonus 3 — 30 jours de support async',
     },
     {
       description:
         'Notre livre React Native en version numérique, dès ton inscription. Pour consolider les bases pendant que les agents font le reste.',
-      icon: BookOpenIcon,
+      icon: AnimatedBookOpenIcon,
       title: 'Bonus 4 — Le livre inclus',
     },
   ];
@@ -503,7 +511,7 @@ function InclusSection() {
           {items.map((item) => (
             <Surface interactive key={item.title}>
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                <item.icon className="h-5 w-5 text-accent" />
+                <AnimatedIcon icon={item.icon} tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {item.title}

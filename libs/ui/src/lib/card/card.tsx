@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { ANIMATE_ICONS_ATTRIBUTE } from '../icon/icon';
 
 export interface CardProps
   extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof card> {}
@@ -91,7 +92,11 @@ export function Card({
   ...props
 }: CardProps) {
   return (
-    <div className={card({ className, shadow, size, variant })} {...props} />
+    <div
+      {...{ [ANIMATE_ICONS_ATTRIBUTE]: '' }}
+      className={card({ className, shadow, size, variant })}
+      {...props}
+    />
   );
 }
 

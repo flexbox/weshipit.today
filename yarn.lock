@@ -2792,6 +2792,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@heroicons-animated/react@npm:^1.3.0":
+  version: 1.3.0
+  resolution: "@heroicons-animated/react@npm:1.3.0"
+  dependencies:
+    clsx: "npm:^2.1.1"
+    tailwind-merge: "npm:^3.4.0"
+  peerDependencies:
+    motion: ^12.0.0
+    react: ^18.0.0 || ^19.0.0
+  checksum: 10/fe2d548646a9e6e07e381258383233c063c2d49f7cb4718fb5a4c6dd8c77c0c3d2ab3b719b8cc3c21f29aa72d71d17bd26672a01482cba892ae7325c0b402468
+  languageName: node
+  linkType: hard
+
 "@heroicons/react@npm:^2.2.0":
   version: 2.2.0
   resolution: "@heroicons/react@npm:2.2.0"
@@ -14092,6 +14105,28 @@ __metadata:
   languageName: node
   linkType: hard
 
+"framer-motion@npm:^12.43.0":
+  version: 12.43.0
+  resolution: "framer-motion@npm:12.43.0"
+  dependencies:
+    motion-dom: "npm:^12.43.0"
+    motion-utils: "npm:^12.39.0"
+    tslib: "npm:^2.4.0"
+  peerDependencies:
+    "@emotion/is-prop-valid": "*"
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    "@emotion/is-prop-valid":
+      optional: true
+    react:
+      optional: true
+    react-dom:
+      optional: true
+  checksum: 10/c8013cae9f1eec14af4fa769c6589a3af08ad7b4e7e0e9b67010d4a75ca12c347b8c735750ba798f6c5df09251e4c1f60c7650d24fb6fddc6328d022cdd7f11d
+  languageName: node
+  linkType: hard
+
 "fresh@npm:~0.5.2":
   version: 0.5.2
   resolution: "fresh@npm:0.5.2"
@@ -19144,6 +19179,43 @@ __metadata:
   languageName: node
   linkType: hard
 
+"motion-dom@npm:^12.43.0":
+  version: 12.43.0
+  resolution: "motion-dom@npm:12.43.0"
+  dependencies:
+    motion-utils: "npm:^12.39.0"
+  checksum: 10/ac5f7164b77e317f265bf1382156e4a106a1091b442dc1c546f9b565c119baa9e139abec2c2c55ad710ad9d69c02c1c8b96a6932b1904726b64137e7c443f82d
+  languageName: node
+  linkType: hard
+
+"motion-utils@npm:^12.39.0":
+  version: 12.39.0
+  resolution: "motion-utils@npm:12.39.0"
+  checksum: 10/5aa2972bf38c44e44e0a39a70202ce69d585d88d28b37975ca0849756b8614e28d5ebd263ed806e94886b1fe684ce28ee630c4556c465581eaa6dca420249486
+  languageName: node
+  linkType: hard
+
+"motion@npm:^12.43.0":
+  version: 12.43.0
+  resolution: "motion@npm:12.43.0"
+  dependencies:
+    framer-motion: "npm:^12.43.0"
+    tslib: "npm:^2.4.0"
+  peerDependencies:
+    "@emotion/is-prop-valid": "*"
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    "@emotion/is-prop-valid":
+      optional: true
+    react:
+      optional: true
+    react-dom:
+      optional: true
+  checksum: 10/3c37060bd3dd5ce8ed19adf46990e3fa10c9dd4dd70b1e3d83fd6d382ca33d2912a13ae51a4459410393039794927d07669ad6f1f8da215dfdf6cd31d5e545d1
+  languageName: node
+  linkType: hard
+
 "mrmime@npm:^2.0.0":
   version: 2.0.1
   resolution: "mrmime@npm:2.0.1"
@@ -24083,6 +24155,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"tailwind-merge@npm:^3.4.0":
+  version: 3.7.3
+  resolution: "tailwind-merge@npm:3.7.3"
+  checksum: 10/47d0f4dd3b9598320c542c392894f941df20e24c332ec8b8cef44678d04bd015e24dd91a9afe9cebd16e4be6a2d6d2f712f746de1b5acf371fda9e291b6fd8e7
+  languageName: node
+  linkType: hard
+
 "tailwind-merge@npm:^3.7.1":
   version: 3.7.1
   resolution: "tailwind-merge@npm:3.7.1"
@@ -25915,6 +25994,7 @@ __metadata:
     "@calcom/embed-react": "npm:^1.5.3"
     "@emotion/is-prop-valid": "npm:^1.4.0"
     "@headlessui/react": "npm:^2.2.10"
+    "@heroicons-animated/react": "npm:^1.3.0"
     "@heroicons/react": "npm:^2.2.0"
     "@icons-pack/react-simple-icons": "npm:^13.15.1"
     "@mdx-js/loader": "npm:^3.1.1"
@@ -26005,6 +26085,7 @@ __metadata:
     lint-staged: "npm:^15.4.3"
     lodash: "npm:^4.18.1"
     md5: "npm:^2.3.0"
+    motion: "npm:^12.43.0"
     next: "npm:16.4.6"
     next-mdx-remote: "npm:^6.0.0"
     next-router-mock: "npm:^0.9.13"

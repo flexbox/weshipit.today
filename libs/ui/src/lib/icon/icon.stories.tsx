@@ -22,6 +22,11 @@ import { Button } from '../button/button';
 import { Surface } from '../surface/surface';
 import { Text } from '../text/text';
 import { withPageBackdrop } from '../utils/story-backdrop';
+import { RocketLaunchIcon as AnimatedRocketLaunchIcon } from '@heroicons-animated/react/rocket-launch';
+import { SparklesIcon as AnimatedSparklesIcon } from '@heroicons-animated/react/sparkles';
+import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
+import { BellIcon as AnimatedBellIcon } from '@heroicons-animated/react/bell';
+import { AnimatedIcon } from './animated-icon';
 import { Icon } from './icon';
 import { ICON_CATALOG, type IconSet } from './icon-catalog.generated';
 
@@ -317,19 +322,73 @@ export const Labelled: Story = {
   ),
 };
 
+/**
+ * `AnimatedIcon` plays a [heroicons-animated](https://www.heroicons-animated.com)
+ * icon on hover. In a card, only the heading icon is animated: `Card` and
+ * `Surface` are hover areas, so hovering anywhere on the card (or tabbing into
+ * it) plays it. List icons stay static `Icon`s. Import each icon by its path
+ * (`@heroicons-animated/react/users`) and `AnimatedIcon` by
+ * `@weshipit/ui/icon/animated-icon`, so pages without one skip `motion`.
+ * Nothing plays on touch or under `prefers-reduced-motion`.
+ */
+export const Animated: Story = {
+  parameters: { contentWidth: '48rem' },
+  render: () => (
+    <div className="grid gap-8">
+      <div className="grid gap-4 md:grid-cols-3">
+        {[
+          { icon: AnimatedUsersIcon, title: 'Une communauté active' },
+          { icon: AnimatedSparklesIcon, title: 'Un Sprint par mois' },
+          { icon: AnimatedRocketLaunchIcon, title: 'Un live chaque vendredi' },
+        ].map(({ icon, title }) => (
+          <Surface interactive key={title}>
+            <div className="mb-4 flex size-10 items-center justify-center rounded-lg bg-secondary">
+              <AnimatedIcon icon={icon} tone="accent" />
+            </div>
+            <Text variant="h5" as="h3" className="mb-3">
+              {title}
+            </Text>
+            <ul className="space-y-2">
+              {['Static list icon', 'Never animated'].map((item) => (
+                <Text as="li" variant="small" key={item} className="flex gap-2">
+                  <Icon icon={CheckIcon} />
+                  {item}
+                </Text>
+              ))}
+            </ul>
+          </Surface>
+        ))}
+      </div>
+      <span className="flex items-center gap-3 text-sm">
+        <AnimatedIcon icon={AnimatedBellIcon} trigger="self" size="lg" />
+        Outside a card, or with <code>trigger=&quot;self&quot;</code>: plays
+        when the icon itself is hovered.
+      </span>
+    </div>
+  ),
+};
+
 /** Default set first. */
-const SET_ORDER: IconSet[] = ['24/outline', '24/solid', '20/solid', '16/solid'];
+const SET_ORDER: IconSet[] = [
+  'animated',
+  '24/outline',
+  '24/solid',
+  '20/solid',
+  '16/solid',
+];
 const SET_LABELS: Record<IconSet, string> = {
   '16/solid': '16 solid · micro',
   '20/solid': '20 solid · mini, dense UI',
   '24/outline': '24 outline · default',
   '24/solid': '24 solid · active state',
+  animated: 'Animated · card heading icons, hover a tile',
 };
 const SET_SIZES = {
   '16/solid': 'sm',
   '20/solid': 'md',
   '24/outline': 'lg',
   '24/solid': 'lg',
+  animated: 'lg',
 } as const;
 
 function CatalogView() {
@@ -364,7 +423,9 @@ function CatalogView() {
             <Text as="h3" variant="h6" className="mb-3">
               {SET_LABELS[set]}{' '}
               <code className="text-xs font-normal opacity-60">
-                @heroicons/react/{set}
+                {set === 'animated'
+                  ? '@heroicons-animated/react'
+                  : `@heroicons/react/${set}`}
               </code>
             </Text>
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-2">
@@ -374,7 +435,11 @@ function CatalogView() {
                   title={`${entry.apps.join(', ')} · ${entry.uses} file${entry.uses > 1 ? 's' : ''}`}
                   className="grid justify-items-center gap-2 rounded-lg border border-border bg-card p-3 text-center"
                 >
-                  <Icon icon={entry.icon} size={SET_SIZES[set]} />
+                  {entry.set === 'animated' ? (
+                    <AnimatedIcon icon={entry.icon} size="lg" trigger="self" />
+                  ) : (
+                    <Icon icon={entry.icon} size={SET_SIZES[set]} />
+                  )}
                   <code className="break-all text-[11px] leading-tight">
                     {entry.name.replace(/Icon$/, '')}
                   </code>

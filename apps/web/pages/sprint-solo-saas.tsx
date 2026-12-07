@@ -16,20 +16,22 @@ import {
   CalendarDaysIcon,
   CheckCircleIcon,
   CheckIcon,
-  CodeBracketIcon,
-  CpuChipIcon,
-  LightBulbIcon,
-  RocketLaunchIcon,
-  SparklesIcon,
   TagIcon,
   UsersIcon,
-  WrenchScrewdriverIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
+import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
+import { CodeBracketIcon as AnimatedCodeBracketIcon } from '@heroicons-animated/react/code-bracket';
+import { CpuChipIcon as AnimatedCpuChipIcon } from '@heroicons-animated/react/cpu-chip';
+import { LightBulbIcon as AnimatedLightBulbIcon } from '@heroicons-animated/react/light-bulb';
+import { RocketLaunchIcon as AnimatedRocketLaunchIcon } from '@heroicons-animated/react/rocket-launch';
+import { SparklesIcon as AnimatedSparklesIcon } from '@heroicons-animated/react/sparkles';
+import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
+import { WrenchScrewdriverIcon as AnimatedWrenchScrewdriverIcon } from '@heroicons-animated/react/wrench-screwdriver';
 
 const AFFILIATE_URL = linksApi.affiliate.INCUBATEUR_SOLOPRENEUR;
 const CODE_REDUCTION_URL = '/code-reduction-solopreneur';
@@ -175,19 +177,19 @@ function PourquoiSection() {
     {
       description:
         'Tu ne le vends à personne. Il fait à ta place ce que tu refais chaque mois : reporting client, suivi de mission, onboarding, livraison. Flavie gère l’Incubateur avec le sien. Tu gagnes du temps en delivery et tu livres un meilleur service.',
-      icon: WrenchScrewdriverIcon,
+      icon: AnimatedWrenchScrewdriverIcon,
       title: 'Un SaaS back-office',
     },
     {
       description:
         'Tu veux des utilisateurs payants chaque mois. Plusieurs incubés vendent déjà le leur. Le Sprint t’emmène jusqu’au bêta-test avec de vrais utilisateurs, pas jusqu’à une maquette.',
-      icon: RocketLaunchIcon,
+      icon: AnimatedRocketLaunchIcon,
       title: 'Un SaaS produit',
     },
     {
       description:
         'Un outil qui commence comme back-office pour ton activité et que tu finis par vendre à tes pairs. C’est souvent le chemin le plus court vers un revenu scalable pour un solopreneur.',
-      icon: SparklesIcon,
+      icon: AnimatedSparklesIcon,
       title: 'Ou les deux',
     },
   ];
@@ -212,7 +214,7 @@ function PourquoiSection() {
           {cards.map((card) => (
             <Surface interactive key={card.title}>
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                <Icon icon={card.icon} tone="accent" />
+                <AnimatedIcon icon={card.icon} tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {card.title}
@@ -233,28 +235,28 @@ function ProgrammeSection() {
     {
       description:
         'Partir de ce que tu refais chaque mois pour tes clients, ou de la douleur que tes pairs te décrivent. Sortir du live avec une idée cadrée, ni trop grosse ni gadget.',
-      icon: LightBulbIcon,
+      icon: AnimatedLightBulbIcon,
       number: '1',
       title: 'Trouver la bonne idée de SaaS',
     },
     {
       description:
         'Base de données (type Supabase), déploiement, authentification, sécurité. Tout ce que les non-devs ne comprennent pas, installé ensemble avec Pierre. Tu repars avec un environnement de vibe coding propre et sécurisé.',
-      icon: CpuChipIcon,
+      icon: AnimatedCpuChipIcon,
       number: '2',
       title: 'Installer ton setup technique',
     },
     {
       description:
         'En décrivant ce que tu veux à Claude ou Codex. Une feature qui marche vaut mieux que dix à moitié faites. Tu construis en live, tu finis dans le mois.',
-      icon: CodeBracketIcon,
+      icon: AnimatedCodeBracketIcon,
       number: '3',
       title: 'Construire tes premières features',
     },
     {
       description:
         'Organiser ton bêta-test : qui inviter, quoi mesurer, comment récolter les retours. Le Sprint se termine avec des vraies personnes sur ton outil, pas avec une démo.',
-      icon: UsersIcon,
+      icon: AnimatedUsersIcon,
       number: '4',
       title: 'Trouver tes premiers utilisateurs',
     },
@@ -282,7 +284,7 @@ function ProgrammeSection() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-xl font-bold text-neutral-950 dark:text-neutral-200">
                   {live.number}
                 </div>
-                <Icon icon={live.icon} size="lg" tone="accent" />
+                <AnimatedIcon icon={live.icon} size="lg" tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {live.title}

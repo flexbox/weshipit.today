@@ -6,7 +6,17 @@ import {
   TicketIcon,
   WrenchScrewdriverIcon,
 } from '@heroicons/react/24/outline';
+import { CheckIcon as AnimatedCheckIcon } from '@heroicons-animated/react/check';
+import { EnvelopeIcon as AnimatedEnvelopeIcon } from '@heroicons-animated/react/envelope';
+import { MegaphoneIcon as AnimatedMegaphoneIcon } from '@heroicons-animated/react/megaphone';
+import { MicrophoneIcon as AnimatedMicrophoneIcon } from '@heroicons-animated/react/microphone';
+import { TicketIcon as AnimatedTicketIcon } from '@heroicons-animated/react/ticket';
+import { WrenchScrewdriverIcon as AnimatedWrenchScrewdriverIcon } from '@heroicons-animated/react/wrench-screwdriver';
 import { Avatar } from '@weshipit/ui/avatar/avatar';
+import {
+  AnimatedIcon,
+  type AnimatedHeroIcon,
+} from '@weshipit/ui/icon/animated-icon';
 import { Badge } from '@weshipit/ui/badge/badge';
 import { Container } from '@weshipit/ui/container/container';
 import { Faq, type FaqProps } from '@weshipit/ui/faq/faq';
@@ -43,10 +53,14 @@ const LINK_CLASS =
 
 type Icon = ComponentType<{ className?: string }>;
 
-const ISSUE_PARTS: Array<{ body: ReactNode; icon: Icon; title: string }> = [
+const ISSUE_PARTS: Array<{
+  body: ReactNode;
+  icon: AnimatedHeroIcon;
+  title: string;
+}> = [
   {
     body: 'One bug, upgrade or performance problem we hit in a real React Native codebase, and the change that fixed it. Short enough to read before your stand-up.',
-    icon: WrenchScrewdriverIcon,
+    icon: AnimatedWrenchScrewdriverIcon,
     title: 'The fix of the month',
   },
   {
@@ -59,7 +73,7 @@ const ISSUE_PARTS: Array<{ body: ReactNode; icon: Icon; title: string }> = [
         , and the ones we dropped from our own projects.
       </>
     ),
-    icon: CheckIcon,
+    icon: AnimatedCheckIcon,
     title: 'Tools we kept',
   },
   {
@@ -73,24 +87,24 @@ const ISSUE_PARTS: Array<{ body: ReactNode; icon: Icon; title: string }> = [
         takeaways in English.
       </>
     ),
-    icon: MicrophoneIcon,
+    icon: AnimatedMicrophoneIcon,
     title: 'The new podcast episode',
   },
 ];
 
-const TICKET_STEPS: Array<[Icon, string, string]> = [
+const TICKET_STEPS: Array<[AnimatedHeroIcon, string, string]> = [
   [
-    EnvelopeIcon,
+    AnimatedEnvelopeIcon,
     'Subscribe',
     'Being on the list is the only way in. There is nothing else to fill in or share.',
   ],
   [
-    MegaphoneIcon,
+    AnimatedMegaphoneIcon,
     'I announce it in the newsletter',
     'Which conference, and how the subscriber is picked. Nowhere else: no post, no tweet.',
   ],
   [
-    TicketIcon,
+    AnimatedTicketIcon,
     'One subscriber gets the ticket',
     'Once a year, on me. You only pay your way there.',
   ],
@@ -168,10 +182,11 @@ function SectionHeader({
   );
 }
 
-function IconTile({ icon: Icon }: { icon: Icon }) {
+/** A card's heading icon: it plays when the card (a Surface) is hovered. */
+function IconTile({ icon }: { icon: AnimatedHeroIcon }) {
   return (
     <span className="mb-4 grid size-10 place-items-center rounded-lg bg-primary/10 text-primary">
-      <Icon className="size-5" />
+      <AnimatedIcon icon={icon} tone="inherit" />
     </span>
   );
 }

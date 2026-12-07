@@ -13,23 +13,24 @@ import {
 
 import {
   ArrowRightIcon,
-  BookOpenIcon,
-  BuildingOffice2Icon,
   CheckCircleIcon,
   CheckIcon,
-  MicrophoneIcon,
-  NewspaperIcon,
-  RocketLaunchIcon,
-  ScaleIcon,
   ShieldCheckIcon,
-  SparklesIcon,
   UserCircleIcon,
-  UsersIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
+import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
+import { BookOpenIcon as AnimatedBookOpenIcon } from '@heroicons-animated/react/book-open';
+import { BuildingOffice2Icon as AnimatedBuildingOffice2Icon } from '@heroicons-animated/react/building-office-2';
+import { MicrophoneIcon as AnimatedMicrophoneIcon } from '@heroicons-animated/react/microphone';
+import { NewspaperIcon as AnimatedNewspaperIcon } from '@heroicons-animated/react/newspaper';
+import { RocketLaunchIcon as AnimatedRocketLaunchIcon } from '@heroicons-animated/react/rocket-launch';
+import { ScaleIcon as AnimatedScaleIcon } from '@heroicons-animated/react/scale';
+import { SparklesIcon as AnimatedSparklesIcon } from '@heroicons-animated/react/sparkles';
+import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
 
 const AFFILIATE_URL = linksApi.affiliate.INCUBATEUR_SOLOPRENEUR;
 const AVIS_URL = '/avis-incubateur-solopreneur';
@@ -295,42 +296,42 @@ function EcosystemeSection() {
       access: 'Gratuit',
       description:
         'Le canal éditorial principal : 30 000+ abonnés, un envoi par semaine, format études de cas et tactiques. C’est le meilleur point d’entrée pour goûter à son style avant de payer quoi que ce soit.',
-      icon: NewspaperIcon,
+      icon: AnimatedNewspaperIcon,
       title: 'Newsletter hebdomadaire',
     },
     {
       access: 'Gratuit',
       description:
         'Interviews longues de solopreneurs francophones. Format conversation, pas format promo. Idéal pour comprendre la diversité des modèles couverts par sa communauté.',
-      icon: MicrophoneIcon,
+      icon: AnimatedMicrophoneIcon,
       title: 'Podcast solopreneurs',
     },
     {
       access: '~1 490 € HT',
       description:
         '1 mois d’accès à un bootcamp thématique (SaaS, clients, IA, sponsoring, podcast…). Vendu seul ou couplé aux 12 mois d’Incubateur pour 500 € de plus. Au tarif parrainage, l’année coûte le prix du Sprint seul.',
-      icon: SparklesIcon,
+      icon: AnimatedSparklesIcon,
       title: 'Sprint (bootcamp) mensuel',
     },
     {
       access: '1 490 € HT (affilié)',
       description:
         'Programme phare : 12 mois d’incubation, communauté de 300+ solopreneurs, 10 bootcamps (Sprints) par an, lives du vendredi, +50 experts invités, 50+ templates. C’est le cœur de son business.',
-      icon: UsersIcon,
+      icon: AnimatedUsersIcon,
       title: 'Incubateur Solopreneur (annuel)',
     },
     {
       access: 'Gratuit',
       description:
         'Canal social principal. Posts hebdomadaires sur le solopreneuriat, threads sur les mécaniques business. Rythme régulier, ton direct.',
-      icon: BookOpenIcon,
+      icon: AnimatedBookOpenIcon,
       title: 'LinkedIn',
     },
     {
       access: 'Variable',
       description:
         'Interventions ponctuelles sur des événements solopreneurs francophones (conférences, retreats). Partenariats occasionnels avec d’autres créateurs FR.',
-      icon: BuildingOffice2Icon,
+      icon: AnimatedBuildingOffice2Icon,
       title: 'Événements et partenariats',
     },
   ];
@@ -353,7 +354,7 @@ function EcosystemeSection() {
             <Surface interactive key={p.title}>
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                  <Icon icon={p.icon} tone="accent" />
+                  <AnimatedIcon icon={p.icon} tone="accent" />
                 </div>
                 <Text
                   as="span"
@@ -468,7 +469,7 @@ function PourAllerPlusLoinSection() {
       cta: null,
       description:
         'Sa newsletter et son podcast sont les meilleurs points d’entrée. Compte 2 à 3 mois de lecture pour te faire un avis solide avant de payer quoi que ce soit.',
-      icon: NewspaperIcon,
+      icon: AnimatedNewspaperIcon,
       title: 'Découvrir en gratuit',
     },
     {
@@ -478,7 +479,7 @@ function PourAllerPlusLoinSection() {
       },
       description:
         'Retour d’expérience de 6 mois en tant qu’incubé actif : points forts, points faibles, résultats concrets. Utile si tu veux savoir à quoi t’attendre avant de rejoindre.',
-      icon: SparklesIcon,
+      icon: AnimatedSparklesIcon,
       title: 'Lire mon avis détaillé sur l’Incubateur',
     },
     {
@@ -488,7 +489,7 @@ function PourAllerPlusLoinSection() {
       },
       description:
         'Si tu es déjà convaincu, le tarif affilié à 1 490 € HT (au lieu de 2 400 €) est le prix le plus bas verrouillé par Flavie. 910 € d’économie immédiate.',
-      icon: RocketLaunchIcon,
+      icon: AnimatedRocketLaunchIcon,
       title: 'Rejoindre avec le code réduction (-910 €)',
     },
     {
@@ -498,7 +499,7 @@ function PourAllerPlusLoinSection() {
       },
       description:
         'Comparaison indépendante entre l’Incubateur Solopreneur de Flavie et le Bootcamp Marketing Mania de Stan Leloup. Recommandation par cas d’usage — utile si tu hésites.',
-      icon: ScaleIcon,
+      icon: AnimatedScaleIcon,
       title: 'Comparer avec Marketing Mania',
     },
   ];
@@ -519,7 +520,7 @@ function PourAllerPlusLoinSection() {
           {routes.map((r) => (
             <Surface key={r.title} className="flex flex-col">
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                <Icon icon={r.icon} tone="accent" />
+                <AnimatedIcon icon={r.icon} tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {r.title}

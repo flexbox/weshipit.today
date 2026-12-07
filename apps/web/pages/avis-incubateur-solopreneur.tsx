@@ -16,13 +16,9 @@ import {
   CalendarDaysIcon,
   CheckCircleIcon,
   CheckIcon,
-  ClipboardDocumentCheckIcon,
   CurrencyEuroIcon,
   ExclamationTriangleIcon,
-  RocketLaunchIcon,
-  ScaleIcon,
   ShieldCheckIcon,
-  SparklesIcon,
   StarIcon,
   TagIcon,
   UsersIcon,
@@ -32,6 +28,13 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
+import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
+import { ClipboardDocumentCheckIcon as AnimatedClipboardDocumentCheckIcon } from '@heroicons-animated/react/clipboard-document-check';
+import { RocketLaunchIcon as AnimatedRocketLaunchIcon } from '@heroicons-animated/react/rocket-launch';
+import { ScaleIcon as AnimatedScaleIcon } from '@heroicons-animated/react/scale';
+import { ShieldCheckIcon as AnimatedShieldCheckIcon } from '@heroicons-animated/react/shield-check';
+import { SparklesIcon as AnimatedSparklesIcon } from '@heroicons-animated/react/sparkles';
+import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
 
 const CTA_LABEL = 'Activer mon code réduction (-910 €)';
 const CTA_LABEL_SHORT = 'Activer le code réduction';
@@ -380,37 +383,37 @@ function PointsFortsSection() {
     {
       description:
         'Ce qui change, c’est le canal #mes-réussites : tu vois des incubés poster des livrables concrets chaque semaine. L’effet de pair pression rend ton propre report de tâche socialement coûteux.',
-      icon: UsersIcon,
+      icon: AnimatedUsersIcon,
       title: 'Une communauté qui pousse vraiment au shipping',
     },
     {
       description:
         'Le Sprint Sponsoring m’a fait passer de 0 à 3 conversations sérieuses avec des sponsors en 4 semaines. Pas une heure de théorie : un cadre, des templates, des deadlines.',
-      icon: SparklesIcon,
+      icon: AnimatedSparklesIcon,
       title: 'Des Sprints orientés actifs, pas formation passive',
     },
     {
       description:
         '« On monte un meuble Ikea ensemble. » Pas de live magistral, pas de blabla. Tu arrives avec ton projet, tu repars avec un livrable. C’est rare dans le paysage français.',
-      icon: RocketLaunchIcon,
+      icon: AnimatedRocketLaunchIcon,
       title: 'Lives du vendredi, format atelier',
     },
     {
       description:
         'À 1 490 € HT sur 12 mois, c’est ~125 €/mois. Aucun coach individuel sérieux n’est sous 800 €/mois. Et ici tu as la communauté en plus.',
-      icon: ScaleIcon,
+      icon: AnimatedScaleIcon,
       title: 'Rapport qualité-prix imbattable au tarif affilié',
     },
     {
       description:
         'Sur 6 mois j’ai croisé des experts Notion, sponsoring, podcasting vidéo, IA appliquée. Pas des « gourous » : des praticiens qui montrent comment ils font, fichiers à l’appui.',
-      icon: ShieldCheckIcon,
+      icon: AnimatedShieldCheckIcon,
       title: 'Experts invités vraiment expérimentés',
     },
     {
       description:
         'Aucun module premium caché, aucun mastermind à 5 000 € en option. Tu paies une fois, tu as accès à tout pendant un an. Rare, et appréciable.',
-      icon: ClipboardDocumentCheckIcon,
+      icon: AnimatedClipboardDocumentCheckIcon,
       title: 'Pas de pression à l’upsell',
     },
   ];
@@ -432,7 +435,7 @@ function PointsFortsSection() {
           {items.map((item) => (
             <Surface interactive key={item.title}>
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                <Icon icon={item.icon} tone="accent" />
+                <AnimatedIcon icon={item.icon} tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {item.title}

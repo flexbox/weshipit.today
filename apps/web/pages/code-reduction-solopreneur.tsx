@@ -16,19 +16,22 @@ import {
   CalendarDaysIcon,
   CheckCircleIcon,
   CheckIcon,
-  ClipboardDocumentCheckIcon,
-  CurrencyEuroIcon,
-  RocketLaunchIcon,
-  ShieldCheckIcon,
   SparklesIcon,
   TagIcon,
-  UsersIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
+import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
+import { ClipboardDocumentCheckIcon as AnimatedClipboardDocumentCheckIcon } from '@heroicons-animated/react/clipboard-document-check';
+import { CurrencyEuroIcon as AnimatedCurrencyEuroIcon } from '@heroicons-animated/react/currency-euro';
+import { RocketLaunchIcon as AnimatedRocketLaunchIcon } from '@heroicons-animated/react/rocket-launch';
+import { ShieldCheckIcon as AnimatedShieldCheckIcon } from '@heroicons-animated/react/shield-check';
+import { SparklesIcon as AnimatedSparklesIcon } from '@heroicons-animated/react/sparkles';
+import { TagIcon as AnimatedTagIcon } from '@heroicons-animated/react/tag';
+import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
 
 const CTA_LABEL = 'Activer mon code réduction (-910 €)';
 const CTA_LABEL_SHORT = 'Activer le code réduction';
@@ -200,19 +203,19 @@ function CestQuoiSection() {
     {
       description:
         '300+ solopreneurs francophones (freelances, créateurs, SaaS solo, consultants), noyau très actif sur Mighty Networks.',
-      icon: UsersIcon,
+      icon: AnimatedUsersIcon,
       title: 'Une communauté active',
     },
     {
       description:
         '10 bootcamps thématiques par an : IA/Claude, Custom GPT’s, automation, SaaS solo côté tech ; sponsoring, offre productisée, podcast, newsletter côté business. Cadre, deadlines, livrables (50+ templates) — pas de théorie.',
-      icon: SparklesIcon,
+      icon: AnimatedSparklesIcon,
       title: 'Un bootcamp (Sprint) par mois — tech + business',
     },
     {
       description:
         'Format « on monte un meuble Ikea ensemble » : tu arrives avec ton projet, tu repars avec un livrable. Replays disponibles.',
-      icon: RocketLaunchIcon,
+      icon: AnimatedRocketLaunchIcon,
       title: 'Un live-atelier chaque vendredi',
     },
   ];
@@ -245,7 +248,7 @@ function CestQuoiSection() {
             {bullets.map((b) => (
               <Surface tone="muted" key={b.title} className="p-4">
                 <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-card">
-                  <Icon icon={b.icon} tone="accent" />
+                  <AnimatedIcon icon={b.icon} tone="accent" />
                 </div>
                 <div className="mb-1 text-sm font-semibold text-neutral-950 dark:text-neutral-100">
                   {b.title}
@@ -505,21 +508,21 @@ function CommentCaMarcheSection() {
     {
       description:
         "Tu arrives sur ma page de parrainage officielle sur incubateursolopreneur.fr : ma photo, pourquoi je recommande l'Incubateur, et le tarif parrainage à 1 490 € HT déjà affiché. Pas de code promo à saisir.",
-      icon: TagIcon,
+      icon: AnimatedTagIcon,
       number: '1',
       title: 'Clique sur le lien de parrainage',
     },
     {
       description:
         "La page de paiement de l'Incubateur reprend le « tarif parrainage », le prix le plus bas pour toi puisque tu connais un incubé. Paiement en une fois ou en plusieurs mensualités selon les options affichées.",
-      icon: ClipboardDocumentCheckIcon,
+      icon: AnimatedClipboardDocumentCheckIcon,
       number: '2',
       title: 'Passe sur la page de paiement',
     },
     {
       description:
         'Tu rejoins immédiatement les 300+ solopreneurs incubés, les replays, les lives du vendredi, le Sprint en cours et la roadmap des Sprints à venir.',
-      icon: RocketLaunchIcon,
+      icon: AnimatedRocketLaunchIcon,
       number: '3',
       title: 'Accède à la communauté',
     },
@@ -544,7 +547,7 @@ function CommentCaMarcheSection() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-xl font-bold text-neutral-950 dark:text-neutral-200">
                   {step.number}
                 </div>
-                <Icon icon={step.icon} size="lg" tone="accent" />
+                <AnimatedIcon icon={step.icon} size="lg" tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {step.title}
@@ -565,37 +568,37 @@ function CeQuiEstInclusSection() {
     {
       description:
         "Sur Mighty Networks : Slack, canaux thématiques, café d'accueil, partages de wins. Les vrais clients de tes futurs services sont déjà dedans.",
-      icon: UsersIcon,
+      icon: AnimatedUsersIcon,
       title: 'Communauté de 300+ solopreneurs',
     },
     {
       description:
         "IA & Claude, Cloud Designer, Bye Bye TJM, Sugar Daddy (sponsoring), Glow Up, podcasting vidéo, automation, SaaS solo… Un bootcamp par mois, tous orientés construction d'actifs.",
-      icon: SparklesIcon,
+      icon: AnimatedSparklesIcon,
       title: '10 bootcamps (Sprints) thématiques par an',
     },
     {
       description:
         '« On monte un meuble Ikea ensemble. » Format atelier : tu repars avec un livrable. Replay disponible si tu rates le live.',
-      icon: RocketLaunchIcon,
+      icon: AnimatedRocketLaunchIcon,
       title: 'Lives pratico-pratiques chaque vendredi',
     },
     {
       description:
         "Un réseau de +50 spécialistes (Notion, IA, design, vente, copywriting, podcasting…). Tu peux les recruter en dehors si besoin, mais tu les rencontres d'abord en live.",
-      icon: ShieldCheckIcon,
+      icon: AnimatedShieldCheckIcon,
       title: '+50 experts invités sur tes problématiques',
     },
     {
       description:
         'Newsletter, podcast vidéo, agent IA documenté, offre productisée, sponsors trouvés, SaaS lancé. Sortir avec un truc concret, pas un PDF de plus.',
-      icon: ClipboardDocumentCheckIcon,
+      icon: AnimatedClipboardDocumentCheckIcon,
       title: "Construction d'actifs concrets",
     },
     {
       description:
         "Le prix de 1 490 € HT couvre 12 mois pleins. Pas d'engagement de reconduction. À toi de décider en fin d'année si tu repars pour un tour.",
-      icon: CurrencyEuroIcon,
+      icon: AnimatedCurrencyEuroIcon,
       title: 'Tarif verrouillé un an',
     },
   ];
@@ -617,7 +620,7 @@ function CeQuiEstInclusSection() {
           {items.map((item) => (
             <Surface interactive key={item.title}>
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                <Icon icon={item.icon} tone="accent" />
+                <AnimatedIcon icon={item.icon} tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {item.title}
