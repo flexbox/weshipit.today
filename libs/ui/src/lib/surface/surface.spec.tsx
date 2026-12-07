@@ -28,10 +28,10 @@ describe('Surface', () => {
     expect(getByText('Content').className).toContain('shadow-');
   });
 
-  it('outlines the primary tone in blue', () => {
+  it('outlines the primary tone with the --primary token', () => {
     const { getByText } = render(<Surface tone="primary">Content</Surface>);
     const { className } = getByText('Content');
-    expect(className).toContain('ring-blue-600');
+    expect(className).toContain('ring-primary');
     expect(className).toContain('bg-card');
   });
 

@@ -4,11 +4,13 @@ import {
   Faq,
   HeroSplit,
   Hyperlink,
+  Icon,
   LinkButton,
   Prose,
   Text,
 } from '@weshipit/ui';
 import { ArrowRightIcon } from '@heroicons/react/24/solid';
+import { CheckIcon } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
 import { Layout } from '../components/layout';
@@ -90,16 +92,36 @@ function SwitchTerminal() {
           {'\n\n'}
           <span className="text-slate-400"># Pick what you actually need</span>
           {'\n'}
-          <span className="text-green-400">✓</span> Siniulator
+          <Icon
+            icon={CheckIcon}
+            size="sm"
+            className="inline align-[-3px] text-green-400"
+          />{' '}
+          Siniulator
           <span className="text-slate-400"> · windows back</span>
           {'\n'}
-          <span className="text-green-400">✓</span> simslim
+          <Icon
+            icon={CheckIcon}
+            size="sm"
+            className="inline align-[-3px] text-green-400"
+          />{' '}
+          simslim
           <span className="text-slate-400"> · 4x less RAM</span>
           {'\n'}
-          <span className="text-green-400">✓</span> agent-sim
+          <Icon
+            icon={CheckIcon}
+            size="sm"
+            className="inline align-[-3px] text-green-400"
+          />{' '}
+          agent-sim
           <span className="text-slate-400"> · iOS on Linux</span>
           {'\n'}
-          <span className="text-green-400">✓</span> Expo Simulators
+          <Icon
+            icon={CheckIcon}
+            size="sm"
+            className="inline align-[-3px] text-green-400"
+          />{' '}
+          Expo Simulators
           <span className="text-slate-400"> · cloud</span>
         </code>
       </pre>

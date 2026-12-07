@@ -4,6 +4,7 @@ import {
   Button,
   Container,
   Faq,
+  Icon,
   Section,
   Surface,
   Text,
@@ -149,15 +150,15 @@ function HeroSection() {
           className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
         >
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />8 ans de React Native
-            en production
+            <Icon icon={CheckIcon} size="sm" />8 ans de React Native en
+            production
           </span>
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             49 outils référencés, 100+ termes de glossaire
           </span>
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             Notre propre site tourne sur ce workflow
           </span>
         </Text>
@@ -399,7 +400,7 @@ function PourQuiSection() {
                   key={item}
                   className="flex items-start gap-3 text-sm text-neutral-950 dark:text-neutral-200"
                 >
-                  <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                  <Icon icon={CheckIcon} className="mt-0.5" />
                   {item}
                 </li>
               ))}
@@ -419,7 +420,11 @@ function PourQuiSection() {
                   key={item}
                   className="flex items-start gap-3"
                 >
-                  <XMarkIcon className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
+                  <Icon
+                    icon={XMarkIcon}
+                    tone="destructive"
+                    className="mt-0.5"
+                  />
                   {item}
                 </Text>
               ))}
@@ -628,7 +633,7 @@ function PrixSection() {
                     key={item}
                     className="flex items-start gap-3"
                   >
-                    <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                    <Icon icon={CheckIcon} className="mt-0.5" />
                     {item}
                   </Text>
                 ))}

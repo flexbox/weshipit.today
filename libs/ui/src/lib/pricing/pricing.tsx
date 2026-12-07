@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '../icon/icon';
 import { useState, ElementType } from 'react';
 import Button from '../button/button';
 import {
@@ -671,9 +672,7 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
                         plan.bgColor,
                       )}
                     >
-                      <CheckIcon
-                        className={cn('w-5 h-5 shrink-0', plan.textColor)}
-                      />
+                      <Icon icon={CheckIcon} />
                       <span className="text-sm font-medium text-foreground">
                         {highlight}
                       </span>
@@ -756,9 +755,7 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
                         key={index}
                         className="flex items-center gap-2 text-sm"
                       >
-                        <CheckIcon
-                          className={cn('w-4 h-4 shrink-0', p.textColor)}
-                        />
+                        <Icon icon={CheckIcon} size="sm" />
                         <span className="text-foreground">{highlight}</span>
                       </li>
                     ))}
@@ -917,13 +914,13 @@ export function Pricing({ description, lang = 'en', title }: PricingProps) {
                             : 'text-gray-600 dark:text-gray-300',
                         )}
                       >
-                        <CheckIcon
-                          aria-hidden="true"
+                        <Icon
+                          icon={CheckIcon}
                           className={clsx(
-                            'h-6 w-5 flex-none',
-                            tier.featured
-                              ? 'text-white dark:text-blue-600'
-                              : 'text-blue-600 dark:text-blue-400',
+                            'mt-0.5',
+                            // The featured card is inverted: dark in light mode.
+                            tier.featured &&
+                              'text-green-400 dark:text-green-600',
                           )}
                         />
                         {feature}

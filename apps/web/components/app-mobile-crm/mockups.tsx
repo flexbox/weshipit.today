@@ -1,5 +1,5 @@
 import { CheckCircleIcon, CheckIcon } from '@heroicons/react/24/outline';
-import { Badge } from '@weshipit/ui';
+import { Badge, Icon } from '@weshipit/ui';
 import type { CSSProperties, ReactNode } from 'react';
 
 /**
@@ -480,14 +480,14 @@ export function HeroPhones() {
       <FloatingChip
         className="top-2.5 right-0 sm:top-[300px] xl:-right-12"
         delay={CHIPS[0]}
-        icon={<CheckCircleIcon className="size-[18px]" />}
+        icon={<Icon icon={CheckCircleIcon} className="size-[18px]" />}
         label="+6 notes par jour"
         sublabel="saisies sur le terrain"
       />
       <FloatingChip
         className="bottom-5 left-0 sm:bottom-[60px] xl:-left-5"
         delay={CHIPS[1]}
-        icon={<CheckIcon className="size-[18px]" />}
+        icon={<Icon icon={CheckIcon} className="size-[18px]" />}
         label="0 relance oubliée"
         sublabel="rappel au bon moment"
       />
@@ -703,7 +703,7 @@ export function MiniSummary() {
   return (
     <div className={`${miniLight} flex items-center gap-3.5`}>
       <span className="grid size-[46px] shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
-        <CheckIcon className="size-6" />
+        <Icon icon={CheckIcon} size="lg" />
       </span>
       <span>
         <b className={`text-lg ${display}`}>6 notes · 2 tâches · 1 devis</b>

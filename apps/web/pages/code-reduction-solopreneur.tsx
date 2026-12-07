@@ -4,6 +4,7 @@ import {
   Button,
   Container,
   Faq,
+  Icon,
   LinkButton,
   Section,
   Surface,
@@ -177,15 +178,15 @@ function HeroSection() {
           className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
         >
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             300+ solopreneurs déjà incubés
           </span>
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             4,85/5 de satisfaction
           </span>
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             Page de parrainage officielle
           </span>
         </Text>
@@ -221,7 +222,7 @@ function CestQuoiSection() {
       <Container size="md">
         <Surface padding="xl" radius="2xl">
           <Badge variant="neutral" size="sm" className="mb-4">
-            <SparklesIcon className="h-3.5 w-3.5" />
+            <Icon icon={SparklesIcon} size="xs" />
             Tu découvres ? L&apos;essentiel en 3 points
           </Badge>
           <Text variant="h3" as="h2" className="mb-3">
@@ -244,7 +245,7 @@ function CestQuoiSection() {
             {bullets.map((b) => (
               <Surface tone="muted" key={b.title} className="p-4">
                 <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-card">
-                  <b.icon className="h-5 w-5 text-accent" />
+                  <Icon icon={b.icon} tone="accent" />
                 </div>
                 <div className="mb-1 text-sm font-semibold text-neutral-950 dark:text-neutral-100">
                   {b.title}
@@ -326,9 +327,7 @@ function ComparatifSection() {
               } ${row.best ? 'bg-accent/10' : 'bg-card'}`}
             >
               <div className="flex items-center gap-2 p-4 text-sm text-neutral-950 dark:text-neutral-200">
-                {row.best && (
-                  <CheckCircleIcon className="h-5 w-5 shrink-0 text-accent" />
-                )}
+                {row.best && <Icon icon={CheckCircleIcon} />}
                 <span className={row.best ? 'font-semibold' : ''}>
                   {row.label}
                 </span>
@@ -545,7 +544,7 @@ function CommentCaMarcheSection() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-xl font-bold text-neutral-950 dark:text-neutral-200">
                   {step.number}
                 </div>
-                <step.icon className="h-6 w-6 text-accent" />
+                <Icon icon={step.icon} size="lg" tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {step.title}
@@ -618,7 +617,7 @@ function CeQuiEstInclusSection() {
           {items.map((item) => (
             <Surface interactive key={item.title}>
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                <item.icon className="h-5 w-5 text-accent" />
+                <Icon icon={item.icon} tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {item.title}
@@ -673,7 +672,7 @@ function PourQuiSection() {
                   key={item}
                   className="flex items-start gap-3 text-sm text-neutral-950 dark:text-neutral-200"
                 >
-                  <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                  <Icon icon={CheckIcon} className="mt-0.5" />
                   {item}
                 </li>
               ))}
@@ -693,7 +692,11 @@ function PourQuiSection() {
                   key={item}
                   className="flex items-start gap-3"
                 >
-                  <XMarkIcon className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
+                  <Icon
+                    icon={XMarkIcon}
+                    tone="destructive"
+                    className="mt-0.5"
+                  />
                   {item}
                 </Text>
               ))}

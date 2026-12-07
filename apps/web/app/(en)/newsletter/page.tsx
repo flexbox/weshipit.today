@@ -170,7 +170,7 @@ function SectionHeader({
 
 function IconTile({ icon: Icon }: { icon: Icon }) {
   return (
-    <span className="mb-4 grid size-10 place-items-center rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400">
+    <span className="mb-4 grid size-10 place-items-center rounded-lg bg-primary/10 text-primary">
       <Icon className="size-5" />
     </span>
   );
@@ -228,7 +228,7 @@ function IssuePreview() {
         <ul className="space-y-4 px-5 py-5">
           {rows.map(([RowIcon, title, text]) => (
             <li key={title} className="flex items-start gap-3">
-              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
                 <RowIcon className="size-4" />
               </span>
               <div>

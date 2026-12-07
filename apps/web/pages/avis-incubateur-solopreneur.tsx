@@ -4,6 +4,7 @@ import {
   Button,
   Container,
   Faq,
+  Icon,
   LinkButton,
   Section,
   Surface,
@@ -113,13 +114,13 @@ function RatingStars({ rating }: { rating: number }) {
   return (
     <div className="flex items-center gap-1">
       {stars.map((filled, i) => (
-        <StarIcon
+        <Icon
           key={i}
-          className={`h-5 w-5 ${
-            filled
-              ? 'fill-yellow-500 text-yellow-500'
-              : 'text-neutral-300 dark:text-neutral-700'
-          }`}
+          icon={StarIcon}
+          tone={filled ? 'highlight' : undefined}
+          className={
+            filled ? 'fill-current' : 'text-neutral-300 dark:text-neutral-700'
+          }
         />
       ))}
     </div>
@@ -188,14 +189,13 @@ function HeroSection() {
           className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
         >
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />6 mois d’incubation
-            effectifs
+            <Icon icon={CheckIcon} size="sm" />6 mois d’incubation effectifs
           </span>
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />5 Sprints terminés
+            <Icon icon={CheckIcon} size="sm" />5 Sprints terminés
           </span>
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             Avis sans bonus secret
           </span>
         </Text>
@@ -255,10 +255,10 @@ function VerdictSection() {
           <ul className="space-y-4">
             {points.map((p, i) => (
               <li key={i} className="flex items-start gap-3">
-                <p.icon
-                  className={`mt-0.5 h-5 w-5 shrink-0 ${
-                    p.positive ? 'text-accent' : 'text-destructive'
-                  }`}
+                <Icon
+                  icon={p.icon}
+                  tone={p.positive ? 'success' : 'destructive'}
+                  className="mt-0.5"
                 />
                 <span className="text-pretty text-sm leading-relaxed text-neutral-950 dark:text-neutral-200 md:text-base">
                   {p.text}
@@ -432,7 +432,7 @@ function PointsFortsSection() {
           {items.map((item) => (
             <Surface interactive key={item.title}>
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                <item.icon className="h-5 w-5 text-accent" />
+                <Icon icon={item.icon} tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {item.title}
@@ -710,7 +710,11 @@ function ComparatifAlternativesSection() {
                 >
                   <td className="p-4 font-semibold text-neutral-950 dark:text-neutral-200">
                     {r.best && (
-                      <CheckCircleIcon className="mr-2 inline h-4 w-4 text-accent" />
+                      <Icon
+                        icon={CheckCircleIcon}
+                        size="sm"
+                        className="mr-2 inline"
+                      />
                     )}
                     {r.name}
                   </td>
@@ -854,7 +858,7 @@ function PourQuiSection() {
                   key={item}
                   className="flex items-start gap-3 text-sm text-neutral-950 dark:text-neutral-200"
                 >
-                  <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                  <Icon icon={CheckIcon} className="mt-0.5" />
                   {item}
                 </li>
               ))}
@@ -874,7 +878,11 @@ function PourQuiSection() {
                   key={item}
                   className="flex items-start gap-3"
                 >
-                  <XMarkIcon className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
+                  <Icon
+                    icon={XMarkIcon}
+                    tone="destructive"
+                    className="mt-0.5"
+                  />
                   {item}
                 </Text>
               ))}

@@ -1,16 +1,17 @@
 import {
+  Avatar,
+  Badge,
   Button,
   Card,
+  CustomersListMarkee,
   FadeIn,
+  HeroBanner,
   Hyperlink,
+  Icon,
+  Pricing,
   Prose,
   Text,
   WorkflowCard,
-  Avatar,
-  Pricing,
-  HeroBanner,
-  Badge,
-  CustomersListMarkee,
 } from '@weshipit/ui';
 import { linksApi } from '../utils/links';
 import { Layout } from '../components/layout';
@@ -145,7 +146,10 @@ const teamMembers: TeamMember[] = [
     email: 'dleuliette@gmail.com',
     experienceStarted: 2007,
     handles: [
-      { icon: <SparklesIcon className="size-4" />, text: 'Strategic audits' },
+      {
+        icon: <Icon icon={SparklesIcon} size="sm" tone="inherit" />,
+        text: 'Strategic audits',
+      },
       {
         icon: <BuildingOffice2Icon className="size-4" />,
         text: 'Complex architecture',

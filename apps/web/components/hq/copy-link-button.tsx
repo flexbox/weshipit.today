@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@weshipit/ui';
 import { CheckIcon, ClipboardDocumentIcon } from '@heroicons/react/20/solid';
 import { useEffect, useState } from 'react';
 
@@ -42,7 +43,7 @@ export function CopyLinkButton({ path }: { path: string }) {
         className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
       >
         {state === 'copied' ? (
-          <CheckIcon className="size-4 text-green-600" aria-hidden="true" />
+          <Icon icon={CheckIcon} size="sm" tone="success" />
         ) : (
           <ClipboardDocumentIcon className="size-4" aria-hidden="true" />
         )}

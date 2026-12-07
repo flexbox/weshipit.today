@@ -4,6 +4,7 @@ import {
   Button,
   Container,
   Faq,
+  Icon,
   LinkButton,
   Section,
   Surface,
@@ -152,15 +153,15 @@ function HeroSection() {
           className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
         >
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             Aucun code à écrire soi-même
           </span>
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             Replays de chaque live
           </span>
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             12 mois d&apos;Incubateur pour le prix du Sprint
           </span>
         </Text>
@@ -211,7 +212,7 @@ function PourquoiSection() {
           {cards.map((card) => (
             <Surface interactive key={card.title}>
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                <card.icon className="h-5 w-5 text-accent" />
+                <Icon icon={card.icon} tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {card.title}
@@ -281,7 +282,7 @@ function ProgrammeSection() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-xl font-bold text-neutral-950 dark:text-neutral-200">
                   {live.number}
                 </div>
-                <live.icon className="h-6 w-6 text-accent" />
+                <Icon icon={live.icon} size="lg" tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {live.title}
@@ -352,7 +353,7 @@ function PourQuiSection() {
                   key={item}
                   className="flex items-start gap-3 text-sm text-neutral-950 dark:text-neutral-200"
                 >
-                  <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                  <Icon icon={CheckIcon} className="mt-0.5" />
                   {item}
                 </li>
               ))}
@@ -372,7 +373,11 @@ function PourQuiSection() {
                   key={item}
                   className="flex items-start gap-3"
                 >
-                  <XMarkIcon className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
+                  <Icon
+                    icon={XMarkIcon}
+                    tone="destructive"
+                    className="mt-0.5"
+                  />
                   {item}
                 </Text>
               ))}
@@ -441,9 +446,7 @@ function PrixSection() {
               } ${row.best ? 'bg-accent/10' : 'bg-card'}`}
             >
               <div className="flex items-center gap-2 p-4 text-sm text-neutral-950 dark:text-neutral-200">
-                {row.best && (
-                  <CheckCircleIcon className="h-5 w-5 shrink-0 text-accent" />
-                )}
+                {row.best && <Icon icon={CheckCircleIcon} />}
                 <span className={row.best ? 'font-semibold' : ''}>
                   {row.label}
                 </span>

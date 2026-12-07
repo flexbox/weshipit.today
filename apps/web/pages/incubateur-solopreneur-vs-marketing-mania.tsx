@@ -4,6 +4,7 @@ import {
   Button,
   Container,
   Faq,
+  Icon,
   LinkButton,
   Section,
   Surface,
@@ -160,15 +161,15 @@ function HeroSection() {
           className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
         >
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             Écrit par un incubé Solopreneur actif
           </span>
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             Divulgation d’affiliation en clair
           </span>
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             Aucun straw-man sur Marketing Mania
           </span>
         </Text>
@@ -597,12 +598,9 @@ function CasDUsageSection() {
                 {c.persona}
               </Text>
               <div className="mb-3 flex items-center gap-2">
-                <CheckCircleIcon
-                  className={`h-5 w-5 ${
-                    c.accent
-                      ? 'text-accent'
-                      : 'text-neutral-500 dark:text-neutral-400'
-                  }`}
+                <Icon
+                  icon={CheckCircleIcon}
+                  tone={c.accent ? 'success' : 'muted'}
                 />
                 <Text
                   variant="h4"
@@ -649,7 +647,7 @@ function PointsCommunsSection() {
           <ul className="space-y-4">
             {commons.map((c, i) => (
               <li key={i} className="flex items-start gap-3">
-                <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                <Icon icon={CheckCircleIcon} className="mt-0.5" />
                 <span className="text-sm leading-relaxed text-neutral-950 dark:text-neutral-200 md:text-base">
                   {c}
                 </span>

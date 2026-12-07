@@ -37,9 +37,7 @@ function FeatureCard({ delay, item }: { delay: number; item: FeatureItem }) {
         revealOffsetClassName[item.animationDirection ?? 'left'],
       )}
     >
-      <div className="h-8 w-8 text-blue-600 dark:text-blue-400 mb-2">
-        {item.icon}
-      </div>
+      <div className="h-8 w-8 text-primary mb-2">{item.icon}</div>
       <Text as="h3" variant="h5" className="mt-0">
         {item.title}
       </Text>

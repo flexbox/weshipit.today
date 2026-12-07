@@ -6,6 +6,7 @@ import {
   WrenchScrewdriverIcon,
 } from '@heroicons/react/24/outline';
 import { FeatureGrid } from './feature-grid';
+import { Icon } from '../icon/icon';
 
 const meta: Meta<typeof FeatureGrid> = {
   component: FeatureGrid,
@@ -27,7 +28,7 @@ const items = [
       'Senior React Native engineering with 10+ years of experience.',
   },
   {
-    icon: <SparklesIcon />,
+    icon: <Icon icon={SparklesIcon} size="xl" />,
     title: 'Polished UX',
     description: 'Native-feeling interfaces that users love.',
   },

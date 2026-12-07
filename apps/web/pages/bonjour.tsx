@@ -1,8 +1,9 @@
 import {
   Button,
-  CustomersListHomepage,
   Container,
+  CustomersListHomepage,
   Faq,
+  Icon,
   Section,
   Surface,
   Text,
@@ -507,12 +508,12 @@ function PricingSection() {
                     <div
                       className={`mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full ${
                         f.positive
-                          ? 'bg-accent/20 text-accent'
+                          ? 'bg-green-600/10 dark:bg-green-400/10'
                           : 'bg-secondary text-neutral-500 dark:text-neutral-400'
                       }`}
                     >
                       {f.positive ? (
-                        <CheckIcon className="h-5 w-5" />
+                        <Icon icon={CheckIcon} />
                       ) : (
                         <XMarkIcon className="h-5 w-5" />
                       )}
@@ -621,11 +622,11 @@ function ComparisonSection() {
                 tone="muted"
                 className="flex items-center gap-2 border-l border-border bg-card p-4"
               >
-                <XMarkIcon className="h-4 w-4 shrink-0 text-destructive" />
+                <Icon icon={XMarkIcon} size="sm" tone="destructive" />
                 {row.without}
               </Text>
               <div className="flex items-center gap-2 border-l border-border bg-accent/5 p-4 text-sm text-neutral-950 dark:text-neutral-200">
-                <CheckIcon className="h-4 w-4 shrink-0 text-accent" />
+                <Icon icon={CheckIcon} size="sm" />
                 {row.withUs}
               </div>
             </div>

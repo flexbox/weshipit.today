@@ -20,8 +20,8 @@ export const TextVariants = cva([], {
       muted: ['text-neutral-500', 'dark:text-neutral-400'],
       /** Theme accent (`--accent`), the colour of landing pages. */
       accent: ['text-accent'],
-      /** Brand blue, the colour of primary buttons and agency pages. */
-      primary: ['text-blue-600', 'dark:text-blue-400'],
+      /** Theme primary (`--primary`, blue): primary buttons, agency pages. */
+      primary: ['text-primary'],
       /** Theme destructive (`--destructive`): a cost, a pain point, a "don't". */
       destructive: ['text-destructive'],
     },

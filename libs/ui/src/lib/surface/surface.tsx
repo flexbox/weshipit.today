@@ -40,15 +40,8 @@ export const surfaceVariants = cva('border', {
       muted: ['border-border', 'bg-secondary/50'],
       /** Dark navy panel with white text, for a result or a key figure. */
       inverse: ['border-slate-900', 'bg-slate-900', 'text-white'],
-      /** Brand blue outline: the recommended plan, the option you argue for. */
-      primary: [
-        'border-blue-600',
-        'bg-card',
-        'ring-1',
-        'ring-blue-600',
-        'dark:border-blue-500',
-        'dark:ring-blue-500',
-      ],
+      /** Brand primary outline: the recommended plan, the option you argue for. */
+      primary: ['border-primary', 'bg-card', 'ring-1', 'ring-primary'],
     },
   },
 });

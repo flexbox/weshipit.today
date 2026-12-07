@@ -45,6 +45,7 @@
     "ui:test": "nx test ui",
     "ui:test:watch": "nx test ui --watch",
     "ui:build": "nx run ui:build-storybook",
+    "ui:icons": "node libs/ui/scripts/generate-icon-catalog.mjs",
     "ui:storybook": "nx storybook ui",
     "utils:lint": "nx lint utils",
     "utils:test": "nx test utils",

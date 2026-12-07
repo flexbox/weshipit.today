@@ -4,6 +4,7 @@ import {
   Button,
   Container,
   Faq,
+  Icon,
   LinkButton,
   Section,
   Surface,
@@ -133,15 +134,15 @@ function HeroSection() {
           className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
         >
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             Analyse par un incubé actif
           </span>
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             Sources publiques uniquement
           </span>
           <span className="flex items-center gap-2">
-            <CheckIcon className="h-4 w-4 text-accent" />
+            <Icon icon={CheckIcon} size="sm" />
             Mise à jour 2026
           </span>
         </Text>
@@ -352,7 +353,7 @@ function EcosystemeSection() {
             <Surface interactive key={p.title}>
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                  <p.icon className="h-5 w-5 text-accent" />
+                  <Icon icon={p.icon} tone="accent" />
                 </div>
                 <Text
                   as="span"
@@ -518,7 +519,7 @@ function PourAllerPlusLoinSection() {
           {routes.map((r) => (
             <Surface key={r.title} className="flex flex-col">
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                <r.icon className="h-5 w-5 text-accent" />
+                <Icon icon={r.icon} tone="accent" />
               </div>
               <Text variant="h4" as="h3" className="mb-2">
                 {r.title}
@@ -594,7 +595,7 @@ function CtaFinalSection() {
 
           <div className="relative px-8 py-16 text-center md:py-24">
             <Badge variant="accent" className="mb-6">
-              <CheckCircleIcon className="h-4 w-4" />
+              <Icon icon={CheckCircleIcon} size="sm" />
               Profil sérieux, approche vérifiée
             </Badge>
             <Text variant="h2" as="h2" className="mb-6 text-balance">

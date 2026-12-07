@@ -1,3 +1,4 @@
+import { Icon } from '@weshipit/ui';
 import { Layout } from '../../components/layout';
 import Link from 'next/link';
 import Head from 'next/head';
@@ -223,7 +224,7 @@ function CopyLinkButton({ url }: { url: string }) {
       className="mx-auto flex size-10 items-center justify-center rounded-full border border-neutral-300 text-neutral-600 transition hover:border-neutral-400 hover:text-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:hover:border-neutral-500 dark:hover:text-neutral-100"
     >
       {copied ? (
-        <CheckIcon aria-hidden="true" className="size-5" />
+        <Icon icon={CheckIcon} />
       ) : (
         <LinkIcon aria-hidden="true" className="size-5" />
       )}

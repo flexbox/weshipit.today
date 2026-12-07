@@ -1,4 +1,5 @@
-import { Card, Text } from '@weshipit/ui';
+import { CheckIcon } from '@heroicons/react/20/solid';
+import { Card, Icon, Text } from '@weshipit/ui';
 import type { GetServerSideProps } from 'next';
 import { useEffect } from 'react';
 import { LeadMagnetForm } from '../../../components/hq/lead-magnet-form';
@@ -74,9 +75,7 @@ export default function CapturePage({ magnet }: CapturePageProps) {
                   key={bullet}
                   className="flex gap-3 text-slate-700 dark:text-slate-300"
                 >
-                  <span aria-hidden="true" className="text-green-600">
-                    ✓
-                  </span>
+                  <Icon icon={CheckIcon} className="mt-0.5" />
                   {bullet}
                 </li>
               ))}

@@ -5,6 +5,7 @@ import {
   Container,
   Faq,
   Highlight,
+  Icon,
   Section,
   Surface,
   Text,
@@ -174,7 +175,7 @@ function CheckList({
           key={item}
           className="flex items-start gap-3"
         >
-          <CheckIcon className="mt-0.5 size-5 shrink-0 text-accent" />
+          <Icon icon={CheckIcon} className="mt-0.5" />
           {item}
         </Text>
       ))}
@@ -601,9 +602,13 @@ function Comparaison() {
                   className="flex items-start gap-3"
                 >
                   {ok ? (
-                    <CheckIcon className="mt-0.5 size-5 shrink-0 text-accent" />
+                    <Icon icon={CheckIcon} className="mt-0.5" />
                   ) : (
-                    <XMarkIcon className="mt-0.5 size-5 shrink-0 text-destructive" />
+                    <Icon
+                      icon={XMarkIcon}
+                      tone="destructive"
+                      className="mt-0.5"
+                    />
                   )}
                   {text}
                 </Text>
@@ -1045,7 +1050,7 @@ function Process() {
               key={need}
               className="inline-flex items-center gap-2"
             >
-              <CheckIcon className="size-4 text-accent" />
+              <Icon icon={CheckIcon} size="sm" />
               {need}
             </Text>
           ))}

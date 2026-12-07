@@ -4,9 +4,10 @@ import { Layout } from '../../components/layout';
 import {
   Button,
   Card,
+  Container,
   CustomerProps,
   CustomersListHomepage,
-  Container,
+  Icon,
   Text,
 } from '@weshipit/ui';
 import { linksApi } from '../../utils/links';
@@ -320,7 +321,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
               <Card shadow="light" className="border-none">
                 <div className="pt-6">
                   <div className="rounded-full bg-primary/10 p-3 w-fit mb-4">
-                    <CheckCircleIcon className="h-6 w-6 text-primary" />
+                    <Icon icon={CheckCircleIcon} size="lg" tone="primary" />
                   </div>
                   <Text as="h3" variant="h5" className="mb-2">
                     Proven Expertise
@@ -337,7 +338,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
               <Card shadow="light" className="border-none">
                 <div className="pt-6">
                   <div className="rounded-full bg-primary/10 p-3 w-fit mb-4">
-                    <ClockIcon className="h-6 w-6 text-primary" />
+                    <Icon icon={ClockIcon} size="lg" tone="primary" />
                   </div>
                   <Text as="h3" variant="h5" className="mb-2">
                     30% Faster Development
@@ -353,7 +354,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
               <Card shadow="light" className="border-none">
                 <div className="pt-6">
                   <div className="rounded-full bg-primary/10 p-3 w-fit mb-4">
-                    <BoltIcon className="h-6 w-6 text-primary" />
+                    <Icon icon={BoltIcon} size="lg" tone="primary" />
                   </div>
                   <Text as="h3" variant="h5" className="mb-2">
                     Seamless Integration
@@ -369,7 +370,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
               <Card shadow="light" className="border-none">
                 <div className="pt-6">
                   <div className="rounded-full bg-primary/10 p-3 w-fit mb-4">
-                    <BanknotesIcon className="h-6 w-6 text-primary" />
+                    <Icon icon={BanknotesIcon} size="lg" tone="primary" />
                   </div>
                   <Text as="h3" variant="h5" className="mb-2">
                     Fixed Pricing Guarantee
@@ -385,7 +386,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
               <Card shadow="light" className="border-none">
                 <div className="pt-6">
                   <div className="rounded-full bg-primary/10 p-3 w-fit mb-4">
-                    <Cog6ToothIcon className="h-6 w-6 text-primary" />
+                    <Icon icon={Cog6ToothIcon} size="lg" tone="primary" />
                   </div>
                   <Text as="h3" variant="h5" className="mb-2">
                     Tailored Migration Plan
@@ -401,7 +402,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
               <Card shadow="light" className="border-none">
                 <div className="pt-6">
                   <div className="rounded-full bg-primary/10 p-3 w-fit mb-4">
-                    <UsersIcon className="h-6 w-6 text-primary" />
+                    <Icon icon={UsersIcon} size="lg" tone="primary" />
                   </div>
                   <Text as="h3" variant="h5" className="mb-2">
                     Comprehensive Support
@@ -496,10 +497,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
                   <div className="pt-6 flex flex-col h-full">
                     <div className="flex items-center gap-1 mb-4">
                       {[1, 2, 3, 4, 5].map((i) => (
-                        <StarIconSolid
-                          key={i}
-                          className="h-5 w-5 text-yellow-500"
-                        />
+                        <Icon key={i} icon={StarIconSolid} tone="highlight" />
                       ))}
                     </div>
                     <div className="prose prose-slate dark:prose-invert text-slate-600 dark:text-slate-400 mb-6 flex-grow">

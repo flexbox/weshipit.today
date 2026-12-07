@@ -1,3 +1,4 @@
+import { Icon } from '../icon/icon';
 import {
   ArrowRightIcon,
   CalendarDaysIcon,
@@ -241,7 +242,7 @@ export const LandingPage: Story = {
             <ul className="mx-auto mb-8 grid max-w-sm gap-2 text-left">
               {['4 lives', 'Replays', 'Accès au Discord'].map((item) => (
                 <li key={item} className="flex gap-2">
-                  <CheckIcon className="mt-0.5 size-5 shrink-0 text-accent" />
+                  <Icon icon={CheckIcon} className="mt-0.5" />
                   {item}
                 </li>
               ))}

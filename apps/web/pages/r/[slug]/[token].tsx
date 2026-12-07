@@ -3,7 +3,7 @@ import {
   ClipboardDocumentIcon,
   PrinterIcon,
 } from '@heroicons/react/20/solid';
-import { Button } from '@weshipit/ui';
+import { Button, Icon } from '@weshipit/ui';
 import type { GetServerSideProps } from 'next';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -41,7 +41,7 @@ function CopyButton({ content }: { content: string }) {
     <>
       <Button as="button" onClick={copy} className="gap-1.5">
         {state === 'copied' ? (
-          <CheckIcon className="size-4" aria-hidden="true" />
+          <Icon icon={CheckIcon} size="sm" tone="inherit" />
         ) : (
           <ClipboardDocumentIcon className="size-4" aria-hidden="true" />
         )}

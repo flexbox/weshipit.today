@@ -3,11 +3,13 @@ import {
   Faq,
   HeroSplit,
   Hyperlink,
+  Icon,
   LinkButton,
   Prose,
   Text,
 } from '@weshipit/ui';
 import { ArrowRightIcon } from '@heroicons/react/16/solid';
+import { CheckIcon } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
 import { Layout } from '../components/layout';
@@ -128,11 +130,35 @@ function MigrationTerminal() {
           {'\n'}cd ios
           {'\n'}npx react-native spm --deintegrate
           {'\n\n'}
-          <span className="text-green-400">✓ Package.swift injected</span>
+          <span className="text-green-400">
+            <Icon
+              icon={CheckIcon}
+              size="sm"
+              tone="inherit"
+              className="inline align-[-3px]"
+            />{' '}
+            Package.swift injected
+          </span>
           {'\n'}
-          <span className="text-green-400">✓ Podfile removed</span>
+          <span className="text-green-400">
+            <Icon
+              icon={CheckIcon}
+              size="sm"
+              tone="inherit"
+              className="inline align-[-3px]"
+            />{' '}
+            Podfile removed
+          </span>
           {'\n'}
-          <span className="text-green-400">✓ .xcodeproj kept in place</span>
+          <span className="text-green-400">
+            <Icon
+              icon={CheckIcon}
+              size="sm"
+              tone="inherit"
+              className="inline align-[-3px]"
+            />{' '}
+            .xcodeproj kept in place
+          </span>
         </code>
       </pre>
     </Card>

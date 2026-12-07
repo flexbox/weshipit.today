@@ -7,6 +7,8 @@ import {
   FaqProps,
   FeatureGrid,
   Hyperlink,
+  Icon,
+  Surface,
   Text,
 } from '@weshipit/ui';
 import Head from 'next/head';
@@ -17,6 +19,7 @@ import {
   BookOpenIcon,
   ChatBubbleBottomCenterIcon,
   CheckCircleIcon,
+  CheckIcon,
   CloudIcon,
   CodeBracketSquareIcon,
   CogIcon,
@@ -27,6 +30,7 @@ import {
   VideoCameraIcon,
   WrenchScrewdriverIcon,
   XCircleIcon,
+  XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
@@ -324,38 +328,32 @@ function WhoItsFor() {
         </Text>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card variant="green">
-          <div className="flex items-center gap-3 mb-4">
-            <CheckCircleIcon className="h-7 w-7 text-green-600" />
-            <Text as="h3" variant="h4" style={{ margin: 0 }}>
-              Good fit
-            </Text>
-          </div>
-          <ul className="space-y-3">
+        <Surface tone="accent" padding="lg">
+          <Text tone="accent" variant="h4" as="h3" className="mb-4">
+            ✅ Good fit
+          </Text>
+          <ul className="space-y-3 text-slate-900 dark:text-slate-100">
             {goodFit.map((item) => (
               <li key={item} className="flex gap-3">
-                <CheckCircleIcon className="h-5 w-5 text-green-600 shrink-0 mt-1" />
+                <Icon icon={CheckIcon} className="mt-0.5" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-        </Card>
-        <Card variant="red">
-          <div className="flex items-center gap-3 mb-4">
-            <XCircleIcon className="h-7 w-7 text-red-600" />
-            <Text as="h3" variant="h4" style={{ margin: 0 }}>
-              Not the right fit
-            </Text>
-          </div>
-          <ul className="space-y-3">
+        </Surface>
+        <Surface padding="lg">
+          <Text tone="muted" variant="h4" as="h3" className="mb-4">
+            ❌ Not the right fit
+          </Text>
+          <ul className="space-y-3 text-slate-900 dark:text-slate-100">
             {notFit.map((item) => (
               <li key={item} className="flex gap-3">
-                <XCircleIcon className="h-5 w-5 text-red-600 shrink-0 mt-1" />
+                <Icon icon={XMarkIcon} tone="destructive" className="mt-0.5" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-        </Card>
+        </Surface>
       </div>
     </section>
   );
@@ -403,7 +401,10 @@ function SocialProof() {
             <ul className="space-y-3">
               {before.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <XCircleIcon className="h-5 w-5 shrink-0 mt-1 text-red-400 dark:text-red-500" />
+                  <Icon
+                    icon={XCircleIcon}
+                    className="mt-1 text-red-400 dark:text-red-500"
+                  />
                   <span className="opacity-90">{item}</span>
                 </li>
               ))}
@@ -422,7 +423,10 @@ function SocialProof() {
             <ul className="space-y-3">
               {after.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <CheckCircleIcon className="h-5 w-5 shrink-0 mt-1 text-green-400 dark:text-green-500" />
+                  <Icon
+                    icon={CheckCircleIcon}
+                    className="mt-1 text-green-400 dark:text-green-500"
+                  />
                   <span>{item}</span>
                 </li>
               ))}
@@ -511,7 +515,7 @@ function WhoAmI() {
                 key={c.label}
                 className="flex gap-3 items-start text-gray-700 dark:text-gray-300"
               >
-                <CheckCircleIcon className="h-5 w-5 shrink-0 mt-1 text-blue-600 dark:text-blue-400" />
+                <Icon icon={CheckIcon} className="mt-0.5" />
                 <span>{c.label}</span>
               </li>
             ))}

@@ -1,6 +1,7 @@
 import type { StoryFn, Meta } from '@storybook/react';
 import { CalendarDaysIcon, SparklesIcon } from '@heroicons/react/24/outline';
 import { withPageBackdrop } from '../utils/story-backdrop';
+import { Icon } from '../icon/icon';
 import { Badge } from './badge';
 
 const Story: Meta<typeof Badge> = {
@@ -62,7 +63,7 @@ export const ThemePills = {
   render: () => (
     <div className="grid justify-items-start gap-4">
       <Badge variant="primary">
-        <SparklesIcon className="size-4" />
+        <Icon icon={SparklesIcon} size="sm" />
         Primary · Audit gratuit
       </Badge>
       <Badge variant="accent">
@@ -70,7 +71,7 @@ export const ThemePills = {
         Batch en ligne · 14 septembre – 9 octobre 2026
       </Badge>
       <Badge variant="accent" size="sm">
-        <SparklesIcon className="size-3.5" />
+        <Icon icon={SparklesIcon} size="xs" />
         Nouveau
       </Badge>
       <Badge variant="neutral">Pourquoi je publie cette page</Badge>
