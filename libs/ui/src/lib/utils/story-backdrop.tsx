@@ -9,7 +9,8 @@ import type { Decorator } from '@storybook/react';
  */
 export const withPageBackdrop: Decorator = (Story, { parameters }) => (
   <div className="w-fit min-w-full bg-background p-6 text-neutral-950 dark:text-neutral-200">
-    <div style={{ width: parameters['contentWidth'] }}>
+    {/* Centred: a fixed-width figure would otherwise hug the left edge. */}
+    <div className="mx-auto" style={{ width: parameters['contentWidth'] }}>
       <Story />
     </div>
   </div>
