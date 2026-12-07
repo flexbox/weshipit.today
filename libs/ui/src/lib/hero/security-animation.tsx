@@ -3,7 +3,6 @@
 import {
   BlueprintCanvas,
   BlueprintFrame,
-  DARK_RGB,
   MONO,
   ease,
   rgba,
@@ -92,21 +91,18 @@ function drawSecurity({ ctx, p, C, pen }: BlueprintFrame) {
     partialPolyline,
     roundedRect,
     roundedPath,
-    drawGrid,
     drawSheetMarkings,
     drawLabel,
   } = pen;
-
-  drawGrid(VW, VH);
 
   // Backlight lands as the screen is drawn, as on the phone figure.
   const wakeP = ease(seg(p, 0.16, 0.34));
   if (C.halo > 0 && wakeP > 0) {
     const hy = PHONE.y + PHONE.h / 2;
     const halo = ctx.createRadialGradient(CX, hy, 0, CX, hy, PHONE.h * 0.8);
-    halo.addColorStop(0, rgba(DARK_RGB, C.halo));
-    halo.addColorStop(0.55, rgba(DARK_RGB, C.halo * 0.35));
-    halo.addColorStop(1, rgba(DARK_RGB, 0));
+    halo.addColorStop(0, rgba(C.inkRgb, C.halo));
+    halo.addColorStop(0.55, rgba(C.inkRgb, C.halo * 0.35));
+    halo.addColorStop(1, rgba(C.inkRgb, 0));
     ctx.save();
     ctx.globalAlpha = wakeP;
     ctx.fillStyle = halo;
@@ -297,7 +293,7 @@ function drawSecurity({ ctx, p, C, pen }: BlueprintFrame) {
     ctx.clip();
     ctx.globalAlpha = fade;
     const trail = ctx.createLinearGradient(0, scanY - 60, 0, scanY);
-    trail.addColorStop(0, rgba(DARK_RGB, 0));
+    trail.addColorStop(0, rgba(C.inkRgb, 0));
     trail.addColorStop(1, C.buttonFill);
     ctx.fillStyle = trail;
     ctx.fillRect(SCREEN.x, scanY - 60, SCREEN.w, 60);

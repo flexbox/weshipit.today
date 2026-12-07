@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { withPageBackdrop } from '../utils/story-backdrop';
 import { PhoneSchematic } from './phone-schematic';
 
 const meta: Meta<typeof PhoneSchematic> = {
+  // The sheet is transparent: show it on the site background, as in prod.
+  decorators: [withPageBackdrop],
   component: PhoneSchematic,
   // Draws itself once it scrolls into view, like the podcast phone preview.
   title: 'Animations/PhoneSchematic',

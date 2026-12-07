@@ -3,7 +3,6 @@
 import {
   BlueprintCanvas,
   BlueprintFrame,
-  DARK_RGB,
   MONO,
   ease,
   rgba,
@@ -131,21 +130,18 @@ function drawTeam({ ctx, p, C, pen }: BlueprintFrame) {
     partialPolyline,
     roundedRect,
     roundedPath,
-    drawGrid,
     drawSheetMarkings,
     drawLabel,
   } = pen;
-
-  drawGrid(VW, VH);
 
   // Backlight lands under each laptop as its screen comes on, and under the
   // phone once the release reaches it.
   const halo = (x: number, y: number, radius: number, alpha: number) => {
     if (C.halo <= 0 || alpha <= 0) return;
     const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
-    glow.addColorStop(0, rgba(DARK_RGB, C.halo));
-    glow.addColorStop(0.55, rgba(DARK_RGB, C.halo * 0.35));
-    glow.addColorStop(1, rgba(DARK_RGB, 0));
+    glow.addColorStop(0, rgba(C.inkRgb, C.halo));
+    glow.addColorStop(0.55, rgba(C.inkRgb, C.halo * 0.35));
+    glow.addColorStop(1, rgba(C.inkRgb, 0));
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.fillStyle = glow;

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { BlueprintSheet } from '../blueprint-sheet/blueprint-sheet';
 
 /**
  * Shared machinery for the blueprint-style hero figures.
@@ -11,23 +12,23 @@ import { useEffect, useRef } from 'react';
  */
 
 /**
- * Paper and ink follow the colour scheme. Light mode is graph paper with blue
- * ink. Dark mode is a lit drafting table: the same grid at the same opacity
- * becomes a dense mesh, so it drops back and the figure gets a glow instead.
- * The canvas cannot read `currentColor`, so the palette is swapped from a
- * `prefers-color-scheme` listener. The paper itself is the container's
- * background, set with Tailwind so it never flashes the wrong theme.
+ * Ink follows the sheet. The paper (graph grid and plate frame) is
+ * `BlueprintSheet`, the same one `PhoneSchematic` sits on, and the ink is the
+ * sheet's text colour (`text-primary`). The canvas cannot use `currentColor`,
+ * so it reads the computed colour and derives the palette from it, with
+ * different opacities in light and dark mode (a lit drafting table gets a
+ * glow instead of a dense mesh).
  */
 export interface Palette {
   ink: string;
+  /** "r, g, b" of the ink (use with `rgba`), e.g. for a halo. */
+  inkRgb: string;
   /** Secondary ink for the interface inside the screen. */
   inkUi: string;
   inkSoft: string;
   fill: string;
   buttonFill: string;
   screenFill: string;
-  grid: string;
-  gridMajor: string;
   /** Peak opacity of the backlight behind the handset. 0 disables it. */
   halo: number;
   /** "r, g, b" of the broken state (use with `rgba`). */
@@ -38,36 +39,44 @@ export interface Palette {
 
 export const rgba = (rgb: string, alpha: number) => `rgba(${rgb}, ${alpha})`;
 
-const LIGHT_RGB = '47, 95, 224';
-export const DARK_RGB = '122, 158, 255';
+/** Fallback ink when the computed colour cannot be read. */
+const FALLBACK_RGB = '22, 89, 233';
 
-const PALETTES: Record<'light' | 'dark', Palette> = {
-  light: {
-    ink: `rgb(${LIGHT_RGB})`,
-    inkUi: rgba(LIGHT_RGB, 0.85),
-    inkSoft: rgba(LIGHT_RGB, 0.55),
-    fill: rgba(LIGHT_RGB, 0.06),
-    buttonFill: rgba(LIGHT_RGB, 0.16),
-    screenFill: rgba(LIGHT_RGB, 0.035),
-    grid: rgba(LIGHT_RGB, 0.09),
-    gridMajor: rgba(LIGHT_RGB, 0.16),
-    halo: 0,
-    danger: '220, 38, 38',
-    success: '22, 163, 74',
-  },
-  dark: {
-    ink: `rgb(${DARK_RGB})`,
-    inkUi: rgba(DARK_RGB, 0.85),
-    inkSoft: rgba(DARK_RGB, 0.5),
-    fill: rgba(DARK_RGB, 0.08),
-    buttonFill: rgba(DARK_RGB, 0.22),
-    screenFill: rgba(DARK_RGB, 0.05),
-    grid: rgba(DARK_RGB, 0.06),
-    gridMajor: rgba(DARK_RGB, 0.11),
-    halo: 0.28,
-    danger: '248, 113, 113',
-    success: '74, 222, 128',
-  },
+/** Builds the palette from the ink colour, per colour scheme. */
+export function createPalette(inkRgb: string, dark: boolean): Palette {
+  return dark
+    ? {
+        ink: `rgb(${inkRgb})`,
+        inkRgb,
+        inkUi: rgba(inkRgb, 0.85),
+        inkSoft: rgba(inkRgb, 0.5),
+        fill: rgba(inkRgb, 0.08),
+        buttonFill: rgba(inkRgb, 0.22),
+        screenFill: rgba(inkRgb, 0.05),
+        halo: 0.28,
+        danger: '248, 113, 113',
+        success: '74, 222, 128',
+      }
+    : {
+        ink: `rgb(${inkRgb})`,
+        inkRgb,
+        inkUi: rgba(inkRgb, 0.85),
+        inkSoft: rgba(inkRgb, 0.55),
+        fill: rgba(inkRgb, 0.06),
+        buttonFill: rgba(inkRgb, 0.16),
+        screenFill: rgba(inkRgb, 0.035),
+        halo: 0,
+        danger: '220, 38, 38',
+        success: '22, 163, 74',
+      };
+}
+
+/** "r, g, b" from a computed CSS colour such as `rgb(22, 89, 233)`. */
+const readRgb = (element: Element) => {
+  const match = getComputedStyle(element).color.match(/[\d.]+/g);
+  return match && match.length >= 3
+    ? match.slice(0, 3).join(', ')
+    : FALLBACK_RGB;
 };
 
 // local progress within a stage
@@ -211,35 +220,6 @@ export function createPen(
     ctx.closePath();
   };
 
-  const drawGrid = (width: number, height: number) => {
-    const step = 20;
-    ctx.lineWidth = 1 / scale;
-    ctx.strokeStyle = C.grid;
-    ctx.beginPath();
-    for (let x = 0; x <= width; x += step) {
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
-    }
-    for (let y = 0; y <= height; y += step) {
-      ctx.moveTo(0, y);
-      ctx.lineTo(width, y);
-    }
-    ctx.stroke();
-
-    ctx.strokeStyle = C.gridMajor;
-    ctx.beginPath();
-    for (let x = 0; x <= width; x += step * 5) {
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
-    }
-    for (let y = 0; y <= height; y += step * 5) {
-      ctx.moveTo(0, y);
-      ctx.lineTo(width, y);
-    }
-    ctx.stroke();
-  };
-
-  // Figure number, year and rotated spine label in the sheet margins.
   const drawSheetMarkings = (
     width: number,
     height: number,
@@ -317,7 +297,6 @@ export function createPen(
     partialPolyline,
     roundedRect,
     roundedPath,
-    drawGrid,
     drawSheetMarkings,
     drawLabel,
   };
@@ -369,7 +348,9 @@ export function BlueprintCanvas({
     if (!ctx) return;
 
     const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    let C: Palette = darkQuery.matches ? PALETTES.dark : PALETTES.light;
+    // The ink is the sheet's text colour, so it follows the theme tokens.
+    const ink = () => readRgb(canvas);
+    let C: Palette = createPalette(ink(), darkQuery.matches);
 
     let scale = 1;
     let offsetX = 0;
@@ -433,7 +414,7 @@ export function BlueprintCanvas({
 
     // Repaint in the new palette when the OS theme flips under us.
     const onSchemeChange = (event: MediaQueryListEvent) => {
-      C = event.matches ? PALETTES.dark : PALETTES.light;
+      C = createPalette(ink(), event.matches);
       if (prefersReducedMotion) drawStatic();
     };
     darkQuery.addEventListener('change', onSchemeChange);
@@ -468,7 +449,7 @@ export function BlueprintCanvas({
   }, [width, height, duration, pause, draw]);
 
   return (
-    <div className="relative w-full max-w-2xl overflow-hidden rounded-xl border border-[rgba(47,95,224,0.55)] bg-[#eef1fa] dark:border-[rgba(122,158,255,0.3)] dark:bg-[#0b0f1a]">
+    <BlueprintSheet className="w-full max-w-2xl text-primary">
       <div
         className="relative w-full"
         style={{ aspectRatio: aspectRatio ?? `${width} / ${height}` }}
@@ -480,6 +461,6 @@ export function BlueprintCanvas({
           aria-label={label}
         />
       </div>
-    </div>
+    </BlueprintSheet>
   );
 }

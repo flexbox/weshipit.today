@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { BlueprintSheet } from '../blueprint-sheet/blueprint-sheet';
 
 /**
  * Blueprint-style phone, drawn stroke by stroke.
@@ -110,9 +111,9 @@ export function PhoneSchematic({
   }, []);
 
   return (
-    <div
+    <BlueprintSheet
       ref={rootRef}
-      className={`ps-figure relative w-full ${className}`}
+      className={`ps-figure w-full ${className}`}
       data-play={state}
       // containerType lets the screen layer size its radius and type in cqw,
       // so the mockup stays proportional at any width.
@@ -140,15 +141,11 @@ export function PhoneSchematic({
             dense mesh, so it drops back and the phone gets a glow instead.
           */
           .ps-figure {
-            --ps-grid: 0.18;
-            --ps-frame: 0.25;
             --ps-glow: 0;
             --ps-screen-ring: rgb(0 0 0 / 0.12);
           }
           @media (prefers-color-scheme: dark) {
             .ps-figure {
-              --ps-grid: 0.09;
-              --ps-frame: 0.16;
               --ps-glow: 0.35;
               --ps-screen-ring: rgb(255 255 255 / 0.1);
             }
@@ -157,7 +154,8 @@ export function PhoneSchematic({
             stroke-dasharray: 1;
             stroke-dashoffset: 1;
           }
-          .ps-figure [data-fade] { opacity: 0; }
+          .ps-figure [data-fade],
+          .ps-figure .bp-paper { opacity: 0; }
           .ps-figure [data-glow] { opacity: 0; }
           .ps-figure [data-screen] {
             opacity: 0;
@@ -166,7 +164,8 @@ export function PhoneSchematic({
           .ps-figure[data-play='true'] [data-draw] {
             animation: ps-draw 900ms cubic-bezier(0.2, 0, 0, 1) forwards;
           }
-          .ps-figure[data-play='true'] [data-fade] {
+          .ps-figure[data-play='true'] [data-fade],
+          .ps-figure[data-play='true'] .bp-paper {
             animation: ps-fade 500ms cubic-bezier(0.2, 0, 0, 1) forwards;
           }
           .ps-figure[data-play='true'] [data-glow] {
@@ -194,7 +193,9 @@ export function PhoneSchematic({
               animation: none;
             }
             .ps-figure [data-fade],
-            .ps-figure[data-play='true'] [data-fade] {
+            .ps-figure[data-play='true'] [data-fade],
+            .ps-figure .bp-paper,
+            .ps-figure[data-play='true'] .bp-paper {
               opacity: var(--ps-to, 1);
               animation: none;
             }
@@ -213,20 +214,6 @@ export function PhoneSchematic({
         `}</style>
 
         <defs>
-          <pattern
-            id="ps-grid"
-            width="13"
-            height="13"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M13 0H0V13"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="0.6"
-              style={{ opacity: 'var(--ps-grid)' }}
-            />
-          </pattern>
           {/* Backlight behind the handset. Its opacity is themed: nothing on
               paper, a soft halo on the dark sheet so the black screen does
               not vanish into the black page. */}
@@ -248,33 +235,7 @@ export function PhoneSchematic({
           </marker>
         </defs>
 
-        {/* Graph paper, the same faint grid the homepage uses behind its hero card. */}
-        <rect
-          width={SHEET_WIDTH}
-          height={SHEET_HEIGHT}
-          fill="url(#ps-grid)"
-          data-fade
-          style={{ animationDelay: '0ms' }}
-        />
-        {/* Plate frame, so the grid reads as a drawing sheet rather than
-            stopping mid-air where the viewBox happens to end. */}
-        <rect
-          x="1"
-          y="1"
-          width={SHEET_WIDTH - 2}
-          height={SHEET_HEIGHT - 2}
-          rx="8"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          data-fade
-          style={
-            {
-              animationDelay: '0ms',
-              '--ps-to': 'var(--ps-frame)',
-            } as React.CSSProperties
-          }
-        />
+        {/* Graph paper and plate frame come from BlueprintSheet. */}
 
         {/* Halo lands with the screen, so the phone lights the sheet as it
             wakes rather than glowing before it exists. */}
@@ -510,7 +471,7 @@ export function PhoneSchematic({
           }}
         />
       </div>
-    </div>
+    </BlueprintSheet>
   );
 }
 

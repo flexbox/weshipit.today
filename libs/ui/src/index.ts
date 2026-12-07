@@ -35,6 +35,7 @@ export * from './lib/react-native-tools/search-bar/search-bar';
 export * from './lib/react-native-tools/type-filter/type-filter';
 export * from './lib/stack/avenger-stack';
 export * from './lib/badge-list/badge-list';
+export * from './lib/blueprint-sheet/blueprint-sheet';
 export * from './lib/text/text';
 export * from './lib/highlight/highlight';
 export * from './lib/tool-list/get-variant-from-type';

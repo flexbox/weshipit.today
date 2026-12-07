@@ -136,8 +136,6 @@ function drawAudit(frame: BlueprintFrame) {
   const red = (a: number) => rgba(C.danger, a);
   const green = (a: number) => rgba(C.success, a);
 
-  pen.drawGrid(VW, VH);
-
   const brokenP = ease(seg(p, T.broken[0], T.broken[1]));
   const sweepP = ease(seg(p, T.sweep[0], T.sweep[1]));
   const scanY = SCREEN.y + SCREEN.h * sweepP;

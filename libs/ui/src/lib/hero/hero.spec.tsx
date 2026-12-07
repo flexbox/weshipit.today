@@ -6,7 +6,7 @@ describe('Hero', () => {
     const { baseElement, getByText } = render(
       <Hero>
         <h1>Hello friend</h1>
-      </Hero>
+      </Hero>,
     );
     expect(baseElement).toBeTruthy();
     getByText('Hello friend');

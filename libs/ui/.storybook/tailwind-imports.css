@@ -16,8 +16,15 @@
 @theme {
   --animate-shine: shine 1s;
   --animate-marquee: marquee 15s linear infinite;
-  /* Kept in sync with apps/web/styles/globals.css (glossary hero glyphs). */
+  /* Kept in sync with apps/web/styles/globals.css: the Animations stories
+     (glossary hero glyphs, /app-mobile-crm hero phones) use them. */
   --animate-glyph-draw: glyph-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-leader-draw: glyph-draw 500ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-label-in: label-in 300ms ease-out both;
+  --animate-wire-draw: glyph-draw 700ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-wire-out: wire-out 300ms ease-out both;
+  --animate-phone-reveal: phone-reveal 900ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-chip-in: chip-in 300ms ease-out both;
 
   --color-primary: hsl(var(--primary));
   --color-background: hsl(var(--background));
@@ -33,6 +40,30 @@
   @keyframes shine {
     100% {
       left: 125%;
+    }
+  }
+  @keyframes phone-reveal {
+    from {
+      clip-path: inset(-80px -80px 100% -80px);
+    }
+    to {
+      clip-path: inset(-80px -80px -80px -80px);
+    }
+  }
+  @keyframes wire-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes chip-in {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+  @keyframes label-in {
+    from {
+      opacity: 0;
     }
   }
   @keyframes glyph-draw {

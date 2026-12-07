@@ -3,7 +3,6 @@
 import {
   BlueprintCanvas,
   BlueprintFrame,
-  DARK_RGB,
   ease,
   rgba,
   seg,
@@ -35,12 +34,9 @@ function drawPhone({ ctx, p, C, pen }: BlueprintFrame) {
     partialLine,
     roundedRect,
     roundedPath,
-    drawGrid,
     drawSheetMarkings,
     drawLabel,
   } = pen;
-
-  drawGrid(VW, VH);
 
   // Backlight lands as the screen is drawn, so the phone lights the sheet
   // as it wakes rather than glowing before it exists.
@@ -49,9 +45,9 @@ function drawPhone({ ctx, p, C, pen }: BlueprintFrame) {
     const hx = CX;
     const hy = PHONE.y + PHONE.h / 2;
     const halo = ctx.createRadialGradient(hx, hy, 0, hx, hy, PHONE.h * 0.7);
-    halo.addColorStop(0, rgba(DARK_RGB, C.halo));
-    halo.addColorStop(0.55, rgba(DARK_RGB, C.halo * 0.35));
-    halo.addColorStop(1, rgba(DARK_RGB, 0));
+    halo.addColorStop(0, rgba(C.inkRgb, C.halo));
+    halo.addColorStop(0.55, rgba(C.inkRgb, C.halo * 0.35));
+    halo.addColorStop(1, rgba(C.inkRgb, 0));
     ctx.save();
     ctx.globalAlpha = wakeP;
     ctx.fillStyle = halo;
