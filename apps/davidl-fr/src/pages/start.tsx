@@ -137,7 +137,7 @@ const StartPage = () => {
         </H3>
         <div className=" mb-8 flex h-48 w-full flex-row justify-around">
           <AvatarAvenger
-            email={'dleuliette@gmail.com'}
+            email={'david@weshipit.today'}
             emailhover={'dleuliette+tony@gmail.com'}
             username={'@flexbox'}
             githubUrl={'https://github.com/flexbox'}

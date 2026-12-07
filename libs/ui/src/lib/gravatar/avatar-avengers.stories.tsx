@@ -8,7 +8,7 @@ export default {
 
 export const List = {
   args: {
-    email: 'dleuliette@gmail.com',
+    email: 'david@weshipit.today',
     emailhover: 'dleuliette+tony@gmail.com',
     githubUrl: 'https://github.com/flexbox',
     username: '@flexbox',

@@ -86,7 +86,7 @@ function ProblemAgitation() {
         <Avatar
           className="rounded-full border-4 border-white dark:border-slate-900 bg-slate-300 dark:bg-slate-700 z-50"
           size={64}
-          email="dleuliette@gmail.com"
+          email="david@weshipit.today"
         />
         <Avatar
           className="rounded-full border-4 border-white dark:border-slate-900 bg-slate-300 dark:bg-slate-700 -ml-4 mr-4 "
@@ -143,7 +143,7 @@ interface TeamMember {
 const teamMembers: TeamMember[] = [
   {
     accent: 'from-blue-600 to-cyan-300',
-    email: 'dleuliette@gmail.com',
+    email: 'david@weshipit.today',
     experienceStarted: 2007,
     handles: [
       {

@@ -39,7 +39,7 @@ const CTA_URL = linksApi.cal.ONBOARDING;
 const CTA_LABEL = 'Prendre rendez-vous';
 
 /** Same Gravatars as the about page. */
-const DAVID_EMAIL = 'dleuliette@gmail.com';
+const DAVID_EMAIL = 'david@weshipit.today';
 const MATTHYS_EMAIL = 'ducrocq.matthys@gmail.com';
 
 const CUSTOMERS = [

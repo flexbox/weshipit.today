@@ -25,6 +25,7 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
+import Link from 'next/link';
 import { useState, type ComponentType, type ReactNode } from 'react';
 import {
   BentoIllustration,
@@ -51,7 +52,7 @@ const CTA_URL = linksApi.cal.ONBOARDING;
 
 const LAUNCH_PRICE = 5000;
 /** Same Gravatar as the home page. */
-const DAVID_EMAIL = 'dleuliette@gmail.com';
+const DAVID_EMAIL = 'david@weshipit.today';
 const PAGE_URL = 'https://weshipit.today/app-mobile-crm';
 
 const eur = (n: number) =>
@@ -627,6 +628,15 @@ function Comparaison() {
             <CheckList items={app} />
           </Surface>
         </div>
+        <Text variant="small" tone="muted" className="mt-6 text-center">
+          Tu as déjà fait une PWA&nbsp;?{' '}
+          <Link
+            href="/pwa-vs-react-native"
+            className="font-medium text-neutral-950 underline decoration-border underline-offset-4 hover:decoration-accent dark:text-neutral-100"
+          >
+            Le comparatif PWA vs React Native, fonctionnalité par fonctionnalité
+          </Link>
+        </Text>
       </Container>
     </Section>
   );

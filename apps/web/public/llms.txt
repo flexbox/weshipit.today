@@ -12,6 +12,7 @@ Site content is bilingual: service and reference pages are mostly in English, th
 - [Migrate to Expo](https://weshipit.today/react-native-migration): Migration package to move an existing React Native codebase to Expo, with EAS Build and EAS Update.
 - [React Native Consulting](https://weshipit.today/consulting): Consulting for engineering teams that want to ship faster, cut technical debt, and level up their mobile practices.
 - [Expert React Native en France (FR)](https://weshipit.today/expert-react-native): Qui sont David Leuliette et Matthys Ducrocq, développeurs React Native seniors en France depuis 2016, et combien coûte un expert React Native : freelance (200 à 590 €/jour), CDI, agence ou abonnement weshipit.today à 5 000 €/mois sans engagement.
+- [PWA vs React Native (FR)](https://weshipit.today/pwa-vs-react-native): PWA ou application React Native pour le CRM d'une équipe terrain : 24 fonctionnalités comparées sur iPhone et Android (notifications, geofencing, appelant identifié, hors ligne, Face ID, NFC, Bluetooth) avec le module Expo qui y donne accès.
 - [Machine à shipper (FR)](https://weshipit.today/bonjour): 5k€/mois sans engagement — on reprend ton app React Native : fondations, observabilité, CI/CD, performance.
 
 ## Free tools and resources

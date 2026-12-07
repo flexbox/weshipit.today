@@ -5,7 +5,7 @@ export default function Avatar() {
   return (
     // @ts-ignore
     <Gravatar
-      email="dleuliette@gmail.com"
+      email="david@weshipit.today"
       size={128}
       className="size-28 rounded-full bg-gradient-to-b from-gray-200 to-gray-400 p-0.5"
     />

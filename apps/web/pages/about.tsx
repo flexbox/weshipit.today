@@ -43,7 +43,7 @@ type Icon = ComponentType<{ className?: string }>;
 
 const TEAM = [
   {
-    email: 'dleuliette@gmail.com',
+    email: 'david@weshipit.today',
     github: 'https://github.com/flexbox',
     handle: '@flexbox',
     name: 'David Leuliette',

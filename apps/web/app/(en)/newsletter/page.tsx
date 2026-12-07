@@ -46,7 +46,7 @@ const SEO: PageSeo = {
 export const metadata: Metadata = buildMetadata(SEO);
 
 /** Same Gravatar as the home page. */
-const DAVID_EMAIL = 'dleuliette@gmail.com';
+const DAVID_EMAIL = 'david@weshipit.today';
 
 const LINK_CLASS =
   'font-semibold text-accent underline-offset-2 hover:underline';

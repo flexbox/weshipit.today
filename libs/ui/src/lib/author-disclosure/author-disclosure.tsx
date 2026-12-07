@@ -22,7 +22,7 @@ export interface AuthorDisclosureProps extends PropsWithChildren {
 export function AuthorDisclosure({
   title = 'Pourquoi je publie cet avis',
   name = 'David Leuliette',
-  email = 'dleuliette@gmail.com',
+  email = 'david@weshipit.today',
   tagline = 'Solopreneur depuis 2016',
   children,
 }: AuthorDisclosureProps) {
