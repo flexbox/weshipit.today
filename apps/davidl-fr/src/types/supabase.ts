@@ -1,4 +1,4 @@
-// Mirrors supabase/migrations. Regenerate with `yarn davidl-fr:db:types` once the
+// Mirrors supabase/migrations. Regenerate with `bun davidl-fr:db:types` once the
 // migrations are live on the linked project.
 export type Json =
   | string

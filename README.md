@@ -18,7 +18,7 @@
 Install dependencies
 
 ```bash
-yarn
+bun install
 ```
 
 Set up environment variables
@@ -31,7 +31,7 @@ vercel env pull
 Run the project
 
 ```bash
-yarn start
+bun start
 ```
 
 ## Community

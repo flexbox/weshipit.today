@@ -31,7 +31,7 @@ export interface IconData {
 }
 
 // `icon` values are read by scripts/generate-icons.mjs to build
-// icons.generated.ts — run `yarn 9frameworks:icons` after editing this list.
+// icons.generated.ts — run `bun 9frameworks:icons` after editing this list.
 export const FRAMEWORKS: Framework[] = [
   // Languages
   {

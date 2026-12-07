@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "cd ../.. && npx nx build-storybook ui",
+  "buildCommand": "cd ../.. && bun nx build-storybook ui",
   "outputDirectory": "../../dist/storybook/ui",
-  "installCommand": "cd ../.. && yarn install --frozen-lockfile",
+  "installCommand": "cd ../.. && bun install --frozen-lockfile",
   "framework": null,
   "headers": [
     {
