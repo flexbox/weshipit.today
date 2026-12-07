@@ -12,8 +12,8 @@
 ```console
 cp .env.local.example .env.local
 # fill in the values, then from the monorepo root:
-yarn
-yarn davidl-fr:start
+bun install
+bun davidl-fr:start
 ```
 
 ## Environment variables
@@ -44,15 +44,15 @@ Run every Supabase CLI command through Nx from the monorepo root. The command th
 ```console
 # one time: log in and link the CLI to the remote project
 supabase login
-yarn davidl-fr:supabase link --project-ref lsksfgdlzplqvherujbq
+bun davidl-fr:supabase link --project-ref lsksfgdlzplqvherujbq
 
-yarn davidl-fr:db:pull    # pull remote schema changes into supabase/migrations
-yarn davidl-fr:db:push    # apply local migrations to the remote database
-yarn davidl-fr:db:types   # regenerate src/types/supabase.ts
+bun davidl-fr:db:pull    # pull remote schema changes into supabase/migrations
+bun davidl-fr:db:push    # apply local migrations to the remote database
+bun davidl-fr:db:types   # regenerate src/types/supabase.ts
 
 # any other command, for example:
-yarn davidl-fr:supabase migration new add_profiles
-yarn davidl-fr:supabase migration list
+bun davidl-fr:supabase migration new add_profiles
+bun davidl-fr:supabase migration list
 ```
 
 The GitHub integration watches the `apps/davidl-fr` working directory. Migrations merged into `main` are applied to production automatically, so you only need `db:push` for changes you want live before merging.

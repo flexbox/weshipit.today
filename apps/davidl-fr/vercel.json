@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "cd ../.. && yarn nx build davidl-fr --prod && yarn nx postbuild davidl-fr",
+  "buildCommand": "cd ../.. && bun nx build davidl-fr --prod && bun nx postbuild davidl-fr",
   "outputDirectory": "../../dist/apps/davidl-fr/.next",
-  "installCommand": "cd ../.. && yarn install --frozen-lockfile",
-  "ignoreCommand": "sh ../../tools/vercel/ignore-build.sh . ../../package.json ../../yarn.lock ../../.yarnrc.yml ../../nx.json ../../tsconfig.base.json",
+  "installCommand": "cd ../.. && bun install --frozen-lockfile",
+  "ignoreCommand": "sh ../../tools/vercel/ignore-build.sh . ../../package.json ../../bun.lock ../../nx.json ../../tsconfig.base.json",
   "framework": "nextjs"
 }

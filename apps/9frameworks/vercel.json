@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "cd ../.. && yarn nx build 9frameworks --prod",
+  "buildCommand": "cd ../.. && bun nx build 9frameworks --prod",
   "outputDirectory": "../../dist/apps/9frameworks/.next",
-  "installCommand": "cd ../.. && yarn install --frozen-lockfile",
-  "ignoreCommand": "sh ../../tools/vercel/ignore-build.sh . ../../package.json ../../yarn.lock ../../.yarnrc.yml ../../nx.json ../../tsconfig.base.json",
+  "installCommand": "cd ../.. && bun install --frozen-lockfile",
+  "ignoreCommand": "sh ../../tools/vercel/ignore-build.sh . ../../package.json ../../bun.lock ../../nx.json ../../tsconfig.base.json",
   "framework": "nextjs"
 }

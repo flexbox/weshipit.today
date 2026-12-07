@@ -12,7 +12,7 @@
     "typecheck": "nx run-many --all --target=typecheck",
     "graph": "nx graph",
     "cache:clear": "nx reset",
-    "nuke": "rm -rf dist && nx reset && rm -rf node_modules && rm yarn.lock && yarn install",
+    "nuke": "rm -rf dist && nx reset && rm -rf node_modules && rm bun.lock && bun install",
     "--apps--": "------------------------------------------------------",
     "web:start": "nx serve web",
     "web:lint": "nx lint web",
@@ -209,6 +209,5 @@
     "commitizen": {
       "path": "git-cz"
     }
-  },
-  "packageManager": "yarn@4.17.0"
+  }
 }
