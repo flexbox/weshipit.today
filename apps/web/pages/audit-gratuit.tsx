@@ -1,4 +1,4 @@
-import { Card, LinkButton, Prose, Text } from '@weshipit/ui';
+import { LinkButton, Prose, Surface, Text } from '@weshipit/ui';
 import Head from 'next/head';
 import Link from 'next/link';
 import { Layout } from '../components/layout';
@@ -148,10 +148,12 @@ export default function AuditGratuit() {
         </div>
 
         <div className="mx-auto mb-24 max-w-4xl">
-          <Card
-            size="xl"
-            className="flex flex-col items-center justify-center gap-6 text-center"
+          <Surface
+            className="overflow-hidden flex flex-col items-center justify-center gap-6 text-center"
+            padding="xl"
+            radius="3xl"
             variant="primary"
+            gradient
           >
             <Text as="h2" variant="h4" className="text-white">
               Besoin d'un regard extérieur sur ta codebase ?
@@ -163,7 +165,7 @@ export default function AuditGratuit() {
             <LinkButton href="/audit" variant="outline" size="xl">
               Découvrir l'audit complet
             </LinkButton>
-          </Card>
+          </Surface>
         </div>
       </Layout>
     </>

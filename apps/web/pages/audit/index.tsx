@@ -2,18 +2,18 @@ import { auditCustomers } from '../../content/customers';
 import { Layout } from '../../components/layout';
 import {
   AuditAnimation,
-  FadeIn,
-  HeroSplit,
-  LinkButton,
-  CustomersListMarkee,
-  Card,
-  FeatureGrid,
   BookDiscoveryCta,
-  Text,
   CustomerProps,
+  CustomersListMarkee,
+  FadeIn,
   Faq,
   FaqProps,
+  FeatureGrid,
+  HeroSplit,
+  LinkButton,
   pricingTiers,
+  Surface,
+  Text,
 } from '@weshipit/ui';
 import { ArrowRightIcon, CalendarIcon } from '@heroicons/react/24/solid';
 import { CheckCircleIcon } from '@heroicons/react/24/outline';
@@ -263,7 +263,7 @@ function Process() {
       <ol className="mt-10 grid gap-4 md:grid-cols-3">
         {STEPS.map((step) => (
           <li key={step.label}>
-            <Card size="md" className="h-full">
+            <Surface className="overflow-hidden h-full" radius="3xl">
               <Text
                 as="p"
                 variant="eyebrow"
@@ -282,7 +282,7 @@ function Process() {
               >
                 {step.text}
               </Text>
-            </Card>
+            </Surface>
           </li>
         ))}
       </ol>
@@ -375,9 +375,9 @@ function FreeTools() {
               href={tool.href}
               className="group block h-full rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
-              <Card
-                size="md"
-                className="flex h-full flex-col group-hover:shadow-lg"
+              <Surface
+                className="overflow-hidden flex h-full flex-col group-hover:shadow-lg"
+                radius="3xl"
               >
                 <Text as="p" variant="eyebrow" tone="primary">
                   {tool.label}
@@ -396,7 +396,7 @@ function FreeTools() {
                   Start for free
                   <ArrowRightIcon className="ml-1.5 size-4 transition-transform group-hover:translate-x-1" />
                 </span>
-              </Card>
+              </Surface>
             </Link>
           </li>
         ))}

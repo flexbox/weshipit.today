@@ -1,4 +1,4 @@
-import { AppBadge, Button, Card, Hero, Prose, Text } from '@weshipit/ui';
+import { AppBadge, Button, Hero, Prose, Surface, Text } from '@weshipit/ui';
 import { Layout } from '../components/layout';
 import { InferGetStaticPropsType } from 'next/types';
 import Image from 'next/image';
@@ -50,7 +50,7 @@ function AppGrid({ apps }: { apps: filteredApp[] }) {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
       {apps.map((app) => (
-        <Card key={app.name} size={'md'}>
+        <Surface key={app.name} radius="3xl" className="overflow-hidden">
           <Image
             src={app.logo_url}
             width={96}
@@ -73,7 +73,7 @@ function AppGrid({ apps }: { apps: filteredApp[] }) {
               <AppBadge link={app.podcast_url}>🎙️ Podcast</AppBadge>
             )}
           </div>
-        </Card>
+        </Surface>
       ))}
     </div>
   );
@@ -207,10 +207,12 @@ export default function FrenchReactNativePage({
       </div>
 
       <div className="m-auto max-w-4xl py-24">
-        <Card
-          size="lg"
-          className="my-24 flex flex-col items-center justify-center gap-8 text-center"
+        <Surface
+          className="overflow-hidden my-24 flex flex-col items-center justify-center gap-8 text-center"
+          padding="lg"
+          radius="3xl"
           variant="primary"
+          gradient
         >
           <Text
             variant="h4"
@@ -237,7 +239,7 @@ export default function FrenchReactNativePage({
           >
             Add your app
           </Button>
-        </Card>
+        </Surface>
       </div>
     </Layout>
   );

@@ -195,7 +195,7 @@ function VerdictSection() {
         </div>
 
         <div className="space-y-4">
-          <Surface tone="accent">
+          <Surface variant="accent">
             <div className="mb-2 flex items-center gap-2">
               <PencilSquareIcon className="h-5 w-5 text-accent" />
               <Text tone="accent" variant="h4" as="h3">
@@ -210,7 +210,7 @@ function VerdictSection() {
             </p>
           </Surface>
 
-          <Surface tone="accent">
+          <Surface variant="accent">
             <div className="mb-2 flex items-center gap-2">
               <UsersIcon className="h-5 w-5 text-accent" />
               <Text tone="accent" variant="h4" as="h3">
@@ -227,7 +227,7 @@ function VerdictSection() {
             </p>
           </Surface>
 
-          <Surface tone="accent">
+          <Surface variant="accent">
             <div className="mb-2 flex items-center gap-2">
               <BoltIcon className="h-5 w-5 text-accent" />
               <Text tone="accent" variant="h4" as="h3">
@@ -691,7 +691,7 @@ function LesDeuxSection() {
               construiras ensuite.
             </Text>
           </Surface>
-          <Surface tone="accent">
+          <Surface variant="accent">
             <Text as="div" variant="eyebrow" className="mb-3">
               Étape 2
             </Text>

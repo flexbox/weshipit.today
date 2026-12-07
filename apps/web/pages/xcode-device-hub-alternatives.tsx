@@ -1,12 +1,12 @@
 import {
   Badge,
-  Card,
   Faq,
   HeroSplit,
   Hyperlink,
   Icon,
   LinkButton,
   Prose,
+  Surface,
   Text,
 } from '@weshipit/ui';
 import { ArrowRightIcon } from '@heroicons/react/24/solid';
@@ -79,7 +79,11 @@ function nameOf(id: string) {
 
 function SwitchTerminal() {
   return (
-    <Card className="!bg-slate-900 !text-slate-100 w-full max-w-md font-mono text-sm leading-relaxed ring-slate-800">
+    <Surface
+      variant="inverse"
+      className="overflow-hidden w-full max-w-md font-mono text-sm leading-relaxed"
+      radius="3xl"
+    >
       <pre className="overflow-x-auto">
         <code>
           <span className="text-slate-400"># Xcode 27</span>
@@ -125,7 +129,7 @@ function SwitchTerminal() {
           <span className="text-slate-400"> · cloud</span>
         </code>
       </pre>
-    </Card>
+    </Surface>
   );
 }
 
@@ -186,7 +190,7 @@ export default function XcodeDeviceHubAlternatives() {
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {DEVICE_HUB_CHANGES.map((change) => (
               <li key={change.title}>
-                <Card size="md" className="h-full">
+                <Surface className="overflow-hidden h-full" radius="3xl">
                   <Text as="h3" variant="h6">
                     {change.title}
                   </Text>
@@ -203,7 +207,7 @@ export default function XcodeDeviceHubAlternatives() {
                       {change.sourceLabel}
                     </Hyperlink>
                   </Text>
-                </Card>
+                </Surface>
               </li>
             ))}
           </ul>
@@ -221,9 +225,9 @@ export default function XcodeDeviceHubAlternatives() {
             {PICKS.map(({ need, pick }) => (
               <li key={pick}>
                 <a href={`#${pick}`} className="group block h-full">
-                  <Card
-                    size="md"
-                    className="h-full transition-colors group-hover:bg-blue-50 dark:group-hover:bg-blue-400/10"
+                  <Surface
+                    className="overflow-hidden h-full transition-colors group-hover:bg-blue-50 dark:group-hover:bg-blue-400/10"
+                    radius="3xl"
                   >
                     <Text
                       as="p"
@@ -236,7 +240,7 @@ export default function XcodeDeviceHubAlternatives() {
                       {nameOf(pick)}
                       <ArrowRightIcon className="ml-2 inline h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Text>
-                  </Card>
+                  </Surface>
                 </a>
               </li>
             ))}
@@ -247,7 +251,10 @@ export default function XcodeDeviceHubAlternatives() {
           <Prose>
             <h2>Device Hub alternatives at a glance</h2>
           </Prose>
-          <Card size="md" className="mt-8 overflow-x-auto !p-0">
+          <Surface
+            className="overflow-hidden mt-8 overflow-x-auto !p-0"
+            radius="3xl"
+          >
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
                 <tr className="bg-slate-100 dark:bg-slate-800">
@@ -306,7 +313,7 @@ export default function XcodeDeviceHubAlternatives() {
                 </tr>
               </tbody>
             </table>
-          </Card>
+          </Surface>
           <Text tone="muted" as="p" variant="c2" className="mt-3">
             Facts from each project’s README or product page, checked on{' '}
             {VERIFIED_ON}.
@@ -315,7 +322,13 @@ export default function XcodeDeviceHubAlternatives() {
 
         <div className="mt-24 space-y-8">
           {ALTERNATIVES.map((tool, index) => (
-            <Card key={tool.id} id={tool.id} size="lg" className="scroll-mt-24">
+            <Surface
+              key={tool.id}
+              id={tool.id}
+              className="overflow-hidden scroll-mt-24"
+              padding="lg"
+              radius="3xl"
+            >
               <div className="flex flex-wrap items-center gap-3">
                 <Text as="h2" variant="h4">
                   {index + 1}. {tool.name}
@@ -373,7 +386,7 @@ export default function XcodeDeviceHubAlternatives() {
                   Visit {tool.name}
                 </LinkButton>
               </div>
-            </Card>
+            </Surface>
           ))}
         </div>
 
@@ -406,10 +419,12 @@ export default function XcodeDeviceHubAlternatives() {
         <Faq faqs={FAQ_ITEMS} title="Frequently asked questions" />
 
         <div className="mx-auto mb-24 max-w-4xl">
-          <Card
-            size="xl"
-            className="flex flex-col items-center justify-center gap-6 text-center"
+          <Surface
+            className="overflow-hidden flex flex-col items-center justify-center gap-6 text-center"
+            padding="xl"
+            radius="3xl"
             variant="primary"
+            gradient
           >
             <Text as="h2" variant="h4" className="text-white">
               Xcode 27 broke your build or your CI?
@@ -421,7 +436,7 @@ export default function XcodeDeviceHubAlternatives() {
             <LinkButton href="/audit" variant="outline" size="xl">
               Discover the full audit
             </LinkButton>
-          </Card>
+          </Surface>
         </div>
       </Layout>
     </>

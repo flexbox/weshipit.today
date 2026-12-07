@@ -2,7 +2,6 @@ import {
   Badge,
   BookDiscoveryCta,
   Button,
-  Card,
   Faq,
   FaqProps,
   FeatureGrid,
@@ -37,7 +36,11 @@ import { linksApi } from '../utils/links';
 
 function MaestroFlowPreview() {
   return (
-    <Card className="w-full max-w-md mx-auto !bg-slate-900 !text-slate-100 ring-slate-800 font-mono text-sm leading-relaxed">
+    <Surface
+      variant="inverse"
+      className="overflow-hidden w-full max-w-md mx-auto font-mono text-sm leading-relaxed"
+      radius="3xl"
+    >
       <div className="flex items-center gap-2 mb-4 text-xs text-slate-400">
         <span className="h-3 w-3 rounded-full bg-red-500/70" />
         <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
@@ -67,7 +70,7 @@ function MaestroFlowPreview() {
           <span className="text-slate-400">: </span>Welcome back
         </code>
       </pre>
-    </Card>
+    </Surface>
   );
 }
 
@@ -283,7 +286,11 @@ function Timeline() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {steps.map((step) => (
-          <Card key={step.number} className="relative">
+          <Surface
+            key={step.number}
+            className="overflow-hidden relative"
+            radius="3xl"
+          >
             <div className="flex items-baseline justify-between mb-4">
               <span className="text-4xl font-extrabold text-blue-600 dark:text-blue-400">
                 {step.number}
@@ -298,7 +305,7 @@ function Timeline() {
             <p className="text-gray-600 dark:text-gray-300 text-pretty">
               {step.body}
             </p>
-          </Card>
+          </Surface>
         ))}
       </div>
     </section>
@@ -328,7 +335,7 @@ function WhoItsFor() {
         </Text>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Surface tone="accent" padding="lg">
+        <Surface variant="accent" padding="lg">
           <Text tone="accent" variant="h4" as="h3" className="mb-4">
             ✅ Good fit
           </Text>
@@ -382,8 +389,12 @@ function SocialProof() {
         </Text>
       </div>
 
-      <Card variant="featured" className="!p-8 md:!p-12">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-8 pb-6 border-b border-white/15 dark:border-slate-300">
+      <Surface
+        className="overflow-hidden !p-8 md:!p-12"
+        radius="3xl"
+        variant="inverse"
+      >
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-8 pb-6 border-b border-white/15">
           <div>
             <p className="text-lg font-semibold">Maxence Cottel</p>
             <p className="text-sm opacity-80">QA engineer · Nacon</p>
@@ -401,10 +412,7 @@ function SocialProof() {
             <ul className="space-y-3">
               {before.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <Icon
-                    icon={XCircleIcon}
-                    className="mt-1 text-red-400 dark:text-red-500"
-                  />
+                  <Icon icon={XCircleIcon} className="mt-1 text-red-400" />
                   <span className="opacity-90">{item}</span>
                 </li>
               ))}
@@ -425,7 +433,7 @@ function SocialProof() {
                 <li key={item} className="flex gap-3">
                   <Icon
                     icon={CheckCircleIcon}
-                    className="mt-1 text-green-400 dark:text-green-500"
+                    className="mt-1 text-green-400"
                   />
                   <span>{item}</span>
                 </li>
@@ -433,7 +441,7 @@ function SocialProof() {
             </ul>
           </div>
         </div>
-      </Card>
+      </Surface>
     </section>
   );
 }

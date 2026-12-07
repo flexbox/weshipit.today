@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@weshipit/ui/button/button';
-import { Card } from '@weshipit/ui/card/card';
+import { Surface } from '@weshipit/ui/surface/surface';
 import { Text } from '@weshipit/ui/text/text';
 import { PaperAirplaneIcon } from '@heroicons/react/20/solid';
 import clsx from 'clsx';
@@ -150,7 +150,11 @@ export function SelfAuditReportForm({
   };
 
   return (
-    <Card size="lg" className="mt-8 grid gap-10 md:grid-cols-2">
+    <Surface
+      className="overflow-hidden mt-8 grid gap-10 md:grid-cols-2"
+      padding="lg"
+      radius="3xl"
+    >
       <div>
         <Text
           as="p"
@@ -278,6 +282,6 @@ export function SelfAuditReportForm({
           {isSent ? labels.successText : AUDIT_NOTICE_LABELS[audit.locale]}
         </Text>
       </form>
-    </Card>
+    </Surface>
   );
 }

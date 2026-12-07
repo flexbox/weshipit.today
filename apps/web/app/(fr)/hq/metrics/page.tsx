@@ -1,5 +1,5 @@
 import { Button } from '@weshipit/ui/button/button';
-import { Card } from '@weshipit/ui/card/card';
+import { Surface } from '@weshipit/ui/surface/surface';
 import { Input } from '@weshipit/ui/field/field';
 import { Text } from '@weshipit/ui/text/text';
 import { HqShell } from '../../../../components/hq/hq-shell';
@@ -73,7 +73,11 @@ function MetricCard({
   const delta =
     latest?.exact && previous?.exact ? latest.value - previous.value : 0;
   return (
-    <Card size="sm" className="flex flex-col">
+    <Surface
+      className="overflow-hidden flex flex-col"
+      padding="sm"
+      radius="2xl"
+    >
       <Text tone="muted" variant="c2">
         <a
           href={info.href}
@@ -129,7 +133,7 @@ function MetricCard({
           Enregistrer
         </Button>
       </form>
-    </Card>
+    </Surface>
   );
 }
 
@@ -184,7 +188,7 @@ function MetricsView({
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Card size="sm">
+        <Surface padding="sm" radius="2xl" className="overflow-hidden">
           <Text tone="muted" variant="c2">
             Liste email
           </Text>
@@ -195,8 +199,8 @@ function MetricsView({
             Abonnés actifs, Newsletter + Leads (une adresse peut être dans les
             deux)
           </Text>
-        </Card>
-        <Card size="sm">
+        </Surface>
+        <Surface padding="sm" radius="2xl" className="overflow-hidden">
           <Text tone="muted" variant="c2">
             Audience, tous canaux
           </Text>
@@ -208,7 +212,7 @@ function MetricsView({
               ? `Dernière mise à jour ${ago(lastRefresh)}`
               : 'Clique sur Rafraîchir pour récupérer les chiffres'}
           </Text>
-        </Card>
+        </Surface>
       </div>
 
       <Text as="h2" variant="h6" className="mt-14">

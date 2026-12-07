@@ -1,4 +1,4 @@
-import Card from './card';
+import { Surface } from '../surface/surface';
 
 import Image from 'next/image';
 import { Prose } from '../prose/prose';
@@ -24,7 +24,11 @@ export function WorkflowCard({
   title,
 }: WorkflowCardProps) {
   return (
-    <Card size="sm" className="flex flex-col p-4 !rounded-3xl sm:flex-row">
+    <Surface
+      className="overflow-hidden flex flex-col p-4 !rounded-3xl sm:flex-row"
+      padding="sm"
+      radius="2xl"
+    >
       <div className="flex items-center justify-center md:w-5/12">
         <Image
           src={image.url}
@@ -42,7 +46,7 @@ export function WorkflowCard({
           {children}
         </Prose>
       </div>
-    </Card>
+    </Surface>
   );
 }
 

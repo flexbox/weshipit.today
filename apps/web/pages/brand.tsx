@@ -1,4 +1,4 @@
-import { Card, Hyperlink, LinkButton, Text } from '@weshipit/ui';
+import { Hyperlink, LinkButton, Surface, Text } from '@weshipit/ui';
 import Image from 'next/image';
 import { Layout } from '../components/layout';
 
@@ -41,7 +41,7 @@ export default function BrandPage() {
           <Text as="h2" variant="h3" className="mb-8">
             Logo
           </Text>
-          <Card size="lg">
+          <Surface padding="lg" radius="3xl" className="overflow-hidden">
             <div className="mb-4 flex h-32 items-center justify-center">
               <Image
                 src="/images/weshipit.today-logo.png"
@@ -60,7 +60,7 @@ export default function BrandPage() {
             >
               Download PNG
             </a>
-          </Card>
+          </Surface>
         </section>
 
         <section className="my-16">
@@ -68,7 +68,7 @@ export default function BrandPage() {
             Wordmark
           </Text>
           <div className="grid gap-8 sm:grid-cols-2">
-            <Card size="lg">
+            <Surface padding="lg" radius="3xl" className="overflow-hidden">
               <div className="mb-4 flex h-32 items-center justify-center rounded-md bg-white p-6">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -96,8 +96,8 @@ export default function BrandPage() {
                   Download PNG
                 </a>
               </div>
-            </Card>
-            <Card size="lg">
+            </Surface>
+            <Surface padding="lg" radius="3xl" className="overflow-hidden">
               <div className="mb-4 flex h-32 items-center justify-center rounded-md bg-slate-900 p-6">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -125,7 +125,7 @@ export default function BrandPage() {
                   Download PNG
                 </a>
               </div>
-            </Card>
+            </Surface>
           </div>
         </section>
 
@@ -150,7 +150,7 @@ export default function BrandPage() {
           <Text as="h2" variant="h3" className="mb-8">
             Brand Guidelines
           </Text>
-          <Card size="lg">
+          <Surface padding="lg" radius="3xl" className="overflow-hidden">
             <Text as="h3" variant="h4" className="mb-4">
               Usage Guidelines
             </Text>
@@ -193,7 +193,7 @@ export default function BrandPage() {
                 </Text>
               </ul>
             </div>
-          </Card>
+          </Surface>
         </section>
 
         <section className="my-16">

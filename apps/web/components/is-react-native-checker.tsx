@@ -1,4 +1,4 @@
-import { Badge, Button, Card, Text } from '@weshipit/ui';
+import { Badge, Button, Surface, Text } from '@weshipit/ui';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import {
@@ -191,15 +191,23 @@ export function IsReactNativeChecker({
 
       <div aria-live="polite" className="mt-8">
         {state.status === 'loading' && (
-          <Card size="lg" className="animate-pulse text-center">
+          <Surface
+            className="overflow-hidden animate-pulse text-center"
+            padding="lg"
+            radius="3xl"
+          >
             <Text as="p" variant="p1">
               Opening the APK and looking for React Native libraries…
             </Text>
-          </Card>
+          </Surface>
         )}
 
         {state.status === 'error' && (
-          <Card size="lg" className="text-center">
+          <Surface
+            className="overflow-hidden text-center"
+            padding="lg"
+            radius="3xl"
+          >
             <Text
               as="p"
               variant="p1"
@@ -207,7 +215,7 @@ export function IsReactNativeChecker({
             >
               {state.message}
             </Text>
-          </Card>
+          </Surface>
         )}
 
         {state.status === 'done' && <Result result={state.result} />}
@@ -227,10 +235,12 @@ function Result({ result }: { result: AndroidAppInspection }) {
   }
 
   return (
-    <Card
-      size="lg"
+    <Surface
       variant={result.isReactNative ? 'primary' : undefined}
-      className="flex flex-col gap-6"
+      gradient={result.isReactNative}
+      className="overflow-hidden flex flex-col gap-6"
+      padding="lg"
+      radius="3xl"
     >
       <div className="flex items-center gap-4">
         {result.icon && (
@@ -298,6 +308,6 @@ function Result({ result }: { result: AndroidAppInspection }) {
           {copied ? 'Link copied' : 'Copy link to this result'}
         </Button>
       </div>
-    </Card>
+    </Surface>
   );
 }

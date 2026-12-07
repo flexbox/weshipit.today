@@ -442,7 +442,7 @@ function ReputationSection() {
           ))}
         </div>
 
-        <Surface tone="accent" className="mt-8">
+        <Surface variant="accent" className="mt-8">
           <div className="mb-2 flex items-center gap-2">
             <ShieldCheckIcon className="h-5 w-5 text-accent" />
             <Text tone="accent" variant="h4" as="h3">

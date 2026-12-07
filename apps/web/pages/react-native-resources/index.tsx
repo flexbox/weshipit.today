@@ -1,7 +1,7 @@
 import { Layout } from '../../components/layout';
 import { resources } from '../../fixtures/resources.fixture';
 
-import { Text, Card } from '@weshipit/ui';
+import { Surface, Text } from '@weshipit/ui';
 import {
   DirectoryHero,
   DirectoryHeroHighlight,
@@ -46,9 +46,10 @@ function ResourceList({ records }) {
         } = record.fields;
 
         return (
-          <Card
+          <Surface
             key={record.id}
-            className="bg-white rounded-lg shadow-md p-6 hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between"
+            className="overflow-hidden rounded-lg shadow-md p-6 hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between"
+            radius="3xl"
           >
             <div>
               {conference_country && (
@@ -169,7 +170,7 @@ function ResourceList({ records }) {
                 </a>
               )}
             </div>
-          </Card>
+          </Surface>
         );
       })}
     </div>

@@ -2,7 +2,7 @@
 
 import { Button } from '@weshipit/ui/button/button';
 import { LinkButton } from '@weshipit/ui/button/link-button';
-import { Card } from '@weshipit/ui/card/card';
+import { Surface } from '@weshipit/ui/surface/surface';
 import { FadeIn, FadeInStagger } from '@weshipit/ui/fade-in/fade-in';
 import { Text } from '@weshipit/ui/text/text';
 import { ArrowPathIcon } from '@heroicons/react/20/solid';
@@ -134,7 +134,7 @@ export function IphoneDuoReadiness({
 
         <FadeInStagger faster>
           <FadeIn>
-            <Card size="lg" className="mt-6">
+            <Surface className="overflow-hidden mt-6" padding="lg" radius="3xl">
               <div className="flex flex-col items-center gap-8 text-center md:flex-row md:text-left">
                 <Text
                   as="p"
@@ -162,7 +162,7 @@ export function IphoneDuoReadiness({
                   </Text>
                 </div>
               </div>
-            </Card>
+            </Surface>
           </FadeIn>
 
           <FadeIn>
@@ -182,10 +182,12 @@ export function IphoneDuoReadiness({
           </FadeIn>
 
           <FadeIn>
-            <Card
-              size="lg"
-              className="mt-8 flex flex-col items-center gap-6 text-center"
+            <Surface
+              className="overflow-hidden mt-8 flex flex-col items-center gap-6 text-center"
+              padding="lg"
+              radius="3xl"
               variant="primary"
+              gradient
             >
               <Text as="h3" variant="h4" className="text-white">
                 Rather do it with us?
@@ -211,7 +213,7 @@ export function IphoneDuoReadiness({
                   {AUDIT.page.cta.label}
                 </LinkButton>
               </div>
-            </Card>
+            </Surface>
           </FadeIn>
         </FadeInStagger>
       </section>
@@ -269,7 +271,7 @@ export function IphoneDuoReadiness({
         )}
       </div>
 
-      <Card className="mt-6 !p-0" size="sm">
+      <Surface className="overflow-hidden mt-6 !p-0" padding="sm" radius="2xl">
         <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-6 py-5 dark:border-slate-800">
           <Text as="h3" variant="h6">
             <span className="mr-3 text-blue-600 dark:text-blue-400">
@@ -387,7 +389,7 @@ export function IphoneDuoReadiness({
             </div>
           </div>
         )}
-      </Card>
+      </Surface>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
         <Button

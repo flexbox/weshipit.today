@@ -32,19 +32,25 @@ const meta: Meta<typeof Surface> = {
       options: ['none', 'sm', 'md', 'lg', 'xl'],
       table: { defaultValue: { summary: 'md' } },
     },
-    tone: {
+    gradient: {
+      control: 'boolean',
+      description:
+        'Filled brand gradient with white copy, for a call-to-action block. Only with `primary` (blue) or `accent` (purple).',
+    },
+    variant: {
       control: 'inline-radio',
       description:
-        '`default` card · `accent` highlight · `destructive` warning · `muted` recessed box inside another surface · `primary` blue outline for the recommended option · `inverse` dark panel for a result',
+        '`outline` card · `muted` recessed box · `primary` blue outline (recommended option) · `accent` purple tint (highlight) · `inverse` dark panel · `destructive` warning · `success` good fit',
       options: [
-        'default',
-        'accent',
-        'destructive',
+        'outline',
         'muted',
         'primary',
+        'accent',
         'inverse',
+        'destructive',
+        'success',
       ],
-      table: { defaultValue: { summary: 'default' } },
+      table: { defaultValue: { summary: 'outline' } },
     },
     radius: {
       control: 'inline-radio',
@@ -87,7 +93,7 @@ export const Raised: Story = {
 };
 
 export const Primary: Story = {
-  args: { elevation: 'raised', tone: 'primary' },
+  args: { elevation: 'raised', variant: 'primary' },
 };
 
 export const Interactive: Story = {
@@ -124,48 +130,70 @@ export const Paddings: Story = {
   ),
 };
 
-export const Tones: Story = {
-  parameters: {
-    contentWidth: 'min(48rem, 85vw)',
-    docs: {
-      description: {
-        story:
-          'Use `tone`, not ad-hoc `border-accent/*` and `bg-accent/*` classes, so every highlighted box on the site matches.',
-      },
-    },
-  },
+/**
+ * Every card and box on the site. Pick a `variant`; never add ad-hoc
+ * `border-*` and `bg-*` classes, so every highlighted box matches.
+ */
+export const Variants: Story = {
+  parameters: { contentWidth: 'min(48rem, 85vw)' },
   render: () => (
     <div className="grid gap-4 sm:grid-cols-2">
-      <Surface>
-        <Text variant="h6" as="h3" className="mb-1">
-          default
-        </Text>
-        <Text variant="small" tone="muted">
-          Cards in a grid.
-        </Text>
+      <Surface variant="outline">
+        <h3 className="mb-1 font-display font-bold">outline</h3>
+        <p className="text-sm opacity-75">Cards in a grid. The default.</p>
       </Surface>
-      <Surface tone="accent">
-        <Text variant="h6" as="h3" className="mb-1">
-          accent
-        </Text>
-        <Text variant="small" tone="muted">
+      <Surface variant="muted">
+        <h3 className="mb-1 font-display font-bold">muted</h3>
+        <p className="text-sm opacity-75">
+          Recessed box inside another surface.
+        </p>
+      </Surface>
+      <Surface variant="primary">
+        <h3 className="mb-1 font-display font-bold">primary</h3>
+        <p className="text-sm opacity-75">
+          The recommended option, the one you argue for.
+        </p>
+      </Surface>
+      <Surface variant="accent">
+        <h3 className="mb-1 font-display font-bold">accent</h3>
+        <p className="text-sm opacity-75">
           Garantie, recommandation, chiffre clé.
-        </Text>
+        </p>
       </Surface>
-      <Surface tone="destructive">
-        <Text variant="h6" as="h3" className="mb-1">
-          destructive
-        </Text>
-        <Text variant="small" tone="muted">
-          Ce qu’il ne faut pas faire.
-        </Text>
+      <Surface variant="inverse">
+        <h3 className="mb-1 font-display font-bold">inverse</h3>
+        <p className="text-sm opacity-75">A result or a key figure.</p>
       </Surface>
-      <Surface>
-        <Surface tone="muted" padding="sm">
-          <Text variant="small" tone="muted">
-            muted, nested inside a default surface.
-          </Text>
-        </Surface>
+      <Surface variant="destructive">
+        <h3 className="mb-1 font-display font-bold">destructive</h3>
+        <p className="text-sm opacity-75">Ce qu’il ne faut pas faire.</p>
+      </Surface>
+      <Surface variant="success">
+        <h3 className="mb-1 font-display font-bold">success</h3>
+        <p className="text-sm opacity-75">Good fit.</p>
+      </Surface>
+    </div>
+  ),
+};
+
+/** `gradient` turns `primary` or `accent` into a filled CTA block. */
+export const Gradient: Story = {
+  parameters: { contentWidth: 'min(48rem, 85vw)' },
+  render: () => (
+    <div className="grid gap-4 sm:grid-cols-2">
+      <Surface variant="primary" gradient radius="3xl" padding="lg">
+        <h3 className="mb-2 font-display text-xl font-bold">
+          Ready to ship your app?
+        </h3>
+        <p className="text-sm opacity-80">
+          variant=&quot;primary&quot; gradient
+        </p>
+      </Surface>
+      <Surface variant="accent" gradient radius="3xl" padding="lg">
+        <h3 className="mb-2 font-display text-xl font-bold">Notre outillage</h3>
+        <p className="text-sm opacity-80">
+          variant=&quot;accent&quot; gradient
+        </p>
       </Surface>
     </div>
   ),
@@ -177,6 +205,9 @@ export const Radius: Story = {
       <Surface>radius=&quot;xl&quot;, default, for cards in a grid</Surface>
       <Surface radius="2xl" padding="lg">
         radius=&quot;2xl&quot;, for large standalone panels (pricing, final CTA)
+      </Surface>
+      <Surface radius="3xl" padding="lg">
+        radius=&quot;3xl&quot;, the large cards of the agency pages
       </Surface>
     </div>
   ),

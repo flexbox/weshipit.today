@@ -271,7 +271,7 @@ function VerdictSection() {
           </ul>
 
           <Surface
-            tone="accent"
+            variant="accent"
             className="mt-8 p-4 text-sm leading-relaxed text-neutral-950 dark:text-neutral-200"
           >
             <span className="font-semibold">Recommandé</span> si tu es déjà
@@ -851,7 +851,7 @@ function PourQuiSection() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-2">
-          <Surface tone="accent">
+          <Surface variant="accent">
             <Text tone="accent" variant="h4" as="h3" className="mb-4">
               ✅ Achète sans hésiter
             </Text>

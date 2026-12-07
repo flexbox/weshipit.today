@@ -1,9 +1,9 @@
 import {
   Button,
-  Card,
   FadeIn,
   FadeInStagger,
   LinkButton,
+  Surface,
   Text,
 } from '@weshipit/ui';
 import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/16/solid';
@@ -94,7 +94,7 @@ export function SelfAuditQuiz({ audit, headingAs = 'h2' }: SelfAuditQuizProps) {
 
         <FadeInStagger faster>
           <FadeIn>
-            <Card size="lg" className="mt-6">
+            <Surface className="overflow-hidden mt-6" padding="lg" radius="3xl">
               <div className="flex flex-col items-center gap-8 text-center md:flex-row md:text-left">
                 <Text
                   as="p"
@@ -117,7 +117,7 @@ export function SelfAuditQuiz({ audit, headingAs = 'h2' }: SelfAuditQuizProps) {
                   </Text>
                 </div>
               </div>
-            </Card>
+            </Surface>
           </FadeIn>
 
           <FadeIn>
@@ -126,7 +126,11 @@ export function SelfAuditQuiz({ audit, headingAs = 'h2' }: SelfAuditQuizProps) {
                 const score = categoryScore(category);
                 const catPct = Math.round((score.sum / score.total) * 100);
                 return (
-                  <Card key={category.key} size="md">
+                  <Surface
+                    key={category.key}
+                    radius="3xl"
+                    className="overflow-hidden"
+                  >
                     <Text tone="muted" as="p" variant="eyebrow">
                       {category.label}
                     </Text>
@@ -139,7 +143,7 @@ export function SelfAuditQuiz({ audit, headingAs = 'h2' }: SelfAuditQuizProps) {
                         style={{ width: `${catPct}%` }}
                       />
                     </div>
-                  </Card>
+                  </Surface>
                 );
               })}
             </div>
@@ -220,7 +224,7 @@ export function SelfAuditQuiz({ audit, headingAs = 'h2' }: SelfAuditQuizProps) {
         </span>
       </div>
 
-      <Card className="mt-6 !p-0" size="sm">
+      <Surface className="overflow-hidden mt-6 !p-0" padding="sm" radius="2xl">
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5 dark:border-slate-800">
           <Text as="h3" variant="h6">
             <span className="mr-3 text-blue-600 dark:text-blue-400">
@@ -273,7 +277,7 @@ export function SelfAuditQuiz({ audit, headingAs = 'h2' }: SelfAuditQuizProps) {
             </div>
           </div>
         ))}
-      </Card>
+      </Surface>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
         <Button

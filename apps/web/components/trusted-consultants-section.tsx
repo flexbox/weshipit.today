@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Text, Prose, Card, LinkButton } from '@weshipit/ui';
+import { LinkButton, Prose, Surface, Text } from '@weshipit/ui';
 import { SiGithub } from '@icons-pack/react-simple-icons';
 
 export function TrustedConsultantsSection() {
@@ -33,7 +33,7 @@ export function TrustedConsultantsSection() {
             </ul>
           </Prose>
           <div className="space-y-4">
-            <Card className="!p-0">
+            <Surface className="overflow-hidden !p-0" radius="3xl">
               <Image
                 src="/images/chainreact-2023.jpg"
                 alt="David Leuliette at Chain React conference with John and Mazen Chami"
@@ -46,13 +46,13 @@ export function TrustedConsultantsSection() {
                   David Leuliette with John Major and Mazen Chami at Chain React
                 </Text>
               </div>
-            </Card>
+            </Surface>
           </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
           <div className="order-2 md:order-1">
-            <Card className="!p-0">
+            <Surface className="overflow-hidden !p-0" radius="3xl">
               <Image
                 src="/images/appjs-2022.jpg"
                 alt="David Leuliette at App.js Conf with Catalyn and Aman"
@@ -66,7 +66,7 @@ export function TrustedConsultantsSection() {
                   Conf
                 </Text>
               </div>
-            </Card>
+            </Surface>
           </div>
           <div className="order-1 md:order-2">
             <Prose size="xl">

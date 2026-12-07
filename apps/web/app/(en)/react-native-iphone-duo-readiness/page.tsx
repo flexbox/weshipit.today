@@ -1,5 +1,5 @@
 import { LinkButton } from '@weshipit/ui/button/link-button';
-import { Card } from '@weshipit/ui/card/card';
+import { Surface } from '@weshipit/ui/surface/surface';
 import { Prose } from '@weshipit/ui/prose/prose';
 import { Text } from '@weshipit/ui/text/text';
 import type { Metadata } from 'next';
@@ -161,10 +161,12 @@ export default function IphoneDuoReadinessPage() {
       </div>
 
       <div className="mx-auto mb-24 max-w-4xl">
-        <Card
-          size="xl"
-          className="flex flex-col items-center justify-center gap-6 text-center"
+        <Surface
+          className="overflow-hidden flex flex-col items-center justify-center gap-6 text-center"
+          padding="xl"
+          radius="3xl"
           variant="primary"
+          gradient
         >
           <Text as="h2" variant="h4" className="text-white">
             Want your whole codebase checked?
@@ -179,7 +181,7 @@ export default function IphoneDuoReadinessPage() {
           >
             {IPHONE_DUO_READINESS.page.cta.label}
           </LinkButton>
-        </Card>
+        </Surface>
       </div>
     </PageShell>
   );

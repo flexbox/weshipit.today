@@ -1,8 +1,13 @@
-import { Card, LinkButton, Text } from '@weshipit/ui';
+import { LinkButton, Surface, Text } from '@weshipit/ui';
 
 export function AuditGratuitCta() {
   return (
-    <Card variant="primary" className="md:p-10">
+    <Surface
+      className="overflow-hidden md:p-10"
+      radius="3xl"
+      variant="primary"
+      gradient
+    >
       <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
         <div className="text-center md:text-left">
           <Text
@@ -29,7 +34,7 @@ export function AuditGratuitCta() {
           Faire l’audit gratuit
         </LinkButton>
       </div>
-    </Card>
+    </Surface>
   );
 }
 

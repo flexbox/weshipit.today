@@ -1,7 +1,7 @@
 import { PlusIcon } from '@heroicons/react/20/solid';
 import { Badge } from '@weshipit/ui/badge/badge';
 import { LinkButton } from '@weshipit/ui/button/link-button';
-import { Card } from '@weshipit/ui/card/card';
+import { Surface } from '@weshipit/ui/surface/surface';
 import { Text } from '@weshipit/ui/text/text';
 import Link from 'next/link';
 import { CopyLinkButton } from '../../../components/hq/copy-link-button';
@@ -104,7 +104,12 @@ export default async function HqHome({
     >
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => (
-          <Card key={stat.label} size="sm">
+          <Surface
+            key={stat.label}
+            padding="sm"
+            radius="2xl"
+            className="overflow-hidden"
+          >
             <Text tone="muted" variant="c2">
               {stat.label}
             </Text>
@@ -116,7 +121,7 @@ export default async function HqHome({
                 {stat.hint}
               </Text>
             )}
-          </Card>
+          </Surface>
         ))}
       </div>
 

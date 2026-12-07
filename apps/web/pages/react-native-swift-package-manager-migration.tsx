@@ -1,11 +1,11 @@
 import {
-  Card,
   Faq,
   HeroSplit,
   Hyperlink,
   Icon,
   LinkButton,
   Prose,
+  Surface,
   Text,
 } from '@weshipit/ui';
 import { ArrowRightIcon } from '@heroicons/react/16/solid';
@@ -117,7 +117,11 @@ const BLOCKERS = [
 
 function MigrationTerminal() {
   return (
-    <Card className="!bg-slate-900 !text-slate-100 w-full max-w-md font-mono text-sm leading-relaxed ring-slate-800">
+    <Surface
+      variant="inverse"
+      className="overflow-hidden w-full max-w-md font-mono text-sm leading-relaxed"
+      radius="3xl"
+    >
       <pre className="overflow-x-auto">
         <code>
           <span className="text-slate-400"># Before: Ruby + CocoaPods</span>
@@ -161,7 +165,7 @@ function MigrationTerminal() {
           </span>
         </code>
       </pre>
-    </Card>
+    </Surface>
   );
 }
 
@@ -235,7 +239,7 @@ export default function ReactNativeSwiftPackageManagerMigration() {
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TIMELINE.map((step) => (
               <li key={step.title}>
-                <Card size="md" className="h-full">
+                <Surface className="overflow-hidden h-full" radius="3xl">
                   <Text tone="primary" as="p" variant="eyebrow">
                     {step.date}
                   </Text>
@@ -249,7 +253,7 @@ export default function ReactNativeSwiftPackageManagerMigration() {
                   >
                     {step.text}
                   </Text>
-                </Card>
+                </Surface>
               </li>
             ))}
           </ol>
@@ -292,7 +296,11 @@ export default function ReactNativeSwiftPackageManagerMigration() {
               .
             </p>
           </Prose>
-          <Card className="!bg-slate-900 !text-slate-100 font-mono text-sm leading-relaxed ring-slate-800">
+          <Surface
+            variant="inverse"
+            className="overflow-hidden font-mono text-sm leading-relaxed"
+            radius="3xl"
+          >
             <pre className="overflow-x-auto">
               <code>
                 <span className="text-slate-400"># Migrate from CocoaPods</span>
@@ -313,7 +321,7 @@ export default function ReactNativeSwiftPackageManagerMigration() {
                 {'\n'}npx react-native spm deinit
               </code>
             </pre>
-          </Card>
+          </Surface>
         </div>
 
         <div className="mt-24">
@@ -326,7 +334,11 @@ export default function ReactNativeSwiftPackageManagerMigration() {
           </Prose>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {BLOCKERS.map((blocker) => (
-              <Card key={blocker.title} size="md">
+              <Surface
+                key={blocker.title}
+                radius="3xl"
+                className="overflow-hidden"
+              >
                 <Text as="h3" variant="h6">
                   {blocker.title}
                 </Text>
@@ -337,7 +349,7 @@ export default function ReactNativeSwiftPackageManagerMigration() {
                 >
                   {blocker.text}
                 </Text>
-              </Card>
+              </Surface>
             ))}
           </div>
           <Prose className="mt-8">
@@ -361,10 +373,12 @@ export default function ReactNativeSwiftPackageManagerMigration() {
         <Faq faqs={FAQ_ITEMS} title="Frequently asked questions" />
 
         <div className="mx-auto mb-24 max-w-4xl">
-          <Card
-            size="xl"
-            className="flex flex-col items-center justify-center gap-6 text-center"
+          <Surface
+            className="overflow-hidden flex flex-col items-center justify-center gap-6 text-center"
+            padding="xl"
+            radius="3xl"
             variant="primary"
+            gradient
           >
             <Text as="h2" variant="h4" className="text-white">
               Migrating a production app?
@@ -376,7 +390,7 @@ export default function ReactNativeSwiftPackageManagerMigration() {
             <LinkButton href="/audit" variant="outline" size="xl">
               Discover the full audit
             </LinkButton>
-          </Card>
+          </Surface>
         </div>
       </Layout>
     </>

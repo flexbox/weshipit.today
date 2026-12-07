@@ -370,8 +370,9 @@ function Story() {
         <div className="grid gap-4 md:grid-cols-2">
           <Surface padding="none" className="overflow-hidden">
             <LiteYouTubeEmbed
-              id="gkUABRFKoXs"
-              title="Design system in React Native"
+              id="jDnFFdwIEZM"
+              params="list=PLmewDYeBL3XL6yN4yVqOYqWtQD0QFU9Y8"
+              title="Offline First Mobile Apps with React Native & LegendState"
             />
           </Surface>
           <Surface padding="none" className="overflow-hidden">

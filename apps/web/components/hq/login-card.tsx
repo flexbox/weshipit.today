@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@weshipit/ui/button/button';
-import { Card } from '@weshipit/ui/card/card';
+import { Surface } from '@weshipit/ui/surface/surface';
 import { useEffect, useState } from 'react';
 import { Spinner } from './spinner';
 
@@ -35,7 +35,7 @@ export function LoginCard({
   }, []);
 
   return (
-    <Card size="lg">
+    <Surface padding="lg" radius="3xl" className="overflow-hidden">
       <h1 className="mb-6 text-xl font-semibold text-slate-900 dark:text-white">
         HQ
       </h1>
@@ -100,6 +100,6 @@ export function LoginCard({
           )}
         </form>
       )}
-    </Card>
+    </Surface>
   );
 }

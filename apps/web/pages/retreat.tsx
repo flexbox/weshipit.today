@@ -1,4 +1,4 @@
-import { Button, Card, Hero, Prose, Text } from '@weshipit/ui';
+import { Button, Hero, Prose, Surface, Text } from '@weshipit/ui';
 import { Layout } from '../components/layout';
 import React from 'react';
 import { linksApi } from '../utils/links';
@@ -53,7 +53,7 @@ export default function CodingRetreat() {
         </Hero>
 
         <Prose className="mx-auto max-w-3xl">
-          <Card>
+          <Surface radius="3xl" className="overflow-hidden">
             <Text as="p" style={{ marginTop: 0 }}>
               Escape the distractions and dive deep into your coding project at
               our annual Indie Hackers Coding Retreat. Spend a week in a
@@ -95,11 +95,11 @@ export default function CodingRetreat() {
               significant progress on your project in a supportive and focused
               environment.
             </Text>
-          </Card>
+          </Surface>
         </Prose>
 
         <Prose className="mx-auto mt-12 max-w-3xl">
-          <Card>
+          <Surface radius="3xl" className="overflow-hidden">
             <Text as="p">➡️ Next Retreat</Text>
             <Text as="p">📍 Marrakech</Text>
             <Text as="p" style={{ marginTop: 0 }}>
@@ -140,7 +140,7 @@ export default function CodingRetreat() {
                 Secure Your Spot Now!
               </Button>
             </div>
-          </Card>
+          </Surface>
         </Prose>
       </div>
     </Layout>

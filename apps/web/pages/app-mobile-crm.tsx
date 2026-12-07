@@ -583,7 +583,7 @@ function Comparaison() {
           lead="Parfois, si. Si ton équipe travaille surtout au bureau, garde ton CRM web : on te le dira dès le premier appel. Mais sur le terrain, la différence est nette."
         />
         <div className="grid gap-4 md:grid-cols-2">
-          <Surface tone="muted" padding="lg">
+          <Surface variant="muted" padding="lg">
             <div className="mb-5 flex flex-wrap items-center gap-2.5">
               <Text variant="h5" as="h3">
                 Ton CRM web
@@ -615,7 +615,7 @@ function Comparaison() {
               ))}
             </ul>
           </Surface>
-          <Surface tone="primary" elevation="raised" padding="lg">
+          <Surface variant="primary" elevation="raised" padding="lg">
             <div className="mb-5 flex flex-wrap items-center gap-2.5">
               <Text variant="h5" as="h3">
                 Ton app compagnon
@@ -833,7 +833,7 @@ function Roi() {
           </Surface>
 
           <Surface
-            tone="inverse"
+            variant="inverse"
             padding="lg"
             className="flex flex-col gap-4"
             aria-live="polite"
@@ -1091,7 +1091,7 @@ function Tarif() {
           }
         />
         <div className="grid gap-5 md:grid-cols-[1.1fr_0.9fr]">
-          <Surface tone="primary" elevation="raised" padding="xl">
+          <Surface variant="primary" elevation="raised" padding="xl">
             <Badge variant="accent">Lancement</Badge>
             <div className="mt-4 font-display text-6xl leading-none font-bold tracking-tight text-neutral-950 dark:text-neutral-100">
               {eur(LAUNCH_PRICE)}{' '}
@@ -1142,7 +1142,7 @@ function Tarif() {
           </Surface>
         </div>
         <Surface
-          tone="accent"
+          variant="accent"
           padding="lg"
           className="mt-5 flex items-center gap-4"
         >

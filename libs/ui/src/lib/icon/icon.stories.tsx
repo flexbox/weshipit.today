@@ -232,7 +232,7 @@ export const FitCards: Story = {
   parameters: { contentWidth: '48rem' },
   render: () => (
     <div className="grid gap-6 md:grid-cols-2">
-      <Surface tone="accent">
+      <Surface variant="accent">
         <Text tone="accent" variant="h4" as="h3" className="mb-4">
           ✅ Oui, fonce
         </Text>

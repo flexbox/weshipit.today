@@ -246,7 +246,7 @@ function CestQuoiSection() {
 
           <div className="grid gap-4 md:grid-cols-3">
             {bullets.map((b) => (
-              <Surface tone="muted" key={b.title} className="p-4">
+              <Surface variant="muted" key={b.title} className="p-4">
                 <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-card">
                   <AnimatedIcon icon={b.icon} tone="accent" />
                 </div>
@@ -358,7 +358,7 @@ function ComparatifSection() {
         </div>
 
         <Surface
-          tone="accent"
+          variant="accent"
           padding="sm"
           className="mx-auto mt-8 max-w-2xl text-sm leading-relaxed text-neutral-950 dark:text-neutral-200"
         >
@@ -665,7 +665,7 @@ function PourQuiSection() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-2">
-          <Surface tone="accent">
+          <Surface variant="accent">
             <Text tone="accent" variant="h4" as="h3" className="mb-4">
               ✅ Oui, fonce
             </Text>

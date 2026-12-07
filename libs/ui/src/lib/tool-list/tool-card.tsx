@@ -1,5 +1,5 @@
 import { RecordProps } from './record-types';
-import { Card } from '../card/card';
+import { Surface } from '../surface/surface';
 import { Text } from '../text/text';
 
 import truncate from 'lodash/truncate';
@@ -28,7 +28,7 @@ export function ToolCard({
   });
 
   return (
-    <Card variant="link">
+    <Surface radius="3xl" interactive className="overflow-hidden">
       <Link
         href={{
           pathname: '/react-native-tools/[slug]',
@@ -76,7 +76,7 @@ export function ToolCard({
           </div>
         </div>
       </Link>
-    </Card>
+    </Surface>
   );
 }
 

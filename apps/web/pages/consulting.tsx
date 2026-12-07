@@ -1,4 +1,4 @@
-import { Button, Card, Hero, Hyperlink, Prose, Text } from '@weshipit/ui';
+import { Button, Hero, Hyperlink, Prose, Surface, Text } from '@weshipit/ui';
 import { Layout } from '../components/layout';
 import Cal, { getCalApi } from '@calcom/embed-react';
 import { useEffect } from 'react';
@@ -65,7 +65,7 @@ export function Consulting() {
         </Hero>
 
         <Prose className="mx-auto max-w-3xl">
-          <Card>
+          <Surface radius="3xl" className="overflow-hidden">
             <Text as="p" style={{ marginTop: 0 }}>
               Every week, I receive emails asking me for a moment with me. I
               never know who to say yes to, who to say no to, and besides, my
@@ -111,7 +111,7 @@ export function Consulting() {
               </Hyperlink>
               .
             </em>
-          </Card>
+          </Surface>
         </Prose>
       </div>
 

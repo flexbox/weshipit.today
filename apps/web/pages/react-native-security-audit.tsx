@@ -1,11 +1,11 @@
 import {
-  Card,
   Faq,
   HeroSplit,
   Hyperlink,
   LinkButton,
   Prose,
   SecurityAnimation,
+  Surface,
   Text,
 } from '@weshipit/ui';
 import { ArrowRightIcon } from '@heroicons/react/24/solid';
@@ -139,7 +139,11 @@ export default function ReactNativeSecurityAudit() {
           </Prose>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {CHECKED_AREAS.map((area) => (
-              <Card key={area.title} size="md">
+              <Surface
+                key={area.title}
+                radius="3xl"
+                className="overflow-hidden"
+              >
                 <Text tone="primary" as="p" variant="eyebrow">
                   {area.masvs}
                 </Text>
@@ -153,7 +157,7 @@ export default function ReactNativeSecurityAudit() {
                 >
                   {area.text}
                 </Text>
-              </Card>
+              </Surface>
             ))}
           </div>
         </div>
@@ -167,7 +171,11 @@ export default function ReactNativeSecurityAudit() {
               then in CI to block regressions.
             </p>
           </Prose>
-          <Card className="!bg-slate-900 !text-slate-100 font-mono text-sm leading-relaxed ring-slate-800">
+          <Surface
+            variant="inverse"
+            className="overflow-hidden font-mono text-sm leading-relaxed"
+            radius="3xl"
+          >
             <pre className="overflow-x-auto">
               <code>
                 <span className="text-slate-400">
@@ -181,16 +189,18 @@ export default function ReactNativeSecurityAudit() {
                 {'\n'}npx rnsec scan --changed-files main --silent
               </code>
             </pre>
-          </Card>
+          </Surface>
         </div>
 
         <Faq faqs={FAQ_ITEMS} title="Frequently asked questions" />
 
         <div className="mx-auto mb-24 max-w-4xl">
-          <Card
-            size="xl"
-            className="flex flex-col items-center justify-center gap-6 text-center"
+          <Surface
+            className="overflow-hidden flex flex-col items-center justify-center gap-6 text-center"
+            padding="xl"
+            radius="3xl"
             variant="primary"
+            gradient
           >
             <Text as="h2" variant="h4" className="text-white">
               Want an expert review?
@@ -202,7 +212,7 @@ export default function ReactNativeSecurityAudit() {
             <LinkButton href="/audit" variant="outline" size="xl">
               Discover the full audit
             </LinkButton>
-          </Card>
+          </Surface>
         </div>
       </Layout>
     </>

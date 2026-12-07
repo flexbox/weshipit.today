@@ -2,7 +2,6 @@ import {
   Avatar,
   Badge,
   Button,
-  Card,
   CustomersListMarkee,
   FadeIn,
   HeroBanner,
@@ -10,6 +9,7 @@ import {
   Icon,
   Pricing,
   Prose,
+  Surface,
   Text,
   WorkflowCard,
 } from '@weshipit/ui';
@@ -211,9 +211,10 @@ export function TeamSection() {
         {/* Team Cards */}
         <div className="grid md:grid-cols-2 gap-8">
           {teamMembers.map((member) => (
-            <Card
+            <Surface
               key={member.name}
-              className="group relative overflow-hidden ring-0 bg-card shadow-lg hover:shadow-xl transition-shadow duration-300"
+              className="group relative overflow-hidden border-0 shadow-lg hover:shadow-xl transition-shadow duration-300"
+              radius="3xl"
             >
               {/* Gradient accent line */}
               <div
@@ -281,7 +282,7 @@ export function TeamSection() {
                   </div>
                 </div>
               </div>
-            </Card>
+            </Surface>
           ))}
         </div>
       </div>

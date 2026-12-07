@@ -222,7 +222,7 @@ function ProblemsSection() {
                 </li>
               ))}
             </ul>
-            <Surface tone="destructive">
+            <Surface variant="destructive">
               <p className="mb-4 font-medium text-destructive">
                 Résultat : tu ne maîtrises plus rien.
               </p>
@@ -686,7 +686,7 @@ function UrgencySection() {
           ))}
         </div>
 
-        <Surface tone="accent" className="p-8 text-center">
+        <Surface variant="accent" className="p-8 text-center">
           <p className="text-xl font-bold text-neutral-950 dark:text-neutral-200">
             On prend <span className="text-accent">3 clients max</span>. Il
             reste une place.

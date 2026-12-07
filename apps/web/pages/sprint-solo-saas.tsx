@@ -297,7 +297,7 @@ function ProgrammeSection() {
         </div>
 
         <Surface
-          tone="accent"
+          variant="accent"
           padding="sm"
           className="mx-auto mt-8 max-w-3xl text-sm leading-relaxed text-neutral-950 dark:text-neutral-200"
         >
@@ -345,7 +345,7 @@ function PourQuiSection() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-2">
-          <Surface tone="accent">
+          <Surface variant="accent">
             <Text tone="accent" variant="h4" as="h3" className="mb-4">
               ✅ Oui, fonce
             </Text>

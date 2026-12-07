@@ -3,11 +3,11 @@ import { feedback as allFeedback, Feedback } from '../../content/feedback';
 import { Layout } from '../../components/layout';
 import {
   Button,
-  Card,
   Container,
   CustomerProps,
   CustomersListHomepage,
   Icon,
+  Surface,
   Text,
 } from '@weshipit/ui';
 import { linksApi } from '../../utils/links';
@@ -234,7 +234,11 @@ export function Migration({ customers, feedback }: MigrationProps) {
               </Text>
             </div>
             <div className="grid gap-8 md:grid-cols-2 max-w-5xl mx-auto">
-              <Card shadow="light" className="border-none">
+              <Surface
+                className="overflow-hidden border-none"
+                radius="3xl"
+                elevation="raised"
+              >
                 <Text as="h3" variant="h5" className="mb-3">
                   Bare React Native to Expo migration
                 </Text>
@@ -264,8 +268,12 @@ export function Migration({ customers, feedback }: MigrationProps) {
                   </Link>{' '}
                   for builds, store submissions and over-the-air updates.
                 </p>
-              </Card>
-              <Card shadow="light" className="border-none">
+              </Surface>
+              <Surface
+                className="overflow-hidden border-none"
+                radius="3xl"
+                elevation="raised"
+              >
                 <Text as="h3" variant="h5" className="mb-3">
                   Legacy React Native app modernization
                 </Text>
@@ -288,7 +296,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
                   </Link>
                   , without a feature freeze.
                 </p>
-              </Card>
+              </Surface>
             </div>
           </Container>
         </section>
@@ -317,7 +325,11 @@ export function Migration({ customers, feedback }: MigrationProps) {
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card shadow="light" className="border-none">
+              <Surface
+                className="overflow-hidden border-none"
+                radius="3xl"
+                elevation="raised"
+              >
                 <div className="pt-6">
                   <div className="rounded-full bg-primary/10 p-3 w-fit mb-4">
                     <AnimatedIcon
@@ -336,9 +348,13 @@ export function Migration({ customers, feedback }: MigrationProps) {
                     multiple industries.
                   </p>
                 </div>
-              </Card>
+              </Surface>
 
-              <Card shadow="light" className="border-none">
+              <Surface
+                className="overflow-hidden border-none"
+                radius="3xl"
+                elevation="raised"
+              >
                 <div className="pt-6">
                   <div className="rounded-full bg-primary/10 p-3 w-fit mb-4">
                     <AnimatedIcon
@@ -356,9 +372,13 @@ export function Migration({ customers, feedback }: MigrationProps) {
                     can focus on building features that matter.
                   </p>
                 </div>
-              </Card>
+              </Surface>
 
-              <Card shadow="light" className="border-none">
+              <Surface
+                className="overflow-hidden border-none"
+                radius="3xl"
+                elevation="raised"
+              >
                 <div className="pt-6">
                   <div className="rounded-full bg-primary/10 p-3 w-fit mb-4">
                     <AnimatedIcon
@@ -376,9 +396,13 @@ export function Migration({ customers, feedback }: MigrationProps) {
                     development approach.
                   </p>
                 </div>
-              </Card>
+              </Surface>
 
-              <Card shadow="light" className="border-none">
+              <Surface
+                className="overflow-hidden border-none"
+                radius="3xl"
+                elevation="raised"
+              >
                 <div className="pt-6">
                   <div className="rounded-full bg-primary/10 p-3 w-fit mb-4">
                     <AnimatedIcon
@@ -396,9 +420,13 @@ export function Migration({ customers, feedback }: MigrationProps) {
                     you only pay when you're completely satisfied.
                   </p>
                 </div>
-              </Card>
+              </Surface>
 
-              <Card shadow="light" className="border-none">
+              <Surface
+                className="overflow-hidden border-none"
+                radius="3xl"
+                elevation="raised"
+              >
                 <div className="pt-6">
                   <div className="rounded-full bg-primary/10 p-3 w-fit mb-4">
                     <AnimatedIcon
@@ -416,9 +444,13 @@ export function Migration({ customers, feedback }: MigrationProps) {
                     business requirements.
                   </p>
                 </div>
-              </Card>
+              </Surface>
 
-              <Card shadow="light" className="border-none">
+              <Surface
+                className="overflow-hidden border-none"
+                radius="3xl"
+                elevation="raised"
+              >
                 <div className="pt-6">
                   <div className="rounded-full bg-primary/10 p-3 w-fit mb-4">
                     <AnimatedIcon
@@ -436,7 +468,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
                     fully equipped to leverage Expo's capabilities.
                   </p>
                 </div>
-              </Card>
+              </Surface>
             </div>
           </Container>
         </section>
@@ -511,11 +543,13 @@ export function Migration({ customers, feedback }: MigrationProps) {
             {/* Container for testimonials - modify for horizontal scroll */}
             <div className="flex overflow-x-auto gap-8 pb-4 justify-start">
               {feedback.map((item) => (
-                <Card
+                <Surface
                   key={item.id}
-                  // shadow="light"
+                  //
                   // Adjust card width for horizontal layout
-                  className="border-none max-w-md min-w-[350px]"
+                  className="overflow-hidden border-none max-w-md min-w-[350px]"
+                  radius="3xl"
+                  elevation="raised"
                 >
                   <div className="pt-6 flex flex-col h-full">
                     <div className="flex items-center gap-1 mb-4">
@@ -546,7 +580,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
                       </div>
                     </div>
                   </div>
-                </Card>
+                </Surface>
               ))}
             </div>
           </Container>
@@ -615,10 +649,12 @@ export function Migration({ customers, feedback }: MigrationProps) {
             </div>
           </Container>
           <div className="m-auto max-w-4xl py-8 lg:py-24">
-            <Card
-              size="xl"
-              className="my-24 flex flex-col items-center justify-center gap-8 text-center"
+            <Surface
+              className="overflow-hidden my-24 flex flex-col items-center justify-center gap-8 text-center"
+              padding="xl"
+              radius="3xl"
               variant="primary"
+              gradient
             >
               <Text
                 variant="h3"
@@ -647,7 +683,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
               >
                 Book your free strategy call
               </Button>
-            </Card>
+            </Surface>
           </div>
         </section>
       </Layout>

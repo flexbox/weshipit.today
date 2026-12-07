@@ -1,12 +1,12 @@
 import { GetStaticPaths, GetStaticProps } from 'next';
 import {
-  Button,
-  SpotifyIcon,
   ApplePodcastIcon,
-  Text,
   Badge,
-  Card,
+  Button,
   Prose,
+  SpotifyIcon,
+  Surface,
+  Text,
 } from '@weshipit/ui';
 import { Layout } from '../../components/layout';
 import { podcastEpisodes } from '../../fixtures/podcast-episodes.fixture';
@@ -238,7 +238,7 @@ export default function PodcastEpisodePage({
 
           <div className="mb-12 flex flex-col gap-6">
             {(episode.spotify_url || episode.apple_podcast_url) && (
-              <Card>
+              <Surface radius="3xl" className="overflow-hidden">
                 <Text as="h2" variant="h4" className="mb-4">
                   Écouter l&apos;épisode
                 </Text>
@@ -269,10 +269,10 @@ export default function PodcastEpisodePage({
                     </Button>
                   )}
                 </div>
-              </Card>
+              </Surface>
             )}
             {episode.youtube_embed_id && (
-              <Card>
+              <Surface radius="3xl" className="overflow-hidden">
                 <Text as="h2" variant="h4" className="mb-4">
                   Regarder sur YouTube
                 </Text>
@@ -286,7 +286,7 @@ export default function PodcastEpisodePage({
                     className="size-full rounded-lg"
                   />
                 </div>
-              </Card>
+              </Surface>
             )}
           </div>
 
@@ -333,10 +333,12 @@ export default function PodcastEpisodePage({
               </div>
             </details>
           )}
-          <Card
-            size="xl"
-            className="my-24 flex flex-col items-center justify-center gap-8 text-center"
+          <Surface
+            className="overflow-hidden my-24 flex flex-col items-center justify-center gap-8 text-center"
+            padding="xl"
+            radius="3xl"
             variant="primary"
+            gradient
           >
             <Text
               variant="h4"
@@ -363,7 +365,7 @@ export default function PodcastEpisodePage({
             >
               Participer au podcast
             </Button>
-          </Card>
+          </Surface>
 
           <PodcastNavigation
             previousEpisode={previousEpisode}

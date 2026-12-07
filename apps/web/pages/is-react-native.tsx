@@ -1,4 +1,4 @@
-import { Badge, Card, Faq, LinkButton, Prose, Text } from '@weshipit/ui';
+import { Badge, Faq, LinkButton, Prose, Surface, Text } from '@weshipit/ui';
 import Head from 'next/head';
 import Link from 'next/link';
 import type { GetStaticProps } from 'next';
@@ -215,7 +215,11 @@ export default function IsReactNative({ results }: IsReactNativeProps) {
             </Text>
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               {STEPS.map((step, index) => (
-                <Card key={step.title} size="md">
+                <Surface
+                  key={step.title}
+                  radius="3xl"
+                  className="overflow-hidden"
+                >
                   <Text tone="primary" as="p" variant="eyebrow">
                     Step {index + 1}
                   </Text>
@@ -229,7 +233,7 @@ export default function IsReactNative({ results }: IsReactNativeProps) {
                   >
                     {step.text}
                   </Text>
-                </Card>
+                </Surface>
               ))}
             </div>
           </section>
@@ -346,10 +350,12 @@ export default function IsReactNative({ results }: IsReactNativeProps) {
           <Faq faqs={FAQ_ITEMS} title="Frequently asked questions" />
 
           <div className="mx-auto mb-24 max-w-4xl">
-            <Card
-              size="xl"
-              className="flex flex-col items-center justify-center gap-6 text-center"
+            <Surface
+              className="overflow-hidden flex flex-col items-center justify-center gap-6 text-center"
+              padding="xl"
+              radius="3xl"
               variant="primary"
+              gradient
             >
               <Text as="h2" variant="h4" className="text-white">
                 Building your app with React Native?
@@ -361,7 +367,7 @@ export default function IsReactNative({ results }: IsReactNativeProps) {
               <LinkButton href="/audit" variant="outline" size="xl">
                 Discover the audit
               </LinkButton>
-            </Card>
+            </Surface>
           </div>
         </div>
       </Layout>

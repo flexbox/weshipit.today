@@ -398,7 +398,7 @@ function PourQuiSection() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-2">
-          <Surface tone="accent">
+          <Surface variant="accent">
             <Text tone="accent" variant="h4" as="h3" className="mb-4">
               ✅ Oui, fonce
             </Text>
@@ -537,7 +537,11 @@ function GarantieSection() {
   return (
     <Section>
       <Container size="md">
-        <Surface tone="accent" radius="2xl" className="p-8 text-center md:p-12">
+        <Surface
+          variant="accent"
+          radius="2xl"
+          className="p-8 text-center md:p-12"
+        >
           <ShieldCheckIcon className="mx-auto mb-6 h-12 w-12 text-accent" />
           <Text variant="h2" as="h2" className="mb-6 text-balance">
             Une PR en semaine 1, ou remboursé

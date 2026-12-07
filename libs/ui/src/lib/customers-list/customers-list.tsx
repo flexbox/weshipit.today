@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Card } from '../card/card';
+import { Surface } from '../surface/surface';
 import { Text } from '../text/text';
 import { Url } from 'next/dist/shared/lib/router/router';
 import LinkButton from '../button/link-button';
@@ -26,10 +26,11 @@ export function CustomersList({
   return (
     <div className="grid auto-rows-fr gap-4 md:grid-cols-3">
       {customers.map((customer) => (
-        <Card
-          size="sm"
+        <Surface
           key={customer.slug}
-          className="flex flex-col items-center justify-between text-center"
+          className="overflow-hidden flex flex-col items-center justify-between text-center"
+          padding="sm"
+          radius="2xl"
         >
           <Image
             src={customer.logo}
@@ -53,9 +54,9 @@ export function CustomersList({
               study
             </Link>
           )}
-        </Card>
+        </Surface>
       ))}
-      <Card size="sm">
+      <Surface padding="sm" radius="2xl" className="overflow-hidden">
         <div className="flex flex-col items-center h-full justify-center text-center gap-3">
           <Text as="p" variant="p2" className="opacity-40">
             is your company missing?
@@ -70,7 +71,7 @@ export function CustomersList({
             Add your logo today
           </LinkButton>
         </div>
-      </Card>
+      </Surface>
     </div>
   );
 }

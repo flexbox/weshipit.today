@@ -1,4 +1,4 @@
-import { Card, Button, LinkButton } from '@weshipit/ui';
+import { Button, LinkButton, Surface } from '@weshipit/ui';
 import { PodcastEpisode } from '../fixtures/podcast-episodes.fixture';
 import { SpotifyIcon, ApplePodcastIcon } from '@weshipit/ui';
 import { Text } from '@weshipit/ui';
@@ -10,7 +10,11 @@ interface PodcastEpisodeCardProps {
 
 export function PodcastEpisodeCard({ episode }: PodcastEpisodeCardProps) {
   return (
-    <Card className="h-full flex flex-col" variant="link">
+    <Surface
+      className="overflow-hidden h-full flex flex-col"
+      radius="3xl"
+      interactive
+    >
       <Link href={`/podcast/${episode.slug}`} className="group">
         <div className="grid p-4 group gap-3">
           <div className="flex items-center justify-between">
@@ -70,6 +74,6 @@ export function PodcastEpisodeCard({ episode }: PodcastEpisodeCardProps) {
           </div>
         </div>
       )}
-    </Card>
+    </Surface>
   );
 }

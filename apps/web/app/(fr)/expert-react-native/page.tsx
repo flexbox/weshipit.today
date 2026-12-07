@@ -427,7 +427,7 @@ function Preuve() {
     <Section variant="tinted">
       <Container>
         <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-          <Surface tone="inverse" padding="xl">
+          <Surface variant="inverse" padding="xl">
             <Text variant="eyebrow" className="mb-3 text-blue-300">
               Étude de cas
             </Text>

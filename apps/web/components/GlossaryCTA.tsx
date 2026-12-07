@@ -1,9 +1,13 @@
-import { Card, LinkButton, Prose, Text } from '@weshipit/ui';
+import { LinkButton, Prose, Surface, Text } from '@weshipit/ui';
 import { linksApi } from '../utils/links';
 
 export function GlossaryCTA() {
   return (
-    <Card className="flex flex-col items-start" size="lg">
+    <Surface
+      className="overflow-hidden flex flex-col items-start"
+      padding="lg"
+      radius="3xl"
+    >
       <Prose>
         <h2>Unlock your app's full potential</h2>
         <p>
@@ -34,6 +38,6 @@ export function GlossaryCTA() {
           No commitment required. Discover how we can transform your app.
         </Text>
       </Prose>
-    </Card>
+    </Surface>
   );
 }

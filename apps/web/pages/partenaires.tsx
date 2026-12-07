@@ -362,7 +362,7 @@ function AudienceSection() {
           ))}
         </div>
 
-        <Surface tone="accent">
+        <Surface variant="accent">
           <div className="mb-3 text-sm font-medium text-neutral-950 dark:text-neutral-200">
             Ce qu&apos;ils achètent ou évaluent en ce moment
           </div>
@@ -697,7 +697,7 @@ function AudienceFitSection() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-2">
-          <Surface tone="accent">
+          <Surface variant="accent">
             <Text
               tone="accent"
               variant="h4"

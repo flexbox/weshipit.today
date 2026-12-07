@@ -28,22 +28,51 @@ describe('Surface', () => {
     expect(getByText('Content').className).toContain('shadow-');
   });
 
-  it('outlines the primary tone with the --primary token', () => {
-    const { getByText } = render(<Surface tone="primary">Content</Surface>);
+  it('outlines the primary variant in --primary on the card colour', () => {
+    const { getByText } = render(<Surface variant="primary">Content</Surface>);
     const { className } = getByText('Content');
+    expect(className).toContain('border-primary');
     expect(className).toContain('ring-primary');
     expect(className).toContain('bg-card');
   });
 
-  it('renders the inverse tone as a dark panel', () => {
-    const { getByText } = render(<Surface tone="inverse">Content</Surface>);
+  it('drops the primary outline ring on the gradient block', () => {
+    const { getByText } = render(
+      <Surface variant="primary" gradient>
+        Content
+      </Surface>,
+    );
+    const { className } = getByText('Content');
+    expect(className).toContain('ring-0');
+    expect(className).not.toContain('ring-1');
+  });
+
+  it('fills primary and accent with a gradient and white copy', () => {
+    const { getByText } = render(
+      <Surface variant="accent" gradient>
+        Content
+      </Surface>,
+    );
+    const { className } = getByText('Content');
+    expect(className).toContain('from-indigo-500');
+    expect(className).toContain('text-white');
+    expect(className).not.toContain('text-neutral-950');
+  });
+
+  it('marks itself as a hover area for animated icons', () => {
+    const { getByText } = render(<Surface>Content</Surface>);
+    expect(getByText('Content').hasAttribute('data-animate-icons')).toBe(true);
+  });
+
+  it('renders the inverse variant as a dark panel', () => {
+    const { getByText } = render(<Surface variant="inverse">Content</Surface>);
     const { className } = getByText('Content');
     expect(className).toContain('bg-slate-900');
     expect(className).toContain('text-white');
   });
 
-  it('swaps the fill with tone', () => {
-    const { getByText } = render(<Surface tone="accent">Content</Surface>);
+  it('swaps the fill with variant', () => {
+    const { getByText } = render(<Surface variant="accent">Content</Surface>);
     const { className } = getByText('Content');
     expect(className).toContain('bg-accent/5');
     expect(className).not.toContain('bg-card');

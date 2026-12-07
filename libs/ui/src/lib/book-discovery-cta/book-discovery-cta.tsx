@@ -2,7 +2,7 @@
 
 import { CalendarIcon } from '@heroicons/react/24/outline';
 import LinkButton from '../button/link-button';
-import { Card } from '../card/card';
+import { Surface } from '../surface/surface';
 import { Text } from '../text/text';
 
 interface BookDiscoveryCtaProps {
@@ -21,7 +21,12 @@ export function BookDiscoveryCta({
   className,
 }: BookDiscoveryCtaProps) {
   return (
-    <Card variant="primary" className={`md:p-10 ${className ?? ''}`}>
+    <Surface
+      className={`overflow-hidden md:p-10 ${className ?? ''}`}
+      radius="3xl"
+      variant="primary"
+      gradient
+    >
       <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="text-center md:text-left">
           <Text as="h3" variant="h4" className="mb-2 text-white">
@@ -36,7 +41,7 @@ export function BookDiscoveryCta({
           {buttonLabel}
         </LinkButton>
       </div>
-    </Card>
+    </Surface>
   );
 }
 

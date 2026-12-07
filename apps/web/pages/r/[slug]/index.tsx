@@ -1,5 +1,5 @@
 import { CheckIcon } from '@heroicons/react/20/solid';
-import { Card, Icon, Text } from '@weshipit/ui';
+import { Icon, Surface, Text } from '@weshipit/ui';
 import type { GetServerSideProps } from 'next';
 import { useEffect } from 'react';
 import { LeadMagnetForm } from '../../../components/hq/lead-magnet-form';
@@ -82,9 +82,13 @@ export default function CapturePage({ magnet }: CapturePageProps) {
             </ul>
           )}
         </div>
-        <Card size="lg" className="self-start">
+        <Surface
+          className="overflow-hidden self-start"
+          padding="lg"
+          radius="3xl"
+        >
           <LeadMagnetForm slug={magnet.slug} />
-        </Card>
+        </Surface>
       </div>
     </Layout>
   );

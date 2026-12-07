@@ -14,7 +14,7 @@ import {
   ArrowRightIcon,
 } from '@heroicons/react/24/outline';
 import { SpotLeft, SPOT_AVAILABILITY } from '../spot-left/spot-left';
-import { Card } from '../card/card';
+import { Surface } from '../surface/surface';
 import clsx from 'clsx';
 import { cn } from '../utils/cn';
 import { Text } from '../text/text';
@@ -589,7 +589,7 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
             </div>
 
             {/* Question Card */}
-            <Card className="shadow-lg">
+            <Surface className="overflow-hidden shadow-lg" radius="3xl">
               <Text as="h3" variant="h4" className="mb-6">
                 {questions[currentQuestion].question}
               </Text>
@@ -614,14 +614,15 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
                   </button>
                 ))}
               </div>
-            </Card>
+            </Surface>
           </div>
         )}
 
         {mode === 'quiz' && showResult && plan && (
           <div className="max-w-3xl mx-auto">
-            <Card
+            <Surface
               className={cn('shadow-xl overflow-hidden !p-0', plan.borderColor)}
+              radius="3xl"
             >
               <div className={cn('h-2 bg-gradient-to-r', plan.color)} />
 
@@ -697,7 +698,7 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
                   </LinkButton>
                 </div>
               </div>
-            </Card>
+            </Surface>
           </div>
         )}
 
@@ -705,12 +706,14 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {(Object.entries(plansByKey) as [PlanKey, PlanInfo][]).map(
               ([key, p]) => (
-                <Card
+                <Surface
                   key={key}
                   className={cn(
+                    'overflow-hidden',
                     'relative transition-shadow hover:shadow-xl',
                     p.borderColor,
                   )}
+                  radius="3xl"
                 >
                   <div
                     className={cn(
@@ -770,7 +773,7 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
                     {p.cta}
                     <ArrowRightIcon className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </LinkButton>
-                </Card>
+                </Surface>
               ),
             )}
           </div>
@@ -805,11 +808,15 @@ export function Pricing({ description, lang = 'en', title }: PricingProps) {
           {tiers.map((tier) => {
             if (tier.key === 'essential') return null;
             return (
-              <Card
+              <Surface
                 key={tier.id}
-                className={clsx('p-8 xl:p-10 isolate flex flex-col h-full')}
-                variant={tier.featured ? 'featured' : undefined}
-                size="sm"
+                className={clsx(
+                  'overflow-hidden',
+                  'p-8 xl:p-10 isolate flex flex-col h-full',
+                )}
+                variant={tier.featured ? 'inverse' : undefined}
+                padding="sm"
+                radius="2xl"
               >
                 <div className="flex-1">
                   <h3
@@ -817,7 +824,7 @@ export function Pricing({ description, lang = 'en', title }: PricingProps) {
                     className={clsx(
                       'font-display mb-4 text-xl font-bold',
                       tier.featured
-                        ? 'text-white dark:text-gray-900'
+                        ? 'text-white'
                         : 'text-gray-900 dark:text-white',
                     )}
                   >
@@ -836,7 +843,7 @@ export function Pricing({ description, lang = 'en', title }: PricingProps) {
                         className={clsx(
                           'mt-4 text-sm/6',
                           tier.featured
-                            ? 'text-gray-300 dark:text-gray-600'
+                            ? 'text-gray-300'
                             : 'text-gray-600 dark:text-gray-300',
                         )}
                       >
@@ -847,7 +854,7 @@ export function Pricing({ description, lang = 'en', title }: PricingProps) {
                       className={clsx(
                         'mt-4 text-sm/6',
                         tier.featured
-                          ? 'text-gray-300 dark:text-gray-600'
+                          ? 'text-gray-300'
                           : 'text-gray-600 dark:text-gray-300',
                       )}
                     >
@@ -859,7 +866,7 @@ export function Pricing({ description, lang = 'en', title }: PricingProps) {
                       className={clsx(
                         'font-display text-4xl font-bold tracking-[-0.03em]',
                         tier.featured
-                          ? 'text-white dark:text-gray-900'
+                          ? 'text-white'
                           : 'text-gray-900 dark:text-white',
                       )}
                     >
@@ -872,7 +879,7 @@ export function Pricing({ description, lang = 'en', title }: PricingProps) {
                         className={clsx(
                           'text-sm/6 font-semibold',
                           tier.featured
-                            ? 'text-gray-300 dark:text-gray-600'
+                            ? 'text-gray-300'
                             : 'text-gray-600 dark:text-gray-300',
                         )}
                       >
@@ -886,7 +893,7 @@ export function Pricing({ description, lang = 'en', title }: PricingProps) {
                     className={clsx(
                       'mt-6 block rounded-md px-3 py-2 text-center text-sm/6 font-semibold transition-[background-color,transform] duration-150 ease-out active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
                       tier.featured
-                        ? 'bg-white/10 text-white hover:bg-white/20 focus-visible:outline-white dark:bg-gray-900 dark:text-white dark:hover:bg-gray-800'
+                        ? 'bg-white/10 text-white hover:bg-white/20 focus-visible:outline-white'
                         : 'bg-blue-600 text-white shadow-xs hover:bg-blue-500 focus-visible:outline-blue-600 dark:bg-blue-500 dark:hover:bg-blue-400',
                     )}
                   >
@@ -910,7 +917,7 @@ export function Pricing({ description, lang = 'en', title }: PricingProps) {
                         className={clsx(
                           'flex gap-x-3',
                           tier.featured
-                            ? 'text-gray-300 dark:text-gray-600'
+                            ? 'text-gray-300'
                             : 'text-gray-600 dark:text-gray-300',
                         )}
                       >
@@ -918,9 +925,8 @@ export function Pricing({ description, lang = 'en', title }: PricingProps) {
                           icon={CheckIcon}
                           className={clsx(
                             'mt-0.5',
-                            // The featured card is inverted: dark in light mode.
-                            tier.featured &&
-                              'text-green-400 dark:text-green-600',
+                            // The featured card is a dark panel in both themes.
+                            tier.featured && 'text-green-400',
                           )}
                         />
                         {feature}
@@ -932,7 +938,7 @@ export function Pricing({ description, lang = 'en', title }: PricingProps) {
                   className={clsx(
                     'mt-auto pt-4 text-xs',
                     tier.featured
-                      ? 'text-gray-400 dark:text-gray-500'
+                      ? 'text-gray-400'
                       : 'text-gray-500 dark:text-gray-400',
                   )}
                 >
@@ -942,13 +948,13 @@ export function Pricing({ description, lang = 'en', title }: PricingProps) {
                   className={clsx(
                     'mt-2 pt-4 text-center text-xs font-medium uppercase tracking-wider border-t',
                     tier.featured
-                      ? 'text-gray-300 dark:text-gray-600 border-white/10'
+                      ? 'text-gray-300 border-white/10'
                       : 'text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700',
                   )}
                 >
                   {copy.noContracts}
                 </p>
-              </Card>
+              </Surface>
             );
           })}
         </div>

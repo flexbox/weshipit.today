@@ -1,13 +1,13 @@
 import {
-  Button,
   BadgeList,
-  Text,
+  Button,
   CompanyLogo,
-  ToolTypeBadge,
-  Card,
-  Prose,
-  ToolList,
   NotFound,
+  Prose,
+  Surface,
+  Text,
+  ToolList,
+  ToolTypeBadge,
 } from '@weshipit/ui';
 import { Layout } from '../../components/layout';
 import { tools } from '../../fixtures/tools.fixture';
@@ -260,7 +260,7 @@ export function ReactNativeSlugPage({
               )}
             </Prose>
 
-            <Card>
+            <Surface radius="3xl" className="overflow-hidden">
               {platform && platform.length > 0 && (
                 <div className="mb-6">
                   <Text as="h3" variant="p2" className="mb-4">
@@ -285,7 +285,7 @@ export function ReactNativeSlugPage({
                   <BadgeList tags={pricing} />
                 </div>
               )}
-            </Card>
+            </Surface>
           </div>
 
           <div className="col-span-1 md:col-span-4">

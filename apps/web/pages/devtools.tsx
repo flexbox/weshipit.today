@@ -1,4 +1,4 @@
-import { AppBadge, Button, Card, BadgeList, Text } from '@weshipit/ui';
+import { AppBadge, BadgeList, Button, Surface, Text } from '@weshipit/ui';
 import { Layout } from '../components/layout';
 import {
   DirectoryHero,
@@ -112,7 +112,7 @@ function DevToolCard({ tool }: { tool: DevToolWithIcon }) {
   } = tool;
 
   return (
-    <Card size="md" className="flex flex-col gap-4">
+    <Surface className="overflow-hidden flex flex-col gap-4" radius="3xl">
       <div className="flex items-center gap-4">
         {tool.icon_url ? (
           <Image
@@ -146,7 +146,7 @@ function DevToolCard({ tool }: { tool: DevToolWithIcon }) {
         {ios_url && <AppBadge link={ios_url} platform="iOS" />}
         {android_url && <AppBadge link={android_url} platform="android" />}
       </div>
-    </Card>
+    </Surface>
   );
 }
 
@@ -243,7 +243,13 @@ export default function DevToolsPage({
         </div>
 
         <div className="m-auto max-w-4xl py-24 flex flex-col gap-6">
-          <Card variant="accent" size="lg">
+          <Surface
+            padding="lg"
+            radius="3xl"
+            variant="accent"
+            gradient
+            className="overflow-hidden"
+          >
             <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="text-center md:text-left">
                 <Text as="h2" variant="h4" className="mb-2 text-white">
@@ -276,7 +282,7 @@ export default function DevToolsPage({
                 Edit on GitHub
               </Button>
             </div>
-          </Card>
+          </Surface>
         </div>
       </div>
     </Layout>

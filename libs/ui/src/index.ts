@@ -12,7 +12,6 @@ export * from './lib/app-badge/AppBadge';
 export * from './lib/badge/badge';
 export * from './lib/button/button';
 export * from './lib/button/link-button';
-export * from './lib/card/card';
 export * from './lib/card/workflow-card';
 export * from './lib/customers-list/customers-list-homepage';
 export * from './lib/customers-list/customers-list';
