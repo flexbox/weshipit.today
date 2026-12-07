@@ -15,5 +15,10 @@ export default {
   // the site's favicon.
   staticDirs: ['../../../apps/web/public', './public'],
 
-  stories: [...rootMain.stories, '../src/lib/**/*.stories.@(js|jsx|ts|tsx)'],
+  stories: [
+    ...rootMain.stories,
+    '../src/lib/**/*.stories.@(js|jsx|ts|tsx)',
+    // The site's animated figures (Animations category) live with the app.
+    '../../../apps/web/components/**/*.stories.@(ts|tsx)',
+  ],
 };

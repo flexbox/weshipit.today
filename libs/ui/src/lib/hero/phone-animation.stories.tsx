@@ -3,7 +3,7 @@ import { PhoneAnimation } from './phone-animation';
 
 const meta: Meta<typeof PhoneAnimation> = {
   component: PhoneAnimation,
-  title: 'PhoneAnimation',
+  title: 'Animations/PhoneAnimation',
 };
 export default meta;
 type Story = StoryObj<typeof PhoneAnimation>;

@@ -3,7 +3,7 @@ import { GlobeSchematic } from './globe-schematic';
 
 export default {
   component: GlobeSchematic,
-  title: 'GlobeSchematic',
+  title: 'Animations/GlobeSchematic',
 } as Meta<typeof GlobeSchematic>;
 
 export const Customers = {

@@ -3,7 +3,7 @@ import { TeamAnimation } from './team-animation';
 
 const meta: Meta<typeof TeamAnimation> = {
   component: TeamAnimation,
-  title: 'TeamAnimation',
+  title: 'Animations/TeamAnimation',
 };
 export default meta;
 type Story = StoryObj<typeof TeamAnimation>;
