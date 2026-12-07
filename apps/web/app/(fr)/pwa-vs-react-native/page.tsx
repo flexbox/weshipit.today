@@ -580,7 +580,7 @@ function Comparatif() {
               Fonctionnalités disponibles avec React Native et avec une PWA sur
               iPhone et Android
             </caption>
-            <thead className="bg-secondary">
+            <thead className="bg-secondary text-neutral-950 dark:text-neutral-100">
               <tr>
                 <th scope="col" className="p-4 font-medium">
                   Fonctionnalité
