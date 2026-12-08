@@ -28,7 +28,7 @@ export function ToolCard({
   });
 
   return (
-    <Surface radius="3xl" interactive className="overflow-hidden">
+    <Surface radius="2xl" interactive className="overflow-hidden">
       <Link
         href={{
           pathname: '/react-native-tools/[slug]',

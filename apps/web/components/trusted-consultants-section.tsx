@@ -33,7 +33,7 @@ export function TrustedConsultantsSection() {
             </ul>
           </Prose>
           <div className="space-y-4">
-            <Surface className="overflow-hidden !p-0" radius="3xl">
+            <Surface className="overflow-hidden !p-0" radius="2xl">
               <Image
                 src="/images/chainreact-2023.jpg"
                 alt="David Leuliette at Chain React conference with John and Mazen Chami"
@@ -52,7 +52,7 @@ export function TrustedConsultantsSection() {
 
         <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
           <div className="order-2 md:order-1">
-            <Surface className="overflow-hidden !p-0" radius="3xl">
+            <Surface className="overflow-hidden !p-0" radius="2xl">
               <Image
                 src="/images/appjs-2022.jpg"
                 alt="David Leuliette at App.js Conf with Catalyn and Aman"

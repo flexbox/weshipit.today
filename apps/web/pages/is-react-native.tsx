@@ -217,7 +217,7 @@ export default function IsReactNative({ results }: IsReactNativeProps) {
               {STEPS.map((step, index) => (
                 <Surface
                   key={step.title}
-                  radius="3xl"
+                  radius="2xl"
                   className="overflow-hidden"
                 >
                   <Text tone="primary" as="p" variant="eyebrow">
@@ -353,7 +353,7 @@ export default function IsReactNative({ results }: IsReactNativeProps) {
             <Surface
               className="overflow-hidden flex flex-col items-center justify-center gap-6 text-center"
               padding="xl"
-              radius="3xl"
+              radius="2xl"
               variant="primary"
               gradient
             >

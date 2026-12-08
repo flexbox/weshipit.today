@@ -4,7 +4,7 @@ export function AuditGratuitCta() {
   return (
     <Surface
       className="overflow-hidden md:p-10"
-      radius="3xl"
+      radius="2xl"
       variant="primary"
       gradient
     >

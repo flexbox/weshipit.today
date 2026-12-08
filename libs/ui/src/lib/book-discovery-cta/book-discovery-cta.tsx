@@ -23,7 +23,7 @@ export function BookDiscoveryCta({
   return (
     <Surface
       className={`overflow-hidden md:p-10 ${className ?? ''}`}
-      radius="3xl"
+      radius="2xl"
       variant="primary"
       gradient
     >

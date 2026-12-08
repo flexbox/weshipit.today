@@ -141,7 +141,7 @@ export default function ReactNativeSecurityAudit() {
             {CHECKED_AREAS.map((area) => (
               <Surface
                 key={area.title}
-                radius="3xl"
+                radius="2xl"
                 className="overflow-hidden"
               >
                 <Text tone="primary" as="p" variant="eyebrow">
@@ -174,7 +174,7 @@ export default function ReactNativeSecurityAudit() {
           <Surface
             variant="inverse"
             className="overflow-hidden font-mono text-sm leading-relaxed"
-            radius="3xl"
+            radius="2xl"
           >
             <pre className="overflow-x-auto">
               <code>
@@ -198,7 +198,7 @@ export default function ReactNativeSecurityAudit() {
           <Surface
             className="overflow-hidden flex flex-col items-center justify-center gap-6 text-center"
             padding="xl"
-            radius="3xl"
+            radius="2xl"
             variant="primary"
             gradient
           >

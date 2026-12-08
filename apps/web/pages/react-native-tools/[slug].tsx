@@ -260,7 +260,7 @@ export function ReactNativeSlugPage({
               )}
             </Prose>
 
-            <Surface radius="3xl" className="overflow-hidden">
+            <Surface radius="2xl" className="overflow-hidden">
               {platform && platform.length > 0 && (
                 <div className="mb-6">
                   <Text as="h3" variant="p2" className="mb-4">

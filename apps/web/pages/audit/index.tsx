@@ -263,7 +263,7 @@ function Process() {
       <ol className="mt-10 grid gap-4 md:grid-cols-3">
         {STEPS.map((step) => (
           <li key={step.label}>
-            <Surface className="overflow-hidden h-full" radius="3xl">
+            <Surface className="overflow-hidden h-full" radius="2xl">
               <Text
                 as="p"
                 variant="eyebrow"
@@ -377,7 +377,7 @@ function FreeTools() {
             >
               <Surface
                 className="overflow-hidden flex h-full flex-col group-hover:shadow-lg"
-                radius="3xl"
+                radius="2xl"
               >
                 <Text as="p" variant="eyebrow" tone="primary">
                   {tool.label}

@@ -82,7 +82,7 @@ function SwitchTerminal() {
     <Surface
       variant="inverse"
       className="overflow-hidden w-full max-w-md font-mono text-sm leading-relaxed"
-      radius="3xl"
+      radius="2xl"
     >
       <pre className="overflow-x-auto">
         <code>
@@ -190,7 +190,7 @@ export default function XcodeDeviceHubAlternatives() {
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {DEVICE_HUB_CHANGES.map((change) => (
               <li key={change.title}>
-                <Surface className="overflow-hidden h-full" radius="3xl">
+                <Surface className="overflow-hidden h-full" radius="2xl">
                   <Text as="h3" variant="h6">
                     {change.title}
                   </Text>
@@ -227,7 +227,7 @@ export default function XcodeDeviceHubAlternatives() {
                 <a href={`#${pick}`} className="group block h-full">
                   <Surface
                     className="overflow-hidden h-full transition-colors group-hover:bg-blue-50 dark:group-hover:bg-blue-400/10"
-                    radius="3xl"
+                    radius="2xl"
                   >
                     <Text
                       as="p"
@@ -253,7 +253,7 @@ export default function XcodeDeviceHubAlternatives() {
           </Prose>
           <Surface
             className="overflow-hidden mt-8 overflow-x-auto !p-0"
-            radius="3xl"
+            radius="2xl"
           >
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
@@ -327,7 +327,7 @@ export default function XcodeDeviceHubAlternatives() {
               id={tool.id}
               className="overflow-hidden scroll-mt-24"
               padding="lg"
-              radius="3xl"
+              radius="2xl"
             >
               <div className="flex flex-wrap items-center gap-3">
                 <Text as="h2" variant="h4">
@@ -422,7 +422,7 @@ export default function XcodeDeviceHubAlternatives() {
           <Surface
             className="overflow-hidden flex flex-col items-center justify-center gap-6 text-center"
             padding="xl"
-            radius="3xl"
+            radius="2xl"
             variant="primary"
             gradient
           >

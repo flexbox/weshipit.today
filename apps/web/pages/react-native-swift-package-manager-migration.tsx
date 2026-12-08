@@ -120,7 +120,7 @@ function MigrationTerminal() {
     <Surface
       variant="inverse"
       className="overflow-hidden w-full max-w-md font-mono text-sm leading-relaxed"
-      radius="3xl"
+      radius="2xl"
     >
       <pre className="overflow-x-auto">
         <code>
@@ -239,7 +239,7 @@ export default function ReactNativeSwiftPackageManagerMigration() {
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TIMELINE.map((step) => (
               <li key={step.title}>
-                <Surface className="overflow-hidden h-full" radius="3xl">
+                <Surface className="overflow-hidden h-full" radius="2xl">
                   <Text tone="primary" as="p" variant="eyebrow">
                     {step.date}
                   </Text>
@@ -299,7 +299,7 @@ export default function ReactNativeSwiftPackageManagerMigration() {
           <Surface
             variant="inverse"
             className="overflow-hidden font-mono text-sm leading-relaxed"
-            radius="3xl"
+            radius="2xl"
           >
             <pre className="overflow-x-auto">
               <code>
@@ -336,7 +336,7 @@ export default function ReactNativeSwiftPackageManagerMigration() {
             {BLOCKERS.map((blocker) => (
               <Surface
                 key={blocker.title}
-                radius="3xl"
+                radius="2xl"
                 className="overflow-hidden"
               >
                 <Text as="h3" variant="h6">
@@ -376,7 +376,7 @@ export default function ReactNativeSwiftPackageManagerMigration() {
           <Surface
             className="overflow-hidden flex flex-col items-center justify-center gap-6 text-center"
             padding="xl"
-            radius="3xl"
+            radius="2xl"
             variant="primary"
             gradient
           >

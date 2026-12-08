@@ -51,9 +51,33 @@ export const surfaceVariants = cva('border', {
       false: '',
       true: '',
     },
-    /** Accent border on hover, for surfaces that link somewhere. */
+    /**
+     * The card fills with the accent on hover (or keyboard focus inside) and
+     * everything inside takes the fill's ink: copy and icons turn white
+     * (dark in dark mode, where the accent is light), `bg-secondary` boxes
+     * and `border-border` chips turn translucent, `bg-accent` dots take the
+     * ink. For the light variants (`outline`, `muted`).
+     */
     interactive: {
-      true: ['transition-colors', 'hover:border-accent/50'],
+      true: [
+        // Hovered often while scrolling a grid: a quick colour change only.
+        'transition-colors duration-150 ease-out',
+        '**:transition-colors **:duration-150 **:ease-out',
+        // Hover. Tailwind only applies `hover:` on hover-capable pointers.
+        'hover:border-accent hover:bg-accent',
+        'hover:text-white dark:hover:text-neutral-950',
+        'hover:**:text-inherit',
+        'hover:[&_.bg-secondary]:bg-white/15 dark:hover:[&_.bg-secondary]:bg-black/10',
+        'hover:[&_.border-border]:border-current/30',
+        'hover:[&_.bg-accent]:bg-current',
+        // Keyboard focus on a link or button inside.
+        'has-[:focus-visible]:border-accent has-[:focus-visible]:bg-accent',
+        'has-[:focus-visible]:text-white dark:has-[:focus-visible]:text-neutral-950',
+        'has-[:focus-visible]:**:text-inherit',
+        'has-[:focus-visible]:[&_.bg-secondary]:bg-white/15 dark:has-[:focus-visible]:[&_.bg-secondary]:bg-black/10',
+        'has-[:focus-visible]:[&_.border-border]:border-current/30',
+        'has-[:focus-visible]:[&_.bg-accent]:bg-current',
+      ],
     },
     padding: {
       none: '',
@@ -63,10 +87,10 @@ export const surfaceVariants = cva('border', {
       xl: 'p-6 md:p-10',
     },
     radius: {
+      /** Cards in a grid. The default. */
       xl: 'rounded-xl',
+      /** Large standalone panels: pricing, final CTA, agency-page cards. */
       '2xl': 'rounded-2xl',
-      /** The large cards of the agency pages (formerly `Card`). */
-      '3xl': 'rounded-3xl',
     },
     variant: {
       /** The default card: border on the card colour. */
@@ -114,7 +138,7 @@ export interface SurfaceProps
  * `variant` picks the look (`outline`, `muted`, `primary`, `accent`,
  * `inverse`, `destructive`, `success`); `gradient` turns `primary` or
  * `accent` into a filled call-to-action block. `padding`, `radius`,
- * `elevation` and `interactive` adjust the frame. It is also a hover area:
+ * `elevation` and `interactive` (accent fill on hover) adjust the frame. It is also a hover area:
  * an `AnimatedIcon` inside plays when the surface is hovered.
  */
 export function Surface({

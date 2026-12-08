@@ -41,7 +41,7 @@ export default function BrandPage() {
           <Text as="h2" variant="h3" className="mb-8">
             Logo
           </Text>
-          <Surface padding="lg" radius="3xl" className="overflow-hidden">
+          <Surface padding="lg" radius="2xl" className="overflow-hidden">
             <div className="mb-4 flex h-32 items-center justify-center">
               <Image
                 src="/images/weshipit.today-logo.png"
@@ -68,7 +68,7 @@ export default function BrandPage() {
             Wordmark
           </Text>
           <div className="grid gap-8 sm:grid-cols-2">
-            <Surface padding="lg" radius="3xl" className="overflow-hidden">
+            <Surface padding="lg" radius="2xl" className="overflow-hidden">
               <div className="mb-4 flex h-32 items-center justify-center rounded-md bg-white p-6">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -97,7 +97,7 @@ export default function BrandPage() {
                 </a>
               </div>
             </Surface>
-            <Surface padding="lg" radius="3xl" className="overflow-hidden">
+            <Surface padding="lg" radius="2xl" className="overflow-hidden">
               <div className="mb-4 flex h-32 items-center justify-center rounded-md bg-slate-900 p-6">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -150,7 +150,7 @@ export default function BrandPage() {
           <Text as="h2" variant="h3" className="mb-8">
             Brand Guidelines
           </Text>
-          <Surface padding="lg" radius="3xl" className="overflow-hidden">
+          <Surface padding="lg" radius="2xl" className="overflow-hidden">
             <Text as="h3" variant="h4" className="mb-4">
               Usage Guidelines
             </Text>
