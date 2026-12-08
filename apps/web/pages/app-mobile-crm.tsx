@@ -542,6 +542,7 @@ function Benefices() {
             />
           </BentoCard>
         </div>
+        <ParMetier />
       </Container>
     </Section>
   );
@@ -549,29 +550,41 @@ function Benefices() {
 
 function ParMetier() {
   return (
-    <Section spacing="md" className="!pt-0">
-      <Container>
-        <Text variant="eyebrow" tone="accent" className="mb-4">
-          Par métier
-        </Text>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Link href="/app-mobile-crm/immobilier" className="group">
-            <Surface elevation="raised" padding="sm" className="h-full">
-              <Text variant="h6" as="h3" className="mb-1">
-                Agences immobilières{' '}
-                <span aria-hidden="true" className="text-accent">
-                  →
-                </span>
-              </Text>
-              <Text variant="c1" tone="muted">
-                La fiche du bien en arrivant à la visite, le compte rendu dicté,
-                l’acquéreur reconnu quand il rappelle.
-              </Text>
-            </Surface>
-          </Link>
-        </div>
-      </Container>
-    </Section>
+    <div className="mt-16">
+      <Text variant="eyebrow" tone="accent" className="mb-4">
+        Par métier
+      </Text>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Link href="/app-mobile-crm/immobilier" className="group">
+          <Surface elevation="raised" padding="sm" className="h-full">
+            <Text variant="h6" as="h3" className="mb-1">
+              Agences immobilières{' '}
+              <span aria-hidden="true" className="text-accent">
+                →
+              </span>
+            </Text>
+            <Text variant="c1" tone="muted">
+              La fiche du bien en arrivant à la visite, le compte rendu dicté,
+              l’acquéreur reconnu quand il rappelle.
+            </Text>
+          </Surface>
+        </Link>
+        <Link href="/app-mobile-crm/btp" className="group">
+          <Surface elevation="raised" padding="sm" className="h-full">
+            <Text variant="h6" as="h3" className="mb-1">
+              BTP et rénovation{' '}
+              <span aria-hidden="true" className="text-accent">
+                →
+              </span>
+            </Text>
+            <Text variant="c1" tone="muted">
+              La fiche du chantier en arrivant, les photos et les réserves
+              rangées sur place, même sans réseau.
+            </Text>
+          </Surface>
+        </Link>
+      </div>
+    </div>
   );
 }
 
@@ -1351,7 +1364,6 @@ export default function AppMobileCrmPage() {
         <Probleme />
         <Journee />
         <Benefices />
-        <ParMetier />
         <Comparaison />
         <Adoption />
         <Roi />
