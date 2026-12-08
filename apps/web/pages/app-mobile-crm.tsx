@@ -547,6 +547,34 @@ function Benefices() {
   );
 }
 
+function ParMetier() {
+  return (
+    <Section spacing="md" className="!pt-0">
+      <Container>
+        <Text variant="eyebrow" tone="accent" className="mb-4">
+          Par métier
+        </Text>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Link href="/app-mobile-crm/immobilier" className="group">
+            <Surface elevation="raised" padding="sm" className="h-full">
+              <Text variant="h6" as="h3" className="mb-1">
+                Agences immobilières{' '}
+                <span aria-hidden="true" className="text-accent">
+                  →
+                </span>
+              </Text>
+              <Text variant="c1" tone="muted">
+                La fiche du bien en arrivant à la visite, le compte rendu dicté,
+                l’acquéreur reconnu quand il rappelle.
+              </Text>
+            </Surface>
+          </Link>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
 function Comparaison() {
   const web: Array<[boolean, string]> = [
     [true, 'Toutes tes données, toutes tes vues'],
@@ -1323,6 +1351,7 @@ export default function AppMobileCrmPage() {
         <Probleme />
         <Journee />
         <Benefices />
+        <ParMetier />
         <Comparaison />
         <Adoption />
         <Roi />
