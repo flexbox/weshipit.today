@@ -548,6 +548,24 @@ function Benefices() {
   );
 }
 
+const INDUSTRY_PAGES: Array<{ href: string; text: string; title: string }> = [
+  {
+    href: '/app-mobile-crm/immobilier',
+    text: 'La fiche du bien en arrivant à la visite, le compte rendu dicté, l’acquéreur reconnu quand il rappelle.',
+    title: 'Agences immobilières',
+  },
+  {
+    href: '/app-mobile-crm/btp',
+    text: 'La fiche du chantier en arrivant, les photos et les réserves rangées sur place, même sans réseau.',
+    title: 'BTP et rénovation',
+  },
+  {
+    href: '/app-mobile-crm/agriculture',
+    text: 'La fiche de l’exploitation en arrivant, les observations et les commandes prises au bord du champ, sans réseau.',
+    title: 'Technico-commerciaux agricoles',
+  },
+];
+
 function ParMetier() {
   return (
     <div className="mt-16">
@@ -555,34 +573,21 @@ function ParMetier() {
         Par métier
       </Text>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Link href="/app-mobile-crm/immobilier" className="group">
-          <Surface elevation="raised" padding="sm" className="h-full">
-            <Text variant="h6" as="h3" className="mb-1">
-              Agences immobilières{' '}
-              <span aria-hidden="true" className="text-accent">
-                →
-              </span>
-            </Text>
-            <Text variant="c1" tone="muted">
-              La fiche du bien en arrivant à la visite, le compte rendu dicté,
-              l’acquéreur reconnu quand il rappelle.
-            </Text>
-          </Surface>
-        </Link>
-        <Link href="/app-mobile-crm/btp" className="group">
-          <Surface elevation="raised" padding="sm" className="h-full">
-            <Text variant="h6" as="h3" className="mb-1">
-              BTP et rénovation{' '}
-              <span aria-hidden="true" className="text-accent">
-                →
-              </span>
-            </Text>
-            <Text variant="c1" tone="muted">
-              La fiche du chantier en arrivant, les photos et les réserves
-              rangées sur place, même sans réseau.
-            </Text>
-          </Surface>
-        </Link>
+        {INDUSTRY_PAGES.map(({ href, text, title }) => (
+          <Link key={href} href={href} className="group">
+            <Surface elevation="raised" padding="sm" className="h-full">
+              <Text variant="h6" as="h3" className="mb-1">
+                {title}{' '}
+                <span aria-hidden="true" className="text-accent">
+                  →
+                </span>
+              </Text>
+              <Text variant="c1" tone="muted">
+                {text}
+              </Text>
+            </Surface>
+          </Link>
+        ))}
       </div>
     </div>
   );
