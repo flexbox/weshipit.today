@@ -514,6 +514,27 @@ Le leaderboard repart à zéro chaque lundi. Jeudi, il est encore plein.
 
 ---
 
+## Live : préparer le launch Uneed
+
+1. Le setup
+
+```console
+claude mcp add --transport http uneed https://mcp.uneed.best/mcp
+```
+
+--
+
+2. Le skill **launch** + le MCP Uneed
+
+```console
+/launch Prépare le lancement de Kebab Profitable sur Uneed
+```
+
+???
+Démo live. Le MCP donne à l'agent l'accès à Uneed, le skill launch lui apprend à préparer un lancement.
+
+---
+
 ## Le film de lancement
 
 La même partie, jouée deux fois. Une seule différence : poster.
