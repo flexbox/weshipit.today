@@ -134,7 +134,7 @@ export function IphoneDuoReadiness({
 
         <FadeInStagger faster>
           <FadeIn>
-            <Surface className="overflow-hidden mt-6" padding="lg" radius="3xl">
+            <Surface className="overflow-hidden mt-6" padding="lg" radius="2xl">
               <div className="flex flex-col items-center gap-8 text-center md:flex-row md:text-left">
                 <Text
                   as="p"
@@ -185,7 +185,7 @@ export function IphoneDuoReadiness({
             <Surface
               className="overflow-hidden mt-8 flex flex-col items-center gap-6 text-center"
               padding="lg"
-              radius="3xl"
+              radius="2xl"
               variant="primary"
               gradient
             >

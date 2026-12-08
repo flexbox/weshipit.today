@@ -112,7 +112,7 @@ function DevToolCard({ tool }: { tool: DevToolWithIcon }) {
   } = tool;
 
   return (
-    <Surface className="overflow-hidden flex flex-col gap-4" radius="3xl">
+    <Surface className="overflow-hidden flex flex-col gap-4" radius="2xl">
       <div className="flex items-center gap-4">
         {tool.icon_url ? (
           <Image
@@ -245,7 +245,7 @@ export default function DevToolsPage({
         <div className="m-auto max-w-4xl py-24 flex flex-col gap-6">
           <Surface
             padding="lg"
-            radius="3xl"
+            radius="2xl"
             variant="accent"
             gradient
             className="overflow-hidden"

@@ -194,7 +194,7 @@ export function IsReactNativeChecker({
           <Surface
             className="overflow-hidden animate-pulse text-center"
             padding="lg"
-            radius="3xl"
+            radius="2xl"
           >
             <Text as="p" variant="p1">
               Opening the APK and looking for React Native libraries…
@@ -206,7 +206,7 @@ export function IsReactNativeChecker({
           <Surface
             className="overflow-hidden text-center"
             padding="lg"
-            radius="3xl"
+            radius="2xl"
           >
             <Text
               as="p"
@@ -240,7 +240,7 @@ function Result({ result }: { result: AndroidAppInspection }) {
       gradient={result.isReactNative}
       className="overflow-hidden flex flex-col gap-6"
       padding="lg"
-      radius="3xl"
+      radius="2xl"
     >
       <div className="flex items-center gap-4">
         {result.icon && (

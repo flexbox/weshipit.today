@@ -94,7 +94,7 @@ export function SelfAuditQuiz({ audit, headingAs = 'h2' }: SelfAuditQuizProps) {
 
         <FadeInStagger faster>
           <FadeIn>
-            <Surface className="overflow-hidden mt-6" padding="lg" radius="3xl">
+            <Surface className="overflow-hidden mt-6" padding="lg" radius="2xl">
               <div className="flex flex-col items-center gap-8 text-center md:flex-row md:text-left">
                 <Text
                   as="p"
@@ -128,7 +128,7 @@ export function SelfAuditQuiz({ audit, headingAs = 'h2' }: SelfAuditQuizProps) {
                 return (
                   <Surface
                     key={category.key}
-                    radius="3xl"
+                    radius="2xl"
                     className="overflow-hidden"
                   >
                     <Text tone="muted" as="p" variant="eyebrow">

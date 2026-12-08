@@ -153,7 +153,7 @@ export function SelfAuditReportForm({
     <Surface
       className="overflow-hidden mt-8 grid gap-10 md:grid-cols-2"
       padding="lg"
-      radius="3xl"
+      radius="2xl"
     >
       <div>
         <Text

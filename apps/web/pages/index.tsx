@@ -214,7 +214,7 @@ export function TeamSection() {
             <Surface
               key={member.name}
               className="group relative overflow-hidden border-0 shadow-lg hover:shadow-xl transition-shadow duration-300"
-              radius="3xl"
+              radius="2xl"
             >
               {/* Gradient accent line */}
               <div

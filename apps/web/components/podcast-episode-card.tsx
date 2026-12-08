@@ -12,7 +12,7 @@ export function PodcastEpisodeCard({ episode }: PodcastEpisodeCardProps) {
   return (
     <Surface
       className="overflow-hidden h-full flex flex-col"
-      radius="3xl"
+      radius="2xl"
       interactive
     >
       <Link href={`/podcast/${episode.slug}`} className="group">

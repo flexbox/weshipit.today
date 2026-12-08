@@ -236,7 +236,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
             <div className="grid gap-8 md:grid-cols-2 max-w-5xl mx-auto">
               <Surface
                 className="overflow-hidden border-none"
-                radius="3xl"
+                radius="2xl"
                 elevation="raised"
               >
                 <Text as="h3" variant="h5" className="mb-3">
@@ -271,7 +271,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
               </Surface>
               <Surface
                 className="overflow-hidden border-none"
-                radius="3xl"
+                radius="2xl"
                 elevation="raised"
               >
                 <Text as="h3" variant="h5" className="mb-3">
@@ -327,7 +327,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Surface
                 className="overflow-hidden border-none"
-                radius="3xl"
+                radius="2xl"
                 elevation="raised"
               >
                 <div className="pt-6">
@@ -352,7 +352,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
 
               <Surface
                 className="overflow-hidden border-none"
-                radius="3xl"
+                radius="2xl"
                 elevation="raised"
               >
                 <div className="pt-6">
@@ -376,7 +376,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
 
               <Surface
                 className="overflow-hidden border-none"
-                radius="3xl"
+                radius="2xl"
                 elevation="raised"
               >
                 <div className="pt-6">
@@ -400,7 +400,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
 
               <Surface
                 className="overflow-hidden border-none"
-                radius="3xl"
+                radius="2xl"
                 elevation="raised"
               >
                 <div className="pt-6">
@@ -424,7 +424,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
 
               <Surface
                 className="overflow-hidden border-none"
-                radius="3xl"
+                radius="2xl"
                 elevation="raised"
               >
                 <div className="pt-6">
@@ -448,7 +448,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
 
               <Surface
                 className="overflow-hidden border-none"
-                radius="3xl"
+                radius="2xl"
                 elevation="raised"
               >
                 <div className="pt-6">
@@ -548,7 +548,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
                   //
                   // Adjust card width for horizontal layout
                   className="overflow-hidden border-none max-w-md min-w-[350px]"
-                  radius="3xl"
+                  radius="2xl"
                   elevation="raised"
                 >
                   <div className="pt-6 flex flex-col h-full">
@@ -652,7 +652,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
             <Surface
               className="overflow-hidden my-24 flex flex-col items-center justify-center gap-8 text-center"
               padding="xl"
-              radius="3xl"
+              radius="2xl"
               variant="primary"
               gradient
             >

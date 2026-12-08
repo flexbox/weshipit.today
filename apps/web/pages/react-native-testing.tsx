@@ -39,7 +39,7 @@ function MaestroFlowPreview() {
     <Surface
       variant="inverse"
       className="overflow-hidden w-full max-w-md mx-auto font-mono text-sm leading-relaxed"
-      radius="3xl"
+      radius="2xl"
     >
       <div className="flex items-center gap-2 mb-4 text-xs text-slate-400">
         <span className="h-3 w-3 rounded-full bg-red-500/70" />
@@ -289,7 +289,7 @@ function Timeline() {
           <Surface
             key={step.number}
             className="overflow-hidden relative"
-            radius="3xl"
+            radius="2xl"
           >
             <div className="flex items-baseline justify-between mb-4">
               <span className="text-4xl font-extrabold text-blue-600 dark:text-blue-400">
@@ -391,7 +391,7 @@ function SocialProof() {
 
       <Surface
         className="overflow-hidden !p-8 md:!p-12"
-        radius="3xl"
+        radius="2xl"
         variant="inverse"
       >
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-8 pb-6 border-b border-white/15">

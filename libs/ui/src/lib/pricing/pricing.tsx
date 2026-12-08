@@ -589,7 +589,7 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
             </div>
 
             {/* Question Card */}
-            <Surface className="overflow-hidden shadow-lg" radius="3xl">
+            <Surface className="overflow-hidden shadow-lg" radius="2xl">
               <Text as="h3" variant="h4" className="mb-6">
                 {questions[currentQuestion].question}
               </Text>
@@ -622,7 +622,7 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
           <div className="max-w-3xl mx-auto">
             <Surface
               className={cn('shadow-xl overflow-hidden !p-0', plan.borderColor)}
-              radius="3xl"
+              radius="2xl"
             >
               <div className={cn('h-2 bg-gradient-to-r', plan.color)} />
 
@@ -713,7 +713,7 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
                     'relative transition-shadow hover:shadow-xl',
                     p.borderColor,
                   )}
-                  radius="3xl"
+                  radius="2xl"
                 >
                   <div
                     className={cn(

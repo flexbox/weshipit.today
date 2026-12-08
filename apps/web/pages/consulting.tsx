@@ -65,7 +65,7 @@ export function Consulting() {
         </Hero>
 
         <Prose className="mx-auto max-w-3xl">
-          <Surface radius="3xl" className="overflow-hidden">
+          <Surface radius="2xl" className="overflow-hidden">
             <Text as="p" style={{ marginTop: 0 }}>
               Every week, I receive emails asking me for a moment with me. I
               never know who to say yes to, who to say no to, and besides, my

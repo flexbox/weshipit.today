@@ -85,7 +85,7 @@ export default function CapturePage({ magnet }: CapturePageProps) {
         <Surface
           className="overflow-hidden self-start"
           padding="lg"
-          radius="3xl"
+          radius="2xl"
         >
           <LeadMagnetForm slug={magnet.slug} />
         </Surface>

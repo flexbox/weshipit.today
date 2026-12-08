@@ -49,7 +49,7 @@ function ResourceList({ records }) {
           <Surface
             key={record.id}
             className="overflow-hidden rounded-lg shadow-md p-6 hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between"
-            radius="3xl"
+            radius="2xl"
           >
             <div>
               {conference_country && (
