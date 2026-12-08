@@ -27,7 +27,7 @@ Levez la main : qui a déjà joué ? Qui est dans le leaderboard ?
 
 class: center, middle
 
-# 115 commits. 286 visiteurs.
+# 115 commits. 365 visiteurs.
 
 --
 
@@ -36,7 +36,7 @@ class: center, middle
 ???
 _00:20_
 
-Une semaine avec l'IA pour construire le jeu. Deux semaines en ligne. Pas un euro.
+Une semaine avec l'IA pour construire le jeu. Trois semaines en ligne. Pas un euro.
 
 Construire, c'est réglé. Vendre, non. Ce talk, ce sont les deux moitiés : comment je l'ai construit, et le plan pour qu'il rapporte d'ici le 8 janvier.
 
@@ -292,6 +292,8 @@ Chaque pixel ici est du code. Les conventions Neo Geo : des dégradés qui chang
 // quatre mesures de fanfare quand tu gagnes, les mêmes notes qui tombent quand tu perds
 ```
 
+🔊 <a href="./audio/kebab-profitable/coffre.mp3" target="_blank">Écouter le coffre</a>
+
 --
 
 - Trois boucles musicales dans des tonalités voisines, pour enchaîner de l'une à l'autre
@@ -301,7 +303,7 @@ Chaque pixel ici est du code. Les conventions Neo Geo : des dégradés qui chang
 - Des boucles sans couture, dans tous les navigateurs
 
 ???
-À couper si besoin. Le son du coffre quand tu signes un client, c'est la meilleure dopamine du jeu.
+Le son du coffre quand tu signes un client, c'est la meilleure dopamine du jeu.
 
 ---
 
@@ -402,39 +404,36 @@ L'objectif du jeu, appliqué au jeu.
 
 |                                      |              |
 | ------------------------------------ | ------------ |
-| Visiteurs en deux semaines           | **286**      |
-| Viennent de France                   | **81 %**     |
-| Arrivés par X, le premier canal      | **71**       |
-| Puis LinkedIn et Reddit              | **29 et 25** |
-| Repartent sans cliquer (bounce rate) | **84 %**     |
+| Visiteurs en trois semaines          | **365**      |
+| Viennent de France                   | **82 %**     |
+| Arrivés par X, le premier canal      | **109**      |
+| Puis LinkedIn et Reddit              | **32 et 29** |
+| Repartent sans cliquer (bounce rate) | **85 %**     |
 | Encaissé : ni kebab, ni carte        | **0 €**      |
 
-Au moins **15 joueurs** ont gagné une partie.
+**16 joueurs** ont gagné une partie.
 
-<small class="text-hint">Source : Vercel Analytics, du 17 novembre au 2 décembre 2026. Leaderboard du jeu au 2 décembre.</small>
-
-???
-<!-- TODO : mettre ces chiffres à jour le matin du talk. -->
+<small class="text-hint">Source : Vercel Analytics, du 17 novembre au 8 décembre 2026. Leaderboard du jeu au 8 décembre.</small>
 
 ---
 
 ## Le kebab ne suffira pas
 
-L'offre à 9 € ne s'affiche qu'**après une victoire**.
+L'offre à 9 € s'affiche à **la fin de chaque partie**, victoire ou défaite.
 
 --
 
-- 🏆 **5 %** des visiteurs ont gagné une partie, donc vu l'offre
+- 🏆 **16 victoires** au leaderboard, plus toutes les défaites, qu'on ne compte pas
 
 --
 
-- 🥙 **1 sur 200** : un visiteur sur 200 achète un kebab, si un gagnant sur dix paie. C'est généreux pour un pourboire.
+- 🥙 **0** kebab vendu
 
 --
 
-- 📉 **6 000** visiteurs pour vendre 30 kebabs. On en a eu 286.
+- 📉 Même si un visiteur sur 100 payait : **3 000** visiteurs pour vendre 30 kebabs. On en a eu 365.
 
-<small class="text-hint">Estimation : il n'y a encore aucune vente à mesurer.</small>
+<small class="text-hint">Estimation : on ne compte pas encore les parties terminées.</small>
 
 ???
 Les maths tuent le pourboire. Le plan repose donc sur trois paris.
