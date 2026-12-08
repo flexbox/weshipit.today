@@ -6,7 +6,7 @@ export function GlossaryCTA() {
     <Surface
       className="overflow-hidden flex flex-col items-start"
       padding="lg"
-      radius="3xl"
+      radius="2xl"
     >
       <Prose>
         <h2>Unlock your app's full potential</h2>

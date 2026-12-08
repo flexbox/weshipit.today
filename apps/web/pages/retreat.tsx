@@ -53,7 +53,7 @@ export default function CodingRetreat() {
         </Hero>
 
         <Prose className="mx-auto max-w-3xl">
-          <Surface radius="3xl" className="overflow-hidden">
+          <Surface radius="2xl" className="overflow-hidden">
             <Text as="p" style={{ marginTop: 0 }}>
               Escape the distractions and dive deep into your coding project at
               our annual Indie Hackers Coding Retreat. Spend a week in a
@@ -99,7 +99,7 @@ export default function CodingRetreat() {
         </Prose>
 
         <Prose className="mx-auto mt-12 max-w-3xl">
-          <Surface radius="3xl" className="overflow-hidden">
+          <Surface radius="2xl" className="overflow-hidden">
             <Text as="p">➡️ Next Retreat</Text>
             <Text as="p">📍 Marrakech</Text>
             <Text as="p" style={{ marginTop: 0 }}>

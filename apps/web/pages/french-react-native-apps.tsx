@@ -50,7 +50,7 @@ function AppGrid({ apps }: { apps: filteredApp[] }) {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
       {apps.map((app) => (
-        <Surface key={app.name} radius="3xl" className="overflow-hidden">
+        <Surface key={app.name} radius="2xl" className="overflow-hidden">
           <Image
             src={app.logo_url}
             width={96}
@@ -210,7 +210,7 @@ export default function FrenchReactNativePage({
         <Surface
           className="overflow-hidden my-24 flex flex-col items-center justify-center gap-8 text-center"
           padding="lg"
-          radius="3xl"
+          radius="2xl"
           variant="primary"
           gradient
         >

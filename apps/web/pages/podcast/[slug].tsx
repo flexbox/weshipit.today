@@ -238,7 +238,7 @@ export default function PodcastEpisodePage({
 
           <div className="mb-12 flex flex-col gap-6">
             {(episode.spotify_url || episode.apple_podcast_url) && (
-              <Surface radius="3xl" className="overflow-hidden">
+              <Surface radius="2xl" className="overflow-hidden">
                 <Text as="h2" variant="h4" className="mb-4">
                   Écouter l&apos;épisode
                 </Text>
@@ -272,7 +272,7 @@ export default function PodcastEpisodePage({
               </Surface>
             )}
             {episode.youtube_embed_id && (
-              <Surface radius="3xl" className="overflow-hidden">
+              <Surface radius="2xl" className="overflow-hidden">
                 <Text as="h2" variant="h4" className="mb-4">
                   Regarder sur YouTube
                 </Text>
@@ -336,7 +336,7 @@ export default function PodcastEpisodePage({
           <Surface
             className="overflow-hidden my-24 flex flex-col items-center justify-center gap-8 text-center"
             padding="xl"
-            radius="3xl"
+            radius="2xl"
             variant="primary"
             gradient
           >

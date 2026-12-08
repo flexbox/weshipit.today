@@ -35,7 +35,7 @@ export function LoginCard({
   }, []);
 
   return (
-    <Surface padding="lg" radius="3xl" className="overflow-hidden">
+    <Surface padding="lg" radius="2xl" className="overflow-hidden">
       <h1 className="mb-6 text-xl font-semibold text-slate-900 dark:text-white">
         HQ
       </h1>

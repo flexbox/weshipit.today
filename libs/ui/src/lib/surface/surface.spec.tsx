@@ -11,7 +11,7 @@ describe('Surface', () => {
     expect(element.className).toContain('p-6');
   });
 
-  it('adds the hover border when interactive', () => {
+  it('fills with the accent on hover when interactive', () => {
     const { getByText } = render(
       <Surface as="li" interactive padding="none">
         Content
@@ -19,7 +19,9 @@ describe('Surface', () => {
     );
     const element = getByText('Content');
     expect(element.tagName).toBe('LI');
-    expect(element.className).toContain('hover:border-accent/50');
+    expect(element.className).toContain('hover:bg-accent');
+    expect(element.className).toContain('hover:**:text-inherit');
+    expect(element.className).toContain('has-[:focus-visible]:bg-accent');
     expect(element.className).not.toContain('p-6');
   });
 

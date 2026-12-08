@@ -215,7 +215,7 @@ export const LandingPage: Story = {
         <Container>
           <SectionHeading
             title="Ce qui est inclus"
-            lede="Chaque Surface interactive prend une bordure accent au survol."
+            lede="Chaque Surface interactive se remplit d’accent au survol."
           />
           <div className="grid gap-4 md:grid-cols-3">
             {FEATURES.map((feature) => (

@@ -151,7 +151,7 @@ export default function AuditGratuit() {
           <Surface
             className="overflow-hidden flex flex-col items-center justify-center gap-6 text-center"
             padding="xl"
-            radius="3xl"
+            radius="2xl"
             variant="primary"
             gradient
           >
