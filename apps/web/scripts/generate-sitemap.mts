@@ -43,6 +43,20 @@ export const EXCLUDED_PAGES = [
   '/qr',
 ];
 
+/**
+ * Public static pages more than one segment deep. Route discovery skips
+ * nested pages (the HQ screens are private), so list them here.
+ */
+export const NESTED_PUBLIC_PAGES = [
+  '/app-mobile-crm/agents-commerciaux',
+  '/app-mobile-crm/agriculture',
+  '/app-mobile-crm/btp',
+  '/app-mobile-crm/courtage',
+  '/app-mobile-crm/immobilier',
+  '/app-mobile-crm/maintenance',
+  '/app-mobile-crm/renovation-energetique',
+];
+
 interface SitemapEntry {
   loc: string;
   /** YYYY-MM-DD content date. Omitted when we have no real date. */
@@ -128,9 +142,13 @@ function appRouterRoutes(
 
 /** Static routes of both routers, minus the pages kept out of the index. */
 export function staticPageRoutes(): string[] {
-  return [...new Set([...pagesRouterRoutes(), ...appRouterRoutes()])].filter(
-    (route) => !EXCLUDED_PAGES.includes(route),
-  );
+  return [
+    ...new Set([
+      ...pagesRouterRoutes(),
+      ...appRouterRoutes(),
+      ...NESTED_PUBLIC_PAGES,
+    ]),
+  ].filter((route) => !EXCLUDED_PAGES.includes(route));
 }
 
 function glossaryEntries(): SitemapEntry[] {

@@ -1,5 +1,6 @@
 import { CheckCircleIcon, CheckIcon } from '@heroicons/react/24/outline';
-import { Badge, Icon } from '@weshipit/ui';
+import { Badge } from '@weshipit/ui/badge/badge';
+import { Icon } from '@weshipit/ui/icon/icon';
 import type { CSSProperties, ReactNode } from 'react';
 
 /**
@@ -527,15 +528,22 @@ function SentStatus() {
   );
 }
 
-export function MiniSchedule() {
+const DEFAULT_SCHEDULE: Array<[string, string, string]> = [
+  ['10:00', 'Boulangerie Dupont', 'Lille'],
+  ['14:30', 'Sophie Martin', 'Roubaix'],
+  ['16:00', 'Garage Lemaire', 'Tourcoing'],
+];
+
+/** `rows` are `[time, who, where]`; defaults to the sales-rep day. */
+export function MiniSchedule({
+  rows = DEFAULT_SCHEDULE,
+}: {
+  rows?: Array<[string, string, string]>;
+}) {
   return (
     <div className={`${mini} ${blueGradient} text-white`}>
       <div className={`${miniKey} opacity-70`}>Ton CRM · Aujourd’hui</div>
-      {[
-        ['10:00', 'Boulangerie Dupont', 'Lille'],
-        ['14:30', 'Sophie Martin', 'Roubaix'],
-        ['16:00', 'Garage Lemaire', 'Tourcoing'],
-      ].map(([time, name, city]) => (
+      {rows.map(([time, name, city]) => (
         <Row key={time} className="bg-white/15">
           <span>
             <b>{time}</b> {name}
@@ -592,36 +600,42 @@ export function MapIllustration({
   );
 }
 
-export function MiniArrival() {
+export function MiniArrival({
+  detail = 'Devis 4 800 € · relance jeudi',
+  place = 'Boulangerie Dupont',
+}: {
+  detail?: string;
+  place?: string;
+}) {
   return (
     <div className={`${miniLight} overflow-hidden !p-0`}>
       <MapIllustration withDot />
       <div className="flex items-center gap-2.5 px-3.5 py-3">
         <CrmAppIcon size="sm" />
         <span>
-          <b>Tu es chez Boulangerie Dupont</b>
+          <b>Tu es {place}</b>
           <br />
-          <span className="text-xs text-neutral-500">
-            Devis 4 800 € · relance jeudi
-          </span>
+          <span className="text-xs text-neutral-500">{detail}</span>
         </span>
       </div>
     </div>
   );
 }
 
-export function MiniOutbox() {
+const DEFAULT_OUTBOX = [
+  'Note · Boulangerie Dupont',
+  'Photo vitrine',
+  'Tâche · rappeler jeudi',
+];
+
+export function MiniOutbox({ rows = DEFAULT_OUTBOX }: { rows?: string[] }) {
   return (
     <div className={`${mini} bg-neutral-900 text-white`}>
       <div className="flex justify-between">
         <span className={`${miniKey} opacity-70`}>File d’envoi</span>
         <span className="text-[11px] opacity-60">📶 réseau revenu</span>
       </div>
-      {[
-        'Note · Boulangerie Dupont',
-        'Photo vitrine',
-        'Tâche · rappeler jeudi',
-      ].map((row) => (
+      {rows.map((row) => (
         <Row key={row}>
           <span>{row}</span>
           <SentStatus />
@@ -631,13 +645,17 @@ export function MiniOutbox() {
   );
 }
 
-export function MiniCall({ subtitle }: { subtitle: string }) {
+export function MiniCall({
+  name = 'Pierre Dupont',
+  subtitle,
+}: {
+  name?: string;
+  subtitle: string;
+}) {
   return (
     <div className={`${mini} ${callGradient} p-5 text-center text-white`}>
       <div className="text-[11px] opacity-60">Appel entrant</div>
-      <div className={`mt-1 text-2xl font-semibold ${display}`}>
-        Pierre Dupont
-      </div>
+      <div className={`mt-1 text-2xl font-semibold ${display}`}>{name}</div>
       <div className="text-xs opacity-80">{subtitle}</div>
       <div className="mt-4 flex justify-center gap-12">
         <span className="size-11 rounded-full bg-red-500" />
@@ -686,12 +704,10 @@ export function ShareSheet({ second }: { second: [string, string] }) {
   );
 }
 
-export function MiniShare() {
+export function MiniShare({ file = 'Devis-signé.pdf' }: { file?: string }) {
   return (
     <div className={miniLight}>
-      <div className={`${miniKey} text-neutral-500`}>
-        Partager « Devis-signé.pdf »
-      </div>
+      <div className={`${miniKey} text-neutral-500`}>Partager « {file} »</div>
       <div className="mt-3">
         <ShareSheet second={['💬', 'Messages']} />
       </div>
@@ -699,14 +715,18 @@ export function MiniShare() {
   );
 }
 
-export function MiniSummary() {
+export function MiniSummary({
+  summary = '6 notes · 2 tâches · 1 devis',
+}: {
+  summary?: string;
+}) {
   return (
     <div className={`${miniLight} flex items-center gap-3.5`}>
       <span className="grid size-[46px] shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
         <Icon icon={CheckIcon} size="lg" />
       </span>
       <span>
-        <b className={`text-lg ${display}`}>6 notes · 2 tâches · 1 devis</b>
+        <b className={`text-lg ${display}`}>{summary}</b>
         <br />
         <span className="text-[13px] text-neutral-500">
           saisis sur le terrain aujourd’hui
