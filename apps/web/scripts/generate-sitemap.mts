@@ -48,9 +48,13 @@ export const EXCLUDED_PAGES = [
  * nested pages (the HQ screens are private), so list them here.
  */
 export const NESTED_PUBLIC_PAGES = [
+  '/app-mobile-crm/agents-commerciaux',
   '/app-mobile-crm/agriculture',
   '/app-mobile-crm/btp',
+  '/app-mobile-crm/courtage',
   '/app-mobile-crm/immobilier',
+  '/app-mobile-crm/maintenance',
+  '/app-mobile-crm/renovation-energetique',
 ];
 
 interface SitemapEntry {

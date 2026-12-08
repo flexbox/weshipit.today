@@ -564,6 +564,26 @@ const INDUSTRY_PAGES: Array<{ href: string; text: string; title: string }> = [
     text: 'La fiche de l’exploitation en arrivant, les observations et les commandes prises au bord du champ, sans réseau.',
     title: 'Technico-commerciaux agricoles',
   },
+  {
+    href: '/app-mobile-crm/renovation-energetique',
+    text: 'La fiche du client en arrivant, le relevé et les photos de la visite technique rangés dans le dossier, jusqu’à la mise en service.',
+    title: 'Installateurs PAC et solaire',
+  },
+  {
+    href: '/app-mobile-crm/maintenance',
+    text: 'L’historique de l’appareil en arrivant, le rapport signé sur l’écran et les pièces à commander notées sur place, sans réseau.',
+    title: 'Maintenance et dépannage',
+  },
+  {
+    href: '/app-mobile-crm/courtage',
+    text: 'Le dossier du client en arrivant, les pièces photographiées et rangées sur place, le compte rendu dicté en sortant du rendez-vous.',
+    title: 'Courtage',
+  },
+  {
+    href: '/app-mobile-crm/agents-commerciaux',
+    text: 'L’historique du magasin sur toutes tes marques en arrivant, les commandes prises marque par marque et les photos du rayon, sans réseau.',
+    title: 'Agents commerciaux multicartes',
+  },
 ];
 
 function ParMetier() {
