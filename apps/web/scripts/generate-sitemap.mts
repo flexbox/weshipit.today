@@ -47,7 +47,15 @@ export const EXCLUDED_PAGES = [
  * Public static pages more than one segment deep. Route discovery skips
  * nested pages (the HQ screens are private), so list them here.
  */
-export const NESTED_PUBLIC_PAGES = ['/app-mobile-crm/immobilier'];
+export const NESTED_PUBLIC_PAGES = [
+  '/app-mobile-crm/agents-commerciaux',
+  '/app-mobile-crm/agriculture',
+  '/app-mobile-crm/btp',
+  '/app-mobile-crm/courtage',
+  '/app-mobile-crm/immobilier',
+  '/app-mobile-crm/maintenance',
+  '/app-mobile-crm/renovation-energetique',
+];
 
 interface SitemapEntry {
   loc: string;
