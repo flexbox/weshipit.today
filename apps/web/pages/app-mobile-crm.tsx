@@ -548,6 +548,44 @@ function Benefices() {
   );
 }
 
+const INDUSTRY_PAGES: Array<{ href: string; text: string; title: string }> = [
+  {
+    href: '/app-mobile-crm/immobilier',
+    text: 'La fiche du bien en arrivant à la visite, le compte rendu dicté, l’acquéreur reconnu quand il rappelle.',
+    title: 'Agences immobilières',
+  },
+  {
+    href: '/app-mobile-crm/btp',
+    text: 'La fiche du chantier en arrivant, les photos et les réserves rangées sur place, même sans réseau.',
+    title: 'BTP et rénovation',
+  },
+  {
+    href: '/app-mobile-crm/agriculture',
+    text: 'La fiche de l’exploitation en arrivant, les observations et les commandes prises au bord du champ, sans réseau.',
+    title: 'Technico-commerciaux agricoles',
+  },
+  {
+    href: '/app-mobile-crm/renovation-energetique',
+    text: 'La fiche du client en arrivant, le relevé et les photos de la visite technique rangés dans le dossier, jusqu’à la mise en service.',
+    title: 'Installateurs PAC et solaire',
+  },
+  {
+    href: '/app-mobile-crm/maintenance',
+    text: 'L’historique de l’appareil en arrivant, le rapport signé sur l’écran et les pièces à commander notées sur place, sans réseau.',
+    title: 'Maintenance et dépannage',
+  },
+  {
+    href: '/app-mobile-crm/courtage',
+    text: 'Le dossier du client en arrivant, les pièces photographiées et rangées sur place, le compte rendu dicté en sortant du rendez-vous.',
+    title: 'Courtage',
+  },
+  {
+    href: '/app-mobile-crm/agents-commerciaux',
+    text: 'L’historique du magasin sur toutes tes marques en arrivant, les commandes prises marque par marque et les photos du rayon, sans réseau.',
+    title: 'Agents commerciaux multicartes',
+  },
+];
+
 function ParMetier() {
   return (
     <div className="mt-16">
@@ -555,34 +593,21 @@ function ParMetier() {
         Par métier
       </Text>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Link href="/app-mobile-crm/immobilier" className="group">
-          <Surface elevation="raised" padding="sm" className="h-full">
-            <Text variant="h6" as="h3" className="mb-1">
-              Agences immobilières{' '}
-              <span aria-hidden="true" className="text-accent">
-                →
-              </span>
-            </Text>
-            <Text variant="c1" tone="muted">
-              La fiche du bien en arrivant à la visite, le compte rendu dicté,
-              l’acquéreur reconnu quand il rappelle.
-            </Text>
-          </Surface>
-        </Link>
-        <Link href="/app-mobile-crm/btp" className="group">
-          <Surface elevation="raised" padding="sm" className="h-full">
-            <Text variant="h6" as="h3" className="mb-1">
-              BTP et rénovation{' '}
-              <span aria-hidden="true" className="text-accent">
-                →
-              </span>
-            </Text>
-            <Text variant="c1" tone="muted">
-              La fiche du chantier en arrivant, les photos et les réserves
-              rangées sur place, même sans réseau.
-            </Text>
-          </Surface>
-        </Link>
+        {INDUSTRY_PAGES.map(({ href, text, title }) => (
+          <Link key={href} href={href} className="group">
+            <Surface elevation="raised" padding="sm" className="h-full">
+              <Text variant="h6" as="h3" className="mb-1">
+                {title}{' '}
+                <span aria-hidden="true" className="text-accent">
+                  →
+                </span>
+              </Text>
+              <Text variant="c1" tone="muted">
+                {text}
+              </Text>
+            </Surface>
+          </Link>
+        ))}
       </div>
     </div>
   );
