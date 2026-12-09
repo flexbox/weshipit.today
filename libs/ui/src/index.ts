@@ -49,3 +49,7 @@ export * from './lib/phone-schematic/phone-schematic';
 export * from './lib/statistics-grid/statistics-grid';
 export * from './lib/feature-grid/feature-grid';
 export * from './lib/book-discovery-cta/book-discovery-cta';
+export * from './lib/section-header/section-header';
+export * from './lib/check-list/check-list';
+export * from './lib/icon-card/icon-card';
+export * from './lib/timeline/timeline';

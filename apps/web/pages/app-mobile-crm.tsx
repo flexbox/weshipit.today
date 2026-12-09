@@ -2,13 +2,19 @@ import {
   Avatar,
   Badge,
   Button,
+  CheckList,
   Container,
   Faq,
   Highlight,
   Icon,
+  IconCard,
+  IconCardGrid,
+  type IconComponent,
   Section,
+  SectionHeader,
   Surface,
   Text,
+  Timeline,
 } from '@weshipit/ui';
 
 import {
@@ -26,7 +32,7 @@ import {
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
-import { useState, type ComponentType, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   BentoIllustration,
   CallIllustration,
@@ -114,8 +120,8 @@ const faqs = [
   },
 ];
 
-function SectionHeader({
-  align = 'center',
+function Heading({
+  align,
   eyebrow,
   lead,
   title,
@@ -125,62 +131,22 @@ function SectionHeader({
   lead?: string;
   title: ReactNode;
 }) {
-  const centered = align === 'center';
   return (
-    <div className={`mb-12 ${centered ? 'text-center' : ''}`}>
-      <Text variant="eyebrow" tone="accent" className="mb-3">
-        {eyebrow}
-      </Text>
-      <Text variant="h2" as="h2" className="mb-4">
-        {title}
-      </Text>
-      {lead && (
-        <Text
-          variant="lead"
-          tone="muted"
-          className={`max-w-2xl ${centered ? 'mx-auto' : ''}`}
-        >
-          {lead}
-        </Text>
-      )}
-    </div>
+    <SectionHeader align={align}>
+      <SectionHeader.Eyebrow>{eyebrow}</SectionHeader.Eyebrow>
+      <SectionHeader.Title>{title}</SectionHeader.Title>
+      {lead && <SectionHeader.Lead>{lead}</SectionHeader.Lead>}
+    </SectionHeader>
   );
 }
 
-function IconTile({
-  icon: Icon,
-}: {
-  icon: ComponentType<{ className?: string }>;
-}) {
+function Included({ items }: { items: string[] }) {
   return (
-    <span className="mb-4 grid size-10 place-items-center rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400">
-      <Icon className="size-5" />
-    </span>
-  );
-}
-
-function CheckList({
-  items,
-  tone = 'default',
-}: {
-  items: string[];
-  tone?: 'default' | 'muted';
-}) {
-  return (
-    <ul className="space-y-3">
+    <CheckList>
       {items.map((item) => (
-        <Text
-          as="li"
-          variant="c1"
-          tone={tone}
-          key={item}
-          className="flex items-start gap-3"
-        >
-          <Icon icon={CheckIcon} className="mt-0.5" />
-          {item}
-        </Text>
+        <CheckList.Item key={item}>{item}</CheckList.Item>
       ))}
-    </ul>
+    </CheckList>
   );
 }
 
@@ -293,7 +259,7 @@ function Probleme() {
   return (
     <Section>
       <Container>
-        <SectionHeader
+        <Heading
           eyebrow="Le problème"
           title={
             <>
@@ -379,7 +345,7 @@ function Journee() {
   return (
     <Section variant="tinted" id="journee">
       <Container>
-        <SectionHeader
+        <Heading
           eyebrow="Une journée avec ton app"
           title={
             <>
@@ -390,47 +356,24 @@ function Journee() {
           }
           lead="Voici la journée de Julie, commerciale terrain, avec ton app compagnon dans la poche."
         />
-        <ol className="relative mt-14 before:absolute before:inset-y-0 before:left-[18px] before:w-0.5 before:bg-gradient-to-b before:from-border before:via-accent/30 before:to-border md:before:left-1/2 md:before:-translate-x-px">
-          {moments.map((moment, index) => {
-            const textLeft = index % 2 === 0;
-            return (
-              <li
-                key={moment.time}
-                className="mb-10 grid grid-cols-[44px_1fr] items-center gap-x-3.5 gap-y-3 md:mb-9 md:grid-cols-[1fr_80px_1fr] md:gap-0"
-              >
-                <span className="relative z-10 col-start-1 row-start-1 justify-self-start rounded-full border-2 border-accent bg-card px-1.5 py-1 font-display text-xs font-bold text-accent md:col-start-2 md:justify-self-center md:px-2.5 md:py-1.5 md:text-sm">
-                  {moment.time}
-                </span>
-                <div
-                  className={`col-start-2 row-start-1 md:row-start-1 ${
-                    textLeft
-                      ? 'md:col-start-1 md:pr-2 md:text-right'
-                      : 'md:col-start-3 md:pl-2'
-                  }`}
-                >
-                  <Text variant="h5" as="h3" className="mb-2">
-                    {moment.title}
-                  </Text>
-                  <Text variant="c1" tone="muted">
-                    {moment.text}
-                  </Text>
-                  <Badge variant="blue" size="sm" className="mt-3">
-                    {moment.tag}
-                  </Badge>
-                </div>
-                <div
-                  className={`col-start-2 row-start-2 w-full max-w-[340px] md:row-start-1 ${
-                    textLeft
-                      ? 'md:col-start-3'
-                      : 'md:col-start-1 md:justify-self-end'
-                  }`}
-                >
-                  {moment.visual}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        <Timeline className="mt-14">
+          {moments.map((moment) => (
+            <Timeline.Item key={moment.time} time={moment.time}>
+              <Timeline.Content>
+                <Text variant="h5" as="h3" className="mb-2">
+                  {moment.title}
+                </Text>
+                <Text variant="c1" tone="muted">
+                  {moment.text}
+                </Text>
+                <Badge variant="blue" size="sm" className="mt-3">
+                  {moment.tag}
+                </Badge>
+              </Timeline.Content>
+              <Timeline.Visual>{moment.visual}</Timeline.Visual>
+            </Timeline.Item>
+          ))}
+        </Timeline>
       </Container>
     </Section>
   );
@@ -467,7 +410,7 @@ function Benefices() {
   return (
     <Section>
       <Container>
-        <SectionHeader
+        <Heading
           align="left"
           eyebrow="Ce que ça change pour ton équipe"
           title={
@@ -638,7 +581,7 @@ function Comparaison() {
   return (
     <Section variant="tinted">
       <Container>
-        <SectionHeader
+        <Heading
           eyebrow="On est honnêtes"
           title={
             <>
@@ -691,7 +634,7 @@ function Comparaison() {
                 faite pour le terrain
               </Badge>
             </div>
-            <CheckList items={app} />
+            <Included items={app} />
           </Surface>
         </div>
         <Text variant="small" tone="muted" className="mt-6 text-center">
@@ -713,24 +656,16 @@ function CardGrid({
   items,
 }: {
   columns: 3 | 4;
-  items: Array<[ComponentType<{ className?: string }>, string, string]>;
+  items: Array<[IconComponent, string, string]>;
 }) {
   return (
-    <div
-      className={`grid gap-4 sm:grid-cols-2 ${columns === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}
-    >
+    <IconCardGrid className={columns === 4 ? 'lg:grid-cols-4' : undefined}>
       {items.map(([icon, title, text]) => (
-        <Surface key={title} elevation="raised" padding="sm">
-          <IconTile icon={icon} />
-          <Text variant="h6" as="h3" className="mb-1">
-            {title}
-          </Text>
-          <Text variant="c1" tone="muted">
-            {text}
-          </Text>
-        </Surface>
+        <IconCard key={title} icon={icon} title={title}>
+          {text}
+        </IconCard>
       ))}
-    </div>
+    </IconCardGrid>
   );
 }
 
@@ -738,7 +673,7 @@ function Adoption() {
   return (
     <Section id="adoption">
       <Container>
-        <SectionHeader
+        <Heading
           eyebrow="Adoption"
           title={
             <>
@@ -862,7 +797,7 @@ function Roi() {
   return (
     <Section variant="tinted" id="roi">
       <Container>
-        <SectionHeader
+        <Heading
           eyebrow="Le calcul"
           title={
             <>
@@ -963,7 +898,7 @@ function Propriete() {
   return (
     <Section>
       <Container>
-        <SectionHeader
+        <Heading
           eyebrow="Pas du white label"
           title={
             <>
@@ -1039,24 +974,23 @@ function Process() {
     '2–3 commerciaux pour tester',
     'une personne qui valide sous 24 h',
   ];
-  const notes: Array<[ComponentType<{ className?: string }>, string, string]> =
+  const notes: Array<[IconComponent, string, string]> = [
     [
-      [
-        PaperAirplaneIcon,
-        'Privée, pas publique',
-        'Ton app n’apparaît pas dans les recherches de l’App Store : seule ton équipe peut l’installer.',
-      ],
-      [
-        DevicePhoneMobileIcon,
-        'iPhone et Android',
-        'Tout le monde est équipé, quel que soit son téléphone.',
-      ],
-    ];
+      PaperAirplaneIcon,
+      'Privée, pas publique',
+      'Ton app n’apparaît pas dans les recherches de l’App Store : seule ton équipe peut l’installer.',
+    ],
+    [
+      DevicePhoneMobileIcon,
+      'iPhone et Android',
+      'Tout le monde est équipé, quel que soit son téléphone.',
+    ],
+  ];
 
   return (
     <Section variant="tinted" id="comment">
       <Container>
-        <SectionHeader
+        <Heading
           align="left"
           eyebrow="Comment ça se passe"
           title="De l’appel à l’équipe équipée."
@@ -1156,7 +1090,7 @@ function Tarif() {
   return (
     <Section id="tarif">
       <Container>
-        <SectionHeader
+        <Heading
           eyebrow="Tarif"
           title={
             <>
@@ -1184,7 +1118,7 @@ function Tarif() {
               Payé à la commande. Ton app compagnon dans la poche de toute ton
               équipe, en 2 semaines de développement.
             </Text>
-            <CheckList items={launch} />
+            <Included items={launch} />
             <div className="mt-8">
               <Button
                 href={CTA_URL}
@@ -1214,7 +1148,7 @@ function Tarif() {
             <Text variant="c1" tone="muted" className="mt-3 mb-6">
               Sans engagement. Tu arrêtes quand tu veux, l’app reste à toi.
             </Text>
-            <CheckList items={run} />
+            <Included items={run} />
           </Surface>
         </div>
         <Surface
@@ -1280,7 +1214,7 @@ function Questions() {
   return (
     <Section id="faq" spacing="md">
       <Container size="sm">
-        <SectionHeader
+        <Heading
           align="left"
           eyebrow="Questions"
           title="Les vraies questions."

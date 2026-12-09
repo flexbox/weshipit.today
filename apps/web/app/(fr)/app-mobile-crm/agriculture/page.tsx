@@ -21,7 +21,7 @@ import {
   MiniSummary,
 } from '../../../../components/app-mobile-crm/mockups';
 import {
-  buildVerticalStructuredData,
+  buildIndustryStructuredData,
   DayTimeline,
   FaqSection,
   FeatureSection,
@@ -31,14 +31,14 @@ import {
   PricingSection,
   ProblemSection,
   SHARED_FAQ,
-  VerticalHero,
-  VerticalPage,
-} from '../../../../components/app-mobile-crm/vertical';
+  IndustryHero,
+  IndustryPage,
+} from '../../../../components/app-mobile-crm/industry';
 import { buildMetadata, PageSeo } from '../../../../utils/seo/metadata';
 
 /**
  * Agriculture page of the companion-app offer (hub: /app-mobile-crm).
- * Sections come from components/app-mobile-crm/vertical; the copy here is
+ * Sections come from components/app-mobile-crm/industry; the copy here is
  * written for the field sales teams of co-ops, farm suppliers and dealers.
  */
 
@@ -83,7 +83,7 @@ const FAQ_ITEMS = [
   ...SHARED_FAQ,
 ];
 
-const structuredData = buildVerticalStructuredData({
+const structuredData = buildIndustryStructuredData({
   audience:
     'Coopératives, négoces et concessionnaires agricoles avec une équipe terrain',
   crumb: 'Agriculture',
@@ -95,8 +95,8 @@ const structuredData = buildVerticalStructuredData({
 
 export default function AppMobileCrmAgriculturePage() {
   return (
-    <VerticalPage seo={SEO} structuredData={structuredData}>
-      <VerticalHero
+    <IndustryPage seo={SEO} structuredData={structuredData}>
+      <IndustryHero
         crumb="Agriculture"
         title={
           <>
@@ -357,6 +357,6 @@ export default function AppMobileCrmAgriculturePage() {
         }
         lead="20 minutes pour voir ce que ton équipe terrain y gagnerait. Réponse franche, même si c’est non."
       />
-    </VerticalPage>
+    </IndustryPage>
   );
 }

@@ -23,7 +23,7 @@ import {
   MiniSummary,
 } from '../../../../components/app-mobile-crm/mockups';
 import {
-  buildVerticalStructuredData,
+  buildIndustryStructuredData,
   DayTimeline,
   FaqSection,
   FeatureSection,
@@ -33,14 +33,14 @@ import {
   PricingSection,
   ProblemSection,
   SHARED_FAQ,
-  VerticalHero,
-  VerticalPage,
-} from '../../../../components/app-mobile-crm/vertical';
+  IndustryHero,
+  IndustryPage,
+} from '../../../../components/app-mobile-crm/industry';
 import { buildMetadata, PageSeo } from '../../../../utils/seo/metadata';
 
 /**
  * Brokerage page of the companion-app offer (hub: /app-mobile-crm).
- * Sections come from components/app-mobile-crm/vertical; the copy here is
+ * Sections come from components/app-mobile-crm/industry; the copy here is
  * written for insurance, mortgage and wealth brokers with their own CRM.
  */
 
@@ -85,7 +85,7 @@ const FAQ_ITEMS = [
   ...SHARED_FAQ,
 ];
 
-const structuredData = buildVerticalStructuredData({
+const structuredData = buildIndustryStructuredData({
   audience:
     'Cabinets de courtage en assurance, en crédit immobilier et en gestion de patrimoine',
   crumb: 'Courtage',
@@ -96,8 +96,8 @@ const structuredData = buildVerticalStructuredData({
 
 export default function AppMobileCrmCourtagePage() {
   return (
-    <VerticalPage seo={SEO} structuredData={structuredData}>
-      <VerticalHero
+    <IndustryPage seo={SEO} structuredData={structuredData}>
+      <IndustryHero
         crumb="Courtage"
         title={
           <>
@@ -357,6 +357,6 @@ export default function AppMobileCrmCourtagePage() {
         }
         lead="20 minutes pour voir ce que tes courtiers y gagneraient. Réponse franche, même si c’est non."
       />
-    </VerticalPage>
+    </IndustryPage>
   );
 }
