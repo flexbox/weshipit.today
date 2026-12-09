@@ -21,7 +21,7 @@ import {
   MiniSummary,
 } from '../../../../components/app-mobile-crm/mockups';
 import {
-  buildVerticalStructuredData,
+  buildIndustryStructuredData,
   DayTimeline,
   FaqSection,
   FeatureSection,
@@ -31,14 +31,14 @@ import {
   PricingSection,
   ProblemSection,
   SHARED_FAQ,
-  VerticalHero,
-  VerticalPage,
-} from '../../../../components/app-mobile-crm/vertical';
+  IndustryHero,
+  IndustryPage,
+} from '../../../../components/app-mobile-crm/industry';
 import { buildMetadata, PageSeo } from '../../../../utils/seo/metadata';
 
 /**
  * Maintenance page of the companion-app offer (hub: /app-mobile-crm).
- * Sections come from components/app-mobile-crm/vertical; the copy here is
+ * Sections come from components/app-mobile-crm/industry; the copy here is
  * written for maintenance and repair companies (heating, cooling, lifts,
  * fire safety) and their technicians.
  */
@@ -84,7 +84,7 @@ const FAQ_ITEMS = [
   ...SHARED_FAQ,
 ];
 
-const structuredData = buildVerticalStructuredData({
+const structuredData = buildIndustryStructuredData({
   audience:
     'Entreprises de maintenance et de dépannage : chauffage, climatisation, froid, ascenseurs, sécurité incendie',
   crumb: 'Maintenance',
@@ -96,8 +96,8 @@ const structuredData = buildVerticalStructuredData({
 
 export default function AppMobileCrmMaintenancePage() {
   return (
-    <VerticalPage seo={SEO} structuredData={structuredData}>
-      <VerticalHero
+    <IndustryPage seo={SEO} structuredData={structuredData}>
+      <IndustryHero
         crumb="Maintenance"
         title={
           <>
@@ -359,6 +359,6 @@ export default function AppMobileCrmMaintenancePage() {
         }
         lead="20 minutes pour voir ce que tes techniciens y gagneraient. Réponse franche, même si c’est non."
       />
-    </VerticalPage>
+    </IndustryPage>
   );
 }

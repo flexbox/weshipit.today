@@ -1,15 +1,21 @@
-import { CheckIcon } from '@heroicons/react/24/outline';
 import { Avatar } from '@weshipit/ui/avatar/avatar';
 import { Badge } from '@weshipit/ui/badge/badge';
+import { CheckList } from '@weshipit/ui/check-list/check-list';
 import { LinkButton } from '@weshipit/ui/button/link-button';
 import { Container } from '@weshipit/ui/container/container';
 import { Faq, type FaqProps } from '@weshipit/ui/faq/faq';
-import { Icon } from '@weshipit/ui/icon/icon';
+import {
+  IconCard,
+  IconCardGrid,
+  type IconComponent,
+} from '@weshipit/ui/icon-card/icon-card';
 import { Section } from '@weshipit/ui/section/section';
+import { SectionHeader } from '@weshipit/ui/section-header/section-header';
 import { Surface } from '@weshipit/ui/surface/surface';
 import { Text } from '@weshipit/ui/text/text';
+import { Timeline } from '@weshipit/ui/timeline/timeline';
 import Link from 'next/link';
-import type { ComponentType, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { linksApi } from '../../utils/links';
 import { PageSeo, SITE_URL } from '../../utils/seo/metadata';
 import { JsonLd } from '../json-ld';
@@ -35,7 +41,7 @@ const DAVID_EMAIL = 'david@weshipit.today';
 export const inlineLink =
   'font-medium text-neutral-950 underline decoration-border underline-offset-4 hover:decoration-accent dark:text-neutral-100';
 
-export type Card = [ComponentType<{ className?: string }>, string, string];
+export type Card = [IconComponent, string, string];
 
 export interface Moment {
   tag: string;
@@ -45,8 +51,9 @@ export interface Moment {
   visual: ReactNode;
 }
 
-export function SectionHeader({
-  align = 'center',
+/** Eyebrow, title and optional lead, built from the shared SectionHeader. */
+function Heading({
+  align,
   eyebrow,
   lead,
   title,
@@ -56,67 +63,38 @@ export function SectionHeader({
   lead?: ReactNode;
   title: ReactNode;
 }) {
-  const centered = align === 'center';
   return (
-    <div className={`mb-12 ${centered ? 'text-center' : ''}`}>
-      <Text variant="eyebrow" tone="accent" className="mb-3">
-        {eyebrow}
-      </Text>
-      <Text variant="h2" as="h2" className="mb-4">
-        {title}
-      </Text>
-      {lead && (
-        <Text
-          variant="lead"
-          tone="muted"
-          className={`max-w-2xl ${centered ? 'mx-auto' : ''}`}
-        >
-          {lead}
-        </Text>
-      )}
-    </div>
+    <SectionHeader align={align}>
+      <SectionHeader.Eyebrow>{eyebrow}</SectionHeader.Eyebrow>
+      <SectionHeader.Title>{title}</SectionHeader.Title>
+      {lead && <SectionHeader.Lead>{lead}</SectionHeader.Lead>}
+    </SectionHeader>
   );
 }
 
 function CardGrid({ items }: { items: Card[] }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <IconCardGrid>
       {items.map(([icon, title, text]) => (
-        <Surface key={title} elevation="raised" padding="sm">
-          <span className="mb-4 grid size-10 place-items-center rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400">
-            <Icon icon={icon} />
-          </span>
-          <Text variant="h6" as="h3" className="mb-1">
-            {title}
-          </Text>
-          <Text variant="c1" tone="muted">
-            {text}
-          </Text>
-        </Surface>
+        <IconCard key={title} icon={icon} title={title}>
+          {text}
+        </IconCard>
       ))}
-    </div>
+    </IconCardGrid>
   );
 }
 
-function CheckList({ items }: { items: string[] }) {
+function Included({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-3">
+    <CheckList>
       {items.map((item) => (
-        <Text
-          as="li"
-          variant="c1"
-          key={item}
-          className="flex items-start gap-3"
-        >
-          <Icon icon={CheckIcon} className="mt-0.5" />
-          {item}
-        </Text>
+        <CheckList.Item key={item}>{item}</CheckList.Item>
       ))}
-    </ul>
+    </CheckList>
   );
 }
 
-export function VerticalPage({
+export function IndustryPage({
   children,
   seo,
   structuredData,
@@ -142,7 +120,7 @@ export function VerticalPage({
   );
 }
 
-export function VerticalHero({
+export function IndustryHero({
   crumb,
   lead,
   proofs,
@@ -256,7 +234,7 @@ export function ProblemSection({
   return (
     <Section>
       <Container>
-        <SectionHeader eyebrow="Ça te parle ?" title={title} lead={lead} />
+        <Heading eyebrow="Ça te parle ?" title={title} lead={lead} />
         <CardGrid items={items} />
       </Container>
     </Section>
@@ -277,48 +255,25 @@ export function DayTimeline({
   return (
     <Section variant="tinted" id="journee">
       <Container>
-        <SectionHeader eyebrow={eyebrow} title={title} lead={lead} />
-        <ol className="relative mt-14 before:absolute before:inset-y-0 before:left-[18px] before:w-0.5 before:bg-gradient-to-b before:from-border before:via-accent/30 before:to-border md:before:left-1/2 md:before:-translate-x-px">
-          {moments.map((moment, index) => {
-            const textLeft = index % 2 === 0;
-            return (
-              <li
-                key={moment.time}
-                className="mb-10 grid grid-cols-[44px_1fr] items-center gap-x-3.5 gap-y-3 md:mb-9 md:grid-cols-[1fr_80px_1fr] md:gap-0"
-              >
-                <span className="relative z-10 col-start-1 row-start-1 justify-self-start rounded-full border-2 border-accent bg-card px-1.5 py-1 font-display text-xs font-bold text-accent md:col-start-2 md:justify-self-center md:px-2.5 md:py-1.5 md:text-sm">
-                  {moment.time}
-                </span>
-                <div
-                  className={`col-start-2 row-start-1 md:row-start-1 ${
-                    textLeft
-                      ? 'md:col-start-1 md:pr-2 md:text-right'
-                      : 'md:col-start-3 md:pl-2'
-                  }`}
-                >
-                  <Text variant="h5" as="h3" className="mb-2">
-                    {moment.title}
-                  </Text>
-                  <Text variant="c1" tone="muted">
-                    {moment.text}
-                  </Text>
-                  <Badge variant="blue" size="sm" className="mt-3">
-                    {moment.tag}
-                  </Badge>
-                </div>
-                <div
-                  className={`col-start-2 row-start-2 w-full max-w-[340px] md:row-start-1 ${
-                    textLeft
-                      ? 'md:col-start-3'
-                      : 'md:col-start-1 md:justify-self-end'
-                  }`}
-                >
-                  {moment.visual}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        <Heading eyebrow={eyebrow} title={title} lead={lead} />
+        <Timeline className="mt-14">
+          {moments.map((moment) => (
+            <Timeline.Item key={moment.time} time={moment.time}>
+              <Timeline.Content>
+                <Text variant="h5" as="h3" className="mb-2">
+                  {moment.title}
+                </Text>
+                <Text variant="c1" tone="muted">
+                  {moment.text}
+                </Text>
+                <Badge variant="blue" size="sm" className="mt-3">
+                  {moment.tag}
+                </Badge>
+              </Timeline.Content>
+              <Timeline.Visual>{moment.visual}</Timeline.Visual>
+            </Timeline.Item>
+          ))}
+        </Timeline>
       </Container>
     </Section>
   );
@@ -336,7 +291,7 @@ export function FeatureSection({
   return (
     <Section id="fonctions">
       <Container>
-        <SectionHeader
+        <Heading
           align="left"
           eyebrow="Ce que fait l’app"
           title={title}
@@ -358,7 +313,7 @@ export function HonestSection({
   return (
     <Section variant="tinted">
       <Container size="md">
-        <SectionHeader eyebrow="On est honnêtes" title={title} lead={lead} />
+        <Heading eyebrow="On est honnêtes" title={title} lead={lead} />
       </Container>
     </Section>
   );
@@ -376,7 +331,7 @@ export function PricingSection({
   return (
     <Section id="tarif">
       <Container>
-        <SectionHeader
+        <Heading
           eyebrow="Tarif"
           title={
             <>
@@ -405,7 +360,7 @@ export function PricingSection({
               Payé à la commande. 2 semaines de développement dès que j’ai tes
               accès.
             </Text>
-            <CheckList items={launch} />
+            <Included items={launch} />
           </Surface>
           <Surface elevation="raised" padding="xl">
             <Badge variant="neutral">Exploitation · optionnel</Badge>
@@ -423,7 +378,7 @@ export function PricingSection({
             <Text variant="c1" tone="muted" className="mt-3 mb-6">
               Sans engagement. Tu arrêtes quand tu veux, l’app reste à toi.
             </Text>
-            <CheckList items={run} />
+            <Included items={run} />
           </Surface>
         </div>
         <Text variant="small" tone="muted" className="mt-6 text-center">
@@ -448,7 +403,7 @@ export function FaqSection({
   return (
     <Section id="faq" spacing="md" variant="tinted">
       <Container size="sm">
-        <SectionHeader align="left" eyebrow="Questions" title={title} />
+        <Heading align="left" eyebrow="Questions" title={title} />
         {/* Faq brings its own py-24; the section already sets the rhythm. */}
         <div className="-mx-4 [&>div]:py-0">
           <Faq faqs={faqs} title="" />
@@ -482,7 +437,7 @@ export function FinalCta({ lead, title }: { lead: string; title: ReactNode }) {
 }
 
 /** WebPage, 3-level breadcrumb, Service and FAQPage for an industry page. */
-export function buildVerticalStructuredData({
+export function buildIndustryStructuredData({
   audience,
   crumb,
   faqs,

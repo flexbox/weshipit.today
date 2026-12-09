@@ -22,7 +22,7 @@ import {
   MiniSummary,
 } from '../../../../components/app-mobile-crm/mockups';
 import {
-  buildVerticalStructuredData,
+  buildIndustryStructuredData,
   DayTimeline,
   FaqSection,
   FeatureSection,
@@ -32,14 +32,14 @@ import {
   PricingSection,
   ProblemSection,
   SHARED_FAQ,
-  VerticalHero,
-  VerticalPage,
-} from '../../../../components/app-mobile-crm/vertical';
+  IndustryHero,
+  IndustryPage,
+} from '../../../../components/app-mobile-crm/industry';
 import { buildMetadata, PageSeo } from '../../../../utils/seo/metadata';
 
 /**
  * Energy renovation page of the companion-app offer (hub: /app-mobile-crm).
- * Sections come from components/app-mobile-crm/vertical; the copy here is
+ * Sections come from components/app-mobile-crm/industry; the copy here is
  * written for heat pump, solar and insulation installers.
  */
 
@@ -84,7 +84,7 @@ const FAQ_ITEMS = [
   ...SHARED_FAQ,
 ];
 
-const structuredData = buildVerticalStructuredData({
+const structuredData = buildIndustryStructuredData({
   audience:
     'Installateurs de pompes à chaleur, de panneaux solaires et d’isolation',
   crumb: 'Rénovation énergétique',
@@ -96,8 +96,8 @@ const structuredData = buildVerticalStructuredData({
 
 export default function AppMobileCrmRenovationEnergetiquePage() {
   return (
-    <VerticalPage seo={SEO} structuredData={structuredData}>
-      <VerticalHero
+    <IndustryPage seo={SEO} structuredData={structuredData}>
+      <IndustryHero
         crumb="Rénovation énergétique"
         title={
           <>
@@ -380,6 +380,6 @@ export default function AppMobileCrmRenovationEnergetiquePage() {
         }
         lead="20 minutes pour voir ce que ton équipe terrain y gagnerait. Réponse franche, même si c’est non."
       />
-    </VerticalPage>
+    </IndustryPage>
   );
 }
