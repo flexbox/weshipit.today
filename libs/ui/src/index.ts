@@ -31,7 +31,6 @@ export * from './lib/hyperlink/hyperlink';
 export * from './lib/icon/icon';
 export * from './lib/not-found/not-found';
 export * from './lib/prose/prose';
-export * from './lib/react-native-tools/search-bar/search-bar';
 export * from './lib/react-native-tools/type-filter/type-filter';
 export * from './lib/stack/avenger-stack';
 export * from './lib/badge-list/badge-list';

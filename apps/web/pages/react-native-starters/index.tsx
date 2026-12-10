@@ -1,6 +1,5 @@
 import { Layout } from '../../components/layout';
 import {
-  CategorizedStarters,
   ReactNativeStartersPageProps,
   StarterLevel,
   StarterRecord,
@@ -13,9 +12,12 @@ import {
   DirectoryHeroHighlight,
   RoadmapSponsorship,
 } from '../../components/directory-hero';
-import round from 'lodash/round';
 
 import { linksApi } from '../../utils/links';
+import {
+  categorizeStarters,
+  starterLevels,
+} from '../../utils/react-native-starters';
 import { extractUsernameFromGithubUrl } from '@weshipit/utils';
 
 const levelDetails: Record<StarterLevel, { id: string; description: string }> =
@@ -140,15 +142,7 @@ function StarterCard({ record }: { record: StarterRecord }) {
 export default function ReactNativeStartersPage({
   categorizedRecords,
 }: ReactNativeStartersPageProps) {
-  const levels = categorizedRecords.filter(
-    (category) => category.records.length > 0,
-  );
-  const totalStarters = levels.reduce(
-    (total, category) => total + category.records.length,
-    0,
-  );
-  // rounded down for the SEO title, so it stays true as the list grows
-  const seoCount = round(totalStarters, -1);
+  const { levels, seoCount, totalStarters } = starterLevels(categorizedRecords);
 
   return (
     <Layout
@@ -271,44 +265,7 @@ export default function ReactNativeStartersPage({
 export async function getStaticProps() {
   const records = starters.records;
 
-  // add an extra keys and order records by level
-  // sort all begninner first, then intermediate and advanced
-  records.sort((a, b) => {
-    const levelA = a.fields.level.toLowerCase();
-    const levelB = b.fields.level.toLowerCase();
-
-    if (levelA === 'beginner' && levelB !== 'beginner') {
-      return -1;
-    }
-    if (levelA !== 'beginner' && levelB === 'beginner') {
-      return 1;
-    }
-    if (levelA === 'intermediate' && levelB !== 'intermediate') {
-      return -1;
-    }
-    if (levelA !== 'intermediate' && levelB === 'intermediate') {
-      return 1;
-    }
-
-    return 0;
-  });
-
-  const categorizedRecords: CategorizedStarters[] = [
-    { records: [], title: 'Beginner' },
-    { records: [], title: 'Intermediate' },
-    { records: [], title: 'Advanced' },
-  ];
-
-  records.forEach((record) => {
-    const level = record.fields.level.toLowerCase();
-    if (level === 'beginner') {
-      categorizedRecords[0].records.push(record);
-    } else if (level === 'intermediate') {
-      categorizedRecords[1].records.push(record);
-    } else if (level === 'advanced') {
-      categorizedRecords[2].records.push(record);
-    }
-  });
+  const categorizedRecords = categorizeStarters(records);
 
   return {
     props: {

@@ -8,6 +8,7 @@ import { Text } from '../../text/text';
 import kebabCase from 'lodash/kebabCase';
 import { types } from '../../tool-list/get-variant-from-type';
 import { Button } from '../../button/button';
+import { typeFilterHref } from './type-filter-href';
 
 export function TypeFilter({ numberOfTools }: { numberOfTools: number }) {
   // Works in both routers. In the Pages Router it is empty until the router
@@ -36,9 +37,7 @@ export function TypeFilter({ numberOfTools }: { numberOfTools: number }) {
         const isSelected = selectedType === type.name;
         return (
           <li key={kebabCase(type.name)}>
-            <Link
-              href={`/react-native-tools?type=${encodeURIComponent(type.name)}`}
-            >
+            <Link href={typeFilterHref(type.name)}>
               <Button
                 variant={isSelected ? 'primary' : 'outline'}
                 className="flex w-full justify-between"

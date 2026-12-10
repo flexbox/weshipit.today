@@ -3,8 +3,7 @@ import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { MARKETING_CONSENT_LABELS } from '../../utils/hq/consent';
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { LEAD_EMAIL_RULES } from './lead-email';
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const;
 
@@ -133,15 +132,7 @@ export function LeadMagnetForm({
           aria-invalid={errors.email ? true : undefined}
           aria-describedby={errors.email ? 'lm-email-error' : undefined}
           size="lg"
-          {...register('email', {
-            maxLength: { message: 'This email is too long.', value: 254 },
-            pattern: {
-              message: 'Enter a valid email, like you@example.com.',
-              value: EMAIL_PATTERN,
-            },
-            required: 'Enter your email to unlock the content.',
-            setValueAs: (value: string) => value.trim(),
-          })}
+          {...register('email', LEAD_EMAIL_RULES)}
         />
         {errors.email && (
           <FieldError id="lm-email-error">{errors.email.message}</FieldError>

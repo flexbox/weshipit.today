@@ -1,7 +1,15 @@
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import { createRef } from 'react';
 
-import { FieldError, Input, Label, LabelHint, Select, Textarea } from './field';
+import {
+  FieldError,
+  Input,
+  Label,
+  LabelHint,
+  SearchInput,
+  Select,
+  Textarea,
+} from './field';
 
 describe('Field', () => {
   it('links a label to its input', () => {
@@ -37,5 +45,19 @@ describe('Field', () => {
     expect(container.querySelector('textarea')?.className).toContain('px-3');
     expect(container.querySelector('select')?.className).toContain('px-2');
     expect(getByText('Required').className).toContain('text-red-600');
+  });
+
+  it('renders a named search box with a decorative icon', () => {
+    const onChange = jest.fn();
+    const { container, getByRole } = render(
+      <SearchInput aria-label="Search tools" size="lg" onChange={onChange} />,
+    );
+    const input = getByRole('searchbox', { name: 'Search tools' });
+    expect(input.className).toContain('pl-10');
+    expect(container.querySelector('svg')?.getAttribute('aria-hidden')).toBe(
+      'true',
+    );
+    fireEvent.change(input, { target: { value: 'expo' } });
+    expect(onChange).toHaveBeenCalledTimes(1);
   });
 });

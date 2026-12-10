@@ -1,7 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from '../button/button';
 import { withPageBackdrop } from '../utils/story-backdrop';
-import { FieldError, Input, Label, LabelHint, Select, Textarea } from './field';
+import {
+  FieldError,
+  Input,
+  Label,
+  LabelHint,
+  SearchInput,
+  Select,
+  Textarea,
+} from './field';
 
 const meta: Meta<typeof Input> = {
   argTypes: {
@@ -29,11 +37,18 @@ const meta: Meta<typeof Input> = {
     docs: {
       description: {
         component:
-          '`Input`, `Textarea` and `Select` share `fieldVariants`. Compose them with `Label`, `LabelHint` and `FieldError`. They take `ref` as a plain prop (React 19), so `register()` from react-hook-form works as is.',
+          '`Input`, `SearchInput`, `Textarea` and `Select` share `fieldVariants`. Compose them with `Label`, `LabelHint` and `FieldError`. They take `ref` as a plain prop (React 19), so `register()` from react-hook-form works as is.',
       },
     },
   },
-  subcomponents: { FieldError, Label, LabelHint, Select, Textarea },
+  subcomponents: {
+    FieldError,
+    Label,
+    LabelHint,
+    SearchInput,
+    Select,
+    Textarea,
+  },
   title: 'Form/Field',
 };
 export default meta;
@@ -139,6 +154,43 @@ export const SelectField: Story = {
         <Input size="sm" type="search" placeholder="r-page, audit:security…" />
       </label>
       <Button variant="outline">Filtrer</Button>
+    </div>
+  ),
+};
+
+export const Search: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`SearchInput` renders `type="search"` with a magnifier, in the same three sizes. Name it with a `Label` or `aria-label`.',
+      },
+    },
+  },
+  render: () => (
+    <div className="grid gap-4">
+      <div>
+        <Label htmlFor="search-tools" className="mb-2">
+          Search tools
+        </Label>
+        <SearchInput
+          id="search-tools"
+          placeholder="Search for a description or tool name"
+        />
+      </div>
+      {(['sm', 'lg'] as const).map((size) => (
+        <SearchInput
+          key={size}
+          size={size}
+          aria-label={`Search (${size})`}
+          placeholder={`size="${size}"`}
+        />
+      ))}
+      <SearchInput
+        disabled
+        aria-label="Search (disabled)"
+        defaultValue="expo"
+      />
     </div>
   ),
 };

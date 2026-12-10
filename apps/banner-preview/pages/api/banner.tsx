@@ -4,6 +4,12 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import { ImageResponse } from 'next/og';
 
 import { SourceBanner } from '../../components/source-banner';
+import {
+  INTERVIEW_LOGOS,
+  isPlatform,
+  PLATFORM_SIZES,
+  queryParam,
+} from '../../lib/banner-platforms';
 
 const interRegular = fetch(
   new URL(
@@ -28,40 +34,6 @@ const jetbrainsMonoRegular = fetch(
   ),
 ).then((res) => res.arrayBuffer());
 
-// Generator handles social banner sizes + a 1200×630 og:image variant.
-// The Spotify cover is served as a static image from public/.
-const PLATFORM_SIZES = {
-  linkedin: { height: 396, width: 1584 },
-  og: { height: 630, width: 1200 },
-  x: { height: 500, width: 1500 },
-  youtube: { height: 1440, width: 2560 },
-} as const;
-
-type Platform = keyof typeof PLATFORM_SIZES;
-
-function isPlatform(value: string | null): value is Platform {
-  return value !== null && value in PLATFORM_SIZES;
-}
-
-// Interview logos rendered in the banner footer, ordered by episode number
-// (oldest interview first). Files live under /public/images/podcast-logos/
-// and are read from disk; next.config.js traces them into the function.
-// Stored as PNG because Satori's webp decoder silently drops images, and
-// odisei-music originally came in as JPG.
-const INTERVIEW_LOGOS: ReadonlyArray<{ slug: string; ext: 'png' | 'jpg' }> = [
-  { ext: 'png', slug: 'cdiscount' }, // #1
-  { ext: 'png', slug: 'alan' }, // #2
-  { ext: 'png', slug: 'karnott' }, // #4
-  { ext: 'png', slug: 'swan' }, // #5
-  { ext: 'png', slug: 'ekklo' }, // #6
-  { ext: 'png', slug: 'ornikar' }, // #11
-  { ext: 'png', slug: 'shine' }, // #14
-  { ext: 'png', slug: 'rosk' }, // #15
-  { ext: 'jpg', slug: 'odisei-music' }, // #16
-  { ext: 'png', slug: 'this-week-in-react' }, // #23
-  { ext: 'png', slug: 'skia' }, // #24
-];
-
 const LOGO_DIR = join(process.cwd(), 'public/images/podcast-logos');
 
 const logos = Promise.all(
@@ -71,9 +43,6 @@ const logos = Promise.all(
     return `data:${mime};base64,${data.toString('base64')}`;
   }),
 );
-
-const queryParam = (value: string | string[] | undefined) =>
-  (Array.isArray(value) ? value[0] : value) ?? null;
 
 export default async function handler(
   req: NextApiRequest,
@@ -106,17 +75,15 @@ export default async function handler(
       ]);
 
     const image = new ImageResponse(
-      (
-        <SourceBanner
-          width={width}
-          height={height}
-          platform={platformParam}
-          headline={headline}
-          tagline={tagline}
-          url={url}
-          logos={logoData}
-        />
-      ),
+      <SourceBanner
+        width={width}
+        height={height}
+        platform={platformParam}
+        headline={headline}
+        tagline={tagline}
+        url={url}
+        logos={logoData}
+      />,
       {
         emoji: 'twemoji',
         fonts: [

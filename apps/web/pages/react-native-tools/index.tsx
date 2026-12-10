@@ -1,7 +1,7 @@
 import { Layout } from '../../components/layout';
 import { tools } from '../../fixtures/tools.fixture';
 
-import { ToolList, SearchBar, TypeFilter } from '@weshipit/ui';
+import { ToolList, SearchInput, TypeFilter } from '@weshipit/ui';
 import {
   DirectoryHero,
   DirectoryHeroHighlight,
@@ -11,6 +11,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import { linksApi } from '../../utils/links';
+import { filterTools } from '../../utils/react-native-tools';
 
 export async function getStaticProps() {
   const records = tools;
@@ -51,15 +52,7 @@ export default function ReactNativeToolsPage({ itemListSchema, records }) {
     setSearchTerm(event.target.value);
   };
 
-  const searchResults = records.filter((record) => {
-    const matchesType = toolType
-      ? record.type.some((t) => t.toLowerCase() === toolType.toLowerCase())
-      : true;
-    const matchesSearch = searchTerm
-      ? record.description?.toLowerCase().includes(searchTerm.toLowerCase())
-      : true;
-    return matchesType && matchesSearch;
-  });
+  const searchResults = filterTools(records, { searchTerm, toolType });
 
   return (
     <Layout
@@ -112,7 +105,13 @@ export default function ReactNativeToolsPage({ itemListSchema, records }) {
           </div>
           <div className="col-span-5">
             <div className="mb-6">
-              <SearchBar searchTerm={searchTerm} handleChange={handleChange} />
+              <SearchInput
+                value={searchTerm}
+                onChange={handleChange}
+                name="search"
+                aria-label="Search tools"
+                placeholder="Search for a description or tool name"
+              />
             </div>
             <ToolList records={searchResults} />
           </div>

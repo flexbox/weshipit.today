@@ -8,9 +8,9 @@ import { CompanyLogo } from './company-logo';
 import { Badge } from '../badge/badge';
 import { getVariantFromType } from './get-variant-from-type';
 import ReactMarkdown from 'react-markdown';
+import { toolHref } from './tool-urls';
 
 export function ToolCard({
-  id,
   name,
   slug,
   description,
@@ -29,12 +29,7 @@ export function ToolCard({
 
   return (
     <Surface radius="2xl" interactive className="overflow-hidden">
-      <Link
-        href={{
-          pathname: '/react-native-tools/[slug]',
-          query: { slug },
-        }}
-      >
+      <Link href={toolHref(slug)}>
         <div className="flex h-full flex-col justify-between">
           <div className="justify-start">
             <div className="flex items-center justify-between">
@@ -52,7 +47,7 @@ export function ToolCard({
                   </Text>
 
                   {/* shine box */}
-                  <div className="z-5 group-hover:animate-shine absolute -inset-full top-0 block h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent to-slate-300 opacity-40" />
+                  <div className="z-5 group-hover:animate-shine absolute -inset-full top-0 block h-full w-1/2 -skew-x-12 bg-linear-to-r from-transparent to-slate-300 opacity-40" />
                 </div>
               )}
             </div>

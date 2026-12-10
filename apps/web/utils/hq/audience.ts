@@ -26,7 +26,8 @@ function audienceId(name: AudienceName): string | undefined {
   return process.env[ENV[name]] || undefined;
 }
 
-function target(name: AudienceName) {
+/** The audience to write to; null outside production when Shipmail is not set up. */
+export function target(name: AudienceName) {
   const shipmail = getShipmail();
   const id = audienceId(name);
   if ((!shipmail || !id) && process.env.NODE_ENV === 'production') {

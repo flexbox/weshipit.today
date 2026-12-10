@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { ImageResponse } from 'next/og';
+import { fontSizeFor } from '../../utils/og/og-font-size';
 import { clampParam, loadFont, sendImage } from '../../utils/og/og-server';
 
 // "Title block" template from the weshipit blueprint design system: big
@@ -23,14 +24,6 @@ const MAX_PATH_LEN = 48;
 // center of the 1200×630 image, so the kicker, title and subline must fit in
 // the middle square.
 const SAFE_ZONE_WIDTH = 560;
-
-const fontSizeFor = (title: string): number => {
-  if (title.length <= 20) return 80;
-  if (title.length <= 40) return 64;
-  if (title.length <= 70) return 52;
-  if (title.length <= 110) return 42;
-  return 34;
-};
 
 const mono = (size: number, color: string) => ({
   color,
@@ -99,107 +92,105 @@ export default async function handler(
       ]);
 
     const image = new ImageResponse(
-      (
+      <div
+        style={{
+          backgroundColor: BACKGROUND,
+          backgroundImage: `linear-gradient(${GRID} 1px, transparent 1px), linear-gradient(90deg, ${GRID} 1px, transparent 1px)`,
+          backgroundSize: '40px 40px',
+          display: 'flex',
+          flexDirection: 'column',
+          height: '100%',
+          width: '100%',
+        }}
+      >
         <div
           style={{
-            backgroundColor: BACKGROUND,
-            backgroundImage: `linear-gradient(${GRID} 1px, transparent 1px), linear-gradient(90deg, ${GRID} 1px, transparent 1px)`,
-            backgroundSize: '40px 40px',
+            alignItems: 'center',
+            borderLeft: `10px solid ${CYAN}`,
             display: 'flex',
             flexDirection: 'column',
-            height: '100%',
-            width: '100%',
+            flexGrow: 1,
+            justifyContent: 'center',
+            // Offset the cyan border so the column is centered on the image.
+            paddingRight: 10,
           }}
         >
-          <div
-            style={{
-              alignItems: 'center',
-              borderLeft: `10px solid ${CYAN}`,
-              display: 'flex',
-              flexDirection: 'column',
-              flexGrow: 1,
-              justifyContent: 'center',
-              // Offset the cyan border so the column is centered on the image.
-              paddingRight: 10,
-            }}
-          >
-            {kicker ? (
-              <div
-                style={{
-                  ...mono(18, CYAN),
-                  fontWeight: 700,
-                  marginBottom: 26,
-                  maxWidth: SAFE_ZONE_WIDTH,
-                  textAlign: 'center',
-                }}
-              >
-                {kicker}
-              </div>
-            ) : null}
+          {kicker ? (
             <div
               style={{
-                color: INK,
-                fontFamily: 'Space Grotesk',
-                fontSize,
+                ...mono(18, CYAN),
                 fontWeight: 700,
-                letterSpacing: -fontSize * 0.025,
-                lineHeight: 1.08,
+                marginBottom: 26,
+                maxWidth: SAFE_ZONE_WIDTH,
+                textAlign: 'center',
+              }}
+            >
+              {kicker}
+            </div>
+          ) : null}
+          <div
+            style={{
+              color: INK,
+              fontFamily: 'Space Grotesk',
+              fontSize,
+              fontWeight: 700,
+              letterSpacing: -fontSize * 0.025,
+              lineHeight: 1.08,
+              textAlign: 'center',
+              width: SAFE_ZONE_WIDTH,
+            }}
+          >
+            {title}
+          </div>
+          {subline ? (
+            <div
+              style={{
+                color: MUTED,
+                fontFamily: 'Inter',
+                fontSize: 24,
+                fontWeight: 500,
+                marginTop: 26,
                 textAlign: 'center',
                 width: SAFE_ZONE_WIDTH,
               }}
             >
-              {title}
+              {subline}
             </div>
-            {subline ? (
-              <div
-                style={{
-                  color: MUTED,
-                  fontFamily: 'Inter',
-                  fontSize: 24,
-                  fontWeight: 500,
-                  marginTop: 26,
-                  textAlign: 'center',
-                  width: SAFE_ZONE_WIDTH,
-                }}
-              >
-                {subline}
-              </div>
-            ) : null}
-          </div>
+          ) : null}
+        </div>
+        <div
+          style={{
+            backgroundColor: BACKGROUND,
+            borderTop: `2px solid ${INK}`,
+            display: 'flex',
+            height: 92,
+          }}
+        >
           <div
             style={{
-              backgroundColor: BACKGROUND,
-              borderTop: `2px solid ${INK}`,
               display: 'flex',
-              height: 92,
+              flexDirection: 'column',
+              justifyContent: 'center',
+              padding: '0 28px',
+              width: 380,
             }}
           >
+            <div style={{ ...mono(12, LABEL), marginBottom: 6 }}>Project</div>
             <div
               style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                padding: '0 28px',
-                width: 380,
+                color: INK,
+                fontFamily: 'JetBrains Mono',
+                fontSize: 20,
+                fontWeight: 700,
               }}
             >
-              <div style={{ ...mono(12, LABEL), marginBottom: 6 }}>Project</div>
-              <div
-                style={{
-                  color: INK,
-                  fontFamily: 'JetBrains Mono',
-                  fontSize: 20,
-                  fontWeight: 700,
-                }}
-              >
-                weshipit.today
-              </div>
+              weshipit.today
             </div>
-            <StripCell label="Page" value={path} />
-            <StripCell label="Lang" value={lang} width={180} />
           </div>
+          <StripCell label="Page" value={path} />
+          <StripCell label="Lang" value={lang} width={180} />
         </div>
-      ),
+      </div>,
       {
         fonts: [
           {

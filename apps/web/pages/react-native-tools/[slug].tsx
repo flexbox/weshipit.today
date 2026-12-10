@@ -11,128 +11,23 @@ import {
 } from '@weshipit/ui';
 import { Layout } from '../../components/layout';
 import { tools } from '../../fixtures/tools.fixture';
+import {
+  toolPageResult,
+  toolStaticPaths,
+} from '../../utils/react-native-tools';
 
 import ReactMarkdown from 'react-markdown';
 import Link from 'next/link';
 import Head from 'next/head';
 import isNil from 'lodash/isNil';
-import take from 'lodash/take';
 import ChevronLeftIcon from '@heroicons/react/20/solid/ChevronLeftIcon';
 import { GetStaticPaths, GetStaticProps } from 'next';
 
-function stripMarkdown(md: string): string {
-  return md
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // [text](url) -> text
-    .replace(/(\*\*|__|\*|_|`)/g, '') // emphasis + code markers
-    .replace(/^\s*\d+\.\s+/gm, '') // numbered-list markers
-    .replace(/^\s*[-*+]\s+/gm, '') // bullet markers
-    .replace(/\s+/g, ' ') // newlines/multi-space -> single space
-    .trim();
-}
+export const getStaticPaths: GetStaticPaths = async () =>
+  toolStaticPaths(tools);
 
-function truncateAtWord(text: string, max: number): string {
-  if (text.length <= max) {
-    return text;
-  }
-  const cut = text.slice(0, max);
-  const lastSpace = cut.lastIndexOf(' ');
-  return `${cut.slice(0, lastSpace > 0 ? lastSpace : max)}…`;
-}
-
-export const getStaticPaths: GetStaticPaths = async () => {
-  const paths = tools
-    .filter((r) => r.slug)
-    .map((r) => ({ params: { slug: r.slug } }));
-
-  // Unknown slugs render on demand so removed tools can redirect (below)
-  // instead of returning a 404.
-  return { fallback: 'blocking', paths };
-};
-
-export const getStaticProps: GetStaticProps = async ({ params }) => {
-  const slug = params?.slug as string;
-  const record = tools.find((r) => r.slug === slug);
-
-  if (!record) {
-    // A tool we removed from the directory: send visitors and link equity to
-    // the directory rather than a dead end.
-    return {
-      redirect: { destination: '/react-native-tools', permanent: true },
-    };
-  }
-
-  const { description, description_success, name, platform, website_url } =
-    record;
-
-  const proseSource = description || description_success || '';
-  const plainDesc = stripMarkdown(proseSource);
-  // "React Native MMKV for React Native" reads like a typo.
-  const prefix = /react native/i.test(name) ? name : `${name} for React Native`;
-  const seoDescription =
-    record.seo_description ||
-    (plainDesc
-      ? `${prefix} — ${truncateAtWord(plainDesc, 155 - prefix.length - 3)}`
-      : `${prefix}.`);
-  const seoTitle = record.seo_title || prefix;
-
-  const sameType = tools.filter(
-    (r) => r.slug !== slug && r.type.some((t) => record.type.includes(t)),
-  );
-  const others = tools.filter(
-    (r) => r.slug !== slug && !r.type.some((t) => record.type.includes(t)),
-  );
-  // Same-category tools first: they are the real alternatives, and linking
-  // siblings to each other is what gives these pages internal links.
-  const alternatives = take(sameType, 6);
-  const recommendedRecords =
-    alternatives.length >= 3
-      ? alternatives
-      : take([...alternatives, ...others], 3);
-
-  const toolUrl = `https://weshipit.today/react-native-tools/${slug}`;
-
-  const softwareAppSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    applicationCategory: 'DeveloperApplication',
-    description: plainDesc ? truncateAtWord(plainDesc, 300) : null,
-    name,
-    operatingSystem: platform?.join(', ') || null,
-    url: website_url || null,
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        item: 'https://weshipit.today/react-native-tools',
-        name: 'React Native Tools',
-        position: 1,
-      },
-      {
-        '@type': 'ListItem',
-        item: toolUrl,
-        name,
-        position: 2,
-      },
-    ],
-  };
-
-  return {
-    props: {
-      breadcrumbSchema,
-      hasAlternatives: alternatives.length > 0,
-      recommendedRecords,
-      record,
-      seoDescription,
-      seoTitle,
-      softwareAppSchema,
-    },
-    revalidate: 86400,
-  };
-};
+export const getStaticProps: GetStaticProps = async ({ params }) =>
+  toolPageResult(params?.slug as string, tools);
 
 /** ["a", "b", "c"] → "a, b and c". */
 function listToSentence(items: string[]): string {
