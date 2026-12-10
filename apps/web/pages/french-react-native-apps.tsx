@@ -4,6 +4,10 @@ import { InferGetStaticPropsType } from 'next/types';
 import Image from 'next/image';
 import Link from 'next/link';
 import { formatAppsByCategory } from '../components/french-react-native-apps/format-apps-by-category';
+import {
+  appViews,
+  sortCategories,
+} from '../components/french-react-native-apps/app-views';
 import { linksApi } from '../utils/links';
 import kebabCase from 'lodash/kebabCase';
 import { useMemo, useState } from 'react';
@@ -30,7 +34,7 @@ export async function getStaticProps() {
 
   const categorizedApps = formatAppsByCategory(records);
 
-  categorizedApps.sort((a, b) => a.category.localeCompare(b.category));
+  sortCategories(categorizedApps);
 
   return {
     props: {
@@ -86,31 +90,16 @@ export default function FrenchReactNativePage({
   const heroTitle = `French companies using React Native in ${currentYear}`;
   const [viewMode, setViewMode] = useState<ViewMode>('category');
 
-  const allApps = useMemo(() => {
-    return categorizedApps.flatMap(
-      (category) => category.apps as filteredApp[],
-    );
-  }, [categorizedApps]);
-
-  const sortedApps = useMemo(() => {
-    return [...allApps].sort((a, b) => a.name.localeCompare(b.name));
-  }, [allApps]);
-
-  const iosApps = useMemo(
-    () => sortedApps.filter((app) => !!app.ios_url),
-    [sortedApps],
-  );
-  const androidApps = useMemo(
-    () => sortedApps.filter((app) => !!app.android_url),
-    [sortedApps],
-  );
-  const webApps = useMemo(
-    () => sortedApps.filter((app) => !!app.website_url),
-    [sortedApps],
-  );
-  const podcastApps = useMemo(
-    () => sortedApps.filter((app) => !!app.podcast_url),
-    [sortedApps],
+  const {
+    android: androidApps,
+    ios: iosApps,
+    podcast: podcastApps,
+    sortedApps,
+    web: webApps,
+  } = useMemo(
+    () =>
+      appViews(categorizedApps as { apps: filteredApp[]; category: string }[]),
+    [categorizedApps],
   );
 
   const viewOptions: { id: ViewMode; label: string }[] = [

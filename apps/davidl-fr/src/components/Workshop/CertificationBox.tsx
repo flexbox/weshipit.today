@@ -2,6 +2,11 @@ import Link from 'next/link';
 import React from 'react';
 import { H2, P } from '~/components/Typography';
 import { allWorkshops, countChallenges } from '~/pages/api/workshop';
+import {
+  certificationProgress,
+  challengesToUnlockCertification,
+  isCertificationUnlocked,
+} from './certificationThreshold';
 
 interface CertificationBoxProps {
   workshopsDone: number;
@@ -10,7 +15,10 @@ interface CertificationBoxProps {
 export const CertificationBox = ({ workshopsDone }: CertificationBoxProps) => {
   const numberChallenges = countChallenges(allWorkshops);
 
-  const workshopsDoneValue = (workshopsDone * 100) / numberChallenges;
+  const workshopsDoneValue = certificationProgress(
+    workshopsDone,
+    numberChallenges,
+  );
   const workshopsDoneInPercent = workshopsDoneValue.toFixed(2);
   const workshopsDoneWithPercent = workshopsDoneInPercent + '%';
 
@@ -29,7 +37,7 @@ export const CertificationBox = ({ workshopsDone }: CertificationBoxProps) => {
           style={{ width: workshopsDoneWithPercent }}
         ></div>
       </div>
-      {workshopsDoneValue > 80 ? (
+      {isCertificationUnlocked(workshopsDone, numberChallenges) ? (
         <>
           <P className="mt-2">
             🎉 Hooray! You’ve completed{' '}
@@ -41,8 +49,8 @@ export const CertificationBox = ({ workshopsDone }: CertificationBoxProps) => {
         </>
       ) : (
         <p className="text-gray-600 dark:text-gray-400">
-          Complete at least {Math.floor(numberChallenges * 0.8) + 1} of{' '}
-          {numberChallenges} challenges to unlock your certification.
+          Complete at least {challengesToUnlockCertification(numberChallenges)}{' '}
+          of {numberChallenges} challenges to unlock your certification.
         </p>
       )}
     </div>

@@ -17,7 +17,8 @@ if (typeof window !== 'undefined') {
   throw new Error('utils/hq/supabase is server-only');
 }
 
-function env(name: string): string {
+/** A required env var: throws when it is unset or empty. */
+export function env(name: string): string {
   const value = process.env[name];
   if (!value) throw new Error(`Missing environment variable ${name}`);
   return value;

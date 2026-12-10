@@ -1,3 +1,4 @@
+import { MagnifyingGlassIcon } from '@heroicons/react/20/solid';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../utils/cn';
 
@@ -49,6 +50,53 @@ export interface InputProps
 export function Input({ className, size, ...props }: InputProps) {
   return (
     <input className={cn(fieldVariants({ size }), className)} {...props} />
+  );
+}
+
+const searchIconVariants = cva(
+  'pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400',
+  {
+    defaultVariants: { size: 'md' },
+    variants: {
+      size: {
+        sm: ['left-2', 'size-4'],
+        md: ['left-3', 'size-4'],
+        lg: ['left-3.5', 'size-5'],
+      },
+    },
+  },
+);
+
+const searchPaddingVariants = cva('', {
+  defaultVariants: { size: 'md' },
+  variants: {
+    size: { sm: 'pl-7', md: 'pl-9', lg: 'pl-10' },
+  },
+});
+
+export type SearchInputProps = Omit<InputProps, 'type'>;
+
+/**
+ * Search field: an `Input` with `type="search"` and a magnifier. Give it an
+ * accessible name with a `<Label>` or `aria-label`; the icon is decorative.
+ */
+export function SearchInput({ className, size, ...props }: SearchInputProps) {
+  return (
+    <div className="relative w-full">
+      <MagnifyingGlassIcon
+        aria-hidden="true"
+        className={searchIconVariants({ size })}
+      />
+      <input
+        type="search"
+        className={cn(
+          fieldVariants({ size }),
+          searchPaddingVariants({ size }),
+          className,
+        )}
+        {...props}
+      />
+    </div>
   );
 }
 

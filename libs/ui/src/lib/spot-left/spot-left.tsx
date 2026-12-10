@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { nextMonthName, spotLeftLabel } from './spot-left-label';
 
 export interface SpotLeftProps {
   spotsLeft: number;
@@ -16,19 +17,6 @@ export const SPOT_AVAILABILITY = {
   growth: 2,
   enterprise: 1,
 } as const;
-
-const monthFormatters = {
-  en: new Intl.DateTimeFormat('en-US', { month: 'long' }),
-  fr: new Intl.DateTimeFormat('fr-FR', { month: 'long' }),
-};
-
-function nextMonthName(lang: 'en' | 'fr') {
-  const today = new Date();
-  // Day 1, so a 31st does not overflow past the next month.
-  return monthFormatters[lang].format(
-    new Date(today.getFullYear(), today.getMonth() + 1, 1),
-  );
-}
 
 const subscribe = () => () => undefined;
 const isServer = typeof window === 'undefined';
@@ -72,9 +60,7 @@ export function SpotLeft({
             {/* One text node: the parent is a flex row, where a nested
                 element would become its own item and lose the space. */}
             <span suppressHydrationWarning>
-              {lang === 'fr'
-                ? `Complet pour ${nextMonthInText}`
-                : `Fully booked for ${nextMonthInText}`}
+              {spotLeftLabel(spotsLeft, nextMonthInText, lang)}
             </span>
           </span>
         </div>
@@ -91,9 +77,7 @@ export function SpotLeft({
             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
           </span>
           <span suppressHydrationWarning>
-            {lang === 'fr'
-              ? `${spotsLeft} place${spotsLeft > 1 ? 's' : ''} disponible${spotsLeft > 1 ? 's' : ''} en ${nextMonthInText} ✨`
-              : `${spotsLeft} spot${spotsLeft > 1 ? 's' : ''} left in ${nextMonthInText} ✨`}
+            {spotLeftLabel(spotsLeft, nextMonthInText, lang)}
           </span>
         </span>
       </div>
