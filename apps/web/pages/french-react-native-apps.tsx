@@ -118,7 +118,7 @@ export default function FrenchReactNativePage({
       withHeader
       callToActionLink={{ href: '/', name: 'Work with us' }}
       callToActionButton={{
-        href: linksApi.airtable.FRENCH_REACT_NATIVE_APPS_FORM,
+        href: linksApi.github.FRENCH_REACT_NATIVE_APPS_PR,
         isExternalLink: true,
         name: 'Add your app',
       }}
@@ -134,9 +134,7 @@ export default function FrenchReactNativePage({
           We are building a list of french iOS and Android apps that are using
           React Native in {currentYear}. If you&apos;re working in a french
           company that uses React Native,{' '}
-          <a href={linksApi.airtable.FRENCH_REACT_NATIVE_APPS_FORM}>
-            add your app
-          </a>{' '}
+          <a href={linksApi.github.FRENCH_REACT_NATIVE_APPS_PR}>add your app</a>{' '}
           to the list.
         </p>
         <p>
@@ -220,7 +218,7 @@ export default function FrenchReactNativePage({
             tech companies.
           </Text>
           <Button
-            href={linksApi.airtable.FRENCH_REACT_NATIVE_APPS_FORM}
+            href={linksApi.github.FRENCH_REACT_NATIVE_APPS_PR}
             size="xxl"
             variant="outline"
             as="a"

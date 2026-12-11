@@ -46,8 +46,6 @@ export const EXCLUDED_PAGES = [
   '/desabonnement',
   '/hq',
   '/og-preview',
-  '/onboarding',
-  '/qr',
 ];
 
 /**

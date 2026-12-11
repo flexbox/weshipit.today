@@ -63,7 +63,7 @@ export default function ReactNativeToolsPage({ itemListSchema, records }) {
       withHeader
       withFooter
       callToActionLink={{
-        href: linksApi.airtable.TOOLS_FORM,
+        href: linksApi.github.TOOLS_PR,
         isExternalLink: true,
         name: 'Add a tool',
       }}

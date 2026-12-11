@@ -7,7 +7,6 @@ export * from './lib/field/field';
 export * from './lib/utils/cn';
 export * from './lib/spot-left/spot-left';
 export * from './lib/faq/faq';
-export * from './lib/airtable-toggle-form/airtable-toggle-form';
 export * from './lib/app-badge/AppBadge';
 export * from './lib/badge/badge';
 export * from './lib/button/button';

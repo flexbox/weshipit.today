@@ -7,7 +7,7 @@ interface HeaderLinksForToolsProps {
 }
 
 export function HeaderLinksForTools({
-  buttonLink = linksApi.airtable.TOOLS_FORM,
+  buttonLink = linksApi.github.TOOLS_PR,
   buttonText = 'Add a React Native Tool',
 }: HeaderLinksForToolsProps) {
   return (

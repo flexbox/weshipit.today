@@ -101,4 +101,3 @@ Independent French-language reviews and comparisons, published with affiliate li
 ## Optional
 
 - [Agentic Sprint React Native (FR)](https://weshipit.today/agentic-sprint): One-month online batch for React Native developers — build AI agents that triage Sentry crashes, write Maestro tests, and prepare EAS releases on your own app.
-- [Indie Hackers Coding Retreat](https://weshipit.today/retreat): A week of immersive coding, learning, and networking.

@@ -156,7 +156,7 @@ export default function ReactNativeStartersPage({
         name: category.title,
       }))}
       callToActionButton={{
-        href: linksApi.airtable.TEMPLATE_FORM,
+        href: linksApi.github.STARTERS_PR,
         isExternalLink: true,
         name: 'Add a React Native Boilerplate',
       }}
@@ -238,7 +238,7 @@ export default function ReactNativeStartersPage({
             <p>
               If you find a useful template that&apos;s not in the list, but
               should be - please let us know! You can also{' '}
-              <Hyperlink href={linksApi.airtable.TEMPLATE_FORM} isExternal>
+              <Hyperlink href={linksApi.github.STARTERS_PR} isExternal>
                 submit your custom template here
               </Hyperlink>
               .

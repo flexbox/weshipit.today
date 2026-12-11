@@ -3,24 +3,17 @@ export const linksApi = {
     INCUBATEUR_SOLOPRENEUR:
       'https://www.incubateursolopreneur.fr/rejoindre/david-leuliette',
   },
-  airtable: {
-    CODING_RETREAT_FORM:
-      'https://airtable.com/appM394dCiLp3DoaF/shr3Ubj3BroW6DS5c',
-    CONSULTATION_FORM_EMBED:
-      'https://airtable.com/embed/app9rX548UNFBnnCt/shryVoJ3nzyeq2P4s',
-    FRENCH_REACT_NATIVE_APPS_FORM:
-      'https://github.com/flexbox/weshipit.today/blob/main/apps/web/fixtures/french-apps.fixture.ts',
-    OFFICE_HOUR_FORM_EMBED: 'https://airtable.com/embed/shrbgrlfblUkIFovF',
-    PAIR_PROGRAMMING_FORM_EMBED: 'https://airtable.com/embed/shrbgrlfblUkIFovF',
-    RESOURCES_FORM: 'https://airtable.com/appLcVC7NmRBu1itw/shrWiSoEoiToGa7pB',
-    TEMPLATE_FORM:
-      'https://github.com/flexbox/weshipit.today/blob/main/apps/web/fixtures/starters.fixture.ts',
-    TOOLS_FORM:
-      'https://github.com/flexbox/weshipit.today/blob/main/apps/web/fixtures/tools.fixture.ts',
-  },
   cal: {
     ONBOARDING: 'https://cal.com/davidl/weshipit-onboarding',
     PARTNER: 'https://cal.com/davidl/partner',
+  },
+  github: {
+    FRENCH_REACT_NATIVE_APPS_PR:
+      'https://github.com/flexbox/weshipit.today/blob/main/apps/web/fixtures/french-apps.fixture.ts',
+    STARTERS_PR:
+      'https://github.com/flexbox/weshipit.today/blob/main/apps/web/fixtures/starters.fixture.ts',
+    TOOLS_PR:
+      'https://github.com/flexbox/weshipit.today/blob/main/apps/web/fixtures/tools.fixture.ts',
   },
   notion: {
     AGENTIC_SPRINT_FORM:

@@ -84,6 +84,12 @@ const nextConfig = {
         permanent: true,
         source: `/react-native-tools/${slug}`,
       })),
+      // Retired pages (they embedded Airtable forms).
+      ...['/onboarding', '/qr', '/retreat'].map((source) => ({
+        destination: '/',
+        permanent: true,
+        source,
+      })),
       // Transcripts are now part of the episode page.
       {
         destination: '/podcast/:slug#transcript',
