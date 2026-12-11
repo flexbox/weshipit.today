@@ -3,7 +3,7 @@
 import { Button } from '@weshipit/ui/button/button';
 import { Surface } from '@weshipit/ui/surface/surface';
 import { Text } from '@weshipit/ui/text/text';
-import { PaperAirplaneIcon } from '@heroicons/react/20/solid';
+import { PaperAirplaneIcon } from '@heroicons-animated/react/paper-airplane';
 import clsx from 'clsx';
 import { FormEvent, useState } from 'react';
 import { track } from '../utils/analytics';
@@ -241,14 +241,7 @@ export function SelfAuditReportForm({
           className="w-full justify-center"
           disabled={formStatus === 'submitting'}
           aria-disabled={isSent || undefined}
-          accessoryRight={
-            isSent ? (
-              <PaperAirplaneIcon
-                aria-hidden="true"
-                className="-mr-0.5 ml-2 size-5"
-              />
-            ) : undefined
-          }
+          iconRight={isSent ? PaperAirplaneIcon : undefined}
         >
           {isSent
             ? labels.successTitle

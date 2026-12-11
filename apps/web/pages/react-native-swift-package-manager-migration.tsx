@@ -8,7 +8,6 @@ import {
   Surface,
   Text,
 } from '@weshipit/ui';
-import { ArrowRightIcon } from '@heroicons/react/16/solid';
 import { CheckIcon } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -18,6 +17,7 @@ import {
   CocoaPodsCountdown,
 } from '../components/cocoapods-countdown';
 import { SpmReadinessAudit } from '../components/spm-readiness-audit';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 const FAQ_ITEMS = [
   {
@@ -204,16 +204,12 @@ export default function ReactNativeSwiftPackageManagerMigration() {
                 Check my readiness
               </LinkButton>
               <LinkButton
+                iconRight={ArrowRightIcon}
                 variant="outline"
-                className="group"
                 size="xl"
                 href="/audit"
               >
                 Get migration help
-                <ArrowRightIcon
-                  aria-hidden="true"
-                  className="-mr-0.5 ml-2 size-4 transition-transform group-hover:translate-x-1"
-                />
               </LinkButton>
             </>
           }

@@ -11,7 +11,6 @@ import {
   Text,
 } from '@weshipit/ui';
 import { linksApi } from '../../utils/links';
-import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid';
 import Image from 'next/image';
 import Head from 'next/head';
@@ -24,6 +23,7 @@ import { CheckCircleIcon as AnimatedCheckCircleIcon } from '@heroicons-animated/
 import { ClockIcon as AnimatedClockIcon } from '@heroicons-animated/react/clock';
 import { Cog6ToothIcon as AnimatedCog6ToothIcon } from '@heroicons-animated/react/cog-6-tooth';
 import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 interface MigrationProps {
   customers: CustomerProps[];
@@ -171,6 +171,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
               </Text>
               <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
                 <Button
+                  iconRight={ArrowRightIcon}
                   href={linksApi.cal.ONBOARDING}
                   as="a"
                   isExternalLink
@@ -178,8 +179,7 @@ export function Migration({ customers, feedback }: MigrationProps) {
                   size="xl"
                   className="font-medium"
                 >
-                  Book a Free Strategy Call{' '}
-                  <ArrowRightIcon className="ml-2 h-4 w-4" />
+                  Book a Free Strategy Call
                 </Button>
               </div>
               <div className="flex items-center gap-4 pt-2 justify-center">

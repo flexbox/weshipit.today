@@ -12,7 +12,6 @@ import {
 } from '@weshipit/ui';
 
 import {
-  ArrowRightIcon,
   CalendarDaysIcon,
   CheckCircleIcon,
   CheckIcon,
@@ -32,6 +31,7 @@ import { RocketLaunchIcon as AnimatedRocketLaunchIcon } from '@heroicons-animate
 import { SparklesIcon as AnimatedSparklesIcon } from '@heroicons-animated/react/sparkles';
 import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
 import { WrenchScrewdriverIcon as AnimatedWrenchScrewdriverIcon } from '@heroicons-animated/react/wrench-screwdriver';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 const AFFILIATE_URL = linksApi.affiliate.INCUBATEUR_SOLOPRENEUR;
 const CODE_REDUCTION_URL = '/code-reduction-solopreneur';
@@ -133,6 +133,7 @@ function HeroSection() {
 
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Button
+            iconRight={ArrowRightIcon}
             href={AFFILIATE_URL}
             as="a"
             size="xl"
@@ -141,7 +142,6 @@ function HeroSection() {
             withExternalLinkIcon={false}
           >
             {CTA_LABEL}
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
           </Button>
           <Button as="a" href="#programme" size="xl" variant="outline">
             Voir le programme des 4 lives
@@ -477,6 +477,7 @@ function PrixSection() {
 
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <Button
+            iconRight={ArrowRightIcon}
             href={AFFILIATE_URL}
             as="a"
             size="lg"
@@ -485,7 +486,6 @@ function PrixSection() {
             withExternalLinkIcon={false}
           >
             {CTA_LABEL}
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
           </Button>
           <LinkButton
             href={`${CODE_REDUCTION_URL}#comparatif`}
@@ -535,10 +535,15 @@ function OnLeFaitEnsembleSection() {
           </Text>
           <Link
             href={AVIS_URL}
+            data-animate-icons=""
             className="inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-2 hover:underline"
           >
             Lire mon avis détaillé après 6 mois d&apos;incubation
-            <ArrowRightIcon className="h-3.5 w-3.5" />
+            <AnimatedIcon
+              icon={ArrowRightIcon}
+              size="xs"
+              className="[&_svg]:stroke-2"
+            />
           </Link>
         </Surface>
       </Container>
@@ -619,6 +624,7 @@ function CtaFinalSection() {
             </Text>
 
             <Button
+              iconRight={ArrowRightIcon}
               href={AFFILIATE_URL}
               as="a"
               size="xxl"
@@ -628,7 +634,6 @@ function CtaFinalSection() {
               className="mx-auto justify-center"
             >
               {CTA_LABEL}
-              <ArrowRightIcon className="ml-2 h-4 w-4" />
             </Button>
 
             <Text

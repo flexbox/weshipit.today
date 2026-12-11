@@ -8,10 +8,10 @@ import {
   Surface,
   Text,
 } from '@weshipit/ui';
-import { ArrowRightIcon } from '@heroicons/react/24/solid';
 import Head from 'next/head';
 import { Layout } from '../components/layout';
 import { SecurityAudit } from '../components/security-audit';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 const FAQ_ITEMS = [
   {
@@ -109,13 +109,12 @@ export default function ReactNativeSecurityAudit() {
                 Start the audit
               </LinkButton>
               <LinkButton
+                iconRight={ArrowRightIcon}
                 variant="outline"
-                className="group"
                 size="xl"
                 href="/audit"
               >
                 Get a full audit
-                <ArrowRightIcon className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </LinkButton>
             </>
           }

@@ -9,7 +9,6 @@ import {
   Surface,
   Text,
 } from '@weshipit/ui';
-import { ArrowRightIcon } from '@heroicons/react/24/solid';
 import { CheckIcon } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -19,6 +18,8 @@ import {
   DEVICE_HUB_CHANGES,
   VERIFIED_ON,
 } from '../content/device-hub-alternatives';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
+import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
 
 const FAQ_ITEMS = [
   {
@@ -165,13 +166,12 @@ export default function XcodeDeviceHubAlternatives() {
                 Compare the 4 tools
               </LinkButton>
               <LinkButton
+                iconRight={ArrowRightIcon}
                 variant="outline"
-                className="group"
                 size="xl"
                 href="/audit"
               >
                 Audit my iOS setup
-                <ArrowRightIcon className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </LinkButton>
             </>
           }
@@ -238,7 +238,11 @@ export default function XcodeDeviceHubAlternatives() {
                     </Text>
                     <Text as="p" variant="h6" className="mt-3">
                       {nameOf(pick)}
-                      <ArrowRightIcon className="ml-2 inline h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      <AnimatedIcon
+                        icon={ArrowRightIcon}
+                        size="sm"
+                        className="ml-2 align-[-0.125em] [&_svg]:stroke-2"
+                      />
                     </Text>
                   </Surface>
                 </a>

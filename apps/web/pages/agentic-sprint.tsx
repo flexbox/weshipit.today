@@ -11,7 +11,6 @@ import {
 } from '@weshipit/ui';
 
 import {
-  ArrowRightIcon,
   CalendarDaysIcon,
   CheckIcon,
   ShieldCheckIcon,
@@ -31,6 +30,7 @@ import { CommandLineIcon as AnimatedCommandLineIcon } from '@heroicons-animated/
 import { RocketLaunchIcon as AnimatedRocketLaunchIcon } from '@heroicons-animated/react/rocket-launch';
 import { ShieldCheckIcon as AnimatedShieldCheckIcon } from '@heroicons-animated/react/shield-check';
 import { WrenchScrewdriverIcon as AnimatedWrenchScrewdriverIcon } from '@heroicons-animated/react/wrench-screwdriver';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 const CTA_LABEL = 'Réserver ma place — 490 € HT';
 const CTA_LABEL_SHORT = 'Réserver ma place';
@@ -126,6 +126,7 @@ function HeroSection() {
 
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Button
+            iconRight={ArrowRightIcon}
             href={CTA_URL}
             as="a"
             size="xl"
@@ -134,7 +135,6 @@ function HeroSection() {
             withExternalLinkIcon={false}
           >
             {CTA_LABEL}
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
           </Button>
           <Button as="a" href="#programme" size="xl" variant="outline">
             Voir le programme
@@ -602,6 +602,7 @@ function PrixSection() {
                 la plupart des freelances)
               </Text>
               <Button
+                iconRight={ArrowRightIcon}
                 href={CTA_URL}
                 as="a"
                 size="lg"
@@ -611,7 +612,6 @@ function PrixSection() {
                 className="w-full justify-center"
               >
                 {CTA_LABEL_SHORT}
-                <ArrowRightIcon className="ml-2 h-4 w-4" />
               </Button>
               <Text
                 as="div"
@@ -734,6 +734,7 @@ function CtaFinalSection() {
             </Text>
 
             <Button
+              iconRight={ArrowRightIcon}
               href={CTA_URL}
               as="a"
               size="xxl"
@@ -743,7 +744,6 @@ function CtaFinalSection() {
               className="mx-auto justify-center"
             >
               {CTA_LABEL}
-              <ArrowRightIcon className="ml-2 h-4 w-4" />
             </Button>
 
             <Text

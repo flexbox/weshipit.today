@@ -21,7 +21,6 @@ import {
   EyeSlashIcon,
   XMarkIcon,
   CheckIcon,
-  ArrowRightIcon,
   PlayIcon,
 } from '@heroicons/react/24/outline';
 import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
@@ -34,6 +33,7 @@ import { CurrencyDollarIcon as AnimatedCurrencyDollarIcon } from '@heroicons-ani
 import { ExclamationTriangleIcon as AnimatedExclamationTriangleIcon } from '@heroicons-animated/react/exclamation-triangle';
 import { MagnifyingGlassIcon as AnimatedMagnifyingGlassIcon } from '@heroicons-animated/react/magnifying-glass';
 import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 interface BonjourPageProps {
   customers: Customer[];
@@ -91,6 +91,7 @@ function HeroSection() {
 
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button
+              iconRight={ArrowRightIcon}
               href={linksApi.cal.ONBOARDING}
               as="a"
               size="lg"
@@ -99,7 +100,6 @@ function HeroSection() {
               withExternalLinkIcon={false}
             >
               {CTA_LABEL}
-              <ArrowRightIcon className="ml-2 h-4 w-4" />
             </Button>
             <Button as="a" href="#video" size="lg" variant="outline">
               <PlayIcon className="mr-2 h-4 w-4" />
@@ -530,6 +530,7 @@ function PricingSection() {
               </div>
 
               <Button
+                iconRight={ArrowRightIcon}
                 href={linksApi.stripe.MONTHLY_PLAN}
                 as="a"
                 size="xl"
@@ -539,7 +540,6 @@ function PricingSection() {
                 className="w-full justify-center"
               >
                 {CTA_LABEL}
-                <ArrowRightIcon className="ml-2 h-4 w-4" />
               </Button>
             </div>
           </Surface>
@@ -726,6 +726,7 @@ function CtaFinalSection() {
             </Text>
 
             <Button
+              iconRight={ArrowRightIcon}
               href={linksApi.stripe.MONTHLY_PLAN}
               as="a"
               size="xxl"
@@ -735,7 +736,6 @@ function CtaFinalSection() {
               className="mx-auto justify-center"
             >
               {CTA_LABEL}
-              <ArrowRightIcon className="ml-2 h-4 w-4" />
             </Button>
 
             <Text

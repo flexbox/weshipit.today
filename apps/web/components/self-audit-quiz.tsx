@@ -6,7 +6,7 @@ import {
   Surface,
   Text,
 } from '@weshipit/ui';
-import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/16/solid';
+import { ArrowLeftIcon } from '@heroicons/react/16/solid';
 import clsx from 'clsx';
 import { useState } from 'react';
 import { ANSWER_VALUES, encodeGaps } from '../utils/audits/answers';
@@ -15,6 +15,7 @@ import {
   SELF_AUDIT_LABELS,
   SelfAuditReportForm,
 } from './self-audit-report-form';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 interface SelfAuditQuizProps {
   audit: SelfAudit;
@@ -167,16 +168,13 @@ export function SelfAuditQuiz({ audit, headingAs = 'h2' }: SelfAuditQuizProps) {
                 {page.cta.text}
               </Text>
               <LinkButton
+                iconRight={ArrowRightIcon}
                 href={page.cta.href}
                 variant="outline"
                 size="xl"
-                className="group mt-4"
+                className="mt-4"
               >
                 {page.cta.label}
-                <ArrowRightIcon
-                  className="-mr-0.5 ml-2 size-4 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
               </LinkButton>
             </div>
           </FadeIn>
@@ -290,9 +288,9 @@ export function SelfAuditQuiz({ audit, headingAs = 'h2' }: SelfAuditQuizProps) {
           {labels.previous}
         </Button>
         <Button
+          iconRight={isLastStep ? undefined : ArrowRightIcon}
           variant="primary"
           size="lg"
-          className="group"
           disabled={currentScore.answered < currentScore.total}
           onClick={handleNext}
         >
@@ -301,10 +299,6 @@ export function SelfAuditQuiz({ audit, headingAs = 'h2' }: SelfAuditQuizProps) {
           ) : (
             <>
               {labels.next} {CATEGORIES[currentStep + 1].label}
-              <ArrowRightIcon
-                className="-mr-0.5 ml-2 size-4 transition-transform group-hover:translate-x-1"
-                aria-hidden="true"
-              />
             </>
           )}
         </Button>

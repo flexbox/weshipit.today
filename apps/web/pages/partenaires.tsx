@@ -12,7 +12,6 @@ import {
 } from '@weshipit/ui';
 
 import {
-  ArrowRightIcon,
   BriefcaseIcon,
   CheckIcon,
   EnvelopeIcon,
@@ -35,6 +34,7 @@ import { EnvelopeIcon as AnimatedEnvelopeIcon } from '@heroicons-animated/react/
 import { MegaphoneIcon as AnimatedMegaphoneIcon } from '@heroicons-animated/react/megaphone';
 import { MicrophoneIcon as AnimatedMicrophoneIcon } from '@heroicons-animated/react/microphone';
 import { PlayCircleIcon as AnimatedPlayCircleIcon } from '@heroicons-animated/react/play-circle';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 const CTA_LABEL = 'Réserver un appel de 20 min';
 const CTA_URL = linksApi.cal.PARTNER;
@@ -121,6 +121,7 @@ function HeroSection() {
 
             <div className="flex flex-col gap-4 sm:flex-row">
               <Button
+                iconRight={ArrowRightIcon}
                 href={CTA_URL}
                 as="a"
                 size="xl"
@@ -130,7 +131,6 @@ function HeroSection() {
                 className="min-h-11 justify-center"
               >
                 {CTA_LABEL}
-                <ArrowRightIcon className="ml-2 h-4 w-4" />
               </Button>
               <Button
                 as="a"
@@ -455,6 +455,7 @@ function ChannelsSection() {
 
         <div className="mt-10 flex flex-col items-center gap-3">
           <Button
+            iconRight={ArrowRightIcon}
             href={CTA_URL}
             as="a"
             size="xl"
@@ -464,7 +465,6 @@ function ChannelsSection() {
             className="min-h-11 justify-center"
           >
             {CTA_LABEL}
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
           </Button>
           <Text variant="small" tone="muted">
             Proposition écrite sous 48 h, aucun engagement avant.
@@ -656,6 +656,7 @@ function OffersSection() {
 
         <div className="mt-10 text-center">
           <Button
+            iconRight={ArrowRightIcon}
             href={CTA_URL}
             as="a"
             size="xl"
@@ -665,7 +666,6 @@ function OffersSection() {
             className="min-h-11"
           >
             {CTA_LABEL}
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
           </Button>
         </div>
       </Container>
@@ -846,6 +846,7 @@ function FinalCtaSection() {
             </Text>
 
             <Button
+              iconRight={ArrowRightIcon}
               href={CTA_URL}
               as="a"
               size="xxl"
@@ -855,7 +856,6 @@ function FinalCtaSection() {
               className="mx-auto justify-center"
             >
               {CTA_LABEL}
-              <ArrowRightIcon className="ml-2 h-4 w-4" />
             </Button>
 
             <Text

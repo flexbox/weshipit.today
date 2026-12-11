@@ -54,7 +54,7 @@ export function PodcastEpisodeCard({ episode }: PodcastEpisodeCardProps) {
                 isExternalLink={true}
                 size="md"
                 variant="outline"
-                accessoryLeft={<SpotifyIcon />}
+                iconLeft={SpotifyIcon}
               >
                 Spotify
               </Button>
@@ -66,7 +66,7 @@ export function PodcastEpisodeCard({ episode }: PodcastEpisodeCardProps) {
                 isExternalLink={true}
                 size="md"
                 variant="outline"
-                accessoryLeft={<ApplePodcastIcon />}
+                iconLeft={ApplePodcastIcon}
               >
                 Apple Podcast
               </Button>

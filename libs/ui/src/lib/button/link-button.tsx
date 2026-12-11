@@ -1,11 +1,15 @@
 import Link, { LinkProps } from 'next/link';
-import { buttonVariants } from './button';
+import {
+  animateIconsArea,
+  ButtonIcon,
+  buttonVariants,
+  type ButtonIconsProps,
+} from './button';
 import { VariantProps } from 'class-variance-authority';
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/20/solid';
 
 export interface LinkButtonProps
-  extends VariantProps<typeof buttonVariants>,
-    LinkProps {
+  extends VariantProps<typeof buttonVariants>, ButtonIconsProps, LinkProps {
   className?: string;
   children: React.ReactNode;
   isExternalLink?: boolean;
@@ -15,6 +19,8 @@ export interface LinkButtonProps
 export function LinkButton({
   children,
   className,
+  iconLeft,
+  iconRight,
   size,
   variant,
   isExternalLink = false,
@@ -27,10 +33,15 @@ export function LinkButton({
         className={buttonVariants({ className, size, variant })}
         target="_blank"
         rel="noopener noreferrer"
+        {...animateIconsArea}
         {...rest}
       >
-        <div className="flex">
+        <div className="flex items-center">
+          {iconLeft && <ButtonIcon icon={iconLeft} side="left" size={size} />}
           {children}
+          {iconRight && (
+            <ButtonIcon icon={iconRight} side="right" size={size} />
+          )}
 
           {withExternalLinkIcon && (
             <ArrowTopRightOnSquareIcon
@@ -44,8 +55,14 @@ export function LinkButton({
   }
 
   return (
-    <Link className={buttonVariants({ className, size, variant })} {...rest}>
+    <Link
+      className={buttonVariants({ className, size, variant })}
+      {...animateIconsArea}
+      {...rest}
+    >
+      {iconLeft && <ButtonIcon icon={iconLeft} side="left" size={size} />}
       {children}
+      {iconRight && <ButtonIcon icon={iconRight} side="right" size={size} />}
     </Link>
   );
 }

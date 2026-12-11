@@ -250,7 +250,7 @@ export default function PodcastEpisodePage({
                       isExternalLink={true}
                       size="lg"
                       variant="spotify"
-                      accessoryLeft={<SpotifyIcon />}
+                      iconLeft={SpotifyIcon}
                     >
                       Écouter sur Spotify
                     </Button>
@@ -263,7 +263,7 @@ export default function PodcastEpisodePage({
                       isExternalLink={true}
                       size="lg"
                       variant="apple"
-                      accessoryLeft={<ApplePodcastIcon />}
+                      iconLeft={ApplePodcastIcon}
                     >
                       Écouter sur Apple Podcast
                     </Button>

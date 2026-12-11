@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import Image from 'next/image';
 import { Button, Text } from '@weshipit/ui';
-import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
+import { ArrowDownTrayIcon } from '@heroicons-animated/react/arrow-down-tray';
 
 import { SidebarLayout } from '../components/sidebar-layout';
 import { BANNERS, BannerSpec, bannerUrlFor } from '../components/banners';
@@ -228,7 +228,7 @@ export default function Index() {
               variant="outline"
               size="lg"
               onClick={downloadAllBanners}
-              accessoryLeft={<ArrowDownTrayIcon className="mr-2 h-4 w-4" />}
+              iconLeft={ArrowDownTrayIcon}
             >
               Download all assets
             </Button>

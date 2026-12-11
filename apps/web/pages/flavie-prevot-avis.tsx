@@ -12,7 +12,6 @@ import {
 } from '@weshipit/ui';
 
 import {
-  ArrowRightIcon,
   CheckCircleIcon,
   CheckIcon,
   ShieldCheckIcon,
@@ -31,6 +30,7 @@ import { RocketLaunchIcon as AnimatedRocketLaunchIcon } from '@heroicons-animate
 import { ScaleIcon as AnimatedScaleIcon } from '@heroicons-animated/react/scale';
 import { SparklesIcon as AnimatedSparklesIcon } from '@heroicons-animated/react/sparkles';
 import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 const AFFILIATE_URL = linksApi.affiliate.INCUBATEUR_SOLOPRENEUR;
 const AVIS_URL = '/avis-incubateur-solopreneur';
@@ -119,9 +119,14 @@ function HeroSection() {
         </Text>
 
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Button as="a" href="#en-bref" size="xl" variant="primary">
+          <Button
+            iconRight={ArrowRightIcon}
+            as="a"
+            href="#en-bref"
+            size="xl"
+            variant="primary"
+          >
             Le profil en 30 secondes
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
           </Button>
           <Button as="a" href="#reputation" size="xl" variant="outline">
             Avis et réputation
@@ -533,9 +538,13 @@ function PourAllerPlusLoinSection() {
                 {r.description}
               </Text>
               {r.cta && (
-                <LinkButton href={r.cta.href} size="md" variant="outline">
+                <LinkButton
+                  iconRight={ArrowRightIcon}
+                  href={r.cta.href}
+                  size="md"
+                  variant="outline"
+                >
                   {r.cta.label}
-                  <ArrowRightIcon className="ml-2 h-4 w-4" />
                 </LinkButton>
               )}
             </Surface>
@@ -614,9 +623,13 @@ function CtaFinalSection() {
             </Text>
 
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <LinkButton href={AVIS_URL} size="xxl" variant="primary">
+              <LinkButton
+                iconRight={ArrowRightIcon}
+                href={AVIS_URL}
+                size="xxl"
+                variant="primary"
+              >
                 {CTA_LABEL_SHORT}
-                <ArrowRightIcon className="ml-2 h-4 w-4" />
               </LinkButton>
               <LinkButton
                 href={CODE_REDUCTION_URL}

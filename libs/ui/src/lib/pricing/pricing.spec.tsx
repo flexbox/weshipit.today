@@ -2,6 +2,13 @@ import { render } from '@testing-library/react';
 
 import Pricing from './pricing';
 
+// heroicons-animated ships ESM only, which ts-jest cannot load.
+jest.mock(
+  '@heroicons-animated/react/arrow-right',
+  () => ({ ArrowRightIcon: () => null }),
+  { virtual: true },
+);
+
 describe('Pricing', () => {
   it('should render successfully', () => {
     const { baseElement } = render(<Pricing />);

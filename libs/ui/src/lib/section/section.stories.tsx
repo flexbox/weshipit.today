@@ -1,6 +1,6 @@
 import { Icon } from '../icon/icon';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 import {
-  ArrowRightIcon,
   CalendarDaysIcon,
   CheckIcon,
   CodeBracketIcon,
@@ -145,10 +145,7 @@ export const Hero: Story = {
           variant=&quot;plain&quot; spacing=&quot;hero&quot; leaves room for the
           fixed header above the first band.
         </Text>
-        <Button
-          size="xl"
-          accessoryRight={<ArrowRightIcon className="ml-2 size-4" />}
-        >
+        <Button iconRight={ArrowRightIcon} size="xl">
           Réserver ma place
         </Button>
       </Container>

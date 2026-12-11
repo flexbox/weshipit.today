@@ -15,12 +15,14 @@ import {
   Surface,
   Text,
 } from '@weshipit/ui';
-import { ArrowRightIcon, CalendarIcon } from '@heroicons/react/24/solid';
+import { CalendarIcon } from '@heroicons/react/24/solid';
 import { CheckCircleIcon } from '@heroicons/react/24/outline';
 import { linksApi } from '../../utils/links';
 
 import Head from 'next/head';
 import Link from 'next/link';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
+import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
 
 const AUDIT_URL = 'https://weshipit.today/audit';
 
@@ -394,7 +396,11 @@ function FreeTools() {
                 </Text>
                 <span className="mt-auto inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400">
                   Start for free
-                  <ArrowRightIcon className="ml-1.5 size-4 transition-transform group-hover:translate-x-1" />
+                  <AnimatedIcon
+                    icon={ArrowRightIcon}
+                    size="sm"
+                    className="ml-1.5 [&_svg]:stroke-2"
+                  />
                 </span>
               </Surface>
             </Link>
@@ -452,13 +458,12 @@ export function Audit({ customers }: AuditProps) {
                 Book a 30-min call
               </LinkButton>
               <LinkButton
+                iconRight={ArrowRightIcon}
                 variant="outline"
-                className="group"
                 size="xl"
                 href="#process"
               >
                 See how it works
-                <ArrowRightIcon className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
               </LinkButton>
             </>
           }

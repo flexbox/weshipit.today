@@ -9,6 +9,7 @@ export * from './lib/spot-left/spot-left';
 export * from './lib/faq/faq';
 export * from './lib/app-badge/AppBadge';
 export * from './lib/badge/badge';
+export * from './lib/button/brand-icons';
 export * from './lib/button/button';
 export * from './lib/button/link-button';
 export * from './lib/card/workflow-card';

@@ -13,7 +13,6 @@ import {
 
 import {
   AcademicCapIcon,
-  ArrowRightIcon,
   BoltIcon,
   ChartBarIcon,
   CheckCircleIcon,
@@ -32,6 +31,7 @@ import { linksApi } from '../utils/links';
 import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
 import { AcademicCapIcon as AnimatedAcademicCapIcon } from '@heroicons-animated/react/academic-cap';
 import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 const AFFILIATE_URL = linksApi.affiliate.INCUBATEUR_SOLOPRENEUR;
 const AVIS_URL = '/avis-incubateur-solopreneur';
@@ -148,9 +148,14 @@ function HeroSection() {
         </Text>
 
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Button as="a" href="#verdict" size="xl" variant="primary">
+          <Button
+            iconRight={ArrowRightIcon}
+            as="a"
+            href="#verdict"
+            size="xl"
+            variant="primary"
+          >
             Le verdict en 30 secondes
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
           </Button>
           <Button as="a" href="#criteres" size="xl" variant="outline">
             Comparaison détaillée
@@ -864,12 +869,12 @@ function CtaFinalSection() {
 
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <LinkButton
+                iconRight={ArrowRightIcon}
                 href={CODE_REDUCTION_URL}
                 size="xxl"
                 variant="primary"
               >
                 {CTA_LABEL_SHORT}
-                <ArrowRightIcon className="ml-2 h-4 w-4" />
               </LinkButton>
               <LinkButton href={AVIS_URL} size="xxl" variant="outline">
                 Lire l’avis Incubateur (6 mois)

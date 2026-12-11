@@ -3,6 +3,7 @@
 import { Icon } from '../icon/icon';
 import { useState, ElementType } from 'react';
 import Button from '../button/button';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 import {
   MagnifyingGlassIcon,
   BeakerIcon,
@@ -11,7 +12,6 @@ import {
   CheckIcon,
   ChatBubbleBottomCenterIcon,
   ChevronRightIcon,
-  ArrowRightIcon,
 } from '@heroicons/react/24/outline';
 import { SpotLeft, SPOT_AVAILABILITY } from '../spot-left/spot-left';
 import { Surface } from '../surface/surface';
@@ -686,15 +686,15 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
                     Retake Quiz
                   </Button>
                   <LinkButton
+                    iconRight={ArrowRightIcon}
                     href={plan.href}
                     size="lg"
                     className={cn(
-                      'bg-gradient-to-r text-white shadow-lg group',
+                      'bg-gradient-to-r text-white shadow-lg',
                       plan.color,
                     )}
                   >
                     {plan.cta}
-                    <ArrowRightIcon className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </LinkButton>
                 </div>
               </div>
@@ -764,14 +764,14 @@ export function PlanFinderSection({ ctaLink }: { ctaLink: string }) {
                     ))}
                   </ul>
                   <LinkButton
+                    iconRight={ArrowRightIcon}
                     href={p.href}
                     className={cn(
-                      'w-full bg-gradient-to-r text-white group',
+                      'w-full bg-gradient-to-r text-white',
                       p.color,
                     )}
                   >
                     {p.cta}
-                    <ArrowRightIcon className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </LinkButton>
                 </Surface>
               ),

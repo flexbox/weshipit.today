@@ -8,9 +8,9 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from 'react';
 import { cn } from '../utils/cn';
+import { usePrefersReducedMotion } from '../utils/use-prefers-reduced-motion';
 import {
   GlobeLine,
   GlobeView,
@@ -71,20 +71,6 @@ export interface GlobeSchematicProps {
   className?: string;
   /** Accessible description of the whole figure. */
   title?: string;
-}
-
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
-
-function usePrefersReducedMotion() {
-  return useSyncExternalStore(
-    (onChange) => {
-      const query = window.matchMedia?.(REDUCED_MOTION);
-      query?.addEventListener('change', onChange);
-      return () => query?.removeEventListener('change', onChange);
-    },
-    () => window.matchMedia?.(REDUCED_MOTION).matches ?? false,
-    () => false,
-  );
 }
 
 export function GlobeSchematic({

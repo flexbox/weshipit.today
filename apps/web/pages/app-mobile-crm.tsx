@@ -51,6 +51,8 @@ import {
 } from '../components/app-mobile-crm/mockups';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
+import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
 
 const CTA_LABEL = 'Réserver un diagnostic de 20 min';
 const CTA_LABEL_SHORT = 'Réserver un diagnostic';
@@ -541,9 +543,11 @@ function ParMetier() {
             <Surface elevation="raised" padding="sm" className="h-full">
               <Text variant="h6" as="h3" className="mb-1">
                 {title}{' '}
-                <span aria-hidden="true" className="text-accent">
-                  →
-                </span>
+                <AnimatedIcon
+                  icon={ArrowRightIcon}
+                  size="sm"
+                  className="align-[-0.125em] text-accent [&_svg]:stroke-2"
+                />
               </Text>
               <Text variant="c1" tone="muted">
                 {text}

@@ -7,8 +7,8 @@ import {
   type HTMLAttributes,
   type RefAttributes,
 } from 'react';
-import { useReducedMotion } from 'motion/react';
 import { cn } from '../utils/cn';
+import { usePrefersReducedMotion } from '../utils/use-prefers-reduced-motion';
 import {
   ANIMATE_ICONS_ATTRIBUTE,
   DEFAULT_TONE_BY_NAME,
@@ -74,7 +74,7 @@ export function AnimatedIcon({
 }: AnimatedIconProps) {
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const handleRef = useRef<AnimatedIconHandle>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const wrapper = wrapperRef.current;

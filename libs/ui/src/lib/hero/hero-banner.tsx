@@ -4,7 +4,7 @@ import { ReactNode } from 'react';
 
 import { PhoneAnimation } from './phone-animation';
 import { CalendarIcon } from '@heroicons/react/24/solid';
-import { ArrowRightIcon } from '@heroicons/react/24/solid';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 import { LinkButton } from '../button/link-button';
 import { SPOT_AVAILABILITY, SpotLeft } from '../spot-left/spot-left';
 import { Text } from '../text/text';
@@ -89,13 +89,12 @@ export function HeroBanner({
             Book a call with David
           </LinkButton>
           <LinkButton
+            iconRight={ArrowRightIcon}
             variant="outline"
-            className="group"
             size="xl"
             href="#pricing"
           >
             See pricing
-            <ArrowRightIcon className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
           </LinkButton>
         </>
       }

@@ -6,7 +6,7 @@ import { Surface } from '@weshipit/ui/surface/surface';
 import { FadeIn, FadeInStagger } from '@weshipit/ui/fade-in/fade-in';
 import { Text } from '@weshipit/ui/text/text';
 import { ArrowPathIcon } from '@heroicons/react/20/solid';
-import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/16/solid';
+import { ArrowLeftIcon } from '@heroicons/react/16/solid';
 import clsx from 'clsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -20,6 +20,7 @@ import {
 import type { Check } from '../utils/audits/types';
 import { IphoneDuoIllustration } from './iphone-duo-illustration';
 import { SelfAuditReportForm } from './self-audit-report-form';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 const CAL_LINK = 'https://cal.com/davidl/weshipit-onboarding';
 /** The wizard: the app's size first, then one step per Category. */
@@ -402,9 +403,9 @@ export function IphoneDuoReadiness({
           Previous
         </Button>
         <Button
+          iconRight={isLastStep ? undefined : ArrowRightIcon}
           variant="primary"
           size="lg"
-          className="group"
           disabled={!canContinue}
           onClick={() =>
             isLastStep ? setShowResults(true) : setCurrentStep(currentStep + 1)
@@ -413,13 +414,7 @@ export function IphoneDuoReadiness({
           {isLastStep ? (
             'See my score'
           ) : (
-            <>
-              Next: {STEPS[currentStep + 1].label}
-              <ArrowRightIcon
-                className="-mr-0.5 ml-2 size-4 transition-transform group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </>
+            <>Next: {STEPS[currentStep + 1].label}</>
           )}
         </Button>
       </div>

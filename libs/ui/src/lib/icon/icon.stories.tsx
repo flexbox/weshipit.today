@@ -3,7 +3,6 @@ import { useState } from 'react';
 import {
   CheckCircleIcon,
   CheckIcon,
-  ClipboardDocumentIcon,
   SparklesIcon,
   RocketLaunchIcon,
   StarIcon,
@@ -26,6 +25,8 @@ import { RocketLaunchIcon as AnimatedRocketLaunchIcon } from '@heroicons-animate
 import { SparklesIcon as AnimatedSparklesIcon } from '@heroicons-animated/react/sparkles';
 import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
 import { BellIcon as AnimatedBellIcon } from '@heroicons-animated/react/bell';
+import { CheckIcon as AnimatedCheckIcon } from '@heroicons-animated/react/check';
+import { ClipboardDocumentIcon as AnimatedClipboardDocumentIcon } from '@heroicons-animated/react/clipboard-document';
 import { AnimatedIcon } from './animated-icon';
 import { Icon } from './icon';
 import { ICON_CATALOG, type IconSet } from './icon-catalog.generated';
@@ -300,12 +301,9 @@ export const InsideComponents: Story = {
         <Icon icon={CheckIcon} size="xs" />
         Vérifié
       </Badge>
-      <Button className="gap-1.5">
-        <Icon icon={ClipboardDocumentIcon} size="sm" />
-        Copy link
-      </Button>
-      <Button variant="outline" className="gap-1.5">
-        <Icon icon={CheckIcon} size="sm" tone="success" />
+      {/* A button takes its icon as a prop: see the Button stories. */}
+      <Button iconLeft={AnimatedClipboardDocumentIcon}>Copy link</Button>
+      <Button iconLeft={AnimatedCheckIcon} variant="outline">
         Copied
       </Button>
     </div>

@@ -12,7 +12,6 @@ import {
 } from '@weshipit/ui';
 
 import {
-  ArrowRightIcon,
   CalendarDaysIcon,
   CheckCircleIcon,
   CheckIcon,
@@ -35,6 +34,7 @@ import { ScaleIcon as AnimatedScaleIcon } from '@heroicons-animated/react/scale'
 import { ShieldCheckIcon as AnimatedShieldCheckIcon } from '@heroicons-animated/react/shield-check';
 import { SparklesIcon as AnimatedSparklesIcon } from '@heroicons-animated/react/sparkles';
 import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 const CTA_LABEL = 'Activer mon code réduction (-910 €)';
 const CTA_LABEL_SHORT = 'Activer le code réduction';
@@ -173,12 +173,12 @@ function HeroSection() {
 
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <LinkButton
+            iconRight={ArrowRightIcon}
             href={`${CODE_REDUCTION_URL}#comparatif`}
             size="xl"
             variant="primary"
           >
             Voir le code réduction (-910 €)
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
           </LinkButton>
           <Button as="a" href="#verdict" size="xl" variant="outline">
             {SECONDARY_CTA}
@@ -743,9 +743,15 @@ function ComparatifAlternativesSection() {
           Comparaison détaillée avec Marketing Mania&nbsp;:{' '}
           <Link
             href="/incubateur-solopreneur-vs-marketing-mania"
+            data-animate-icons=""
             className="font-medium text-accent underline-offset-2 hover:underline"
           >
-            Incubateur Solopreneur vs Marketing Mania →
+            Incubateur Solopreneur vs Marketing Mania
+            <AnimatedIcon
+              icon={ArrowRightIcon}
+              size="xs"
+              className="ml-1 align-[-0.125em] [&_svg]:stroke-2"
+            />
           </Link>
         </Text>
       </Container>
@@ -955,6 +961,7 @@ function PrixEtCodeReductionSection() {
 
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <Button
+            iconRight={ArrowRightIcon}
             href={AFFILIATE_URL}
             as="a"
             size="lg"
@@ -963,7 +970,6 @@ function PrixEtCodeReductionSection() {
             withExternalLinkIcon={false}
           >
             {CTA_LABEL}
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
           </Button>
           <LinkButton
             href={`${CODE_REDUCTION_URL}#comparatif`}
@@ -1063,6 +1069,7 @@ function CtaFinalSection() {
             </Text>
 
             <Button
+              iconRight={ArrowRightIcon}
               href={AFFILIATE_URL}
               as="a"
               size="xxl"
@@ -1072,7 +1079,6 @@ function CtaFinalSection() {
               className="mx-auto justify-center"
             >
               {CTA_LABEL}
-              <ArrowRightIcon className="ml-2 h-4 w-4" />
             </Button>
 
             <Text

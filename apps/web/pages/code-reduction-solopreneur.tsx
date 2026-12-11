@@ -12,7 +12,6 @@ import {
 } from '@weshipit/ui';
 
 import {
-  ArrowRightIcon,
   CalendarDaysIcon,
   CheckCircleIcon,
   CheckIcon,
@@ -32,6 +31,7 @@ import { ShieldCheckIcon as AnimatedShieldCheckIcon } from '@heroicons-animated/
 import { SparklesIcon as AnimatedSparklesIcon } from '@heroicons-animated/react/sparkles';
 import { TagIcon as AnimatedTagIcon } from '@heroicons-animated/react/tag';
 import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
+import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
 const CTA_LABEL = 'Activer mon code réduction (-910 €)';
 const CTA_LABEL_SHORT = 'Activer le code réduction';
@@ -159,6 +159,7 @@ function HeroSection() {
 
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Button
+            iconRight={ArrowRightIcon}
             href={AFFILIATE_URL}
             as="a"
             size="xl"
@@ -167,7 +168,6 @@ function HeroSection() {
             withExternalLinkIcon={false}
           >
             {CTA_LABEL}
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
           </Button>
           <Button as="a" href="#comparatif" size="xl" variant="outline">
             Voir le comparatif des prix
@@ -262,10 +262,15 @@ function CestQuoiSection() {
 
           <Link
             href="/avis-incubateur-solopreneur"
+            data-animate-icons=""
             className="mt-8 inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-2 hover:underline"
           >
             Lire mon avis détaillé après 6 mois d&apos;incubation
-            <ArrowRightIcon className="h-3.5 w-3.5" />
+            <AnimatedIcon
+              icon={ArrowRightIcon}
+              size="xs"
+              className="[&_svg]:stroke-2"
+            />
           </Link>
         </Surface>
       </Container>
@@ -372,6 +377,7 @@ function ComparatifSection() {
 
         <div className="mt-10 flex justify-center">
           <Button
+            iconRight={ArrowRightIcon}
             href={AFFILIATE_URL}
             as="a"
             size="lg"
@@ -380,7 +386,6 @@ function ComparatifSection() {
             withExternalLinkIcon={false}
           >
             {CTA_LABEL_SHORT}
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
           </Button>
         </div>
       </Container>
@@ -459,13 +464,13 @@ function ProchainSprintSection() {
               à leur place. Pas réservé aux devs.
             </Text>
             <LinkButton
+              iconRight={ArrowRightIcon}
               href="/sprint-solo-saas"
               size="md"
               variant="outline"
               className="mt-6"
             >
               Voir le programme complet du Sprint
-              <ArrowRightIcon className="ml-2 h-4 w-4" />
             </LinkButton>
           </Surface>
 
@@ -728,7 +733,7 @@ function PreuvesSection() {
     {
       link: {
         href: '/avis-incubateur-solopreneur',
-        label: 'Lire mon avis détaillé après 6 mois d’incubation →',
+        label: 'Lire mon avis détaillé après 6 mois d’incubation',
       },
       quote:
         "Je passe une heure le vendredi avec une vingtaine de solopreneurs. En 6 mois j'ai relancé mon podcast vidéo et structuré mon offre. Le tarif affilié rembourse l'investissement dès le premier Sprint.",
@@ -777,9 +782,15 @@ function PreuvesSection() {
                 {p.link && (
                   <Link
                     href={p.link.href}
+                    data-animate-icons=""
                     className="mt-2 inline-block text-sm font-medium text-accent underline-offset-2 hover:underline"
                   >
                     {p.link.label}
+                    <AnimatedIcon
+                      icon={ArrowRightIcon}
+                      size="xs"
+                      className="ml-1 align-[-0.125em] [&_svg]:stroke-2"
+                    />
                   </Link>
                 )}
               </div>
@@ -865,6 +876,7 @@ function CtaFinalSection() {
             </Text>
 
             <Button
+              iconRight={ArrowRightIcon}
               href={AFFILIATE_URL}
               as="a"
               size="xxl"
@@ -874,7 +886,6 @@ function CtaFinalSection() {
               className="mx-auto justify-center"
             >
               {CTA_LABEL}
-              <ArrowRightIcon className="ml-2 h-4 w-4" />
             </Button>
 
             <Text
