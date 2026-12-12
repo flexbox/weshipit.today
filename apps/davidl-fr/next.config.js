@@ -88,6 +88,12 @@ const nextConfig = {
         permanent: true,
         source: '/view-source',
       },
+      // Retired page (it embedded an Airtable form).
+      {
+        destination: '/',
+        permanent: true,
+        source: '/start',
+      },
       ...archiveSlugs.map((slug) => ({
         destination: `https://archive.davidl.fr/blog/${slug}.html`,
         permanent: true,

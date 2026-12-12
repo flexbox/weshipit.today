@@ -26,7 +26,6 @@ export default function Companies() {
   return (
     <LogosContainer>
       {router.pathname.includes('/onboarding') ||
-      router.pathname.includes('/start') ||
       router.pathname.includes('/coaching') ? (
         <div className="grid grid-cols-3 md:grid-cols-7">
           <Contentful />

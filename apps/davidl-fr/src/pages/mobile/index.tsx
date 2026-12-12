@@ -1,10 +1,9 @@
 import * as React from 'react';
 
 import Page, { SectionHeading, ContentContainer } from '~/components/Page';
-import { H1, Subheading, Rarr } from '~/components/Typography';
+import { H1, Subheading } from '~/components/Typography';
 import DesignDetailsGrid from '~/components/DesignDetailsGrid';
 import GlobalSeo from '~/components/SEO/GlobalSeo';
-import { CaseStudyForm } from '~/components/Form/CaseStudyForm';
 
 export default function DesignDetails() {
   const SEO_DATA = {
@@ -39,10 +38,6 @@ export default function DesignDetails() {
           </Subheading>
         </SectionHeading>
       </ContentContainer>
-
-      <DesignDetailsGrid truncate={true} />
-
-      <CaseStudyForm />
 
       <DesignDetailsGrid truncate={false} />
     </Page>

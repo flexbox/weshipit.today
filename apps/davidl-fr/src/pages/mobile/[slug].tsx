@@ -7,7 +7,6 @@ import DesignDetailsGrid from '~/components/DesignDetailsGrid';
 import MobileSEO from '~/components/SEO/MobileSeo';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import { DesignDetailsPost } from '~/types/design';
-import { CaseStudyForm } from '~/components/Form/CaseStudyForm';
 
 interface DesignDetailProps {
   post: DesignDetailsPost;
@@ -19,7 +18,6 @@ export default function DesignDetail({ post }: DesignDetailProps) {
       <Page withHeader>
         <MobileSEO title={post.title} />
         <DesignDetailView post={post} />
-        <CaseStudyForm />
       </Page>
     );
   }
