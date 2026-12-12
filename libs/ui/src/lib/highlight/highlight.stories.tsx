@@ -9,7 +9,7 @@ const meta: Meta<typeof Highlight> = {
   argTypes: {
     tone: {
       control: 'inline-radio',
-      options: ['accent', 'blue', 'purple', 'yellow', 'red'],
+      options: ['accent', 'blue', 'purple', 'yellow', 'green', 'orange', 'red'],
     },
   },
 };
@@ -19,7 +19,15 @@ type Story = StoryObj<typeof Highlight>;
 
 export const Default: Story = {};
 
-const TONES = ['accent', 'blue', 'purple', 'yellow', 'red'] as const;
+const TONES = [
+  'accent',
+  'blue',
+  'purple',
+  'yellow',
+  'green',
+  'orange',
+  'red',
+] as const;
 
 export const Tones: Story = {
   render: () => (

@@ -171,11 +171,11 @@ function Hero() {
           <div>
             <Text variant="c2" tone="muted" className="mb-6">
               Pour les CRM codés avec{' '}
-              <Highlight as="span" tone="purple">
+              <Highlight as="span" tone="orange">
                 Claude
               </Highlight>
               , sur{' '}
-              <Highlight as="span" tone="accent">
+              <Highlight as="span" tone="green">
                 Supabase
               </Highlight>
             </Text>
