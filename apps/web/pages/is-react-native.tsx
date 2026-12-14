@@ -1,41 +1,22 @@
 import { Badge, Faq, LinkButton, Prose, Surface, Text } from '@weshipit/ui';
 import Head from 'next/head';
 import Link from 'next/link';
-import type { GetStaticProps } from 'next';
-import {
-  EXAMPLES,
-  IsReactNativeChecker,
-} from '../components/is-react-native-checker';
+import { IsReactNativeChecker } from '../components/is-react-native-checker';
 import { Layout } from '../components/layout';
 import {
   DirectoryHero,
   DirectoryHeroHighlight,
 } from '../components/directory-hero';
-import {
-  AndroidAppInspection,
-  inspectAndroidApp,
-} from '../utils/is-react-native/inspect-android-app';
+import { POPULAR_APPS } from '../fixtures/is-react-native.fixture';
+import type { IsReactNativeProps } from '../utils/is-react-native/static-props';
 import { AUTHOR_SCHEMA, PUBLISHER_SCHEMA } from '../utils/schema';
+
+export { getStaticProps } from '../utils/is-react-native/static-props';
 
 const PAGE_URL = 'https://weshipit.today/is-react-native';
 
 const SEO_DESCRIPTION =
   'Paste a Google Play link to see if an app is built with React Native, Expo or Flutter. We read the APK file list and show the proof. Free, no sign-up.';
-
-// Each result was checked with this tool in October 2026.
-const POPULAR_APPS = [
-  { expo: false, id: 'com.discord', name: 'Discord' },
-  { expo: true, id: 'xyz.blueskyweb.app', name: 'Bluesky' },
-  { expo: true, id: 'com.coinbase.android', name: 'Coinbase' },
-  { expo: true, id: 'com.teslamotors.tesla', name: 'Tesla' },
-  {
-    expo: false,
-    id: 'com.microsoft.office.outlook',
-    name: 'Microsoft Outlook',
-  },
-  { expo: false, id: 'com.microsoft.teams', name: 'Microsoft Teams' },
-  { expo: true, id: 'com.planet.centerparcs', name: 'Center Parcs' },
-];
 
 const SIGNATURES = [
   {
@@ -154,29 +135,6 @@ const STEPS = [
     title: 'Get a yes or no',
   },
 ];
-
-interface IsReactNativeProps {
-  results: AndroidAppInspection[];
-}
-
-// The popular apps and the examples are checked at build time, then once a
-// day, so opening one shows the result without waiting for the APK.
-export const getStaticProps: GetStaticProps<IsReactNativeProps> = async () => {
-  const ids = new Set([
-    ...POPULAR_APPS.map((app) => app.id),
-    ...EXAMPLES.map((example) => example.id),
-  ]);
-  const checks = await Promise.allSettled([...ids].map(inspectAndroidApp));
-
-  return {
-    props: {
-      results: checks.flatMap((check) =>
-        check.status === 'fulfilled' ? [check.value] : [],
-      ),
-    },
-    revalidate: 86400,
-  };
-};
 
 export default function IsReactNative({ results }: IsReactNativeProps) {
   return (
