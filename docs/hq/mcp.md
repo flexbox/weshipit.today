@@ -1,0 +1,80 @@
+# Brancher la tâche du lundi sur HQ
+
+HQ expose un serveur MCP à l'adresse `https://weshipit.today/api/mcp`. La tâche planifiée du lundi s'y connecte pour lire les boîtes déjà suivies et écrire ce qu'elle trouve. Le code est dans `apps/web/utils/hq/businesses/mcp-server.ts`, la route dans `apps/web/pages/api/mcp.ts`.
+
+> **Non testé avec claude.ai.** Le serveur a été vérifié en local avec des appels HTTP (refus sans jeton, `initialize`, `tools/list`, `tools/call`). Le branchement comme connecteur sur claude.ai et son usage depuis une tâche planifiée restent à vérifier au premier essai. La doc de claude.ai ne dit pas si une tâche planifiée peut utiliser un connecteur personnalisé.
+
+## 1. Créer le jeton
+
+```sh
+openssl rand -base64 32
+```
+
+Mettre la valeur dans la variable `HQ_MCP_TOKEN` du projet Vercel (Production), puis redéployer. Tant que la variable est vide, HQ refuse toutes les requêtes.
+
+Le jeton donne le droit d'écrire dans le CRM et de dépenser des crédits Hunter. Ne pas le coller dans un fichier du dépôt ni dans une conversation.
+
+## 2. Ajouter le connecteur sur claude.ai
+
+1. Ouvrir `claude.ai/customize/connectors`.
+2. **Add**, puis **Add custom connector**.
+3. URL : `https://weshipit.today/api/mcp`. Nom : `weshipit HQ`.
+4. Choisir **API key** (ou la section **Request headers**, selon la forme de la fenêtre) :
+   - nom de l'en-tête : `authorization` ;
+   - valeur : `Bearer ` suivi du jeton, avec l'espace. Si la fenêtre propose **Send as → Authorization: Bearer**, saisir le jeton seul.
+5. **Add**.
+
+Les réglages d'authentification d'un connecteur ne se modifient pas après coup. Pour changer de jeton : supprimer le connecteur, puis le recréer.
+
+Si la fenêtre ne propose ni **API key** ni **Request headers**, le compte n'a pas encore cette option. HQ n'a pas de connexion OAuth : dans ce cas, le dire à Claude Code, qui l'ajoutera.
+
+Sources : [Add a custom connector](https://claude.com/docs/connectors/custom/add-unlisted) et [Authentication](https://claude.com/docs/connectors/building/authentication), lues le 2026-12-14.
+
+## 3. Vérifier
+
+Dans une conversation claude.ai, avec le connecteur activé :
+
+> Appelle `get_hunter_budget` puis `list_businesses` sur weshipit HQ et donne-moi le résultat.
+
+La réponse attendue : le budget du mois, puis la liste des boîtes. Dans HQ, le rappel Slack du lundi cesse de signaler « veille silencieuse » dès ce premier appel.
+
+Le même contrôle en ligne de commande, sans claude.ai :
+
+```sh
+curl -s https://weshipit.today/api/mcp \
+  -H "Authorization: Bearer $HQ_MCP_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Sans jeton, la réponse est `401`.
+
+## 4. Remplacer le prompt de la tâche
+
+Coller le contenu de [`docs/veille-prompt.md`](../veille-prompt.md) dans la tâche planifiée du lundi, et activer le connecteur `weshipit HQ` pour cette tâche.
+
+## Ce que la tâche peut faire
+
+| Outil                     | Rôle                                                                                    |
+| ------------------------- | --------------------------------------------------------------------------------------- |
+| `list_businesses`         | Lister les boîtes, leur groupe et ce qui leur manque.                                   |
+| `get_business`            | Tout lire sur une boîte : offres, contacts, brouillon, historique récent.               |
+| `upsert_business`         | Créer une boîte ou la compléter. Une boîte = un domaine.                                |
+| `upsert_job_posting`      | Enregistrer une offre vue en ligne, ou signaler qu'elle a disparu. Une offre = une URL. |
+| `upsert_business_contact` | Enregistrer un décideur. La page publique où il a été trouvé est obligatoire.           |
+| `get_hunter_budget`       | Lire les crédits Hunter restants ce mois-ci.                                            |
+| `find_contact_email`      | Demander à HQ de chercher l'email du contact principal avec Hunter.                     |
+| `set_business_action`     | Écrire la raison de contacter et le brouillon du message.                               |
+| `log_business_activity`   | Laisser une note dans l'historique d'une boîte.                                         |
+
+## Ce que la tâche ne peut pas faire
+
+- Envoyer un message. David relit et envoie lui-même.
+- Supprimer une boîte, une offre ou un contact.
+- Changer un statut, ni rouvrir une boîte écartée.
+- Modifier un contact qui a refusé d'être contacté.
+- Lire la clé Hunter. La tâche demande une recherche, HQ appelle Hunter et applique le budget.
+- Dépasser le budget Hunter du mois : HQ refuse, et le message partira par LinkedIn.
+
+Rappeler un outil avec les mêmes valeurs ne crée pas de doublon. Une règle refusée revient à la tâche sous forme de texte, qu'elle peut lire et corriger.

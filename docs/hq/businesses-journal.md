@@ -208,17 +208,47 @@ Niveau 6 tranché le 2026-12-14.
 
 **Spec livrée (2026-12-14)** : `docs/hq/businesses-spec-fonctionnelle.html`, vérifiée dans Chrome (8 diagrammes rendus, aucune erreur, pas de débordement sur mobile). Prochaine étape : David relit la spec, puis le plan d'implémentation est repris à partir de la v1.
 
-## Questions ouvertes
-
-- Le connecteur personnalisé de claude.ai accepte-t-il un jeton fixe en en-tête ? La doc le dit, ce n'est pas testé. À vérifier par Claude au branchement.
-- Domaines des 19 boîtes de départ : à chercher par Claude, à relire par David avant import.
-
-## Questions ouvertes
-
-- Aucune pour l'instant.
-
 ## Après la spec (2026-12-14)
 
 - **LinkedIn** (mots de David : « c'est du B2B ») : la prospection entre professionnels suit le même régime sur LinkedIn que par email. L'opposition d'un contact y vaut aussi.
 - **Messagerie** (mots de David) : « ouvre un nouveau message dans Shipmail envoyé depuis david@weshipit.today ». HQ dépose un brouillon dans cette boîte par l'API Shipmail, qui ne l'envoie jamais, puis ouvre son lien de relecture.
 - David lance l'implémentation (« Let's go »). Les recommandations techniques du plan initial s'appliquent : statut `customer` dans le code, cron protégé par `CRON_SECRET`, migration poussée en production par David.
+
+## Implémentation de la v1 (2026-12-14)
+
+Branche `feat/hq-businesses`. Ce qui suit sont les choix faits en codant, avec leur raison.
+
+**Choix techniques (Claude)**
+
+- **La prochaine action est calculée, jamais saisie.** Une fonction pure (`planSync`) lit une boîte, ses offres, ses contacts et ses actions, et dit quelle action doit être ouverte. Elle tourne après chaque changement et une fois par jour pour toutes les boîtes. Raison : une relance oubliée est le problème de départ ; une action calculée ne peut pas être oubliée.
+- **Un seul point d'entrée pour les boutons** (`/api/hq/businesses/act`). Chaque bouton est un formulaire qui fonctionne sans JavaScript. Seul le brouillon est un composant client, pour « Copier ».
+- **Le canal n'est pas un choix.** Email si un email est connu, LinkedIn sinon. La tâche et David écrivent le message, HQ décide par où il part.
+- **Contrôle quotidien des offres.** Une page absente (404, 410), une date de fin dépassée, un texte « offre pourvue » ou une redirection vers la liste des offres : expirée. Un site qui refuse les visites automatiques (401, 403, 429) : « non vérifiable », l'offre compte comme en ligne tant que la tâche du lundi la confirme. Deux échecs de suite (erreur serveur, délai dépassé) : expirée. LinkedIn n'est jamais ouvert.
+- **Budget Hunter.** Le reste du mois est le plus petit de deux nombres : le budget de HQ moins ce que HQ a dépensé, et ce que Hunter dit qu'il reste. Une recherche coûte 1 crédit, une vérification 0,5. La clé part dans un en-tête, jamais dans l'URL.
+- **Serveur MCP sans session.** Une requête, une réponse JSON. Le jeton est comparé en temps constant. Neuf outils, aucun n'envoie ni ne supprime.
+- **Tâches planifiées.** Deux entrées `schedules` dans `apps/web/vercel.json`, sur des routes protégées par `CRON_SECRET`, comme demandé. Vercel recommande aujourd'hui des fonctions privées sans URL publique ni secret : à envisager plus tard, le nom des tâches ne changerait pas.
+- **Import de départ.** Un script générique (`docs/hq/businesses-import.md`) ; le fichier de données reste hors du dépôt. Pas de champ contact : rien n'est inventé.
+- **Reportés, comme prévu par la spec** : le score (F9) et les filtres (F10). Le prompt de la veille n'en parle donc pas.
+
+**Vérifié**
+
+- Les règles, par des tests unitaires (`apps/web/utils/hq/businesses/*.spec.ts`).
+- Le parcours complet sur une base PostgreSQL locale, jamais sur la base de production : écriture par les outils MCP, session du lundi, relances à J+7 et J+21, clôture sans réponse, opposition d'un contact, budget épuisé, contrôle des offres sur un faux site, import relancé deux fois.
+- Les trois écrans dans Chrome, en largeur d'ordinateur et de téléphone, sans erreur dans la console.
+
+**Pas encore vérifié**
+
+- Un vrai appel Hunter (pas de clé en local). Le format des réponses vient de la doc de Hunter.
+- Le dépôt d'un brouillon dans Shipmail (pas de clé avec le droit `drafts:compose` en local).
+- Le connecteur sur claude.ai et son usage par la tâche planifiée.
+- Les deux tâches planifiées sur Vercel.
+
+**Limites connues**
+
+- Un site qui répond 200 avec une page vide remplie par JavaScript reste « en ligne » : HQ ne lit que le HTML reçu.
+- Si un site affiche « offre pourvue » à tort, l'offre expire ; la tâche du lundi peut la rétablir en la revoyant en ligne.
+
+## Questions ouvertes
+
+- Le connecteur personnalisé de claude.ai : la doc (lue le 2026-12-14) dit qu'un en-tête `authorization` fixe est possible sur toutes les offres. Ce n'est pas testé, et la doc ne dit pas si une tâche planifiée peut utiliser un connecteur personnalisé. À vérifier au branchement. Si ce n'est pas possible, il faudra ajouter une connexion OAuth à HQ.
+- Domaines des boîtes de départ : cherchés par Claude, à relire par David avant l'import.
