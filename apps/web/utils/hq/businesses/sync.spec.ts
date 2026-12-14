@@ -91,8 +91,7 @@ describe('planSync after the first message', () => {
         draft_subject: 'Re: Renfort React Native',
         due_at: daysFromNow(7),
         kind: 'follow_up_1',
-        signal:
-          'Relance 1 : offre toujours en ligne depuis 12 jours, proposer un renfort.',
+        signal: 'Relance 1 : offre toujours en ligne, proposer un renfort.',
       },
       update: null,
     });
@@ -129,7 +128,7 @@ describe('planSync after the first message', () => {
       draft_subject: 'Re: Renfort React Native',
       due_at: daysFromNow(2),
       kind: 'follow_up_1',
-      signal: followUpSignal('follow_up_1', 'reinforcement', 12),
+      signal: followUpSignal('follow_up_1', 'reinforcement'),
     });
     const plan = planSync(
       contacted(5, {
@@ -143,7 +142,7 @@ describe('planSync after the first message', () => {
       patch: {
         draft_body: fallbackFollowUp({ ...template, angle: 'hiring_done' })
           .body,
-        signal: followUpSignal('follow_up_1', 'hiring_done', null),
+        signal: followUpSignal('follow_up_1', 'hiring_done'),
       },
     });
   });

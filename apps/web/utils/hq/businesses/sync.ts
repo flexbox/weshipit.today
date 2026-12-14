@@ -116,16 +116,14 @@ export function nextActionFor(bundle: BusinessBundle, now: Date): NextAction {
 export function followUpSignal(
   kind: 'follow_up_1' | 'follow_up_2',
   angle: Angle,
-  ageDays: number | null,
 ): string {
   const label = kind === 'follow_up_1' ? 'Relance 1' : 'Relance 2';
   if (angle === 'hiring_done') {
     return `${label} : l’offre n’est plus en ligne, demander si le recrutement a abouti.`;
   }
-  const age = ageDays === null ? '' : ` depuis ${ageDays} jours`;
   return angle === 'unfilled_role'
-    ? `${label} : offre toujours en ligne${age}, proposer une mission.`
-    : `${label} : offre toujours en ligne${age}, proposer un renfort.`;
+    ? `${label} : offre en ligne depuis plus de deux mois, proposer une mission.`
+    : `${label} : offre toujours en ligne, proposer un renfort.`;
 }
 
 export function planSync(bundle: BusinessBundle, now: Date): SyncPlan {
@@ -203,11 +201,7 @@ export function planSync(bundle: BusinessBundle, now: Date): SyncPlan {
     kind: next.kind,
   };
   const fallback = fallbackFollowUp({ ...template, angle: next.angle });
-  const signal = followUpSignal(
-    next.kind,
-    next.angle,
-    livePostingAgeDays(bundle.postings, now),
-  );
+  const signal = followUpSignal(next.kind, next.angle);
 
   if (open?.kind === next.kind) {
     const patch: Partial<ActionDraft> = {};

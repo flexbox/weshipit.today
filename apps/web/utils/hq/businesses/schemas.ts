@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { isLinkedinUrl } from './freshness';
-import { POSTING_SOURCES } from './model';
+import { DRAFT_MAX, POSTING_SOURCES } from './model';
 
 /**
  * Validation of everything that enters the Businesses tables, shared by the
@@ -138,8 +138,6 @@ export const contactInput = z.object({
   title: optionalText(160),
 });
 export type ContactInput = z.infer<typeof contactInput>;
-
-export const DRAFT_MAX = { body: 4000, signal: 300, subject: 150 } as const;
 
 export const actionInput = z.object({
   business_id: uuid,

@@ -925,6 +925,22 @@ export async function reopen(db: Db, businessId: string, now = new Date()) {
     { contacted_at: null, disqualified_reason: null, remind_at: null },
     now,
   );
+  // A business set aside before its first message gets its draft back.
+  const last = [...bundle.actions].sort((a, b) =>
+    b.updated_at.localeCompare(a.updated_at),
+  )[0];
+  if (
+    bundle.business.status === 'disqualified' &&
+    last?.kind === 'first_message' &&
+    last.cancelled_at &&
+    !last.done_at
+  ) {
+    const { error } = await db
+      .from('business_actions')
+      .update({ cancelled_at: null, updated_at: now.toISOString() })
+      .eq('id', last.id);
+    if (error && error.code !== UNIQUE_VIOLATION) throw error;
+  }
   await syncBusiness(db, businessId, now);
 }
 

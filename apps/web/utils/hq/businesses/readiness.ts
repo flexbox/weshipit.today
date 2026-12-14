@@ -58,13 +58,14 @@ export function livePostingAgeDays(
   return Math.max(...live.map((posting) => postingAgeDays(posting, now)));
 }
 
+/** Each label completes the sentence "Il manque : …". */
 export const MISSING_LABELS = {
-  contact: 'contact manquant',
-  contact_channel: 'ni email ni profil LinkedIn',
-  contact_opted_out: 'le contact refuse d’être contacté',
-  draft: 'brouillon manquant',
-  live_posting: 'aucune offre vivante',
-  signal: 'raison manquante',
+  contact: 'un contact',
+  contact_channel: 'un email ou un profil LinkedIn',
+  contact_opted_out: 'un contact qui accepte d’être contacté',
+  draft: 'un brouillon',
+  live_posting: 'une offre en ligne',
+  signal: 'une raison de contacter maintenant',
 } as const;
 export type MissingPiece = keyof typeof MISSING_LABELS;
 

@@ -132,3 +132,6 @@ export const UNFILLED_ROLE_DAYS = 60;
  * saw it within this many days.
  */
 export const VOUCHED_FOR_DAYS = 7;
+
+/** Longest signal, subject and body a draft can hold. */
+export const DRAFT_MAX = { body: 4000, signal: 300, subject: 150 } as const;
