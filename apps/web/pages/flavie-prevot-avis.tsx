@@ -177,7 +177,7 @@ function EnBrefSection() {
     },
     {
       label: 'Communauté payante',
-      value: '300+ incubés actifs (Mighty Networks)',
+      value: '300+ incubés actifs (app de l’Incubateur)',
     },
     {
       label: 'Satisfaction',
@@ -251,7 +251,7 @@ function ParcoursSection() {
     },
     {
       description:
-        'Newsletter et podcast toujours actifs. Incubateur en régime de croisière avec 300+ incubés. Focus sur la qualité communautaire (cercle actif, pair pression, construction d’actifs) plutôt que la course au volume.',
+        'Newsletter et podcast toujours actifs. Incubateur en régime de croisière avec 300+ incubés. Focus sur la qualité communautaire (cercle actif, pair pression, construction d’actifs) plutôt que la course au volume. En décembre, l’Incubateur quitte Mighty Networks pour sa propre app, conçue par Flavie : diagnostic de scalabilité, feuille de route, bilan mensuel des chiffres clés et Scali, un agent IA intégré.',
       period: '2026',
       title: 'Écosystème mature',
     },
@@ -321,7 +321,7 @@ function EcosystemeSection() {
     {
       access: '1 490 € HT (affilié)',
       description:
-        'Programme phare : 12 mois d’incubation, communauté de 300+ solopreneurs, 10 bootcamps (Sprints) par an, lives du vendredi, +50 experts invités, 50+ templates. C’est le cœur de son business.',
+        'Programme phare : 12 mois d’incubation, communauté de 300+ solopreneurs, 10 bootcamps (Sprints) par an, lives du vendredi, +50 experts invités, 50+ templates, le tout dans une app maison. C’est le cœur de son business.',
       icon: AnimatedUsersIcon,
       title: 'Incubateur Solopreneur (annuel)',
     },
@@ -406,7 +406,7 @@ function ReputationSection() {
     },
     {
       note: 'Activité soutenue',
-      source: 'Communauté (Mighty Networks)',
+      source: 'Communauté (app de l’Incubateur)',
       summary:
         'Noyau de 50 à 80 incubés très actifs sur ~300 membres. Ratio cohérent avec les communautés payantes qui fonctionnent.',
     },

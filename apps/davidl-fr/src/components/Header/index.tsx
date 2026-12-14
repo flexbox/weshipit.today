@@ -1,5 +1,6 @@
 import * as React from 'react';
 import Link from 'next/link';
+import { CAL_ONBOARDING_URL } from '~/utils/links';
 import { useRouter } from 'next/router';
 import {
   Container,
@@ -33,12 +34,8 @@ const NavLinks = ({ activeRoute }: { activeRoute: string }) => {
         <Link href="/talks">Talks</Link>
       </Label>
 
-      <Label
-        $isActive={
-          activeRoute === 'Onboarding' || activeRoute === 'Consultation'
-        }
-      >
-        <Link href="/onboarding">Schedule a call</Link>
+      <Label $isActive={activeRoute === 'Consultation'}>
+        <a href={CAL_ONBOARDING_URL}>Schedule a call</a>
       </Label>
     </>
   );
@@ -69,10 +66,6 @@ export default function Header() {
   if (router.pathname.includes('/blog')) {
     activeRoute = 'Articles';
     activePath = '/blog';
-  }
-  if (router.pathname.includes('/onboarding')) {
-    activeRoute = 'Onboarding';
-    activePath = '/onboarding';
   }
   if (router.pathname.includes('/consultation')) {
     activeRoute = 'Consultation';

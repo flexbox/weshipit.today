@@ -47,6 +47,7 @@ const RATING_VALUE = 4.6;
 const RATING_BEST = 5;
 const MONTHS_INCUBATED = 6;
 const DATE_PUBLISHED = '2026-06-30';
+const DATE_MODIFIED = '2026-12-14';
 
 const faqs = [
   {
@@ -103,6 +104,12 @@ const faqs = [
       'Sur 300+ incubés affichés, j’estime à environ un tiers ceux qui se présentent régulièrement aux lives et postent des wins dans la communauté. C’est cohérent avec la plupart des communautés payantes. Le noyau actif (50 à 80 personnes) crée la vraie valeur : entraide, échanges asynchrones, retours sur les actifs en construction.',
     id: 'faq-avis-9',
     question: 'Combien d’incubés sont vraiment actifs ?',
+  },
+  {
+    answer:
+      'Dans l’app de l’Incubateur, conçue par Flavie. Elle remplace Mighty Networks, qui ferme au 1er janvier 2027. Tout y est centralisé : le tableau de bord, le diagnostic de scalabilité (un long questionnaire qui produit un rapport personnalisé et ta feuille de route), le bilan mensuel de tes chiffres clés, l’agenda des lives et tous les replays, la formation « De freelance à solopreneur » (42 vidéos), le chat, l’annuaire des membres avec recherche, et Scali, l’agent IA de l’app. Tu peux aussi y brancher ton propre Claude ou ChatGPT.',
+    id: 'faq-avis-11',
+    question: 'Sur quelle plateforme se passe l’Incubateur ?',
   },
   {
     answer:
@@ -237,7 +244,7 @@ function VerdictSection() {
     {
       icon: ExclamationTriangleIcon,
       positive: false,
-      text: 'Communauté hébergée sur Mighty Networks (pas Slack) — UX moyenne, à laquelle on s’habitue.',
+      text: 'Nouvelle app maison (fin de Mighty au 1er janvier 2027) : tout est enfin au même endroit, mais elle est jeune. Pas encore de messagerie privée ni de synchro de l’agenda des lives.',
     },
   ];
 
@@ -303,7 +310,7 @@ function NotesParCriteresSection() {
     },
     {
       justification:
-        'Format atelier exigeant. Flavie anime elle-même. Replays disponibles, peu de no-shows côté experts invités.',
+        'Format atelier exigeant. Flavie anime elle-même. Tous les replays sont rangés dans l’app, peu de no-shows côté experts invités.',
       label: 'Animation des lives',
       score: 4.9,
     },
@@ -469,10 +476,10 @@ function PointsFaiblesSection() {
     },
     {
       mitigation:
-        'On s’y habitue en 2-3 semaines. Activer les notifs uniquement sur les canaux clés. Beaucoup d’échanges importants se font aussi en direct dans les lives.',
+        'L’équipe prend les retours en live et les transforme en tickets pour Flavie. Pour Scali, plus tu remplis ton profil et ton bilan mensuel, plus il est précis ; sinon, branche ton propre Claude ou ChatGPT.',
       reality:
-        'UX correcte mais en-dessous de Slack ou Discord. Notifications parfois capricieuses, recherche médiocre, app mobile passable.',
-      title: 'Hébergement sur Mighty Networks (pas Slack)',
+        'L’app qui remplace Mighty en décembre 2026 regroupe tout, mais il manque encore la messagerie privée entre membres et la synchro de l’agenda complet des lives (on les ajoute un par un). Scali, l’agent IA intégré, donne des réponses trop génériques tant que tu ne l’as pas nourri. Quelques bugs de lancement.',
+      title: 'Une app maison encore jeune',
     },
     {
       mitigation:
@@ -540,8 +547,8 @@ function ExperienceMoisParMoisSection() {
         'La discipline du cadre Sprint (objectif clair, deadline, livrable) vaut 10 fois un cours sur la productivité.',
       month: 'Mois 1',
       shipped:
-        'Cartographie de mes offres actuelles, identification d’une offre productisée à tester.',
-      title: 'Onboarding et premier Sprint « Offre »',
+        'Diagnostic de scalabilité rempli dans l’app (rapport et feuille de route), cartographie de mes offres, identification d’une offre productisée à tester.',
+      title: 'Onboarding, diagnostic et premier Sprint « Offre »',
     },
     {
       learned:
@@ -842,7 +849,7 @@ function PourQuiSection() {
     'Tu n’as encore aucune activité indépendante lancée.',
     'Tu veux un programme à consommer le dimanche en passif.',
     'Tu attends un coach personnel qui te tient la main 1:1.',
-    'Tu refuses Mighty Networks et veux absolument du Slack/Discord.',
+    'Tu veux absolument rester sur Slack ou Discord : tout se passe dans l’app de l’Incubateur.',
     'Tu cherches un raccourci pour faire 10 000 €/mois en 90 jours.',
     'Tu n’es pas à l’aise avec les outils digitaux : ça va vite, personne ne te tient la main sur chaque clic.',
   ];
@@ -1145,6 +1152,7 @@ export default function AvisIncubateurSolopreneurPage() {
       name: 'David Leuliette',
       url: 'https://weshipit.today',
     },
+    dateModified: DATE_MODIFIED,
     datePublished: DATE_PUBLISHED,
     // An Organization, not a Product: a Product must carry offers, review or
     // aggregateRating itself, so Google reported this nested one as an

@@ -76,7 +76,7 @@ const faqs = [
   },
   {
     answer:
-      "Tous les lives sont enregistrés et disponibles en replay dans l'espace live de la communauté. Avec une journée tranquille, tu peux rattraper deux replays et leurs exercices d'affilée. Les lives ont lieu le vendredi midi, le Sprint court du 9 au 30 octobre 2026.",
+      "Tous les lives sont enregistrés et disponibles en replay dans la rubrique Lives de l'app de l'Incubateur. Avec une journée tranquille, tu peux rattraper deux replays et leurs exercices d'affilée. Les lives ont lieu le vendredi midi, le Sprint court du 9 au 30 octobre 2026.",
     id: 'faq-saas-6',
     question: 'Que se passe-t-il si je rate un live ?',
   },

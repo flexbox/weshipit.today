@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { CAL_ONBOARDING_URL } from '~/utils/links';
 import dynamic from 'next/dynamic';
 
 import { H1, Rarr, Subheading, LargeSubheading } from '~/components/Typography';
@@ -39,14 +39,14 @@ export default function Hero() {
           </LargeSubheading>
 
           <HeroGrid>
-            <Link href="/onboarding" as="/onboarding">
+            <a href={CAL_ONBOARDING_URL}>
               <PrimaryButton>Schedule a call</PrimaryButton>
-            </Link>
+            </a>
             <Subheading style={{ marginTop: 0 }}>
-              <Link href="/onboarding" as="/onboarding">
+              <a href={CAL_ONBOARDING_URL}>
                 Speak to a Specialist
                 <Rarr />
-              </Link>
+              </a>
             </Subheading>
           </HeroGrid>
         </div>

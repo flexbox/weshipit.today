@@ -94,6 +94,12 @@ const nextConfig = {
         permanent: true,
         source: '/start',
       },
+      // First calls are booked on cal.com.
+      {
+        destination: 'https://cal.com/davidl/weshipit-onboarding',
+        permanent: true,
+        source: '/onboarding',
+      },
       ...archiveSlugs.map((slug) => ({
         destination: `https://archive.davidl.fr/blog/${slug}.html`,
         permanent: true,

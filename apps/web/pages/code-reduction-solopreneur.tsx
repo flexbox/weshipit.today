@@ -69,7 +69,7 @@ const faqs = [
   },
   {
     answer:
-      "12 mois d'accès à la communauté de 300+ solopreneurs, 10 bootcamps (Sprints) thématiques par an (IA, automation, podcasting, sponsoring, offre, design…), des lives pratico-pratiques chaque vendredi, l'accès aux replays, +50 experts invités, 50+ templates et un canal #mes-réussites pour partager tes wins. L'Incubateur est orienté passage à l'action et construction d'actifs, pas formation passive.",
+      "12 mois d'accès à la communauté de 300+ solopreneurs, 10 bootcamps (Sprints) thématiques par an (IA, automation, podcasting, sponsoring, offre, design…), des lives pratico-pratiques chaque vendredi, l'accès aux replays, +50 experts invités, 50+ templates et un canal #mes-réussites pour partager tes wins. Tout se passe dans l'app de l'Incubateur : diagnostic de scalabilité avec feuille de route personnalisée, bilan mensuel de tes chiffres clés, formation « De freelance à solopreneur » (42 vidéos) et Scali, l'agent IA de l'app. L'Incubateur est orienté passage à l'action et construction d'actifs, pas formation passive.",
     id: 'faq-cr-5',
     question: "Qu'est-ce qui est inclus dans l'Incubateur Solopreneur ?",
   },
@@ -88,7 +88,7 @@ const faqs = [
   },
   {
     answer:
-      "Aucun. Le lien ouvre ma page de parrainage officielle sur incubateursolopreneur.fr (avec ma photo et ma recommandation), puis la page de paiement de l'Incubateur où le « tarif parrainage » est déjà appliqué. Tu obtiens exactement le même accès (mêmes lives, mêmes Sprints, même communauté Mighty, mêmes experts) qu'un client direct, simplement à un meilleur prix. Le seul effet : un incubé existant touche une commission d'apporteur d'affaires, ce qui permet à la communauté de grandir.",
+      "Aucun. Le lien ouvre ma page de parrainage officielle sur incubateursolopreneur.fr (avec ma photo et ma recommandation), puis la page de paiement de l'Incubateur où le « tarif parrainage » est déjà appliqué. Tu obtiens exactement le même accès (mêmes lives, mêmes Sprints, même app, mêmes experts) qu'un client direct, simplement à un meilleur prix. Le seul effet : un incubé existant touche une commission d'apporteur d'affaires, ce qui permet à la communauté de grandir.",
     id: 'faq-cr-8',
     question: 'Y a-t-il un risque à utiliser le lien de réduction ?',
   },
@@ -113,7 +113,7 @@ const faqs = [
   },
   {
     answer:
-      "Oui, c'est le vrai critère de filtrage. L'Incubateur va vite : une app communautaire (Mighty), des prompts à copier-coller, des outils comme Claude, Codex, Notion ou n8n manipulés en live. Ce n'est pas un programme materné : si tu as besoin qu'on te tienne la main sur chaque clic, tu vas te sentir perdu. Si tu utilises déjà un peu l'IA au quotidien et que tu aimes apprendre en faisant, tu es dans la cible.",
+      "Oui, c'est le vrai critère de filtrage. L'Incubateur va vite : l'app de l'Incubateur (tableau de bord, diagnostic, agent IA Scali), des prompts à copier-coller, des outils comme Claude, Codex, Notion ou n8n manipulés en live. Ce n'est pas un programme materné : si tu as besoin qu'on te tienne la main sur chaque clic, tu vas te sentir perdu. Si tu utilises déjà un peu l'IA au quotidien et que tu aimes apprendre en faisant, tu es dans la cible.",
     id: 'faq-cr-12',
     question: 'Faut-il être à l’aise avec les outils digitaux et l’IA ?',
   },
@@ -129,7 +129,7 @@ function HeroSection() {
       <Container size="lg" className="relative text-center">
         <Badge variant="accent" className="mb-6">
           <TagIcon className="h-4 w-4" />
-          Mis à jour septembre 2026 — Tarif parrainage vérifié
+          Mis à jour décembre 2026 — Tarif parrainage vérifié
         </Badge>
 
         <Text variant="h1" as="h1" className="mb-6 text-balance">
@@ -202,7 +202,7 @@ function CestQuoiSection() {
   const bullets = [
     {
       description:
-        '300+ solopreneurs francophones (freelances, créateurs, SaaS solo, consultants), noyau très actif sur Mighty Networks.',
+        '300+ solopreneurs francophones (freelances, créateurs, SaaS solo, consultants), noyau très actif dans l’app de l’Incubateur.',
       icon: AnimatedUsersIcon,
       title: 'Une communauté active',
     },
@@ -526,7 +526,7 @@ function CommentCaMarcheSection() {
     },
     {
       description:
-        'Tu rejoins immédiatement les 300+ solopreneurs incubés, les replays, les lives du vendredi, le Sprint en cours et la roadmap des Sprints à venir.',
+        'Tu crées ton compte sur l’app de l’Incubateur, tu remplis le diagnostic de scalabilité et tu rejoins les 300+ solopreneurs incubés, les replays, les lives du vendredi et le Sprint en cours.',
       icon: AnimatedRocketLaunchIcon,
       number: '3',
       title: 'Accède à la communauté',
@@ -572,7 +572,7 @@ function CeQuiEstInclusSection() {
   const items = [
     {
       description:
-        "Sur Mighty Networks : Slack, canaux thématiques, café d'accueil, partages de wins. Les vrais clients de tes futurs services sont déjà dedans.",
+        "Dans l'app de l'Incubateur : chat par thématiques, café d'accueil, entraide pour tester une offre, annuaire des membres avec recherche et « membres qui te ressemblent ». Les vrais clients de tes futurs services sont déjà dedans.",
       icon: AnimatedUsersIcon,
       title: 'Communauté de 300+ solopreneurs',
     },

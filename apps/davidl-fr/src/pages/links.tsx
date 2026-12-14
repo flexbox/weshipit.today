@@ -8,6 +8,7 @@ import {
   PrimaryButton as PrimaryButtonStyle,
 } from '~/components/Button/style';
 import GlobalSeo from '~/components/SEO/GlobalSeo';
+import { CAL_ONBOARDING_URL } from '~/utils/links';
 
 const SEO_DATA = {
   seo_title: 'Automating React Native stuff to build more.',
@@ -58,7 +59,7 @@ const SECTIONS: { title: string; links: LinkItem[] }[] = [
   {
     title: 'Find me',
     links: [
-      { label: 'Work with David', href: '/onboarding', primary: true },
+      { label: 'Work with David', href: CAL_ONBOARDING_URL, primary: true },
       {
         label: 'X',
         href: 'https://twitter.com/intent/follow?screen_name=flexbox_',

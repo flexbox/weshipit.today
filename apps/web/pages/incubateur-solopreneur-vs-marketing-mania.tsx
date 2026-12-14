@@ -442,7 +442,7 @@ function ComparaisonCriteresSection() {
     {
       icon: UsersIcon,
       incubateur:
-        '300+ solopreneurs actifs, Mighty Networks, lives réguliers, canaux thématiques.',
+        '300+ solopreneurs actifs dans l’app de l’Incubateur, lives réguliers, canaux thématiques.',
       label: 'Communauté',
       marketingMania:
         'Cohorte fermée pendant le Bootcamp, échanges asynchrones. Moins d’accès long terme.',
@@ -935,7 +935,7 @@ export default function IncubateurVsMarketingManiaPage() {
       name: 'David Leuliette',
       url: 'https://weshipit.today',
     },
-    dateModified: '2026-07-01',
+    dateModified: '2026-12-14',
     datePublished: '2026-07-01',
     description:
       "Comparaison indépendante entre l'Incubateur Solopreneur de Flavie Prevot et le Bootcamp Marketing Mania de Stan Leloup : format, prix, rythme, communauté, résultats attendus. Recommandation par cas d'usage.",
