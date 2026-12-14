@@ -107,7 +107,7 @@ const faqs = [
   },
   {
     answer:
-      'Dans l’app de l’Incubateur, conçue par Flavie. Elle remplace Mighty Networks, qui ferme au 1er janvier 2027. Tout y est centralisé : le tableau de bord, le diagnostic de scalabilité (un long questionnaire qui produit un rapport personnalisé et ta feuille de route), le bilan mensuel de tes chiffres clés, l’agenda des lives et tous les replays, la formation « De freelance à solopreneur » (42 vidéos), le chat, l’annuaire des membres avec recherche, et Scali, l’agent IA de l’app. Tu peux aussi y brancher ton propre Claude ou ChatGPT.',
+      'Dans l’app de l’Incubateur, conçue par Flavie. Tout y est centralisé : le tableau de bord, le diagnostic de scalabilité (un long questionnaire qui produit un rapport personnalisé et ta feuille de route), le bilan mensuel de tes chiffres clés, l’agenda des lives et tous les replays, la formation « De freelance à solopreneur » (42 vidéos), le chat, l’annuaire des membres avec recherche, et Scali, l’agent IA de l’app. Tu peux aussi y brancher ton propre Claude ou ChatGPT.',
     id: 'faq-avis-11',
     question: 'Sur quelle plateforme se passe l’Incubateur ?',
   },
@@ -244,7 +244,7 @@ function VerdictSection() {
     {
       icon: ExclamationTriangleIcon,
       positive: false,
-      text: 'Nouvelle app maison (fin de Mighty au 1er janvier 2027) : tout est enfin au même endroit, mais elle est jeune. Pas encore de messagerie privée ni de synchro de l’agenda des lives.',
+      text: 'App maison où tout est au même endroit, mais encore jeune. Pas encore de messagerie privée ni de synchro de l’agenda des lives.',
     },
   ];
 
@@ -478,7 +478,7 @@ function PointsFaiblesSection() {
       mitigation:
         'L’équipe prend les retours en live et les transforme en tickets pour Flavie. Pour Scali, plus tu remplis ton profil et ton bilan mensuel, plus il est précis ; sinon, branche ton propre Claude ou ChatGPT.',
       reality:
-        'L’app qui remplace Mighty en décembre 2026 regroupe tout, mais il manque encore la messagerie privée entre membres et la synchro de l’agenda complet des lives (on les ajoute un par un). Scali, l’agent IA intégré, donne des réponses trop génériques tant que tu ne l’as pas nourri. Quelques bugs de lancement.',
+        'L’app regroupe tout, mais il manque encore la messagerie privée entre membres et la synchro de l’agenda complet des lives (on les ajoute un par un). Scali, l’agent IA intégré, donne des réponses trop génériques tant que tu ne l’as pas nourri. Quelques bugs de lancement.',
       title: 'Une app maison encore jeune',
     },
     {

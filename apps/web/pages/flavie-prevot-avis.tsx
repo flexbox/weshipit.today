@@ -251,7 +251,7 @@ function ParcoursSection() {
     },
     {
       description:
-        'Newsletter et podcast toujours actifs. Incubateur en régime de croisière avec 300+ incubés. Focus sur la qualité communautaire (cercle actif, pair pression, construction d’actifs) plutôt que la course au volume. En décembre, l’Incubateur quitte Mighty Networks pour sa propre app, conçue par Flavie : diagnostic de scalabilité, feuille de route, bilan mensuel des chiffres clés et Scali, un agent IA intégré.',
+        'Newsletter et podcast toujours actifs. Incubateur en régime de croisière avec 300+ incubés. Focus sur la qualité communautaire (cercle actif, pair pression, construction d’actifs) plutôt que la course au volume. L’Incubateur tourne sur sa propre app, conçue par Flavie : diagnostic de scalabilité, feuille de route, bilan mensuel des chiffres clés et Scali, un agent IA intégré.',
       period: '2026',
       title: 'Écosystème mature',
     },
