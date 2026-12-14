@@ -50,7 +50,7 @@ export function Faq({
                 <span className="flex h-lh shrink-0 items-center">
                   <ChevronDownIcon
                     aria-hidden="true"
-                    className="size-5 text-slate-400 transition-[rotate,color] duration-200 ease-out group-hover:text-slate-600 group-data-[open]:rotate-180 dark:text-slate-500 dark:group-hover:text-slate-300"
+                    className="size-5 text-slate-500 transition-colors duration-200 ease-out group-hover:text-slate-600 group-data-[open]:rotate-180 motion-safe:transition-[rotate,color] dark:text-slate-400 dark:group-hover:text-slate-300"
                   />
                 </span>
               </DisclosureButton>
@@ -61,7 +61,7 @@ export function Faq({
             <DisclosurePanel
               unmount={false}
               transition
-              className="px-4 pt-1 pb-4 pr-15 transition-[opacity,translate] duration-200 ease-out data-[closed]:-translate-y-1 data-[closed]:opacity-0"
+              className="px-4 pt-1 pb-4 pr-15 transition-opacity duration-200 ease-out data-[closed]:opacity-0"
             >
               <p className="max-w-prose text-base leading-relaxed text-pretty text-slate-600 sm:text-lg dark:text-slate-300">
                 {item.answer}

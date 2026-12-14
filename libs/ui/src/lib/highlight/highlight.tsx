@@ -38,19 +38,19 @@ export const highlightVariants = cva(
         ],
         yellow: [
           'bg-amber-100',
-          'text-amber-600',
+          'text-amber-800',
           'dark:bg-amber-400/15',
           'dark:text-amber-300',
         ],
         green: [
           'bg-emerald-100',
-          'text-emerald-600',
+          'text-emerald-700',
           'dark:bg-emerald-400/15',
           'dark:text-emerald-300',
         ],
         orange: [
           'bg-orange-100',
-          'text-orange-600',
+          'text-orange-700',
           'dark:bg-orange-400/15',
           'dark:text-orange-300',
         ],

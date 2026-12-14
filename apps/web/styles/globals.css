@@ -133,7 +133,7 @@
     --background: 210 40% 96.1%;
     --foreground: 0 0% 3.9%;
     --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
+    --muted-foreground: 0 0% 37%;
     /* Brand pair: primary is the blue of the CTAs, accent the purple of the
        `accent` Card gradient. Each light value is the lightest that still
        clears 4.5:1 for text on --card, --background and its own /10 tint

@@ -17,7 +17,7 @@ describe('Text', () => {
       </Text>,
     );
     const { className } = getByText('muted');
-    expect(className).toContain('text-neutral-500');
+    expect(className).toContain('text-muted-foreground');
     expect(className).not.toContain('text-neutral-950');
     expect(className).toContain('text-sm');
   });

@@ -43,7 +43,7 @@ function TimelineItem({
   return (
     <li
       className={cn(
-        'group/timeline-item mb-10 grid grid-cols-[44px_1fr] items-center gap-x-3.5 gap-y-3 md:mb-9 md:grid-cols-[1fr_80px_1fr] md:gap-0',
+        'group/timeline-item mb-10 grid grid-cols-[44px_minmax(0,1fr)] items-center gap-x-3.5 gap-y-3 md:mb-9 md:grid-cols-[minmax(0,1fr)_80px_minmax(0,1fr)] md:gap-0',
         className,
       )}
     >
@@ -59,7 +59,7 @@ function TimelineContent({ children, className }: PartProps) {
   return (
     <div
       className={cn(
-        'col-start-2 row-start-1',
+        'col-start-2 row-start-1 min-w-0',
         'md:group-odd/timeline-item:col-start-1 md:group-odd/timeline-item:pr-2 md:group-odd/timeline-item:text-right',
         'md:group-even/timeline-item:col-start-3 md:group-even/timeline-item:pl-2',
         className,
@@ -74,7 +74,7 @@ function TimelineVisual({ children, className }: PartProps) {
   return (
     <div
       className={cn(
-        'col-start-2 row-start-2 w-full max-w-[340px] md:row-start-1',
+        'col-start-2 row-start-2 min-w-0 w-full max-w-[340px] md:row-start-1',
         'md:group-odd/timeline-item:col-start-3',
         'md:group-even/timeline-item:col-start-1 md:group-even/timeline-item:justify-self-end',
         className,

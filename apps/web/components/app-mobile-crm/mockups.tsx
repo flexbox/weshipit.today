@@ -38,7 +38,7 @@ function PhoneFrame({
   return (
     <div
       style={style}
-      className={`aspect-[9/19.4] w-[286px] rounded-[50px] bg-neutral-950 p-[11px] shadow-[0_40px_80px_-30px_rgba(15,23,43,0.55),0_0_0_1px_rgba(0,0,0,0.25),inset_0_0_0_2px_#2a2a2a] ${className}`}
+      className={`aspect-[9/19.4] w-[286px] max-w-full rounded-[50px] bg-neutral-950 p-[11px] shadow-[0_40px_80px_-30px_rgba(15,23,43,0.55),0_0_0_1px_rgba(0,0,0,0.25),inset_0_0_0_2px_#2a2a2a] ${className}`}
     >
       <div className="relative flex h-full flex-col items-center overflow-hidden rounded-[40px] text-xs text-white">
         {children}
@@ -101,7 +101,7 @@ function FloatingChip({
       </span>
       <span>
         {label}
-        <small className="block text-xs font-medium text-neutral-500">
+        <small className="block text-xs font-medium text-muted-foreground">
           {sublabel}
         </small>
       </span>
@@ -673,14 +673,14 @@ export function ShareSheet({ second }: { second: [string, string] }) {
     ['📁', 'Fichiers'],
   ];
   return (
-    <div className="flex gap-3.5">
+    <div className="grid grid-cols-4 gap-2 sm:gap-3.5">
       {targets.map(([icon, label]) =>
         label === 'Ton CRM' ? (
           <div
             key={label}
-            className="flex flex-col items-center gap-1.5 text-[11px] font-bold text-blue-600 dark:text-blue-400"
+            className="flex min-w-0 flex-col items-center gap-1.5 text-center text-[11px] font-bold text-blue-600 dark:text-blue-400"
           >
-            <span className="grid size-[46px] place-items-center rounded-xl bg-blue-600 font-display text-xl font-bold text-white ring-4 ring-blue-600/10">
+            <span className="grid aspect-square w-full max-w-[46px] place-items-center rounded-xl bg-blue-600 font-display text-xl font-bold text-white ring-4 ring-blue-600/10">
               C
             </span>
             {label}
@@ -688,10 +688,10 @@ export function ShareSheet({ second }: { second: [string, string] }) {
         ) : (
           <div
             key={label}
-            className="flex flex-col items-center gap-1.5 text-[11px] text-neutral-500"
+            className="flex min-w-0 flex-col items-center gap-1.5 text-center text-[11px] text-muted-foreground"
           >
             <span
-              className="grid size-[46px] place-items-center rounded-xl border border-border bg-card text-xl"
+              className="grid aspect-square w-full max-w-[46px] place-items-center rounded-xl border border-border bg-card text-xl"
               aria-hidden="true"
             >
               {icon}

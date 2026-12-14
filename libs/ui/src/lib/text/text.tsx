@@ -17,7 +17,7 @@ export const TextVariants = cva([], {
     tone: {
       default: ['text-neutral-950', 'dark:text-neutral-200'],
       /** Secondary copy: ledes, descriptions, captions. */
-      muted: ['text-neutral-500', 'dark:text-neutral-400'],
+      muted: ['text-muted-foreground'],
       /** Theme accent (`--accent`), the colour of landing pages. */
       accent: ['text-accent'],
       /** Theme primary (`--primary`, blue): primary buttons, agency pages. */
