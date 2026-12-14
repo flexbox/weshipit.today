@@ -12,12 +12,7 @@ import {
 import type { Framework } from '../utils/is-react-native/detect-framework';
 import type { AndroidAppInspection } from '../utils/is-react-native/inspect-android-app';
 import { parseStoreUrl } from '../utils/is-react-native/parse-store-url';
-
-export const EXAMPLES = [
-  { id: 'com.planet.centerparcs', label: 'Center Parcs' },
-  { id: 'com.discord', label: 'Discord' },
-  { id: 'com.spotify.music', label: 'Spotify' },
-];
+import { EXAMPLES } from '../fixtures/is-react-native.fixture';
 
 const FRAMEWORK_LABELS: Record<Framework, string> = {
   capacitor: 'Capacitor (web app in a native shell)',
@@ -68,7 +63,7 @@ async function requestCheck(packageId: string): Promise<Outcome> {
 const results = new Map<string, AndroidAppInspection>();
 
 interface IsReactNativeCheckerProps {
-  /** Apps checked at build time, shown without a request. */
+  /** Seeded or ISR-refreshed examples, shown without a request. */
   initialResults: AndroidAppInspection[];
 }
 

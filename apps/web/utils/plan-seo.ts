@@ -98,19 +98,52 @@ export function glossaryTermsIn(
   terms: Pick<GlossaryTerm, 'aliases' | 'slug' | 'title'>[],
   max = 10,
 ): { slug: string; title: string }[] {
-  const escape = (value: string) =>
-    value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const firstIndex = (name: string) =>
-    name.length >= 3
-      ? text.search(new RegExp(`(?<![\\w-])${escape(name)}(?![\\w-])`))
-      : -1;
+  const wordOrHyphen = /[\w-]/;
+  const candidates = new Map<string, { name: string; termIndex: number }[]>();
+  const firstIndices = terms.map(() => -1);
+  terms.forEach((term, termIndex) => {
+    for (const name of [term.title, ...(term.aliases ?? [])]) {
+      if (name.length < 3) continue;
+      const prefix = name.match(/^[\w-]+|^[^\w-]/)![0];
+      const names = candidates.get(prefix) ?? [];
+      names.push({ name, termIndex });
+      candidates.set(prefix, names);
+    }
+  });
+
+  const punctuation = [...candidates.keys()]
+    .filter((prefix) => !wordOrHyphen.test(prefix))
+    .map((prefix) => prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('');
+  // Scan once using ASCII word/hyphen boundaries. Only visit punctuation that
+  // can begin a name (e.g. "." for ".NET"), rather than every space in the plan.
+  const tokens = new RegExp(
+    punctuation ? `[\\w-]+|[${punctuation}]` : '[\\w-]+',
+    'g',
+  );
+  let matched = 0;
+  for (const token of text.matchAll(tokens)) {
+    const names = candidates.get(token[0]);
+    if (!names) continue;
+    const index = token.index;
+    if (wordOrHyphen.test(text.charAt(index - 1))) continue;
+    for (const { name, termIndex } of names) {
+      if (
+        firstIndices[termIndex] < 0 &&
+        text.startsWith(name, index) &&
+        !wordOrHyphen.test(text.charAt(index + name.length))
+      ) {
+        firstIndices[termIndex] = index;
+        matched++;
+      }
+    }
+    // Finish this position's ties before stopping; later matches cannot rank
+    // ahead of these. Negative limits need all matches for slice's end offset.
+    if (max > 0 && matched >= max) break;
+  }
+
   return terms
-    .map((term) => {
-      const hits = [term.title, ...(term.aliases ?? [])]
-        .map(firstIndex)
-        .filter((index) => index >= 0);
-      return { index: hits.length ? Math.min(...hits) : -1, term };
-    })
+    .map((term, termIndex) => ({ index: firstIndices[termIndex], term }))
     .filter(({ index }) => index >= 0)
     .sort((a, b) => a.index - b.index)
     .slice(0, max)
