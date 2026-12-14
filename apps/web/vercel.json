@@ -16,5 +16,19 @@
       "destination": "https://flexbox.notion.site/Conditions-g-n-rales-de-vente-306f478bcb8c8151b246c498ab11a0d1",
       "permanent": true
     }
-  ]
+  ],
+  "schedules": {
+    "hq-job-freshness": {
+      "schedule": "0 6 * * *",
+      "timezone": "Europe/Paris",
+      "path": "/api/cron/job-freshness",
+      "requestMethod": "GET"
+    },
+    "hq-monday-reminder": {
+      "schedule": "0 9 * * 1",
+      "timezone": "Europe/Paris",
+      "path": "/api/cron/monday-reminder",
+      "requestMethod": "GET"
+    }
+  }
 }
