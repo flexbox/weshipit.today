@@ -238,7 +238,7 @@ Branche `feat/hq-businesses`. Ce qui suit sont les choix faits en codant, avec l
 
 **Pas encore vérifié**
 
-- Un vrai appel Hunter (pas de clé en local). Le format des réponses vient de la doc de Hunter.
+- Une vraie recherche d'email chez Hunter. Seul l'appel gratuit « compte » a été fait avec la vraie clé (2026-12-14) : la clé est acceptée et le nombre de crédits restants est bien lu. Le format des autres réponses vient de la doc de Hunter.
 - Le dépôt d'un brouillon dans Shipmail (pas de clé avec le droit `drafts:compose` en local).
 - Le connecteur sur claude.ai et son usage par la tâche planifiée.
 - Les deux tâches planifiées sur Vercel.
