@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>HQ Businesses : spécification fonctionnelle</title>
+  <style>
+    :root {
+      --fond: #ffffff; --fond-2: #f6f7f9; --texte: #1c1e21; --discret: #5f6672;
+      --trait: #e3e6ea; --accent: #2f55d4; --accent-fond: #eef2ff;
+      --hyp: #8a5a00; --hyp-fond: #fff5d9; --ouv: #a12a2a; --ouv-fond: #fdeaea;
+      --prop: #1e6b45; --prop-fond: #e6f6ec;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fond: #14161a; --fond-2: #1c1f25; --texte: #e9ebee; --discret: #a0a7b3;
+        --trait: #2b3038; --accent: #9db2ff; --accent-fond: #1d2440;
+        --hyp: #f0c060; --hyp-fond: #3a2e10; --ouv: #ff9c9c; --ouv-fond: #3d1c1c;
+        --prop: #7fd6a4; --prop-fond: #15321f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .page { display: grid; grid-template-columns: 1fr; max-width: 1240px; margin: 0 auto; }
+    nav { padding: 24px 16px 0; font-size: 14px; }
+    nav ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    nav a { color: var(--discret); text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+    main { padding: 24px 16px 96px; min-width: 0; }
+    @media (min-width: 1040px) {
+      .page { grid-template-columns: 240px 1fr; }
+      nav { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 16px 40px 24px; }
+      nav ol { display: block; }
+      nav li { margin: 6px 0; }
+      main { padding: 40px 40px 120px 24px; }
+    }
+    h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+    h2 { font-size: 23px; line-height: 1.3; margin: 72px 0 16px; }
+    h3 { font-size: 18px; margin: 40px 0 12px; }
+    h4 { font-size: 13px; margin: 24px 0 8px; color: var(--discret); text-transform: uppercase; letter-spacing: .05em; }
+    p, li { max-width: 70ch; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 4px 0; }
+    a { color: var(--accent); }
+    .meta { color: var(--discret); font-size: 14px; }
+    .tableau, .mermaid { overflow-x: auto; }
+    .mermaid { background: var(--fond-2); border-radius: 10px; padding: 16px; margin: 12px 0; font-size: 13px; }
+    .mermaid svg { max-width: none !important; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td { padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { color: var(--discret); font-weight: 600; font-size: 13px; }
+    tbody tr:nth-child(odd) { background: var(--fond-2); }
+    td p { margin: 0 0 6px; }
+    .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; vertical-align: 1px; }
+    .hyp { background: var(--hyp-fond); color: var(--hyp); }
+    .ouv { background: var(--ouv-fond); color: var(--ouv); }
+    .prop { background: var(--prop-fond); color: var(--prop); }
+    .v1 { background: var(--accent-fond); color: var(--accent); }
+    .tard { background: var(--fond-2); color: var(--discret); }
+    .encadre { background: var(--accent-fond); border-radius: 12px; padding: 20px 24px; margin: 16px 0; }
+    .encadre p:first-child { margin-top: 0; } .encadre p:last-child { margin-bottom: 0; }
+    .fiche { background: var(--fond-2); border-radius: 12px; padding: 20px 24px; margin: 16px 0; }
+    .fiche > :first-child { margin-top: 0; } .fiche > :last-child { margin-bottom: 0; }
+    .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 16px 0; }
+    .grille .fiche { margin: 0; }
+    .fiche h4 { margin-top: 0; color: var(--texte); text-transform: none; letter-spacing: 0; font-size: 16px; }
+    .legende { font-size: 14px; color: var(--discret); }
+    blockquote { margin: 12px 0; padding: 0 0 0 16px; border-left: 3px solid var(--accent); max-width: 70ch; }
+    code { font: 13.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--fond-2); padding: 1px 5px; border-radius: 4px; }
+    @media print { nav { display: none; } .page { display: block; } h2 { break-after: avoid; } .mermaid, .fiche, .encadre { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <nav aria-label="Sommaire">
+    <ol>
+      <li><a href="#en-bref">1. En bref</a></li>
+      <li><a href="#produit">2. Produit et raison d'être</a></li>
+      <li><a href="#personas">3. Persona</a></li>
+      <li><a href="#these">4. Thèse</a></li>
+      <li><a href="#principes">5. Principes</a></li>
+      <li><a href="#carte">6. Carte des fonctionnalités</a></li>
+      <li><a href="#v1">7. Fonctionnalités de la v1</a></li>
+      <li><a href="#donnees">8. Modèle de données</a></li>
+      <li><a href="#hors-perimetre">9. Hors périmètre</a></li>
+      <li><a href="#decisions">10. Décisions et règles</a></li>
+      <li><a href="#ouvert">11. Questions ouvertes</a></li>
+      <li><a href="#suite">12. Prochaines étapes</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header>
+      <h1>HQ Businesses : spécification fonctionnelle</h1>
+      <p class="meta">Version 1 · 14 décembre 2026 · Statut : brouillon pour maquette et développement</p>
+      <p class="legende">
+        <span class="badge hyp">Hypothèse</span> proposée pendant la session et non contestée ·
+        <span class="badge ouv">À trancher</span> question ouverte ·
+        <span class="badge prop">Proposition</span> rédigée après la session
+      </p>
+      <p class="legende">Le dépôt est public : ce document ne cite aucune boîte ni aucune personne prospectée. Le journal de la session est dans <code>docs/hq/businesses-journal.md</code>.</p>
+    </header>
+
+    <section id="en-bref">
+      <h2>1. En bref</h2>
+      <div class="grille">
+        <div class="fiche">
+          <h4>Le produit</h4>
+          <p>Un CRM de prospection dans HQ, alimenté par la veille du lundi. Il suit chaque boîte ayant une app React Native en production, de son repérage jusqu'à cliente ou écartée, et dit à David quoi faire pour chacune.</p>
+        </div>
+        <div class="fiche">
+          <h4>Destination et persona</h4>
+          <p>Outil personnel. Un seul utilisateur : David, qui prospecte pour weshipit.today.</p>
+        </div>
+        <div class="fiche">
+          <h4>Le pari</h4>
+          <p>D'abord la régularité : si la recherche est déjà faite et que David voit où en est chaque boîte, il contactera et relancera chaque semaine. Les réponses en sont la conséquence espérée.</p>
+        </div>
+        <div class="fiche">
+          <h4>L'état cible</h4>
+          <p>Chaque lundi, David ouvre HQ, la recherche est faite, il contacte environ 4 nouvelles boîtes et envoie les relances dues en 30 minutes.</p>
+        </div>
+      </div>
+      <p><strong>La v1 en une phrase :</strong> une session du lundi prête à traiter, deux relances programmées, le suivi de chaque boîte, une recherche faite par la tâche Claude du lundi, des offres contrôlées chaque jour, l'email du décisionnaire via Hunter, un rappel Slack et un compteur qui dit si le pari tient.</p>
+    </section>
+
+    <section id="produit">
+      <h2>2. Produit et raison d'être</h2>
+      <p><strong>Le produit.</strong> Une section « Businesses » dans HQ, l'outil interne de weshipit.today. Elle reçoit chaque lundi les boîtes repérées par une tâche planifiée Claude, garde l'état de chacune et présente à David la liste de ce qu'il doit faire cette semaine, brouillon prêt.</p>
+      <p><strong>Sa destination.</strong> Outil personnel. Il ne sera ni vendu ni diffusé. Personne d'autre que David ne s'en servira.</p>
+      <p><strong>Sa raison d'être.</strong> Rendre la veille du lundi exploitable. Elle arrive aujourd'hui en texte dans un chat, sans dédoublonnage, sans décisionnaire identifié, avec des offres souvent expirées.</p>
+      <p><strong>Périmètre.</strong> Seules les boîtes venues de la veille entrent dans le suivi, plus un ajout à la main si besoin. Les appels entrants, les invités du podcast et les recommandations restent en dehors.</p>
+      <h3>Comment David s'y prend aujourd'hui</h3>
+      <ul>
+        <li>Il lit la liste dans le chat et retient quelques boîtes.</li>
+        <li>Il vérifie lui-même l'offre, cherche la bonne personne et son contact.</li>
+        <li>Il écrit par email quand il trouve l'adresse, par LinkedIn sinon.</li>
+        <li>Il ne relance jamais, ou presque.</li>
+      </ul>
+      <p><strong>Ce que ça donne.</strong> Moins de 10 boîtes contactées depuis que la veille tourne, aucune réponse. Ce volume est trop faible pour juger le canal ou le message.</p>
+      <p><strong>Vocabulaire.</strong> Dans HQ, « Lead » désigne un inscrit à la newsletter. Cette fonctionnalité ne l'emploie jamais : on dit <strong>boîte</strong> dans l'interface et <code>Business</code> dans le code.</p>
+    </section>
+
+    <section id="personas">
+      <h2>3. Persona</h2>
+      <div class="fiche">
+        <h4>David, fondateur de weshipit.today</h4>
+        <blockquote>
+          <p>Quand la veille arrive le lundi, je retiens quelques boîtes et je cherche moi-même la bonne personne et son contact avant d'écrire, par email ou LinkedIn. Je voudrais que cette recherche soit déjà faite et savoir où en est chaque boîte, pour relancer à temps et tenir la prospection chaque semaine. Ce qui me retient : la recherche prend trop de temps par boîte.</p>
+        </blockquote>
+        <p><strong>Moment d'usage.</strong> Une session le lundi matin, juste après la veille, puis de brefs retours dans la semaine pour les relances.</p>
+        <p><strong>Ce qui est en jeu.</strong> Un gain de régularité : ne plus oublier une relance, ne pas recontacter une boîte déjà écartée.</p>
+        <p><strong>Rôle dans la décision.</strong> Sans objet : David est seul à décider et à utiliser l'outil.</p>
+      </div>
+    </section>
+
+    <section id="these">
+      <h2>4. Thèse</h2>
+      <div class="encadre">
+        <p><strong>Le pari.</strong> Si la recherche est déjà faite et que je vois où en est chaque boîte, je contacterai et relancerai chaque semaine, au lieu de quelques messages sans suite. Les réponses suivront du volume, des relances et du bon moment : la bonne personne, dans une boîte qui recrute en React Native, avec une raison précise de la contacter.</p>
+      </div>
+      <h3>Ce qui l'invaliderait</h3>
+      <div class="tableau">
+        <table>
+          <thead><tr><th>Signal</th><th>Ce qu'il met en cause</th><th>Où il se lit</th></tr></thead>
+          <tbody>
+            <tr><td>3 lundis sautés de suite</td><td>Le pari sur la régularité</td><td>Compteur « lundis tenus »</td></tr>
+            <tr><td>3 mois sans aucun appel décroché</td><td>Le pari sur les réponses</td><td>Compteur « appels »</td></tr>
+            <tr><td>6 mois sans client</td><td>La rentabilité du canal</td><td>Compteur « clientes »</td></tr>
+            <tr><td>50 boîtes contactées et relancées, closes sans réponse</td><td>Le ciblage, le message ou le canal</td><td>Compteur « closes sans réponse »</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>L'état cible.</strong> Chaque lundi, David ouvre HQ, la recherche est déjà faite, il contacte environ 4 nouvelles boîtes et envoie les relances dues en une seule session, et il sait où en est chaque boîte. Une vingtaine de boîtes sont actives à la fois, pas des centaines.</p>
+      <p><strong>Pourquoi maintenant.</strong> Sans objet pour un outil personnel.</p>
+      <h3>Mise à l'épreuve</h3>
+      <ul>
+        <li><strong>Nécessaire.</strong> Une base Notion ou Airtable alimentée par la tâche du lundi ferait une bonne part du travail. David garde HQ, pour posséder l'outil, mais avec une v1 réduite à ce qui teste le pari.</li>
+        <li><strong>Rentable.</strong> L'entretien doit rester proche de zéro. Quand une brique externe tombe, l'outil se dégrade mais la session du lundi reste possible.</li>
+        <li><strong>Durable.</strong> Deux choses doivent faire revenir David le lundi, même chargé et sans réponse : une session très courte et un rappel.</li>
+      </ul>
+    </section>
+
+    <section id="principes">
+      <h2>5. Principes</h2>
+      <div class="grille">
+        <div class="fiche">
+          <h4>P1. Rien d'inachevé dans ma liste</h4>
+          <p>Une boîte n'apparaît dans la session du lundi que si la recherche est finie : offre vérifiée, personne nommée, raison de la contacter.</p>
+          <p class="legende">Pourquoi : la recherche par boîte est le frein principal. Enfreint par : afficher une boîte sans contact avec l'action « LinkedIn ».</p>
+        </div>
+        <div class="fiche">
+          <h4>P2. Le lundi tient en 30 minutes</h4>
+          <p>4 nouvelles boîtes et les relances dues se traitent en une session de 30 minutes.</p>
+          <p class="legende">Pourquoi : c'est la session courte qui rend le rythme tenable. Enfreint par : tout écran qui demande de trier, régler ou chercher pendant la session.</p>
+        </div>
+        <div class="fiche">
+          <h4>P3. Aucune panne ne bloque le lundi</h4>
+          <p>Si Hunter, le contrôle des offres, Slack ou le connecteur tombe, la session reste possible avec ce qui est déjà en base.</p>
+          <p class="legende">Pourquoi : l'entretien doit rester proche de zéro. Enfreint par : une action « envoyer » qui exige un appel Hunter réussi.</p>
+        </div>
+      </div>
+      <p>« C'est moi qui envoie » n'a pas été retenu comme principe : c'est une contrainte du brief, reprise dans les règles permanentes (R5).</p>
+    </section>
+
+    <section id="carte">
+      <h2>6. Carte des fonctionnalités</h2>
+      <p>Toutes servent le même persona, David.</p>
+      <div class="tableau">
+        <table>
+          <thead><tr><th>#</th><th>Fonctionnalité</th><th>Intention</th><th>Critères de succès</th><th>Priorité</th></tr></thead>
+          <tbody>
+            <tr><td>F1</td><td>Traiter ma session du lundi</td><td>C'est le rythme lui-même</td><td>4 nouvelles boîtes et les relances dues traitées en 30 minutes. Chaque ligne a une personne nommée, une raison et un brouillon.</td><td><span class="badge v1">v1</span></td></tr>
+            <tr><td>F2</td><td>Relancer à temps</td><td>Aujourd'hui David ne relance jamais</td><td>Une boîte contactée sans réponse revient seule à J+7. Aucune boîte contactée ne reste sans prochaine étape ni clôture.</td><td><span class="badge v1">v1</span></td></tr>
+            <tr><td>F3</td><td>Savoir où en est chaque boîte</td><td>Le cœur du « CRM de suivi »</td><td>Statut et dernière action trouvés en moins de 10 secondes. Une boîte écartée ne revient jamais seule.</td><td><span class="badge v1">v1</span></td></tr>
+            <tr><td>F4</td><td>Recevoir la recherche déjà faite</td><td>Lève le frein principal</td><td>La liste est prête le lundi matin sans recherche de David. Zéro doublon. Chaque contact indique où son nom a été trouvé.</td><td><span class="badge v1">v1</span></td></tr>
+            <tr><td>F5</td><td>Ne voir que des offres vivantes</td><td>Fiabilité de la liste</td><td>Aucune boîte présentée comme « recrute » avec une offre morte. Un site qui bloque donne « non vérifiable », pas une erreur.</td><td><span class="badge v1">v1</span></td></tr>
+            <tr><td>F6</td><td>Obtenir l'email du décisionnaire</td><td>Une partie de la recherche par boîte</td><td>L'email du contact principal arrive sans quitter HQ. Le budget du mois n'est jamais dépassé. Sans email, l'action devient LinkedIn.</td><td><span class="badge v1">v1 minimale</span></td></tr>
+            <tr><td>F7</td><td>Être rappelé le lundi</td><td>Faire revenir David, même chargé</td><td>Un message chaque lundi avec le nombre de boîtes prêtes et de relances dues.</td><td><span class="badge v1">v1</span></td></tr>
+            <tr><td>F8</td><td>Voir si le pari tient</td><td>Rendre visibles les signaux d'invalidation</td><td>D'un coup d'œil : boîtes contactées sur 50, réponses, appels, lundis tenus, clientes, échéances des 3 et 6 mois.</td><td><span class="badge v1">v1</span></td></tr>
+            <tr><td>F9</td><td>Prioriser par score de 0 à 100</td><td>Utile à grand volume</td><td></td><td><span class="badge tard">plus tard</span></td></tr>
+            <tr><td>F10</td><td>Filtrer par statut, action, ville</td><td>Utile au-delà d'une vingtaine de boîtes</td><td></td><td><span class="badge tard">plus tard</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Le serveur MCP, les tables et l'import des boîtes de départ ne sont pas des fonctionnalités : ce sont des moyens au service de F1 à F8.</p>
+    </section>
+
+    <section id="v1">
+      <h2>7. Fonctionnalités de la v1</h2>
+
+      <h3 id="f1">F1. Traiter ma session du lundi</h3>
+      <p><strong>Intention.</strong> Tenir le rythme : tout ce qui est affiché peut être traité tout de suite.</p>
+      <p><strong>Inclus.</strong> La liste « Cette semaine », le détail d'une ligne, le brouillon modifiable <span class="badge hyp">Hypothèse</span>, les boutons « Copier », « Ouvrir dans Shipmail », « Ouvrir le profil LinkedIn », « Fait », « Reporter », « Écarter ». <strong>Exclu.</strong> L'envoi automatique, le tri manuel, tout réglage pendant la session.</p>
+      <p><strong>Objets métier.</strong> Boîte, offre, contact, prochaine étape, historique.</p>
+      <h4>Parcours</h4>
+      <pre class="mermaid">
+flowchart TB
+  subgraph D["David"]
+    d1["Ouvre « Cette semaine »"]
+    d2["Ouvre une ligne"]
+    d3{"Je contacte cette boîte maintenant ?"}
+    d4["Corrige le brouillon, le copie ou l'ouvre dans Shipmail"]
+    d5["Clique « Fait »"]
+    d6["Reporte, ou écarte avec une raison"]
+    d7["Voit un message d'erreur, la ligne reste à traiter"]
+  end
+  subgraph M["Shipmail ou LinkedIn"]
+    m1["Le message part, hors de HQ"]
+  end
+  subgraph S["HQ"]
+    s1["Affiche les relances dues, les rappels, puis les boîtes prêtes"]
+    s2{"Enregistrement réussi ?"}
+    s3["Inscrit l'envoi, passe la boîte en « contactée », programme la relance à J+7"]
+    s4["Retire la ligne de la semaine"]
+  end
+  d1 --> s1 --> d2 --> d3
+  d3 -- oui --> d4 --> m1 --> d5 --> s2
+  d3 -- non --> d6 --> s4
+  s2 -- oui --> s3
+  s2 -- non --> d7
+      </pre>
+      <h4>Écrans</h4>
+      <div class="tableau">
+        <table>
+          <thead><tr><th>Écran</th><th>Objectif et éléments clés</th><th>États</th></tr></thead>
+          <tbody>
+            <tr><td>« Cette semaine »</td><td>Traiter la semaine. Bandeau du pari (F8), compteur Hunter, puis trois groupes : relances dues, rappels, boîtes prêtes (signal le plus récent d'abord). Par ligne : boîte, raison, ancienneté de l'offre, contact principal, type d'action.</td><td><strong>Vide :</strong> « Rien de prêt cette semaine », avec le nombre de boîtes en préparation. <strong>Erreur :</strong> « Impossible de lire les boîtes, recharge la page ». <strong>Succès :</strong> la liste. <strong>Chargement :</strong> la page est rendue d'un bloc <span class="badge hyp">Hypothèse</span>.</td></tr>
+            <tr><td>Détail d'une ligne</td><td>Décider et agir. Raison, offre (lien, ancienneté, état), contact (titre, email et sa fiabilité, profil LinkedIn, page source), brouillon modifiable, boutons d'action.</td><td><strong>Email non vérifié :</strong> badge sur l'email. <strong>Offre non vérifiée :</strong> badge sur l'offre. <strong>Erreur d'enregistrement :</strong> message, rien n'est perdu. <strong>Succès :</strong> la ligne disparaît de la semaine.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>Règles de gestion</h4>
+      <ul>
+        <li>La liste montre toutes les boîtes prêtes, sans plafond. Ce qui n'est pas traité reste pour la semaine suivante si l'offre vit encore. <span class="badge hyp">Hypothèse</span></li>
+        <li>« Reporter » propose 1, 2 ou 4 semaines.</li>
+        <li>« Écarter » exige une raison.</li>
+        <li>« Ouvrir dans Shipmail » enregistre le brouillon dans la boîte <code>david@weshipit.today</code>, sans rien envoyer, puis ouvre ce brouillon dans Shipmail. David le relit et l'envoie de là. Si Shipmail est injoignable, « Copier » reste disponible.</li>
+        <li>Règles permanentes concernées : R3, R4, R5, R6.</li>
+      </ul>
+      <h4>Critères d'acceptation</h4>
+      <ul>
+        <li>Étant donné 4 boîtes prêtes et 2 relances dues, quand David ouvre « Cette semaine », alors les 2 relances sont en tête, puis les 4 boîtes, signal le plus récent d'abord.</li>
+        <li>Étant donné une boîte sans contact principal, quand David ouvre « Cette semaine », alors elle n'y figure pas.</li>
+        <li>Étant donné une ligne ouverte, quand David clique « Fait », alors l'envoi est inscrit à l'historique, la boîte passe « contactée » et une relance est programmée 7 jours plus tard.</li>
+        <li>Étant donné une ligne, quand David la reporte de 2 semaines, alors elle disparaît et revient 14 jours plus tard.</li>
+        <li>Étant donné un contact dont l'email n'est pas vérifié, quand la ligne s'affiche, alors elle porte le badge « email non vérifié ».</li>
+        <li>Étant donné ni boîte prête ni relance due, quand David ouvre la page, alors il lit « Rien de prêt cette semaine » et le nombre de boîtes en préparation.</li>
+        <li>Étant donné que l'enregistrement de « Fait » échoue, quand David clique, alors il voit un message d'erreur et la ligne reste à traiter.</li>
+      </ul>
+
+      <h3 id="f2">F2. Relancer à temps</h3>
+      <p><strong>Intention.</strong> Qu'aucune boîte contactée ne reste sans suite.</p>
+      <p><strong>Inclus.</strong> Deux relances, à J+7 et J+21 du premier message ; « A répondu » ; la clôture « sans réponse ». <strong>Exclu.</strong> Plus de deux relances, l'envoi automatique.</p>
+      <p><strong>Objets métier.</strong> Prochaine étape, boîte, offre, historique.</p>
+      <h4>Parcours</h4>
+      <pre class="mermaid">
+flowchart TB
+  subgraph S["HQ"]
+    s1["7 jours après le premier message"]
+    s2{"Une réponse a été notée ?"}
+    s3["Ouvre la relance"]
+    s4["Utilise le modèle de relance de secours"]
+    s5{"C'était la seconde relance ?"}
+    s6["Programme la seconde relance à J+21"]
+    s7["14 jours plus tard, sans réponse : classe la boîte « sans réponse »"]
+    s8["Passe la boîte « en discussion », arrête les relances"]
+  end
+  subgraph T["Tâche du lundi"]
+    t1{"A tourné cette semaine ?"}
+    t2["Écrit le brouillon de relance"]
+  end
+  subgraph D["David"]
+    d1["Envoie la relance et clique « Fait »"]
+    d2["Clique « A répondu »"]
+  end
+  s1 --> s2
+  s2 -- non --> s3 --> t1
+  s2 -- oui --> s8
+  t1 -- oui --> t2 --> d1
+  t1 -- non --> s4 --> d1
+  d1 --> s5
+  s5 -- non --> s6 --> s2
+  s5 -- oui --> s7
+  d2 --> s8
+      </pre>
+      <h4>Écrans</h4>
+      <p>Pas d'écran propre : les relances sont le premier groupe de « Cette semaine ». Le détail d'une relance ajoute le bouton « A répondu » et rappelle la date du premier message.</p>
+      <h4>Règles de gestion</h4>
+      <ul>
+        <li>« Fait » programme la relance quel que soit le canal, email ou LinkedIn. <span class="badge hyp">Hypothèse</span></li>
+        <li>Le brouillon de relance est écrit par la tâche du lundi. Si elle n'a pas tourné, HQ fournit un modèle de secours. <span class="badge hyp">Hypothèse</span></li>
+        <li>Si l'offre a expiré entre-temps, la relance change d'angle : « le recrutement a abouti ? », avec une ouverture sur l'onboarding ou un audit.</li>
+        <li>14 jours après la seconde relance, sans réponse, la boîte est close « sans réponse ». <span class="badge hyp">Hypothèse</span> Elle ne revient que sur un nouveau signal (nouvelle offre, levée).</li>
+        <li>Une boîte close « sans réponse » compte dans le seuil des 50.</li>
+      </ul>
+      <h4>Critères d'acceptation</h4>
+      <ul>
+        <li>Étant donné un premier message marqué « Fait » il y a 7 jours et aucune réponse notée, quand David ouvre « Cette semaine », alors la relance figure en tête avec son brouillon.</li>
+        <li>Étant donné une première relance marquée « Fait », quand 21 jours se sont écoulés depuis le premier message, alors la seconde relance apparaît.</li>
+        <li>Étant donné une seconde relance marquée « Fait », quand 14 jours passent sans réponse, alors la boîte passe « sans réponse » et sort de la liste.</li>
+        <li>Étant donné une relance due, quand David clique « A répondu », alors la boîte passe « en discussion » et plus aucune relance n'est programmée.</li>
+        <li>Étant donné une relance due et une offre expirée, quand la ligne s'affiche, alors le brouillon porte l'angle « recrutement abouti ».</li>
+        <li>Étant donné que la tâche du lundi n'a pas tourné, quand une relance devient due, alors elle s'affiche avec le modèle de secours.</li>
+      </ul>
+
+      <h3 id="f3">F3. Savoir où en est chaque boîte</h3>
+      <p><strong>Intention.</strong> Répondre en quelques secondes à « où en suis-je avec cette boîte ? », et ne jamais recontacter une boîte écartée.</p>
+      <p><strong>Inclus.</strong> L'écran « Toutes les boîtes », la fiche d'une boîte, les changements de statut, la note et le rappel d'une boîte en discussion, le bouton « Appel obtenu ». <strong>Exclu.</strong> Les étapes commerciales après la réponse (proposition, négociation), les boîtes venues d'autres sources.</p>
+      <p><strong>Objets métier.</strong> Boîte, offre, contact, historique, prochaine étape.</p>
+      <h4>Parcours : la vie d'une boîte</h4>
+      <pre class="mermaid">
+stateDiagram-v2
+  state "Repérée : en préparation, puis prête" as Reperee
+  state "Contactée" as Contactee
+  state "En discussion" as Discussion
+  state "Cliente" as Cliente
+  state "Sans réponse" as SansReponse
+  state "Écartée" as Ecartee
+  [*] --> Reperee
+  Reperee --> Contactee : Fait sur le premier message
+  Contactee --> Discussion : A répondu
+  Contactee --> SansReponse : 14 jours après la seconde relance
+  SansReponse --> Reperee : nouveau signal
+  Discussion --> Cliente : Cliente
+  Reperee --> Ecartee : Écarter, avec une raison
+  Contactee --> Ecartee : Écarter, avec une raison
+  Discussion --> Ecartee : Écarter, avec une raison
+  Ecartee --> Reperee : réouverture à la main
+      </pre>
+      <h4>Écrans</h4>
+      <div class="tableau">
+        <table>
+          <thead><tr><th>Écran</th><th>Objectif et éléments clés</th><th>États</th></tr></thead>
+          <tbody>
+            <tr><td>« Toutes les boîtes »</td><td>Retrouver une boîte. Groupes par statut : en préparation (avec ce qui manque), prêtes, contactées, en discussion, clientes, sans réponse, écartées. <span class="badge hyp">Hypothèse</span></td><td><strong>Vide :</strong> « Aucune boîte. La tâche du lundi remplira cette liste. » <strong>Erreur :</strong> message et invitation à recharger. <strong>Succès :</strong> les groupes.</td></tr>
+            <tr><td>Fiche d'une boîte</td><td>Tout savoir d'une boîte. Identité et preuve React Native, offres (vivantes, expirées, non vérifiables), contacts, prochaine étape, note et date de rappel, boutons de statut, historique daté.</td><td><strong>Boîte en préparation :</strong> ce qui manque est indiqué. <strong>Boîte écartée :</strong> la raison est affichée, seul « Rouvrir » est proposé. <strong>Contact opposé :</strong> mention visible, aucune action possible. <strong>Erreur d'enregistrement :</strong> message, rien n'est perdu.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>Règles de gestion</h4>
+      <ul>
+        <li>Une boîte en discussion sort des relances. Sa note est libre ; sa date de rappel, facultative, la fait revenir dans « Cette semaine » ce jour-là.</li>
+        <li>« Appel obtenu » inscrit l'appel à l'historique et alimente le compteur du pari. <span class="badge hyp">Hypothèse</span></li>
+        <li>Un refus (« non merci ») : la boîte est écartée avec la raison « a décliné ». <span class="badge hyp">Hypothèse</span></li>
+        <li>Une demande de ne plus être contacté : le contact est marqué opposé, ce qui bloque toute prochaine étape et tout appel Hunter.</li>
+        <li>Une boîte écartée ne revient jamais seule. David peut la rouvrir à la main. <span class="badge hyp">Hypothèse</span></li>
+        <li>Règles permanentes concernées : R1, R2.</li>
+      </ul>
+      <h4>Critères d'acceptation</h4>
+      <ul>
+        <li>Étant donné une boîte quelconque, quand David ouvre sa fiche, alors il lit son statut et sa dernière action sans faire défiler la page.</li>
+        <li>Étant donné une boîte écartée, quand la tâche du lundi la retrouve, alors aucune boîte n'est créée et l'écartée ne change pas.</li>
+        <li>Étant donné le bouton « Écarter », quand David valide sans raison, alors l'action est refusée et la raison est demandée.</li>
+        <li>Étant donné une boîte en discussion avec un rappel au 12 janvier, quand David ouvre « Cette semaine » le 12 janvier, alors la boîte figure dans les rappels avec sa note.</li>
+        <li>Étant donné une boîte en discussion, quand David clique « Appel obtenu », alors l'appel est inscrit à l'historique et le compteur d'appels augmente de un.</li>
+        <li>Étant donné un contact marqué opposé, quand la tâche du lundi propose une prochaine étape pour sa boîte, alors HQ la refuse.</li>
+      </ul>
+
+      <h3 id="f4">F4. Recevoir la recherche déjà faite</h3>
+      <p><strong>Intention.</strong> Lever le frein principal : David n'a plus à vérifier l'offre ni à chercher la personne.</p>
+      <p><strong>Inclus.</strong> La lecture et l'écriture dans HQ par la tâche Claude du lundi, le dédoublonnage, l'identification du décisionnaire, la raison et le brouillon, les brouillons de relance, l'import des boîtes de départ. <strong>Exclu.</strong> Toute recherche lancée depuis l'interface, tout envoi, toute suppression.</p>
+      <p><strong>Objets métier.</strong> Boîte, offre, contact, prochaine étape, historique.</p>
+      <h4>Parcours</h4>
+      <pre class="mermaid">
+flowchart TB
+  subgraph T["Tâche du lundi (Claude, sur claude.ai)"]
+    t1["Lundi 8 h : lit les boîtes connues et le budget Hunter"]
+    t2["Complète les boîtes en préparation, puis cherche offres et levées"]
+    t3{"App React Native en production confirmée ?"}
+    t4["Abandonne la candidate"]
+    t5{"Décisionnaire identifié, avec sa page source ?"}
+    t6["Demande l'email, écrit la raison et le brouillon"]
+    t7["Résume : nouvelles boîtes, offres expirées, crédits restants, échecs"]
+  end
+  subgraph S["HQ"]
+    s1{"Boîte écartée ou contact opposé ?"}
+    s2["Refuse l'écriture"]
+    s3["Crée ou met à jour la boîte, sans doublon"]
+    s4["Garde la boîte en préparation, note ce qui manque"]
+    s5["La boîte devient prête"]
+  end
+  subgraph D["David"]
+    d1["Trouve la boîte dans « Cette semaine »"]
+  end
+  t1 --> t2 --> t3
+  t3 -- non --> t4
+  t3 -- oui --> s1
+  s1 -- oui --> s2 --> t7
+  s1 -- non --> s3 --> t5
+  t5 -- non --> s4 --> t7
+  t5 -- oui --> t6 --> s5
+  s5 --> d1
+  s5 --> t7
+      </pre>
+      <h4>Écrans</h4>
+      <p>Aucun écran propre. Le résultat se lit dans « Cette semaine » et « Toutes les boîtes ». La date de la dernière écriture de la tâche est affichée dans « Toutes les boîtes » <span class="badge hyp">Hypothèse</span> et sert à l'alerte du rappel (F7).</p>
+      <h4>Règles de gestion</h4>
+      <ul>
+        <li>La tâche traite d'abord les boîtes en préparation, puis les nouvelles. Elle vise 6 boîtes prêtes par semaine : 4, plus une marge. <span class="badge hyp">Hypothèse</span></li>
+        <li>Sources de la veille : Welcome to the Jungle, reactnative-jobs.com, les offres LinkedIn trouvées par recherche web, et les levées de fonds françaises de la semaine.</li>
+        <li>Ciblage du décisionnaire selon la taille : moins de 50 personnes, le CTO puis un cofondateur ou le CEO ; de 50 à 300, le CTO, le VP Engineering, le Head of Mobile ou l'Engineering Manager mobile ; plus de 300, le Head of Mobile ou l'Engineering Manager mobile. Le CPO est un contact secondaire si l'offre parle de feuille de route produit.</li>
+        <li>Angle du brouillon, d'après le brief : offre vivante depuis moins de 30 jours, un renfort pendant le recrutement ; depuis 60 jours ou plus, un poste non pourvu, donc une mission ou un intérim technique. Entre 30 et 59 jours, le brief ne dit rien : l'angle « renfort » s'applique. <span class="badge hyp">Hypothèse</span></li>
+        <li>Les brouillons sont en français, courts, sans jargon, signés David.</li>
+        <li>Les boîtes de départ entrent en préparation ; celle en procédure collective entre écartée. Leurs domaines sont cherchés par Claude puis relus par David avant import. <span class="badge ouv">À trancher</span> (voir Q3)</li>
+        <li>Règles permanentes concernées : R1, R2, R4, R6, R8, R9, R10, R11, R15.</li>
+      </ul>
+      <h4>Critères d'acceptation</h4>
+      <ul>
+        <li>Étant donné une boîte déjà connue par son domaine, quand la tâche l'écrit à nouveau, alors elle est mise à jour et aucun doublon n'est créé.</li>
+        <li>Étant donné une offre déjà connue par son lien, quand la tâche l'écrit à nouveau, alors seule sa date de dernière vue change.</li>
+        <li>Étant donné un contact sans page source, quand la tâche l'écrit, alors HQ le refuse avec un message qui dit pourquoi.</li>
+        <li>Étant donné une boîte dont le décisionnaire reste introuvable, quand la tâche se termine, alors la boîte est en préparation avec la mention « contact manquant » et n'apparaît pas dans « Cette semaine ».</li>
+        <li>Étant donné une boîte avec contact principal sourcé, moyen de le joindre, raison, brouillon et offre vivante, quand la tâche se termine, alors la boîte est prête et figure dans « Cette semaine ».</li>
+        <li>Étant donné que HQ est injoignable, quand la tâche tourne, alors elle le dit dans son résumé, et la session du lundi reste possible avec les boîtes déjà prêtes et les relances.</li>
+        <li>Étant donné une demande d'écriture sans jeton d'accès valide, quand HQ la reçoit, alors il la refuse.</li>
+      </ul>
+
+      <h3 id="f5">F5. Ne voir que des offres vivantes</h3>
+      <p><strong>Intention.</strong> Que David puisse faire confiance à la liste sans rouvrir chaque offre.</p>
+      <p><strong>Inclus.</strong> Un contrôle automatique quotidien, sans IA, de chaque offre vivante. <strong>Exclu.</strong> Tout contrôle par IA, toute interrogation de LinkedIn.</p>
+      <p><strong>Objets métier.</strong> Offre, boîte, prochaine étape, historique.</p>
+      <h4>Parcours</h4>
+      <pre class="mermaid">
+flowchart TB
+  subgraph S["HQ, chaque jour"]
+    s1["Prend chaque offre vivante"]
+    s2{"Offre sur LinkedIn ?"}
+    s3["Marque « non vérifiable »"]
+    s4{"Le site répond ?"}
+    s5{"Deuxième échec de suite ?"}
+    s6["Note l'échec, réessaie le lendemain"]
+    s7{"Introuvable, date dépassée, « offre pourvue » ou redirection vers une liste ?"}
+    s8["Marque l'offre expirée, l'inscrit à l'historique"]
+    s9["L'offre reste vivante"]
+    s10{"Boîte déjà contactée ?"}
+    s11["La prochaine relance change d'angle"]
+    s12["La boîte quitte la liste jusqu'à un nouveau signal"]
+  end
+  s1 --> s2
+  s2 -- oui --> s3
+  s2 -- non --> s4
+  s4 -- "il bloque le contrôle" --> s3
+  s4 -- "non : erreur réseau ou serveur" --> s5
+  s5 -- oui --> s8
+  s5 -- non --> s6
+  s4 -- oui --> s7
+  s7 -- oui --> s8
+  s7 -- non --> s9
+  s8 --> s10
+  s10 -- oui --> s11
+  s10 -- non --> s12
+      </pre>
+      <h4>Écrans</h4>
+      <p>Aucun écran propre. L'état de l'offre et son ancienneté sont visibles sur chaque ligne et sur la fiche. Une offre non vérifiable porte le badge « offre non vérifiée ».</p>
+      <h4>Règles de gestion</h4>
+      <ul>
+        <li>Une offre est expirée si la page est introuvable (codes 404 ou 410), si sa date de validité est dépassée, si elle affiche une mention du type « offre pourvue » ou « n'est plus disponible », ou si le lien redirige vers une page liste ou l'accueil.</li>
+        <li>Une erreur réseau ou serveur ne suffit pas : il en faut deux de suite pour classer l'offre expirée, avec la raison « injoignable ».</li>
+        <li>Le contrôle s'identifie clairement auprès des sites, attend au plus 10 secondes par page et espace ses demandes vers un même site.</li>
+        <li>Une boîte dont la seule offre est non vérifiable reste prête si la tâche du lundi a vu cette offre vivante dans les 7 derniers jours. Sinon elle retourne en préparation.</li>
+        <li>Offre expirée et boîte jamais contactée : la boîte n'est plus prête et attend un nouveau signal. <span class="badge hyp">Hypothèse</span></li>
+        <li>Une offre expirée que la tâche du lundi revoit vivante redevient vivante. <span class="badge hyp">Hypothèse</span></li>
+        <li>Le contrôle n'est déclenché que par HQ lui-même, jamais par un appel extérieur non authentifié.</li>
+        <li>Règle permanente concernée : R10.</li>
+      </ul>
+      <h4>Critères d'acceptation</h4>
+      <ul>
+        <li>Étant donné une offre vivante dont la page renvoie « introuvable », quand le contrôle passe, alors l'offre est expirée et l'historique de la boîte le dit.</li>
+        <li>Étant donné une offre dont la date de validité est hier, quand le contrôle passe, alors l'offre est expirée.</li>
+        <li>Étant donné une page qui affiche « offre pourvue », quand le contrôle passe, alors l'offre est expirée.</li>
+        <li>Étant donné un lien qui redirige vers la liste des offres, quand le contrôle passe, alors l'offre est expirée.</li>
+        <li>Étant donné une erreur serveur un jour, quand le contrôle passe, alors l'offre reste vivante avec un échec noté.</li>
+        <li>Étant donné une erreur serveur deux jours de suite, quand le contrôle passe le second jour, alors l'offre est expirée avec la raison « injoignable ».</li>
+        <li>Étant donné un site qui bloque le contrôle, quand il passe, alors l'offre est « non vérifiable » et aucun échec n'est compté.</li>
+        <li>Étant donné une boîte prête, jamais contactée, dont l'unique offre expire, quand David ouvre « Cette semaine », alors la boîte n'y figure plus.</li>
+        <li>Étant donné une offre non vérifiable vue par la tâche il y a 8 jours, quand David ouvre « Cette semaine », alors la boîte n'y figure pas et se trouve en préparation.</li>
+      </ul>
+
+      <h3 id="f6">F6. Obtenir l'email du décisionnaire</h3>
+      <p><strong>Intention.</strong> Fournir le moyen de joindre la personne sans que David quitte HQ, dans la limite d'un budget.</p>
+      <p><strong>Inclus.</strong> Une recherche d'email par boîte, pour le contact principal, demandée par la tâche du lundi ; un bouton « Trouver l'email » sur la fiche <span class="badge hyp">Hypothèse</span> ; le compteur de crédits. <strong>Exclu.</strong> Les seuils selon un score, la recherche pour les contacts secondaires, la recherche de tous les emails d'un domaine.</p>
+      <p><strong>Objets métier.</strong> Contact, appel Hunter, prochaine étape.</p>
+      <h4>Parcours</h4>
+      <pre class="mermaid">
+flowchart TB
+  subgraph T["Tâche du lundi"]
+    t1["Demande l'email du contact principal"]
+    t2["Écrit un brouillon d'email"]
+    t3["Écrit un message LinkedIn"]
+  end
+  subgraph S["HQ"]
+    s1{"Contact opposé, email déjà connu, ou introuvable depuis moins de 90 jours ?"}
+    s2["Répond avec ce qui est en base, sans appeler Hunter"]
+    s3{"Budget du mois épuisé ?"}
+    s4["Refuse proprement, sans appeler Hunter"]
+    s5{"Fiabilité suffisante ?"}
+    s6["Email « vérifié »"]
+    s7["Email « non vérifié », avec badge"]
+    s8["Note « introuvable », aucun nouvel essai avant 90 jours"]
+    s9["Note la panne, nouvel essai la semaine suivante"]
+  end
+  subgraph H["Hunter"]
+    h1{"Email trouvé ?"}
+  end
+  t1 --> s1
+  s1 -- oui --> s2
+  s1 -- non --> s3
+  s3 -- oui --> s4 --> t3
+  s3 -- non --> h1
+  h1 -- oui --> s5
+  h1 -- non --> s8 --> t3
+  h1 -- "panne ou refus" --> s9 --> t3
+  s5 -- oui --> s6 --> t2
+  s5 -- non --> s7 --> t2
+      </pre>
+      <h4>Écrans</h4>
+      <div class="tableau">
+        <table>
+          <thead><tr><th>Élément</th><th>Où</th><th>États</th></tr></thead>
+          <tbody>
+            <tr><td>Compteur « Hunter : X/50 crédits ce mois-ci »</td><td>En haut de « Cette semaine »</td><td><strong>Budget épuisé :</strong> le compteur le signale. <strong>Usage illisible :</strong> le compteur affiche l'estimation tenue par HQ.</td></tr>
+            <tr><td>Bouton « Trouver l'email », avec son coût</td><td>Fiche d'une boîte, sur un contact sans email</td><td><strong>En cours :</strong> bouton inactif. <strong>Trouvé :</strong> email et fiabilité. <strong>Introuvable :</strong> mention, bouton masqué 90 jours. <strong>Budget épuisé ou panne :</strong> message, rien d'autre ne change.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>Règles de gestion</h4>
+      <ul>
+        <li>Budget mensuel : 50 crédits par défaut, réglable. Avant chaque appel, HQ compare l'usage du mois au budget ; l'usage est lu auprès de Hunter, ou à défaut dans le journal des appels tenu par HQ.</li>
+        <li>D'après le brief : la recherche d'un email coûte 1 crédit, sa vérification 0,5 crédit. La vérification n'est demandée que si la fiabilité renvoyée est inférieure à 90 sur 100.</li>
+        <li>Un email est « vérifié » si la vérification le déclare valide ou si sa fiabilité est de 90 ou plus ; sinon il est « non vérifié ».</li>
+        <li>Chaque appel est journalisé : type, boîte, crédits estimés, date.</li>
+        <li>Règles permanentes concernées : R2, R12, R13.</li>
+      </ul>
+      <h4>Critères d'acceptation</h4>
+      <ul>
+        <li>Étant donné un contact principal sans email et du budget, quand la tâche demande l'email et que Hunter le trouve avec une fiabilité de 95, alors l'email est enregistré « vérifié » et la réponse indique les crédits restants.</li>
+        <li>Étant donné une fiabilité de 70, quand la vérification ne le déclare pas valide, alors l'email est enregistré « non vérifié ».</li>
+        <li>Étant donné un email introuvable, quand la tâche redemande 30 jours plus tard, alors HQ répond « introuvable » sans appeler Hunter.</li>
+        <li>Étant donné un budget épuisé, quand un email est demandé, alors HQ refuse sans appeler Hunter et la prochaine étape devient un message LinkedIn.</li>
+        <li>Étant donné un contact marqué opposé, quand un email est demandé, alors HQ refuse sans appeler Hunter.</li>
+        <li>Étant donné une panne de Hunter, quand un email est demandé, alors la prochaine étape devient un message LinkedIn et un nouvel essai est possible la semaine suivante.</li>
+        <li>Étant donné 12 crédits consommés ce mois-ci, quand David ouvre « Cette semaine », alors il lit « Hunter : 12/50 crédits ce mois-ci ».</li>
+      </ul>
+
+      <h3 id="f7">F7. Être rappelé le lundi</h3>
+      <p><strong>Intention.</strong> Faire revenir David dans HQ le lundi, même une semaine chargée.</p>
+      <p><strong>Inclus.</strong> Un message Slack le lundi à 9 h, par le canal que HQ utilise déjà pour les nouveaux inscrits. <strong>Exclu.</strong> Les rappels en semaine, l'email.</p>
+      <p><strong>Objets métier.</strong> Prochaine étape, boîte.</p>
+      <h4>Parcours</h4>
+      <pre class="mermaid">
+flowchart TB
+  subgraph S["HQ"]
+    s1["Lundi 9 h : compte les boîtes prêtes, les relances dues et les rappels"]
+    s2{"La veille a écrit dans HQ depuis 7 jours ?"}
+    s3["Ajoute l'alerte « la veille n'a pas tourné »"]
+    s4["Envoie le message"]
+    s5{"Slack a accepté le message ?"}
+    s6["Journalise l'échec ; la session reste possible sans rappel"]
+  end
+  subgraph K["Slack"]
+    k1["Affiche le rappel"]
+  end
+  subgraph D["David"]
+    d1["Ouvre « Cette semaine » depuis le lien"]
+  end
+  s1 --> s2
+  s2 -- non --> s3 --> s4
+  s2 -- oui --> s4
+  s4 --> s5
+  s5 -- oui --> k1 --> d1
+  s5 -- non --> s6
+      </pre>
+      <h4>Écran : le message</h4>
+      <p>Une ligne de chiffres (boîtes prêtes, relances dues, rappels), le lien vers « Cette semaine », et l'alerte éventuelle. États : <strong>rien à faire</strong>, le message part quand même et le dit <span class="badge hyp">Hypothèse</span> ; <strong>veille muette</strong>, l'alerte est ajoutée ; <strong>échec Slack</strong>, rien n'est affiché à David, l'échec est journalisé <span class="badge hyp">Hypothèse</span>.</p>
+      <h4>Règles de gestion</h4>
+      <ul>
+        <li>Le rappel part une heure après la veille. <span class="badge hyp">Hypothèse</span></li>
+        <li>Il ne contient aucun nom de contact ni aucune adresse email.</li>
+      </ul>
+      <h4>Critères d'acceptation</h4>
+      <ul>
+        <li>Étant donné 5 boîtes prêtes et 3 relances dues, quand lundi 9 h arrive, alors David reçoit un message Slack qui annonce 5 boîtes prêtes et 3 relances, avec le lien.</li>
+        <li>Étant donné rien à traiter, quand lundi 9 h arrive, alors le message part et dit qu'il n'y a rien cette semaine.</li>
+        <li>Étant donné que la tâche n'a rien écrit depuis 8 jours, quand le rappel part, alors il contient l'alerte « la veille n'a pas tourné ».</li>
+        <li>Étant donné que Slack refuse le message, quand le rappel part, alors l'échec est journalisé et « Cette semaine » fonctionne normalement.</li>
+      </ul>
+
+      <h3 id="f8">F8. Voir si le pari tient</h3>
+      <p><strong>Intention.</strong> Que les quatre signaux d'invalidation soient lisibles sans calcul, pour que David décide de continuer ou d'arrêter.</p>
+      <p><strong>Inclus.</strong> Un bandeau de compteurs en haut de « Cette semaine ». <strong>Exclu.</strong> Les graphiques, les tableaux de bord, tout blocage automatique.</p>
+      <p><strong>Objets métier.</strong> Boîte, historique.</p>
+      <h4>Parcours</h4>
+      <p>Pas de parcours : le bandeau est calculé à chaque affichage à partir de l'historique. Il n'a ni action ni point de décision.</p>
+      <h4>Écran : le bandeau</h4>
+      <div class="tableau">
+        <table>
+          <thead><tr><th>Compteur</th><th>Définition</th><th>Seuil signalé</th></tr></thead>
+          <tbody>
+            <tr><td>Boîtes contactées</td><td>Boîtes dont le premier message est marqué « Fait »</td><td></td></tr>
+            <tr><td>Closes sans réponse, sur 50</td><td>Boîtes passées « sans réponse » après deux relances</td><td>50</td></tr>
+            <tr><td>Réponses</td><td>Boîtes où « A répondu » a été cliqué</td><td></td></tr>
+            <tr><td>Appels</td><td>Boîtes où « Appel obtenu » a été cliqué</td><td>Aucun au bout de 3 mois</td></tr>
+            <tr><td>Clientes</td><td>Boîtes passées « cliente »</td><td>Aucune au bout de 6 mois</td></tr>
+            <tr><td>Lundis tenus</td><td>Semaines avec au moins un « Fait », sur les semaines écoulées</td><td>3 semaines de suite sans « Fait »</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>États : <strong>avant le premier « Fait »</strong>, le bandeau invite à démarrer et n'affiche aucune échéance ; <strong>seuil atteint</strong>, le compteur concerné est mis en avant avec la phrase « seuil atteint, à toi de décider » ; <strong>erreur de calcul</strong>, le bandeau est masqué et la liste reste utilisable.</p>
+      <h4>Règles de gestion</h4>
+      <ul>
+        <li>Tout part de zéro au premier « Fait » dans HQ. Les contacts d'avant ne comptent pas. <span class="badge hyp">Hypothèse</span></li>
+        <li>Les échéances des 3 et 6 mois se comptent à partir de ce premier « Fait ».</li>
+        <li>Un seuil atteint ne bloque rien. <span class="badge hyp">Hypothèse</span></li>
+      </ul>
+      <h4>Critères d'acceptation</h4>
+      <ul>
+        <li>Étant donné 12 boîtes contactées, 2 réponses et 1 appel, quand David ouvre « Cette semaine », alors le bandeau affiche ces trois nombres.</li>
+        <li>Étant donné trois semaines de suite sans aucun « Fait », quand David ouvre la page, alors le compteur « lundis tenus » signale le seuil atteint.</li>
+        <li>Étant donné 50 boîtes closes sans réponse, quand David ouvre la page, alors le compteur signale le seuil atteint et aucune action n'est bloquée.</li>
+        <li>Étant donné un premier « Fait » il y a plus de 3 mois et aucun appel, quand David ouvre la page, alors le compteur d'appels signale le seuil atteint.</li>
+        <li>Étant donné aucun « Fait » enregistré, quand David ouvre la page, alors le bandeau n'affiche aucune échéance.</li>
+      </ul>
+    </section>
+
+    <section id="donnees">
+      <h2>8. Modèle de données</h2>
+      <pre class="mermaid">
+erDiagram
+  BOITE ||--o{ OFFRE : "publie"
+  BOITE ||--o{ CONTACT : "emploie"
+  BOITE ||--o{ PROCHAINE_ETAPE : "attend"
+  BOITE ||--o{ HISTORIQUE : "raconte"
+  CONTACT ||--o{ PROCHAINE_ETAPE : "est visé par"
+  BOITE ||--o{ APPEL_HUNTER : "a coûté"
+  BOITE {
+    string domaine
+    string nom
+    string statut
+    string raisonEcartee
+    string preuveReactNative
+    string noteDiscussion
+  }
+  OFFRE {
+    string lien
+    string intitule
+    string source
+    string etat
+    date premiereVue
+    date derniereVueParLaTache
+  }
+  CONTACT {
+    string nom
+    string titre
+    boolean principal
+    string email
+    string fiabiliteEmail
+    string profilLinkedIn
+    string pageSource
+    boolean oppose
+  }
+  PROCHAINE_ETAPE {
+    string type
+    string raison
+    string brouillon
+    date echeance
+    date reporteeAu
+    date faiteLe
+  }
+  HISTORIQUE {
+    date date
+    string evenement
+  }
+  APPEL_HUNTER {
+    string type
+    decimal creditsEstimes
+    date date
+  }
+      </pre>
+      <div class="tableau">
+        <table>
+          <thead><tr><th>Objet métier</th><th>Attributs clés</th><th>Remarques</th><th>Nom dans le code</th></tr></thead>
+          <tbody>
+            <tr><td>Boîte</td><td>Domaine (unique), nom, preuve React Native, taille, ville et télétravail, dernière levée, statut, raison si écartée, note et date de rappel</td><td>Jamais supprimée par la tâche. « Prête » et « en préparation » se déduisent, ce ne sont pas des statuts enregistrés.</td><td><code>Business</code></td></tr>
+            <tr><td>Offre</td><td>Lien (unique), intitulé, source, première vue, dernière vue par la tâche, dernier contrôle, état, raison d'expiration, échecs de suite, date de validité</td><td>L'ancienneté se calcule depuis la première vue. Une offre expirée reste dans l'historique de la boîte.</td><td><code>JobPosting</code></td></tr>
+            <tr><td>Contact</td><td>Prénom, nom, titre, principal ou non, email, fiabilité, score Hunter, profil LinkedIn, origine (web, Hunter, saisie), page source et date de consultation, opposition</td><td>Au plus 3 par boîte, un seul principal. La page source est obligatoire.</td><td><code>BusinessContact</code></td></tr>
+            <tr><td>Prochaine étape</td><td>Type (premier message email, premier message LinkedIn, relance 1, relance 2, rappel), raison, objet et texte du brouillon, échéance, report, date de réalisation</td><td>Une seule ouverte par boîte. Les étapes faites sont conservées.</td><td><code>BusinessAction</code></td></tr>
+            <tr><td>Historique</td><td>Date, événement : offre détectée, offre expirée, email trouvé, message envoyé, réponse, appel obtenu, changement de statut</td><td>Ne se modifie pas. Alimente le compteur du pari.</td><td><code>BusinessActivity</code></td></tr>
+            <tr><td>Appel Hunter</td><td>Type d'appel, boîte, crédits estimés, date</td><td>Sert de secours quand l'usage réel est illisible.</td><td><code>HunterUsage</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Le modèle <code>Lead</code> (inscrits à la newsletter) et ses données ne sont ni modifiés ni réutilisés. Dans le code, une boîte devenue cliente porte le statut <code>customer</code>, selon la convention du dépôt.</p>
+    </section>
+
+    <section id="hors-perimetre">
+      <h2>9. Hors périmètre</h2>
+      <div class="tableau">
+        <table>
+          <thead><tr><th>Ce que la v1 ne fait pas</th><th>Pourquoi</th></tr></thead>
+          <tbody>
+            <tr><td>Envoyer un message à une boîte</td><td>Contrainte du brief : David relit et envoie lui-même.</td></tr>
+            <tr><td>Calculer un score de 0 à 100</td><td>Inutile pour 4 boîtes par semaine ; un tri simple suffit. Plus tard (F9).</td></tr>
+            <tr><td>Filtrer les listes</td><td>Enfreint P2 pour une vingtaine de boîtes. Plus tard (F10).</td></tr>
+            <tr><td>Plus de deux relances</td><td>Trois messages au plus par boîte.</td></tr>
+            <tr><td>Chercher l'email des contacts secondaires, ou tous les emails d'un domaine</td><td>Trop coûteux en crédits pour la v1 minimale.</td></tr>
+            <tr><td>Collecter quoi que ce soit sur LinkedIn</td><td>Seules des adresses de profil trouvées par recherche publique sont conservées.</td></tr>
+            <tr><td>Suivre les appels entrants, les invités du podcast, les recommandations</td><td>Le périmètre est la veille.</td></tr>
+            <tr><td>Suivre les étapes après la réponse (proposition, négociation)</td><td>Une note et un rappel suffisent.</td></tr>
+            <tr><td>Accueillir un second utilisateur</td><td>Outil personnel.</td></tr>
+            <tr><td>Contrôler les offres par IA</td><td>Le contrôle doit être prévisible et sans coût.</td></tr>
+            <tr><td>Laisser la tâche du lundi supprimer des données</td><td>Aucune suppression n'est possible depuis la tâche.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="decisions">
+      <h2>10. Décisions et règles</h2>
+      <h3>Journal des décisions</h3>
+      <p>Toutes prises le 14 décembre 2026.</p>
+      <div class="tableau">
+        <table>
+          <thead><tr><th>Décision</th><th>Justification</th></tr></thead>
+          <tbody>
+            <tr><td>Le produit est un CRM de suivi, pas une simple file d'actions</td><td>Choix de David : le cœur est de savoir où en est chaque boîte.</td></tr>
+            <tr><td>Seules les boîtes venues de la veille entrent dans le suivi</td><td>Cohérent avec la raison d'être, garde la v1 petite.</td></tr>
+            <tr><td>Construire dans HQ, en v1 réduite</td><td>Posséder l'outil, sans construire ce qui ne teste pas le pari.</td></tr>
+            <tr><td>Score et filtres reportés</td><td>Volume visé : 4 boîtes par semaine, une vingtaine actives.</td></tr>
+            <tr><td>Hunter en version minimale</td><td>Trouver le contact fait partie du frein ; environ 26 crédits par mois sur 50.</td></tr>
+            <tr><td>Contrôle quotidien des offres, tel que le brief</td><td>Prévisible et sans coût ; « non vérifiable » plutôt qu'une erreur.</td></tr>
+            <tr><td>Deux relances, à J+7 et J+21</td><td>Choix de David, contre la recommandation d'une seule.</td></tr>
+            <tr><td>Le principe des 30 minutes est maintenu avec deux relances</td><td>Une relance déjà rédigée se traite en une minute.</td></tr>
+            <tr><td>Offre non vérifiable : badge si vue vivante dans les 7 jours</td><td>Ne pas perdre les offres LinkedIn sans enfreindre P1.</td></tr>
+            <tr><td>Boîte en discussion : note et rappel facultatif</td><td>Le minimum pour ne pas la perdre de vue.</td></tr>
+            <tr><td>Rappel du lundi sur Slack</td><td>Le canal existe déjà dans HQ.</td></tr>
+            <tr><td>Seuils d'invalidation : 3 lundis sautés, 3 mois sans appel, 6 mois sans client, 50 boîtes closes sans réponse</td><td>Le premier seuil de David (« 3 mois sans client ») pouvait tomber alors que le pari se portait bien.</td></tr>
+            <tr><td>Bouton « Appel obtenu »</td><td>Rend mesurable le seuil des 3 mois.</td></tr>
+            <tr><td>Le premier email dit où le contact a été trouvé</td><td>Condition posée par la CNIL pour prospecter un professionnel sans consentement préalable.</td></tr>
+            <tr><td>Boîtes de départ : domaines cherchés par Claude, relus par David</td><td>Le brief ne donne que des noms et interdit d'inventer une adresse.</td></tr>
+            <tr><td>Aucun nom de boîte ni de contact dans le dépôt</td><td>Le dépôt est public.</td></tr>
+            <tr><td>« Ouvrir dans Shipmail » : un brouillon dans la boîte <code>david@weshipit.today</code></td><td>Choix de David. Shipmail enregistre le brouillon sans l'envoyer et fournit un lien de relecture.</td></tr>
+            <tr><td>Les messages LinkedIn suivent le même régime que l'email</td><td>Choix de David : c'est de la prospection entre professionnels.</td></tr>
+            <tr><td>La tâche du lundi tourne sur claude.ai</td><td>État de fait ; HQ y sera ajouté comme connecteur personnalisé.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Règles permanentes</h3>
+      <ol>
+        <li><strong>R1.</strong> Une boîte, un domaine : jamais deux fois la même.</li>
+        <li><strong>R2.</strong> Une boîte écartée, ou dont le contact s'est opposé, ne reçoit plus aucune prochaine étape ni aucun appel Hunter. La veille ne la recrée pas.</li>
+        <li><strong>R3.</strong> Une seule prochaine étape ouverte par boîte.</li>
+        <li><strong>R4.</strong> Une boîte n'est prête que si elle a un contact principal nommé, avec sa page source et un moyen de le joindre (email ou profil LinkedIn), une raison, un brouillon, et une offre vivante ou vue vivante par la tâche dans les 7 derniers jours.</li>
+        <li><strong>R5.</strong> HQ n'envoie jamais de message à une boîte. Il peut déposer un brouillon dans Shipmail ; seul David l'envoie.</li>
+        <li><strong>R6.</strong> Chaque brouillon d'email porte une ligne de désinscription. Chaque premier email dit où le contact a été trouvé.</li>
+        <li><strong>R7.</strong> « Fait » sur un premier message programme la relance à J+7 ; « Fait » sur la première relance programme la seconde à J+21 du premier message.</li>
+        <li><strong>R8.</strong> La tâche du lundi ne peut ni envoyer un message ni supprimer quoi que ce soit.</li>
+        <li><strong>R9.</strong> Un contact sans page source est refusé.</li>
+        <li><strong>R10.</strong> Aucune collecte sur LinkedIn : seules des adresses de profil trouvées par recherche publique ou saisies à la main sont conservées. Le contrôle des offres n'interroge jamais LinkedIn. <span class="badge hyp">Hypothèse</span></li>
+        <li><strong>R11.</strong> Au plus 3 contacts par boîte, un seul principal.</li>
+        <li><strong>R12.</strong> Hunter : un appel par boîte, pour le contact principal ; aucun si l'email est connu ou introuvable depuis moins de 90 jours ; aucun au-delà du budget. La clé Hunter ne quitte jamais HQ.</li>
+        <li><strong>R13.</strong> Aucune panne externe ne bloque la session : repli sur LinkedIn, modèle de relance de secours, offre « non vérifiable ».</li>
+        <li><strong>R14.</strong> Tout est réservé au propriétaire de HQ. La tâche du lundi s'identifie par un jeton ; sans jeton, tout est refusé.</li>
+        <li><strong>R15.</strong> Aucun nom de boîte ni de contact dans le dépôt : les données de départ ne sont pas versionnées.</li>
+        <li><strong>R16.</strong> Rien ne change dans le modèle <code>Lead</code> ni dans ses données. Le mot « lead » n'est jamais employé pour cette fonctionnalité.</li>
+      </ol>
+      <p class="legende">Sur R6 : la CNIL admet la prospection par email d'un professionnel sans consentement préalable si le message concerne son activité, s'il est informé de l'origine de ses données et s'il peut s'opposer simplement dans chaque message (<a href="https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel">page de la CNIL</a>, consultée le 14 décembre 2026).</p>
+    </section>
+
+    <section id="ouvert">
+      <h2>11. Contradictions et questions ouvertes</h2>
+      <p>Aucune contradiction ne subsiste : les trois relevées pendant la session (seuils d'invalidation, 30 minutes avec deux relances, absence de seuil de rythme) ont été tranchées.</p>
+      <div class="tableau">
+        <table>
+          <thead><tr><th>#</th><th>Sujet</th><th>Type</th><th>Ce que ça bloque</th><th>Qui tranche</th></tr></thead>
+          <tbody>
+            <tr><td>Q1</td><td>Le connecteur personnalisé de claude.ai accepte-t-il un jeton fixe ? La documentation le dit, ce n'est pas testé.</td><td><span class="badge ouv">À trancher</span></td><td>F4 : le branchement de la tâche du lundi</td><td>Claude, par un essai au moment du branchement</td></tr>
+            <tr><td>Q2</td><td>Les règles de la CNIL sur l'email valent-elles pour un message LinkedIn ?</td><td>Tranché le 14 décembre 2026</td><td>Rien</td><td>David : « c'est du B2B ». La prospection entre professionnels suit le même régime sur LinkedIn ; l'opposition d'un contact y vaut aussi (R2).</td></tr>
+            <tr><td>Q3</td><td>Les domaines des boîtes de départ sont à chercher puis à relire.</td><td><span class="badge ouv">À trancher</span></td><td>F4 : l'import des boîtes de départ</td><td>Claude cherche, David relit</td></tr>
+            <tr><td>Q4</td><td>« Ouvrir dans ma messagerie » : quelle messagerie ?</td><td>Tranché le 14 décembre 2026</td><td>Rien</td><td>David : un nouveau message dans Shipmail, envoyé depuis <code>david@weshipit.today</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="suite">
+      <h2>12. Prochaines étapes <span class="badge prop">Proposition</span></h2>
+      <h3>Brief de maquette</h3>
+      <p>Avec les composants du design system existant (<code>@weshipit/ui</code>) et la coquille HQ actuelle. Par ordre de priorité :</p>
+      <ol>
+        <li><strong>« Cette semaine »</strong>, dans l'état le plus chargé : bandeau du pari, 3 relances, 1 rappel, 5 boîtes prêtes dont une avec le badge « email non vérifié ».</li>
+        <li><strong>Détail d'une ligne</strong>, pour un premier message par email : raison, offre, contact, brouillon modifiable, boutons.</li>
+        <li><strong>Fiche d'une boîte</strong> en discussion : note, rappel, « Appel obtenu », historique.</li>
+        <li><strong>« Toutes les boîtes »</strong>, avec le groupe « en préparation » et ce qui manque à chacune.</li>
+        <li><strong>« Cette semaine » vide</strong> : « Rien de prêt cette semaine ».</li>
+        <li><strong>Le message Slack</strong> du lundi, avec l'alerte « la veille n'a pas tourné ».</li>
+      </ol>
+      <h3>Ordre de développement conseillé</h3>
+      <p>La plus petite tranche qui teste le pari est la boucle « la tâche écrit, David traite, la relance revient ». Tout le reste la renforce.</p>
+      <ol>
+        <li><strong>Tranche 1, la boucle.</strong> Les objets métier, le connecteur de la tâche (F4), « Cette semaine » et « Fait » (F1), les deux relances (F2), la fiche et les statuts (F3). Le pari devient testable dès cette tranche, avec LinkedIn comme seul canal garanti.</li>
+        <li><strong>Tranche 2, la tenue du rythme.</strong> Le rappel Slack (F7) et le bandeau du pari (F8).</li>
+        <li><strong>Tranche 3, la fiabilité.</strong> Le contrôle quotidien des offres (F5).</li>
+        <li><strong>Tranche 4, l'email.</strong> Hunter en version minimale (F6).</li>
+        <li><strong>En parallèle.</strong> L'import des boîtes de départ après relecture des domaines, et le nouveau texte de la tâche du lundi.</li>
+      </ol>
+      <p>Le plan d'implémentation proposé avant la session est à reprendre à partir de cette v1 : il prévoyait un score, des filtres et des règles Hunter qui n'en font plus partie.</p>
+    </section>
+  </main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.15.0/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default" })
+</script>
+</body>
+</html>
