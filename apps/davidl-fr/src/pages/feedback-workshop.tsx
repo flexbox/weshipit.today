@@ -1,15 +1,8 @@
 import * as React from 'react';
 
-import Page, { ContentContainer, Iframe } from '~/components/Page';
-import Frame from '~/components/Onboarding/Frame';
+import Page, { ContentContainer } from '~/components/Page';
+import { WorkshopFeedbackCard } from '~/components/Form/NpsForm';
 import GlobalSeo from '~/components/SEO/GlobalSeo';
-import { AIRTABLE_FORM } from '~/utils/airtable-links';
-
-export const FeedBackWorkshop = () => (
-  <ContentContainer style={{ marginTop: 30 }}>
-    <Frame src={AIRTABLE_FORM.BOOTCAMP_NPS} width="100%" height="1701" />
-  </ContentContainer>
-);
 
 const SEO_DATA = {
   seo_title: 'Feedback Workshop - David Leuliette',
@@ -29,8 +22,11 @@ const FeedbackWorkshopPage = () => {
         title="I hope you enjoyed the workshop"
       />
 
-      <FeedBackWorkshop />
+      <ContentContainer style={{ marginTop: 30 }}>
+        <WorkshopFeedbackCard />
+      </ContentContainer>
     </Page>
   );
 };
+
 export default FeedbackWorkshopPage;
