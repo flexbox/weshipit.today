@@ -1,14 +1,19 @@
+import { MagnifyingGlassIcon, PlusIcon } from '@heroicons/react/20/solid';
 import { Badge } from '@weshipit/ui/badge/badge';
 import { LinkButton } from '@weshipit/ui/button/link-button';
 import { Input, Label, Textarea } from '@weshipit/ui/field/field';
+import { Text } from '@weshipit/ui/text/text';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { cache, type ReactNode } from 'react';
-import { BusinessCard } from '../../../../../components/hq/businesses/business-card';
 import {
-  ACT_URL,
+  BusinessCard,
+  DisqualifyForm,
+} from '../../../../../components/hq/businesses/business-card';
+import {
   ActButton,
-  ActFields,
+  ActForm,
+  Disclosure,
 } from '../../../../../components/hq/businesses/buttons';
 import {
   activityLabel,
@@ -70,16 +75,27 @@ export async function generateMetadata({
   return hqMetadata((await loadBusiness(id)).business.name);
 }
 
-function Block({ children, title }: { title: string; children: ReactNode }) {
+function Block({
+  children,
+  className = '',
+  title,
+}: {
+  title: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <section className="mb-12">
-      <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+    <section className={`min-w-0 ${className}`}>
+      <Text as="h2" variant="h6">
         {title}
-      </h2>
-      {children}
+      </Text>
+      <div className="mt-4">{children}</div>
     </section>
   );
 }
+
+const muted = 'text-slate-500 dark:text-slate-400';
+const plusIcon = <PlusIcon className="size-4 shrink-0" aria-hidden="true" />;
 
 const POSTING_BADGES: Record<
   string,
@@ -140,6 +156,10 @@ export default async function HqBusiness({
     process.env.SHIPMAIL_API_KEY && process.env.SHIPMAIL_PROSPECTING_MAILBOX_ID,
   );
 
+  // What leads the page: the open action, or the form to write the first one.
+  const canPrepare = status === 'prospect' && !view.open && channel;
+  const hasLead = Boolean(view.open || canPrepare);
+
   return (
     <HqShell
       title={business.name}
@@ -151,16 +171,14 @@ export default async function HqBusiness({
     >
       <Banners params={query} />
 
-      <div className="mb-10 space-y-3 text-sm">
+      <div className="space-y-3 text-sm">
         <div className="flex flex-wrap items-center gap-3">
           <GroupBadge group={view.group} status={status} />
           <ExternalLink href={`https://${business.domain}`}>
             {business.domain}
           </ExternalLink>
           {facts.length > 0 && (
-            <span className="text-slate-500 dark:text-slate-400">
-              {facts.join(' · ')}
-            </span>
+            <span className={muted}>{facts.join(' · ')}</span>
           )}
         </div>
         {status === 'disqualified' && (
@@ -175,7 +193,7 @@ export default async function HqBusiness({
           </p>
         )}
         {business.rn_confirmed && business.rn_evidence_url && (
-          <p className="text-slate-500 dark:text-slate-400">
+          <p className={muted}>
             React Native en production :{' '}
             <ExternalLink href={business.rn_evidence_url}>
               {hostOf(business.rn_evidence_url)}
@@ -183,7 +201,7 @@ export default async function HqBusiness({
           </p>
         )}
         {business.last_funding_source_url && (
-          <p className="text-slate-500 dark:text-slate-400">
+          <p className={muted}>
             Levée de fonds
             {business.last_funding_amount_eur
               ? ` de ${new Intl.NumberFormat('fr-FR', { currency: 'EUR', maximumFractionDigits: 0, notation: 'compact', style: 'currency' }).format(business.last_funding_amount_eur)}`
@@ -198,402 +216,430 @@ export default async function HqBusiness({
           </p>
         )}
 
-        <div className="flex flex-wrap items-start gap-2 pt-2">
-          <form method="post" action={ACT_URL} className="flex flex-wrap gap-2">
-            <ActFields returnTo={returnTo} businessId={business.id} />
-            {(status === 'contacted' || status === 'no_reply') && (
-              <ActButton intent="replied">A répondu</ActButton>
-            )}
-            {['contacted', 'no_reply', 'in_discussion', 'customer'].includes(
-              status,
-            ) && <ActButton intent="call">Appel obtenu</ActButton>}
-            {status === 'in_discussion' && (
-              <ActButton intent="customer">Devenue cliente</ActButton>
-            )}
-            {['disqualified', 'no_reply', 'customer', 'in_discussion'].includes(
-              status,
-            ) && (
-              <ActButton intent="reopen" variant="ghost">
-                Rouvrir (retour à « repérée »)
-              </ActButton>
-            )}
-          </form>
-          {status !== 'disqualified' && !view.open && (
-            <details>
-              <summary className="cursor-pointer rounded-md px-2.5 py-1.5 text-sm text-slate-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/20">
-                Écarter
-              </summary>
-              <form
-                method="post"
-                action={ACT_URL}
-                className="mt-2 flex flex-wrap items-center gap-2"
-              >
-                <ActFields returnTo={returnTo} businessId={business.id} />
-                <Input
-                  name="reason"
-                  required
-                  maxLength={300}
-                  size="sm"
-                  placeholder="Raison (obligatoire)"
-                  aria-label="Raison"
-                  className="w-64"
-                />
-                <ActButton intent="disqualify" size="sm">
-                  Écarter
+        <div className="flex flex-wrap items-start gap-2 pt-2 empty:hidden">
+          {status !== 'prospect' && (
+            <ActForm
+              returnTo={returnTo}
+              businessId={business.id}
+              className="flex flex-wrap gap-2"
+            >
+              {(status === 'contacted' || status === 'no_reply') && (
+                <ActButton intent="replied">A répondu</ActButton>
+              )}
+              {['contacted', 'no_reply', 'in_discussion', 'customer'].includes(
+                status,
+              ) && <ActButton intent="call">Appel obtenu</ActButton>}
+              {status === 'in_discussion' && (
+                <ActButton intent="customer">Devenue cliente</ActButton>
+              )}
+              {[
+                'disqualified',
+                'no_reply',
+                'customer',
+                'in_discussion',
+              ].includes(status) && (
+                <ActButton intent="reopen">
+                  Rouvrir (retour à « repérée »)
                 </ActButton>
-              </form>
-            </details>
+              )}
+            </ActForm>
+          )}
+          {status !== 'disqualified' && !view.open && (
+            <DisqualifyForm
+              returnTo={returnTo}
+              businessId={business.id}
+              size="md"
+            />
           )}
         </div>
       </div>
 
-      {view.open && (
-        <Block title="Prochaine action">
-          <BusinessCard
-            view={view}
-            now={now}
-            returnTo={returnTo}
-            shipmailReady={shipmailReady}
-          />
-        </Block>
-      )}
+      {/* One column on a phone, in reading order: the action, who and which
+          postings, then the note and the history. With room, contacts and
+          postings sit beside the rest. */}
+      <div
+        className={`mt-12 grid gap-y-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-x-12 ${
+          hasLead ? 'lg:grid-rows-[auto_auto_1fr]' : 'lg:grid-rows-[auto_1fr]'
+        }`}
+      >
+        {view.open && (
+          <Block title="Prochaine action" className="lg:col-start-1">
+            <BusinessCard
+              view={view}
+              now={now}
+              returnTo={returnTo}
+              shipmailReady={shipmailReady}
+              hideIdentity
+            />
+          </Block>
+        )}
 
-      {status === 'prospect' && !view.open && channel && (
-        <Block title="Préparer le premier message">
-          <form method="post" action={ACT_URL} className="max-w-2xl space-y-4">
-            <ActFields returnTo={returnTo} businessId={business.id} />
-            <div>
-              <Label htmlFor="action-signal">Pourquoi maintenant</Label>
-              <Input
-                id="action-signal"
-                name="signal"
-                required
-                maxLength={DRAFT_MAX.signal}
-                placeholder="Offre React Native en ligne depuis 12 jours"
-                className="mt-2"
-              />
-            </div>
-            {channel === 'email' && (
+        {canPrepare && (
+          <Block title="Préparer le premier message" className="lg:col-start-1">
+            <ActForm
+              returnTo={returnTo}
+              businessId={business.id}
+              className="max-w-2xl space-y-4"
+            >
               <div>
-                <Label htmlFor="action-subject">Objet</Label>
+                <Label htmlFor="action-signal">Pourquoi maintenant</Label>
                 <Input
-                  id="action-subject"
-                  name="subject"
+                  id="action-signal"
+                  name="signal"
                   required
-                  maxLength={DRAFT_MAX.subject}
+                  maxLength={DRAFT_MAX.signal}
+                  placeholder="Offre React Native en ligne depuis 12 jours"
                   className="mt-2"
                 />
               </div>
+              {channel === 'email' && (
+                <div>
+                  <Label htmlFor="action-subject">Objet</Label>
+                  <Input
+                    id="action-subject"
+                    name="subject"
+                    required
+                    maxLength={DRAFT_MAX.subject}
+                    className="mt-2"
+                  />
+                </div>
+              )}
+              <div>
+                <Label htmlFor="action-body">
+                  Message ({channel === 'email' ? 'email' : 'LinkedIn'})
+                </Label>
+                <Textarea
+                  id="action-body"
+                  name="body"
+                  required
+                  rows={8}
+                  maxLength={DRAFT_MAX.body}
+                  className="mt-2 resize-y"
+                />
+              </div>
+              <ActButton intent="set_action" variant="primary">
+                Enregistrer le brouillon
+              </ActButton>
+            </ActForm>
+          </Block>
+        )}
+
+        <aside
+          className={`space-y-12 lg:col-start-2 lg:row-start-1 ${
+            hasLead ? 'lg:row-span-3' : 'lg:row-span-2'
+          }`}
+        >
+          <Block title="Contacts">
+            {bundle.contacts.length === 0 && (
+              <p className={`text-sm ${muted}`}>Aucun contact enregistré.</p>
             )}
+            <ul className="space-y-6 text-sm">
+              {bundle.contacts.map((contact) => (
+                <li key={contact.id} className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-medium text-slate-900 dark:text-white">
+                      {contact.first_name} {contact.last_name}
+                    </span>
+                    {contact.is_primary && (
+                      <Badge size="sm" variant="blue">
+                        Principal
+                      </Badge>
+                    )}
+                    {contact.opted_out && (
+                      <Badge size="sm" variant="red">
+                        Refuse d’être contacté
+                      </Badge>
+                    )}
+                  </div>
+                  <div className={`space-y-1 ${muted}`}>
+                    {contact.title && <p>{contact.title}</p>}
+                    <p>
+                      <span className="break-all">{contact.email ?? '—'}</span>{' '}
+                      (
+                      {EMAIL_LABELS[contact.email_status] ??
+                        contact.email_status}
+                      {contact.hunter_score !== null
+                        ? `, score Hunter ${contact.hunter_score}`
+                        : ''}
+                      )
+                    </p>
+                    {contact.linkedin_url && (
+                      <p>
+                        <ExternalLink href={contact.linkedin_url}>
+                          Profil LinkedIn
+                        </ExternalLink>
+                      </p>
+                    )}
+                    <p>
+                      Source :{' '}
+                      <ExternalLink href={contact.source_url}>
+                        {hostOf(contact.source_url)}
+                      </ExternalLink>
+                      {`, le ${formatDay(contact.source_fetched_at)}`}
+                    </p>
+                  </div>
+                  {!contact.opted_out && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {(!contact.is_primary ||
+                        (!contact.email && status !== 'disqualified')) && (
+                        <ActForm
+                          returnTo={returnTo}
+                          contactId={contact.id}
+                          className="flex flex-wrap gap-2"
+                        >
+                          {contact.is_primary &&
+                            !contact.email &&
+                            status !== 'disqualified' && (
+                              <ActButton
+                                intent="find_email"
+                                size="sm"
+                                pendingLabel="Recherche…"
+                                icon={
+                                  <MagnifyingGlassIcon
+                                    className="size-4 shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                }
+                              >
+                                Trouver l’email
+                              </ActButton>
+                            )}
+                          {!contact.is_primary && (
+                            <ActButton intent="primary" size="sm">
+                              Rendre principal
+                            </ActButton>
+                          )}
+                        </ActForm>
+                      )}
+                      <ActForm
+                        returnTo={returnTo}
+                        contactId={contact.id}
+                        confirm={`Ne plus contacter ${contact.first_name} ${contact.last_name} ? HQ ne proposera plus aucun message pour cette personne. C’est définitif.`}
+                      >
+                        <ActButton intent="opt_out" size="sm" tone="danger">
+                          Ne plus contacter
+                        </ActButton>
+                      </ActForm>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className={`mt-5 text-sm ${muted}`}>
+              {budget.configured
+                ? `Hunter : ${budget.used}/${budget.budget} crédits ce mois-ci.`
+                : 'Hunter : non configuré.'}
+            </p>
+            {bundle.contacts.length < MAX_CONTACTS_PER_BUSINESS && (
+              <Disclosure
+                label="Ajouter un contact"
+                icon={plusIcon}
+                className="mt-4"
+              >
+                <ActForm
+                  returnTo={returnTo}
+                  businessId={business.id}
+                  className="space-y-4"
+                >
+                  <div>
+                    <Label htmlFor="contact-first">Prénom</Label>
+                    <Input
+                      id="contact-first"
+                      name="first_name"
+                      required
+                      maxLength={80}
+                      className="mt-2"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="contact-last">Nom</Label>
+                    <Input
+                      id="contact-last"
+                      name="last_name"
+                      required
+                      maxLength={80}
+                      className="mt-2"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="contact-title">Poste</Label>
+                    <Input
+                      id="contact-title"
+                      name="title"
+                      maxLength={160}
+                      className="mt-2"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="contact-source">
+                      Page où son nom et son poste sont écrits
+                    </Label>
+                    <Input
+                      id="contact-source"
+                      name="source_url"
+                      type="url"
+                      required
+                      placeholder="https://example.com/equipe"
+                      className="mt-2"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="contact-linkedin">Profil LinkedIn</Label>
+                    <Input
+                      id="contact-linkedin"
+                      name="linkedin_url"
+                      type="url"
+                      placeholder="https://www.linkedin.com/in/…"
+                      className="mt-2"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="contact-email">Email</Label>
+                    <Input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      className="mt-2"
+                    />
+                  </div>
+                  <ActButton intent="add_contact" icon={plusIcon}>
+                    Ajouter
+                  </ActButton>
+                </ActForm>
+              </Disclosure>
+            )}
+          </Block>
+
+          <Block title="Offres">
+            {bundle.postings.length === 0 && (
+              <p className={`text-sm ${muted}`}>Aucune offre enregistrée.</p>
+            )}
+            <ul className="space-y-4 text-sm">
+              {bundle.postings.map((posting) => {
+                const badge =
+                  POSTING_BADGES[posting.status] ?? POSTING_BADGES.live;
+                return (
+                  <li key={posting.id} className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <ExternalLink href={posting.url}>
+                        {posting.title}
+                      </ExternalLink>
+                      <Badge size="sm" variant={badge.variant}>
+                        {badge.label}
+                      </Badge>
+                    </div>
+                    <p className={muted}>
+                      {hostOf(posting.url)} · repérée le{' '}
+                      {formatDay(posting.first_seen_at)} (
+                      {postingAgeDays(posting, now)} j)
+                      {posting.expired_reason
+                        ? ` · ${EXPIRED_REASON_LABELS[posting.expired_reason as ExpiredReason] ?? posting.expired_reason}`
+                        : ''}
+                      {posting.last_checked_at
+                        ? ` · vérifiée le ${formatDay(posting.last_checked_at)}`
+                        : ''}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+            <Disclosure
+              label="Ajouter une offre"
+              icon={plusIcon}
+              className="mt-4"
+            >
+              <ActForm
+                returnTo={returnTo}
+                businessId={business.id}
+                className="space-y-4"
+              >
+                <div>
+                  <Label htmlFor="posting-title">Intitulé</Label>
+                  <Input
+                    id="posting-title"
+                    name="title"
+                    required
+                    maxLength={300}
+                    className="mt-2"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="posting-url">URL de l’offre</Label>
+                  <Input
+                    id="posting-url"
+                    name="url"
+                    type="url"
+                    required
+                    className="mt-2"
+                  />
+                </div>
+                <ActButton intent="add_posting" icon={plusIcon}>
+                  Ajouter
+                </ActButton>
+              </ActForm>
+            </Disclosure>
+          </Block>
+        </aside>
+
+        <Block title="Note et rappel" className="lg:col-start-1">
+          <ActForm
+            returnTo={returnTo}
+            businessId={business.id}
+            className="max-w-2xl space-y-4"
+          >
             <div>
-              <Label htmlFor="action-body">
-                Message ({channel === 'email' ? 'email' : 'LinkedIn'})
-              </Label>
+              <Label htmlFor="business-note">Note</Label>
               <Textarea
-                id="action-body"
-                name="body"
-                required
-                rows={8}
-                maxLength={DRAFT_MAX.body}
+                id="business-note"
+                name="note"
+                rows={3}
+                maxLength={2000}
+                defaultValue={business.note ?? ''}
                 className="mt-2 resize-y"
               />
             </div>
-            <ActButton intent="set_action">Enregistrer le brouillon</ActButton>
-          </form>
+            {status === 'in_discussion' ? (
+              <div>
+                <Label htmlFor="business-remind">Me le rappeler le</Label>
+                <Input
+                  id="business-remind"
+                  name="remind_at"
+                  type="date"
+                  defaultValue={business.remind_at ?? ''}
+                  className="mt-2 w-48"
+                />
+              </div>
+            ) : null}
+            <ActButton intent="note">Enregistrer</ActButton>
+          </ActForm>
         </Block>
-      )}
 
-      <Block title="Note et rappel">
-        <form method="post" action={ACT_URL} className="max-w-2xl space-y-4">
-          <ActFields returnTo={returnTo} businessId={business.id} />
-          <div>
-            <Label htmlFor="business-note">Note</Label>
-            <Textarea
-              id="business-note"
-              name="note"
-              rows={3}
-              maxLength={2000}
-              defaultValue={business.note ?? ''}
-              className="mt-2 resize-y"
-            />
-          </div>
-          {status === 'in_discussion' ? (
-            <div>
-              <Label htmlFor="business-remind">Me le rappeler le</Label>
-              <Input
-                id="business-remind"
-                name="remind_at"
-                type="date"
-                defaultValue={business.remind_at ?? ''}
-                className="mt-2 w-48"
-              />
-            </div>
-          ) : null}
-          <ActButton intent="note">Enregistrer</ActButton>
-        </form>
-      </Block>
-
-      <Block title="Offres">
-        {bundle.postings.length === 0 && (
-          <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-            Aucune offre enregistrée.
-          </p>
-        )}
-        <ul className="mb-4 space-y-3 text-sm">
-          {bundle.postings.map((posting) => {
-            const badge = POSTING_BADGES[posting.status] ?? POSTING_BADGES.live;
-            return (
-              <li key={posting.id} className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <ExternalLink href={posting.url}>
-                    {posting.title}
-                  </ExternalLink>
-                  <Badge size="sm" variant={badge.variant}>
-                    {badge.label}
-                  </Badge>
-                </div>
-                <p className="text-slate-500 dark:text-slate-400">
-                  {hostOf(posting.url)} · repérée le{' '}
-                  {formatDay(posting.first_seen_at)} (
-                  {postingAgeDays(posting, now)} j)
-                  {posting.expired_reason
-                    ? ` · ${EXPIRED_REASON_LABELS[posting.expired_reason as ExpiredReason] ?? posting.expired_reason}`
-                    : ''}
-                  {posting.last_checked_at
-                    ? ` · vérifiée le ${formatDay(posting.last_checked_at)}`
-                    : ''}
-                </p>
-              </li>
-            );
-          })}
-        </ul>
-        <details>
-          <summary className="cursor-pointer text-sm text-blue-600 hover:underline dark:text-blue-400">
-            Ajouter une offre
-          </summary>
-          <form
-            method="post"
-            action={ACT_URL}
-            className="mt-3 max-w-2xl space-y-4"
-          >
-            <ActFields returnTo={returnTo} businessId={business.id} />
-            <div>
-              <Label htmlFor="posting-title">Intitulé</Label>
-              <Input
-                id="posting-title"
-                name="title"
-                required
-                maxLength={300}
-                className="mt-2"
-              />
-            </div>
-            <div>
-              <Label htmlFor="posting-url">URL de l’offre</Label>
-              <Input
-                id="posting-url"
-                name="url"
-                type="url"
-                required
-                className="mt-2"
-              />
-            </div>
-            <ActButton intent="add_posting">Ajouter</ActButton>
-          </form>
-        </details>
-      </Block>
-
-      <Block title="Contacts">
-        {bundle.contacts.length === 0 && (
-          <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-            Aucun contact enregistré.
-          </p>
-        )}
-        <ul className="mb-4 space-y-5 text-sm">
-          {bundle.contacts.map((contact) => (
-            <li key={contact.id} className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-medium text-slate-900 dark:text-white">
-                  {contact.first_name} {contact.last_name}
-                </span>
-                {contact.title && (
-                  <span className="text-slate-500 dark:text-slate-400">
-                    {contact.title}
+        <Block title="Historique" className="lg:col-start-1">
+          {activitiesResult.data.length === 0 ? (
+            <p className={`text-sm ${muted}`}>Rien pour l’instant.</p>
+          ) : (
+            <ol className="space-y-2.5 text-sm">
+              {activitiesResult.data.map((activity) => (
+                <li
+                  key={activity.id}
+                  className="grid gap-x-4 sm:grid-cols-[9rem_4rem_minmax(0,1fr)]"
+                >
+                  <time
+                    dateTime={activity.created_at}
+                    className={`tabular-nums ${muted}`}
+                  >
+                    {dateTimeFormat.format(new Date(activity.created_at))}
+                  </time>
+                  <span className={muted}>{actorLabel(activity.actor)}</span>
+                  <span className="wrap-anywhere text-slate-900 dark:text-white">
+                    {activityLabel(activity.type, activity.detail)}
                   </span>
-                )}
-                {contact.is_primary && (
-                  <Badge size="sm" variant="blue">
-                    Principal
-                  </Badge>
-                )}
-                {contact.opted_out && (
-                  <Badge size="sm" variant="red">
-                    Refuse d’être contacté
-                  </Badge>
-                )}
-              </div>
-              <p className="text-slate-500 dark:text-slate-400">
-                Email : {contact.email ?? '—'} (
-                {EMAIL_LABELS[contact.email_status] ?? contact.email_status}
-                {contact.hunter_score !== null
-                  ? `, score Hunter ${contact.hunter_score}`
-                  : ''}
-                )
-                {contact.linkedin_url && (
-                  <>
-                    {' · '}
-                    <ExternalLink href={contact.linkedin_url}>
-                      Profil LinkedIn
-                    </ExternalLink>
-                  </>
-                )}
-                {' · source : '}
-                <ExternalLink href={contact.source_url}>
-                  {hostOf(contact.source_url)}
-                </ExternalLink>
-                {`, le ${formatDay(contact.source_fetched_at)}`}
-              </p>
-              {!contact.opted_out && (
-                <form
-                  method="post"
-                  action={ACT_URL}
-                  className="flex flex-wrap gap-2"
-                >
-                  <ActFields returnTo={returnTo} contactId={contact.id} />
-                  {contact.is_primary &&
-                    !contact.email &&
-                    status !== 'disqualified' && (
-                      <ActButton intent="find_email" size="sm">
-                        Trouver l’email
-                      </ActButton>
-                    )}
-                  {!contact.is_primary && (
-                    <ActButton intent="primary" size="sm" variant="ghost">
-                      Rendre principal
-                    </ActButton>
-                  )}
-                  <ActButton intent="opt_out" size="sm" variant="ghost">
-                    Refuse d’être contacté
-                  </ActButton>
-                </form>
-              )}
-            </li>
-          ))}
-        </ul>
-        <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-          {budget.configured
-            ? `Hunter : ${budget.used}/${budget.budget} crédits ce mois-ci.`
-            : 'Hunter : non configuré.'}
-        </p>
-        {bundle.contacts.length < MAX_CONTACTS_PER_BUSINESS && (
-          <details>
-            <summary className="cursor-pointer text-sm text-blue-600 hover:underline dark:text-blue-400">
-              Ajouter un contact
-            </summary>
-            <form
-              method="post"
-              action={ACT_URL}
-              className="mt-3 max-w-2xl space-y-4"
-            >
-              <ActFields returnTo={returnTo} businessId={business.id} />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <Label htmlFor="contact-first">Prénom</Label>
-                  <Input
-                    id="contact-first"
-                    name="first_name"
-                    required
-                    maxLength={80}
-                    className="mt-2"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="contact-last">Nom</Label>
-                  <Input
-                    id="contact-last"
-                    name="last_name"
-                    required
-                    maxLength={80}
-                    className="mt-2"
-                  />
-                </div>
-              </div>
-              <div>
-                <Label htmlFor="contact-title">Poste</Label>
-                <Input
-                  id="contact-title"
-                  name="title"
-                  maxLength={160}
-                  className="mt-2"
-                />
-              </div>
-              <div>
-                <Label htmlFor="contact-source">
-                  Page où son nom et son poste sont écrits
-                </Label>
-                <Input
-                  id="contact-source"
-                  name="source_url"
-                  type="url"
-                  required
-                  className="mt-2"
-                />
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <Label htmlFor="contact-linkedin">Profil LinkedIn</Label>
-                  <Input
-                    id="contact-linkedin"
-                    name="linkedin_url"
-                    type="url"
-                    placeholder="https://www.linkedin.com/in/…"
-                    className="mt-2"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="contact-email">Email</Label>
-                  <Input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    className="mt-2"
-                  />
-                </div>
-              </div>
-              <ActButton intent="add_contact">Ajouter</ActButton>
-            </form>
-          </details>
-        )}
-      </Block>
-
-      <Block title="Historique">
-        {activitiesResult.data.length === 0 ? (
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Rien pour l’instant.
-          </p>
-        ) : (
-          <ol className="space-y-2.5 text-sm">
-            {activitiesResult.data.map((activity) => (
-              <li
-                key={activity.id}
-                className="grid gap-x-4 sm:grid-cols-[9rem_4rem_minmax(0,1fr)]"
-              >
-                <time
-                  dateTime={activity.created_at}
-                  className="text-slate-500 tabular-nums dark:text-slate-400"
-                >
-                  {dateTimeFormat.format(new Date(activity.created_at))}
-                </time>
-                <span className="text-slate-500 dark:text-slate-400">
-                  {actorLabel(activity.actor)}
-                </span>
-                <span className="break-words text-slate-900 dark:text-white">
-                  {activityLabel(activity.type, activity.detail)}
-                </span>
-              </li>
-            ))}
-          </ol>
-        )}
-      </Block>
+                </li>
+              ))}
+            </ol>
+          )}
+        </Block>
+      </div>
     </HqShell>
   );
 }
