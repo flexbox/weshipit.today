@@ -1,0 +1,222 @@
+import {
+  FINDER_CREDITS,
+  HunterError,
+  VERIFIER_CREDITS,
+  type HunterClient,
+} from './hunter';
+import { DAY_MS, type EmailStatus } from './model';
+
+/**
+ * The guard in front of every Hunter call. Hunter credits are few (50 a
+ * month by default), so one search per business, for its primary contact,
+ * and none that can be avoided. The database and the client are passed in,
+ * so the rules are tested without either.
+ */
+
+export const DEFAULT_MONTHLY_BUDGET = 50;
+/** A search that found nothing isn't tried again before this many days. */
+export const NOT_FOUND_COOLDOWN_DAYS = 90;
+/** At or above this score the address counts as verified. */
+export const VERIFIED_SCORE = 90;
+
+export function monthlyBudget(
+  raw = process.env.HUNTER_MONTHLY_CREDIT_BUDGET,
+): number {
+  const value = Number(raw);
+  return raw && Number.isFinite(value) && value >= 0
+    ? value
+    : DEFAULT_MONTHLY_BUDGET;
+}
+
+/** First instant of the month, UTC: the budget follows the calendar month. */
+export function monthStart(now: Date): Date {
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+}
+
+export interface BudgetState {
+  budget: number;
+  used: number;
+  remaining: number;
+}
+
+/**
+ * What is left this month: the budget minus what HQ spent, and never more
+ * than what Hunter says the plan still has.
+ */
+export function budgetState(input: {
+  budget: number;
+  usedThisMonth: number;
+  hunterRemaining?: number | null;
+}): BudgetState {
+  const own = Math.max(0, input.budget - input.usedThisMonth);
+  const remaining =
+    typeof input.hunterRemaining === 'number'
+      ? Math.max(0, Math.min(own, input.hunterRemaining))
+      : own;
+  return { budget: input.budget, remaining, used: input.usedThisMonth };
+}
+
+export type RefusalReason =
+  | 'disqualified'
+  | 'opted_out'
+  | 'not_primary'
+  | 'email_known'
+  | 'not_found_recently'
+  | 'budget_exhausted'
+  | 'not_configured';
+
+export const REFUSAL_LABELS: Record<RefusalReason, string> = {
+  budget_exhausted:
+    'Budget Hunter du mois épuisé : passer par LinkedIn, ou réessayer le mois prochain.',
+  disqualified: 'Boîte écartée : aucune recherche.',
+  email_known: 'Email déjà connu.',
+  not_configured: 'Hunter n’est pas configuré (HUNTER_API_KEY).',
+  not_found_recently: `Hunter n’a rien trouvé il y a moins de ${NOT_FOUND_COOLDOWN_DAYS} jours.`,
+  not_primary: 'Recherche réservée au contact principal de la boîte.',
+  opted_out: 'Ce contact refuse d’être contacté : aucune recherche.',
+};
+
+export interface GuardInput {
+  businessStatus: string;
+  contact: {
+    is_primary: boolean;
+    opted_out: boolean;
+    email: string | null;
+    email_status: string;
+    hunter_checked_at: string | null;
+  };
+  remaining: number;
+  now: Date;
+}
+
+/** Null when the search may run, else why not. Checked before any call. */
+export function refusal(input: GuardInput): RefusalReason | null {
+  const { contact, now } = input;
+  if (input.businessStatus === 'disqualified') return 'disqualified';
+  if (contact.opted_out) return 'opted_out';
+  if (contact.email) return 'email_known';
+  if (!contact.is_primary) return 'not_primary';
+  if (
+    contact.email_status === 'not_found' &&
+    contact.hunter_checked_at &&
+    now.getTime() - new Date(contact.hunter_checked_at).getTime() <
+      NOT_FOUND_COOLDOWN_DAYS * DAY_MS
+  ) {
+    return 'not_found_recently';
+  }
+  if (input.remaining < FINDER_CREDITS) return 'budget_exhausted';
+  return null;
+}
+
+export interface EmailLookup {
+  email: string | null;
+  email_status: Extract<
+    EmailStatus,
+    'verified' | 'found_unverified' | 'not_found'
+  >;
+  hunter_score: number | null;
+  /** The person asked Hunter to stop processing their data. */
+  claimed: boolean;
+}
+
+export type LookupOutcome =
+  | { ok: true; result: EmailLookup; credits: number }
+  | { ok: false; reason: RefusalReason }
+  /** Hunter failed: nothing changes, LinkedIn stays the way in. */
+  | { ok: false; reason: 'hunter_error'; error: HunterError };
+
+export interface LookupDeps {
+  hunter: HunterClient | null;
+  /** Records one call in the ledger; called once per Hunter request. */
+  logUsage(
+    endpoint: 'email-finder' | 'email-verifier',
+    credits: number,
+  ): Promise<void>;
+}
+
+/**
+ * Finds the email of one contact: one finder call, then one verifier call
+ * only when the score is under 90, Hunter's own check didn't settle it, and
+ * the budget allows it.
+ */
+export async function lookUpEmail(
+  input: GuardInput & {
+    domain: string;
+    firstName: string;
+    lastName: string;
+  },
+  deps: LookupDeps,
+): Promise<LookupOutcome> {
+  const reason = refusal(input);
+  if (reason) return { ok: false, reason };
+  if (!deps.hunter) return { ok: false, reason: 'not_configured' };
+
+  let credits = 0;
+  try {
+    const found = await deps.hunter.findEmail({
+      domain: input.domain,
+      firstName: input.firstName,
+      lastName: input.lastName,
+    });
+    credits += found.credits;
+    await deps.logUsage('email-finder', found.credits);
+    if (!found.found) {
+      return {
+        credits,
+        ok: true,
+        result: {
+          claimed: found.claimed,
+          email: null,
+          email_status: 'not_found',
+          hunter_score: null,
+        },
+      };
+    }
+
+    let verified =
+      found.score >= VERIFIED_SCORE || found.verification === 'valid';
+    let score = found.score;
+    const canVerify = input.remaining - found.credits >= VERIFIER_CREDITS;
+    if (!verified && canVerify) {
+      try {
+        const check = await deps.hunter.verifyEmail(found.email);
+        credits += check.credits;
+        await deps.logUsage('email-verifier', check.credits);
+        if (check.done) {
+          if (check.status === 'invalid' || check.status === 'disposable') {
+            return {
+              credits,
+              ok: true,
+              result: {
+                claimed: false,
+                email: null,
+                email_status: 'not_found',
+                hunter_score: check.score,
+              },
+            };
+          }
+          score = Math.max(score, check.score);
+          verified = check.status === 'valid' || check.score >= VERIFIED_SCORE;
+        }
+      } catch (error) {
+        // The address was found and paid for: keep it, unverified.
+        if (!(error instanceof HunterError)) throw error;
+      }
+    }
+    return {
+      credits,
+      ok: true,
+      result: {
+        claimed: false,
+        email: found.email,
+        email_status: verified ? 'verified' : 'found_unverified',
+        hunter_score: Math.max(0, Math.min(100, Math.round(score))),
+      },
+    };
+  } catch (error) {
+    if (error instanceof HunterError) {
+      return { error, ok: false, reason: 'hunter_error' };
+    }
+    throw error;
+  }
+}

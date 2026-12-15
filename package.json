@@ -66,6 +66,7 @@
     "@icons-pack/react-simple-icons": "^13.15.1",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@next/mdx": "16.4.6",
     "@posthog/next": "^0.11.0",
     "@prismicio/client": "^7.23.1",

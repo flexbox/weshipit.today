@@ -1,0 +1,254 @@
+# HQ Businesses : journal de décisions
+
+Journal de la session de définition produit (méthode Phosphorons), commencée le 2026-12-14. La spec sera écrite dans `docs/hq/businesses-spec-fonctionnelle.html` une fois la définition validée. Le plan d'implémentation proposé avant la session est en pause.
+
+## Niveau 0 : existant (tranché)
+
+- Slug : `hq-businesses`. Langue : français, tutoiement.
+- Emplacement : spec et journal dans `docs/hq/`.
+- HQ est un outil mono-utilisateur, aujourd'hui centré sur les lead magnets et les inscrits newsletter. Rien n'y concerne des boîtes prospects.
+- Le brief de David décrit une solution détaillée (6 tables, 9 outils MCP, cron de fraîcheur, Hunter, scoring), mais peu l'usage.
+- `docs/marketing/plan.md` décrit une acquisition 100 % organique. Cette feature serait le premier canal sortant.
+- Vocabulaire imposé : jamais « lead » pour cette feature, on dit **Business**.
+
+## Niveau 1 : cadre (tranché)
+
+- **Produit** : un CRM de prospection dans HQ, alimenté par la veille du lundi, qui suit chaque boîte ayant une app React Native en production, de son repérage jusqu'à cliente ou écartée, et dit à David quoi faire pour chacune. David a écarté la lecture « file d'actions hebdomadaire » : le cœur est le pipeline, la liste du lundi n'est qu'une entrée.
+- **Périmètre** : seules les boîtes venues de la veille y entrent (plus un ajout à la main si besoin). Les appels entrants, invités du podcast et recommandations restent hors du pipeline.
+- **Destination** : outil personnel, David seul.
+- **Raison d'être** : rendre la veille du lundi exploitable. Elle arrive aujourd'hui en texte dans un chat, avec des doublons, des offres expirées et sans décisionnaire.
+- **Façon de faire actuelle** : David contacte quelques boîtes de la liste chaque semaine, en faisant le tri et la recherche à la main.
+
+## Niveau 2 : pour qui (en cours)
+
+- Un seul persona : David.
+- **Moment d'usage** : une session le lundi matin après la veille, puis de brefs retours dans la semaine pour les relances.
+- **Canal actuel** : email quand il trouve l'adresse, LinkedIn sinon.
+- **Faits à ce jour** : moins de 10 boîtes contactées depuis que la veille tourne, aucune réponse, jamais ou presque de relance.
+- **Gain attendu** : d'abord la régularité (ne plus oublier une relance, ne pas recontacter une boîte écartée).
+- **Frein principal** : la recherche par boîte (vérifier l'offre, trouver la bonne personne et son contact) prend trop de temps.
+- **Portrait validé** : « Quand la veille arrive le lundi, je retiens quelques boîtes et je cherche moi-même la bonne personne et son contact avant d'écrire, par email ou LinkedIn. Je voudrais que cette recherche soit déjà faite et savoir où en est chaque boîte, pour relancer à temps et tenir la prospection chaque semaine. Ce qui me retient : la recherche prend trop de temps par boîte. »
+
+Niveau 2 tranché le 2026-12-14.
+
+## Niveau 3 : le pari (en cours)
+
+- **Pari** (choisi par David parmi deux lectures, « les deux, dans cet ordre ») : d'abord la régularité, « si la recherche est déjà faite et que je vois où en est chaque boîte, je contacterai et relancerai chaque semaine, au lieu de quelques messages sans suite » ; les réponses en sont la conséquence espérée, grâce au volume, aux relances et au bon moment (bonne personne, boîte qui recrute en React Native, raison précise de la contacter).
+- **Ce qui l'invaliderait** (mots de David) : « 3 mois d'utilisation sans client » ; « 50 boîtes » contactées et relancées sans réponse.
+- Point non tranché : aucun signal ne porte sur le rythme lui-même. Si David cesse d'ouvrir l'outil, « 3 mois d'utilisation » ne se déclenche jamais. À inscrire en question ouverte s'il ne le précise pas.
+- **État cible** (validé) : « chaque lundi, j'ouvre HQ, la recherche est déjà faite, je contacte environ 4 nouvelles boîtes et j'envoie les relances dues en une seule session, et je sais où en est chaque boîte ». Conséquence de taille : une vingtaine de boîtes actives à la fois, pas des centaines.
+- Pourquoi maintenant : sans objet (outil personnel).
+
+Mise à l'épreuve du pari :
+
+- **Nécessaire** : une base Notion ou Airtable alimentée par la tâche du lundi ferait une bonne part du travail. David garde HQ, mais avec une **v1 réduite à ce qui teste le pari en 3 mois**. Le brief complet n'est pas la v1.
+- **Rentable** : entretien proche de zéro. Quand une brique externe tombe (site d'emploi, Hunter, connecteur), l'outil se dégrade mais la session du lundi reste possible.
+- **Durable** : deux choses doivent le faire revenir le lundi même chargé et sans réponse : une session très courte (20 à 30 minutes) et un rappel le lundi (Slack ou email) qui annonce les actions en attente.
+
+Niveau 3 tranché le 2026-12-14.
+
+## Niveau 4 : principes (tranché)
+
+1. **Rien d'inachevé dans ma liste.** Une boîte n'apparaît dans la session du lundi que si la recherche est finie : offre vérifiée, personne nommée, raison de la contacter. Le reste est du travail pour Claude. Enfreint par : afficher une boîte sans contact avec l'action « LinkedIn ».
+2. **Le lundi tient en 30 minutes.** 4 nouvelles boîtes et les relances dues se traitent en une session. Enfreint par : tout écran qui demande de trier, régler ou chercher pendant la session.
+3. **Aucune panne ne bloque le lundi.** Si Hunter, le contrôle des offres ou le connecteur tombe, la session reste possible avec ce qui est en base. Enfreint par : une action « envoyer » qui exige un appel Hunter réussi.
+
+Écarté comme principe, gardé comme contrainte du brief : « c'est moi qui envoie » (aucun envoi automatique).
+
+## Niveau 5 : carte des fonctionnalités (tranché)
+
+| #   | Fonctionnalité                           | Intention (lien au pari)                        | Critères de succès                                                                                                              | Exclu de la v1                            | Priorité                                  |
+| --- | ---------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ----------------------------------------- |
+| F1  | Traiter ma session du lundi              | C'est le rythme lui-même                        | 4 nouvelles boîtes et les relances dues traitées en 30 minutes ; chaque ligne a une personne nommée, une raison et un brouillon | Envoi automatique, tri manuel             | v1                                        |
+| F2  | Relancer à temps                         | Aujourd'hui David ne relance jamais             | Une boîte contactée sans réponse revient seule à J+7 ; aucune boîte contactée sans prochaine étape ni clôture                   | Séquences à plusieurs emails              | v1                                        |
+| F3  | Savoir où en est chaque boîte            | Cœur du « CRM de suivi »                        | Statut et dernière action trouvés en moins de 10 secondes ; une boîte écartée ne revient jamais                                 | Appels entrants, podcast, recommandations | v1                                        |
+| F4  | Recevoir la recherche déjà faite         | Lève le frein principal                         | Liste prête le lundi matin sans recherche ; zéro doublon ; chaque contact indique sa source                                     | Recherche lancée depuis l'UI              | v1                                        |
+| F5  | Ne voir que des offres vivantes          | Fiabilité de la liste                           | Aucune boîte « recrute » avec une offre morte ; un site qui bloque donne « non vérifiable »                                     | Contrôle par IA                           | v1, tel que le brief                      |
+| F6  | Obtenir l'email du décisionnaire         | Une partie de la recherche par boîte            | Email du contact principal sans quitter HQ ; budget mensuel jamais dépassé ; sans email, action LinkedIn                        | Seuils par score, contacts secondaires    | v1 minimale                               |
+| F7  | Être rappelé le lundi                    | Durabilité                                      | Un message chaque lundi avec le nombre de boîtes prêtes et de relances dues                                                     | Rappels en semaine                        | v1 (nouveau)                              |
+| F8  | Voir si le pari tient                    | Rendre visibles les deux signaux d'invalidation | Boîtes contactées sur 50, réponses, lundis tenus, clients, date des 3 mois                                                      | Tableaux de bord                          | v1 (nouveau, proposé par Claude, accepté) |
+| F9  | Prioriser par score de 0 à 100           | Utile à grand volume                            |                                                                                                                                 |                                           | plus tard                                 |
+| F10 | Filtrer par statut, score, action, ville |                                                 |                                                                                                                                 |                                           | plus tard                                 |
+
+- Tri de la liste en v1 : relances dues d'abord, puis signal le plus récent.
+- Hunter v1 minimale : un appel par boîte pour le contact principal, refus propre à budget zéro, repli sur LinkedIn.
+- Le serveur MCP, les tables et le seed ne sont pas des fonctionnalités : ce sont des moyens.
+- Conséquence du principe 1 : une boîte sans contact identifié n'apparaît pas dans la session. « Surveiller » et « archiver » ne sont pas des lignes à traiter le lundi.
+
+## Niveau 6 : détail (en cours)
+
+Premier jet de Claude pour F1, F2 et F3. Les hypothèses sont marquées (H).
+
+**Objets métier**
+
+- **Boîte** : nom, domaine (son identité, unique), preuve que l'app React Native est en production, taille, ville et télétravail, dernière levée. Statut : repérée, contactée, en discussion, cliente, sans réponse, écartée (raison obligatoire). Une boîte repérée est **prête** quand la recherche est finie, **en préparation** sinon.
+- **Offre** : lien, intitulé, source, date de première vue, état (vivante, expirée, non vérifiable), ancienneté.
+- **Contact** : prénom, nom, titre, principal ou non, email et sa fiabilité (vérifié, non vérifié, introuvable), profil LinkedIn, page où le nom a été trouvé, opposition au contact.
+- **Prochaine étape** : type (premier message par email, premier message LinkedIn, relance, rappel), raison en une phrase (pourquoi maintenant), brouillon (objet et texte), échéance, report.
+- **Historique** : lignes datées (offre détectée, offre expirée, email trouvé, message envoyé, réponse, changement de statut).
+- Relations : une boîte a plusieurs offres, au plus 3 contacts dont un seul principal, au plus une prochaine étape ouverte, et son historique.
+
+**F1, parcours nominal**
+
+1. Système : envoie le rappel du lundi (F7).
+2. David : ouvre « Cette semaine ».
+3. Système : affiche les relances dues, puis les boîtes prêtes, signal le plus récent d'abord.
+4. David : ouvre une ligne (raison, offre et ancienneté, contact, brouillon).
+5. David : corrige le brouillon si besoin (H : modifiable et enregistré), puis le copie, l'ouvre dans sa messagerie ou ouvre le profil LinkedIn.
+6. David : envoie depuis sa messagerie ou LinkedIn, hors de HQ.
+7. David : clique « Fait ».
+8. Système : inscrit l'envoi à l'historique, passe la boîte en « contactée », programme la relance à J+7.
+
+Autres issues à l'étape 4 : « Reporter » (1, 2 ou 4 semaines), « Écarter » (raison obligatoire). Liste vide : « Rien de prêt cette semaine, N boîtes en préparation ». Email non vérifié : badge sur la ligne.
+
+**F2, parcours**
+
+1. Système : 7 jours après « Fait », sans « A répondu », rouvre une prochaine étape « relance ».
+2. Système : le brouillon de relance est écrit par la tâche du lundi (H), avec un modèle de secours si elle n'a pas tourné (principe 3). Si l'offre a expiré entre-temps, l'angle devient « recrutement abouti ? ».
+3. David : envoie puis clique « Fait », ou clique « A répondu » (la boîte passe « en discussion »).
+
+**F3**
+
+- Écran « Toutes les boîtes » groupé par statut (H), et fiche d'une boîte : offres vivantes et expirées, contacts, historique.
+- « Écarter » demande une raison. Une boîte écartée ne revient jamais seule, David peut la rouvrir à la main (H).
+- Un refus (« non merci ») : écartée avec la raison « a décliné ». Une demande de ne plus être contacté : opposition, qui bloque toute prochaine étape et tout appel Hunter (H).
+
+**Règles de gestion**
+
+- R1 Une boîte, un domaine : jamais deux fois la même.
+- R2 Une boîte écartée, ou dont le contact s'est opposé, ne reçoit plus aucune prochaine étape ; la veille ne la recrée pas.
+- R3 Une seule prochaine étape ouverte par boîte.
+- R4 Une boîte n'est prête que si elle a : un contact principal nommé avec sa source et un moyen de le joindre (email ou profil LinkedIn), une raison, un brouillon, une offre vivante.
+- R5 HQ n'envoie jamais de message aux boîtes.
+- R6 Chaque brouillon d'email porte une ligne de désinscription.
+- R7 « Fait » sur un premier message programme toujours une relance à J+7, quel que soit le canal (H).
+
+Hypothèses de volume (H) : la liste montre toutes les boîtes prêtes, sans plafond ; ce que David ne traite pas reste pour la semaine suivante si l'offre vit encore.
+
+**Tranché par David sur F1 à F3 (2026-12-14)**
+
+- **Deux relances** : J+7 puis J+21 après le premier message. Trois messages au plus par boîte. Sans réponse 14 jours après la seconde relance (H), la boîte passe « sans réponse » et sort de la liste ; elle n'y revient que sur un nouveau signal. C'est cette boîte qui compte dans le seuil des 50.
+- **Offre non vérifiable** : la boîte reste dans la liste avec un badge « offre non vérifiée » si la tâche du lundi a vu l'offre vivante dans les 7 derniers jours ; sinon elle retourne en préparation.
+- **En discussion** : note libre et date de rappel facultative, qui fait revenir la boîte dans « Cette semaine » ce jour-là.
+- Les hypothèses (H) de F1 à F3 affichées à David n'ont pas été contestées.
+
+**F4 Recevoir la recherche déjà faite** (couloirs : tâche du lundi, HQ, David)
+
+1. Déclencheur : tâche planifiée, lundi 8 h.
+2. Tâche : lit dans HQ les boîtes connues et le budget Hunter.
+3. Tâche : complète d'abord les boîtes en préparation, puis cherche les nouvelles offres React Native et les levées de la semaine.
+4. Tâche : pour chaque candidate, confirme l'app React Native en production (avec la preuve). Déjà connue : mise à jour. Écartée ou contact opposé : ignorée.
+5. Tâche : identifie le décisionnaire selon la taille de la boîte (règles du brief), avec la page où son nom figure.
+6. Tâche vers HQ : demande l'email du contact principal (F6).
+7. Tâche : écrit la raison et le brouillon (email si un email existe, message LinkedIn sinon), ainsi que les brouillons des relances dues dans la semaine.
+8. HQ : la boîte devient prête si la règle R4 est satisfaite.
+9. Tâche : termine par un résumé (nouvelles boîtes, offres expirées, crédits restants).
+
+Erreurs : HQ injoignable, la tâche le dit dans son résumé et la session reste possible avec ce qui est en base. Décisionnaire introuvable, la boîte reste en préparation avec ce qui manque. Tâche non exécutée, le rappel du lundi le signale.
+
+Règles : R8 la tâche ne peut ni envoyer un message ni supprimer quoi que ce soit. R9 un contact sans page source est refusé. R10 aucune collecte sur LinkedIn, seulement des adresses de profil trouvées par recherche publique ou saisies à la main. R11 (H) la tâche vise 6 boîtes prêtes par semaine, soit environ 26 crédits Hunter par mois.
+
+**F5 Ne voir que des offres vivantes**
+
+- Déclencheur : contrôle automatique quotidien, sans IA.
+- Expirée si : page introuvable (404, 410), date de validité dépassée, mention « offre pourvue » ou équivalent, redirection vers une page liste ou l'accueil.
+- Erreur réseau ou serveur : deux échecs de suite classent l'offre expirée (raison : injoignable).
+- Non vérifiable : site qui bloque le contrôle. (H) LinkedIn n'est jamais interrogé, par cohérence avec R10.
+- (H) Offre expirée et boîte jamais contactée : la boîte n'est plus prête, reste repérée sans prochaine étape, et revient sur une nouvelle offre. Offre expirée et boîte contactée : la relance change d'angle. Offre vivante depuis 60 jours ou plus : angle « poste non pourvu ». Une offre expirée que la tâche du lundi revoit vivante redevient vivante.
+
+**F6 Obtenir l'email du décisionnaire**
+
+- (H) Demandé par la tâche du lundi, une fois par boîte, pour le contact principal. Pas de bouton dans la session ; un bouton « Trouver l'email » sur la fiche pour un essai à la main.
+- Résultats : vérifié ; non vérifié (badge) ; introuvable, l'action devient LinkedIn et aucun nouvel essai avant 90 jours.
+- Budget mensuel (50 crédits par défaut) : à zéro, refus propre et action LinkedIn. Compteur visible « Hunter : X/50 ».
+- Panne Hunter : l'action devient LinkedIn, nouvel essai la semaine suivante. Opposition du contact : aucun appel. La clé Hunter ne quitte jamais HQ.
+
+**F7 Être rappelé le lundi**
+
+- (H) Lundi 9 h, une heure après la veille : nombre de boîtes prêtes, de relances dues et de rappels, lien vers « Cette semaine », et une alerte si la veille n'a rien écrit depuis 7 jours. Envoyé même à zéro.
+- Canal : à trancher.
+
+**F8 Voir si le pari tient**
+
+- Bandeau en haut de « Cette semaine » : boîtes contactées sur 50, réponses, boîtes closes sans réponse, lundis tenus sur semaines écoulées, clientes, date des 3 mois.
+- (H) Le compteur part de zéro au premier « Fait » dans HQ ; les contacts d'avant ne comptent pas. Un lundi est « tenu » si au moins un « Fait » est cliqué dans la semaine.
+- (H) Seuil atteint : le bandeau le dit, sans rien bloquer. La décision reste à David.
+
+**Tranché par David sur F4 à F8 (2026-12-14)**
+
+- **Tâche du lundi** : elle tourne sur claude.ai, comme tâche planifiée. HQ y sera branché comme connecteur personnalisé.
+- **Boîtes de départ** : les 19 boîtes déjà repérées entrent « en préparation ». Claude cherche chaque domaine sur le web, David relit la liste avant import, la tâche du lundi complète offres et contacts ensuite. Celle en procédure collective entre écartée.
+- **Rappel du lundi** : sur Slack, par le webhook que HQ utilise déjà.
+- Les hypothèses (H) de F4 à F8 affichées à David n'ont pas été contestées.
+
+Niveau 6 tranché le 2026-12-14.
+
+## Niveau 7 : cohérence (en cours)
+
+- Avec deux relances, une boîte met 5 semaines à se clore. À 4 par semaine, 50 boîtes sont contactées vers la semaine 13 et closes vers la semaine 18 : le seuil « 3 mois sans client » tombe avant que le seuil « 50 boîtes » soit mesurable.
+- En régime établi, un lundi compte 4 premiers messages et jusqu'à 8 relances : 12 actions en 30 minutes.
+- Aucun seuil ne porte sur le rythme (« lundis tenus »).
+- Le glossaire du repo déconseille « contact » et « prospect » comme synonymes de Lead ; la spec emploie « Contact » pour une personne d'une boîte. À préciser dans le glossaire lors de l'implémentation.
+
+**Tranché par David (2026-12-14)**
+
+- **Seuils d'invalidation révisés** (proposition de Claude acceptée, remplace « 3 mois d'utilisation sans client ») : 3 mois sans aucun appel décroché ; 6 mois sans client ; 50 boîtes contactées et relancées, closes sans réponse.
+- **Seuil de rythme** (mots de David) : 3 lundis sautés de suite.
+- **Le principe des 30 minutes est maintenu** avec deux relances : 4 premiers messages et jusqu'à 8 relances par lundi.
+- Conséquence (H) : HQ doit savoir qu'un appel a été obtenu. Un bouton « Appel obtenu » sur une boîte en discussion l'inscrit à l'historique et alimente le compteur.
+
+**Fait vérifié (CNIL, page consultée le 2026-12-14)** : la prospection par email entre professionnels ne demande pas de consentement préalable si le message concerne l'activité professionnelle du destinataire, s'il est informé de l'origine de ses données et de l'objet du message, et s'il peut s'opposer simplement dans chaque message. Conséquence proposée : chaque premier email dit où le contact a été trouvé, en plus de la ligne de désinscription. Source : https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel
+
+**Validation finale (2026-12-14)**
+
+- David confirme la définition et demande la rédaction de la spec.
+- **Le dépôt est public** : aucun nom de boîte ni de contact dans les fichiers versionnés (spec, journal, données de départ, tests). La stratégie de prospection peut y figurer. Les données de départ vivent hors de git.
+- Livraison : fichier dans le dépôt, sans Artifact.
+- Ajouts confirmés : bouton « Appel obtenu » ; mention de l'origine du contact dans chaque premier email.
+
+**Spec livrée (2026-12-14)** : `docs/hq/businesses-spec-fonctionnelle.html`, vérifiée dans Chrome (8 diagrammes rendus, aucune erreur, pas de débordement sur mobile). Prochaine étape : David relit la spec, puis le plan d'implémentation est repris à partir de la v1.
+
+## Après la spec (2026-12-14)
+
+- **LinkedIn** (mots de David : « c'est du B2B ») : la prospection entre professionnels suit le même régime sur LinkedIn que par email. L'opposition d'un contact y vaut aussi.
+- **Messagerie** (mots de David) : « ouvre un nouveau message dans Shipmail envoyé depuis david@weshipit.today ». HQ dépose un brouillon dans cette boîte par l'API Shipmail, qui ne l'envoie jamais, puis ouvre son lien de relecture.
+- David lance l'implémentation (« Let's go »). Les recommandations techniques du plan initial s'appliquent : statut `customer` dans le code, cron protégé par `CRON_SECRET`, migration poussée en production par David.
+
+## Implémentation de la v1 (2026-12-14)
+
+Branche `feat/hq-businesses`. Ce qui suit sont les choix faits en codant, avec leur raison.
+
+**Choix techniques (Claude)**
+
+- **La prochaine action est calculée, jamais saisie.** Une fonction pure (`planSync`) lit une boîte, ses offres, ses contacts et ses actions, et dit quelle action doit être ouverte. Elle tourne après chaque changement et une fois par jour pour toutes les boîtes. Raison : une relance oubliée est le problème de départ ; une action calculée ne peut pas être oubliée.
+- **Un seul point d'entrée pour les boutons** (`/api/hq/businesses/act`). Chaque bouton est un formulaire qui fonctionne sans JavaScript. Seul le brouillon est un composant client, pour « Copier ».
+- **Le canal n'est pas un choix.** Email si un email est connu, LinkedIn sinon. La tâche et David écrivent le message, HQ décide par où il part.
+- **Contrôle quotidien des offres.** Une page absente (404, 410), une date de fin dépassée, un texte « offre pourvue » ou une redirection vers la liste des offres : expirée. Un site qui refuse les visites automatiques (401, 403, 429) : « non vérifiable », l'offre compte comme en ligne tant que la tâche du lundi la confirme. Deux échecs de suite (erreur serveur, délai dépassé) : expirée. LinkedIn n'est jamais ouvert.
+- **Budget Hunter.** Le reste du mois est le plus petit de deux nombres : le budget de HQ moins ce que HQ a dépensé, et ce que Hunter dit qu'il reste. Une recherche coûte 1 crédit, une vérification 0,5. La clé part dans un en-tête, jamais dans l'URL.
+- **Serveur MCP sans session.** Une requête, une réponse JSON. Le jeton est comparé en temps constant. Neuf outils, aucun n'envoie ni ne supprime.
+- **Tâches planifiées.** Deux entrées `schedules` dans `apps/web/vercel.json`, sur des routes protégées par `CRON_SECRET`, comme demandé. Vercel recommande aujourd'hui des fonctions privées sans URL publique ni secret : à envisager plus tard, le nom des tâches ne changerait pas.
+- **Import de départ.** Un script générique (`docs/hq/businesses-import.md`) ; le fichier de données reste hors du dépôt. Pas de champ contact : rien n'est inventé.
+- **Reportés, comme prévu par la spec** : le score (F9) et les filtres (F10). Le prompt de la veille n'en parle donc pas.
+
+**Vérifié**
+
+- Les règles, par des tests unitaires (`apps/web/utils/hq/businesses/*.spec.ts`).
+- Le parcours complet sur une base PostgreSQL locale, jamais sur la base de production : écriture par les outils MCP, session du lundi, relances à J+7 et J+21, clôture sans réponse, opposition d'un contact, budget épuisé, contrôle des offres sur un faux site, import relancé deux fois.
+- Les trois écrans dans Chrome, en largeur d'ordinateur et de téléphone, sans erreur dans la console.
+
+**Pas encore vérifié**
+
+- Une vraie recherche d'email chez Hunter. Seul l'appel gratuit « compte » a été fait avec la vraie clé (2026-12-14) : la clé est acceptée et le nombre de crédits restants est bien lu. Le format des autres réponses vient de la doc de Hunter.
+- Le dépôt d'un brouillon dans Shipmail (pas de clé avec le droit `drafts:compose` en local).
+- Le connecteur sur claude.ai et son usage par la tâche planifiée.
+- Les deux tâches planifiées sur Vercel.
+
+**Limites connues**
+
+- Un site qui répond 200 avec une page vide remplie par JavaScript reste « en ligne » : HQ ne lit que le HTML reçu.
+- Si un site affiche « offre pourvue » à tort, l'offre expire ; la tâche du lundi peut la rétablir en la revoyant en ligne.
+- Le contrôle quotidien dispose de 60 secondes, le maximum de l'offre Vercel du projet (300 secondes demandées au départ : le déploiement était refusé). Il n'ouvre plus de page après 35 secondes et remet le reste au lendemain, en commençant par les offres vues il y a le plus longtemps. Avec 1,5 seconde entre deux pages d'un même site, cela fait une quinzaine d'offres par site et par jour : au-delà, une offre de ce site est revue tous les deux ou trois jours.
+
+## Questions ouvertes
+
+- Le connecteur personnalisé de claude.ai : la doc (lue le 2026-12-14) dit qu'un en-tête `authorization` fixe est possible sur toutes les offres. Ce n'est pas testé, et la doc ne dit pas si une tâche planifiée peut utiliser un connecteur personnalisé. À vérifier au branchement. Si ce n'est pas possible, il faudra ajouter une connexion OAuth à HQ.

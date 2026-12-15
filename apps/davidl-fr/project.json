@@ -57,7 +57,7 @@
       "executor": "nx:run-commands",
       "cache": false,
       "options": {
-        "command": "supabase gen types typescript --linked > src/types/supabase.ts",
+        "command": "supabase gen types typescript --remote > src/types/supabase.ts",
         "cwd": "{projectRoot}"
       }
     }

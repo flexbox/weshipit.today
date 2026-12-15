@@ -1,13 +1,11 @@
 import React, { ReactElement } from 'react';
 import Layout from '~/components/Workshop/Layout';
-import { FeedBackWorkshop } from '../feedback-workshop';
+import { WorkshopFeedbackCard } from '~/components/Form/NpsForm';
 
-interface Props {}
-
-export default function feedback({}: Props): ReactElement {
+export default function feedback(): ReactElement {
   return (
     <Layout>
-      <FeedBackWorkshop />
+      <WorkshopFeedbackCard />
     </Layout>
   );
 }

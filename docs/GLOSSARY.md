@@ -42,3 +42,55 @@ _Avoid_: results, plan email, score email
 **Lead**:
 A person who left their email through any capture form.
 _Avoid_: contact, prospect
+
+## Prospecting
+
+The outbound side, in HQ under "Businesses". It never shares a word, a table or a screen with lead capture: a Lead came to us, a Business did not.
+
+**Business**:
+A company that hires in React Native and that David may contact. One Business per web domain.
+_Avoid_: lead, prospect, company, account, client
+
+**Job Posting**:
+One job offer of a Business, identified by its URL. It is live, expired or unverifiable (the site refuses automated visits).
+_Avoid_: job, ad, opening
+
+**Contact**:
+A decision-maker of a Business, found on a public page that is kept as its source. At most three per Business, one of them primary. Only used on the prospecting side: a Lead is never called a Contact.
+_Avoid_: lead, person, decision-maker (as a type name)
+
+**Signal**:
+The one-sentence reason to contact a Business now, for example a Job Posting and how long it has been live.
+_Avoid_: trigger, hook, reason
+
+**Action**:
+The next thing David does for a Business: a first message, a follow-up or a reminder. A Business has at most one open Action, and HQ computes it.
+_Avoid_: task, to-do, step
+
+**Draft**:
+The message of an Action, written by the Monday Task or by David, that David edits and sends himself. HQ never sends it.
+_Avoid_: template, email
+
+**Monday Task**:
+The scheduled Claude task that searches for Businesses every Monday and writes what it finds into HQ through the MCP server.
+_Avoid_: veille (in code), bot, agent, scraper
+
+**Monday Session**:
+The 30 minutes on Monday morning when David goes through the "This week" screen: follow-ups due, reminders, then ready Businesses.
+
+**Ready**:
+A Business that has everything needed to be contacted: a live Job Posting, a reachable primary Contact, a Signal and a Draft. Until then it is "in preparation", and HQ says what is missing.
+
+**Disqualified**:
+A Business that David set aside, with a reason. It never comes back on its own.
+_Avoid_: rejected, archived, deleted
+
+**Opted Out**:
+A Contact who asked not to be contacted. No new Action and no email lookup for them, ever.
+_Avoid_: unsubscribed (that word is for a Lead leaving the newsletter)
+
+**Customer**:
+A Business that signed. In code the word is always `customer`, never `client`.
+
+**Bet**:
+The hypothesis the prospecting side tests, with the thresholds that would prove it wrong: no call after 3 months, no Customer after 6 months, or 50 Businesses closed without a reply.
