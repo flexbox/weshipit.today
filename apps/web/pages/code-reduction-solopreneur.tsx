@@ -547,7 +547,11 @@ function CommentCaMarcheSection() {
 
         <div className="grid gap-6 md:grid-cols-3">
           {steps.map((step) => (
-            <Surface interactive key={step.number} className="group relative">
+            <Surface
+              transition="interactive"
+              key={step.number}
+              className="group relative"
+            >
               <div className="mb-6 flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-xl font-bold text-neutral-950 dark:text-neutral-200">
                   {step.number}
@@ -623,7 +627,7 @@ function CeQuiEstInclusSection() {
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
-            <Surface interactive key={item.title}>
+            <Surface transition="interactive" key={item.title}>
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
                 <AnimatedIcon icon={item.icon} tone="accent" />
               </div>

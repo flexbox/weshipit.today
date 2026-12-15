@@ -25,10 +25,11 @@ const meta: Meta<typeof Surface> = {
       options: ['flat', 'raised'],
       table: { defaultValue: { summary: 'flat' } },
     },
-    interactive: {
-      control: 'boolean',
+    transition: {
+      control: 'inline-radio',
       description:
-        'Accent fill on hover or keyboard focus inside; copy, icons and inner boxes take its ink. For cards that link somewhere.',
+        'Hover and keyboard-focus response, for cards that link somewhere. `interactive` fills with the accent (copy, icons and inner boxes take its ink) · `shadow` lifts onto a soft shadow.',
+      options: ['interactive', 'shadow'],
     },
     padding: {
       control: 'inline-radio',
@@ -134,7 +135,7 @@ export const Interactive: Story = {
   render: () => (
     <ul className="grid gap-4 md:grid-cols-3">
       {FEATURES.map(({ access, body, icon, title }, index) => (
-        <Surface key={title} as="li" interactive>
+        <Surface key={title} as="li" transition="interactive">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="flex size-10 items-center justify-center rounded-lg bg-secondary">
@@ -175,6 +176,31 @@ export const Interactive: Story = {
               </Text>
             ))}
           </ul>
+        </Surface>
+      ))}
+    </ul>
+  ),
+};
+
+/**
+ * Hover a card, or tab to its link: it lifts onto a soft shadow and keeps its
+ * colours. For dense grids of content cards, such as podcast episodes and
+ * tools.
+ */
+export const Shadow: Story = {
+  parameters: { contentWidth: 'min(60rem, 90vw)' },
+  render: () => (
+    <ul className="grid gap-4 md:grid-cols-3">
+      {FEATURES.map(({ body, title }) => (
+        <Surface key={title} as="li" radius="2xl" transition="shadow">
+          <Text variant="h5" as="h3" className="mb-2">
+            <a href="#shadow" className="focus-visible:outline-none">
+              {title}
+            </a>
+          </Text>
+          <Text variant="small" tone="muted">
+            {body}
+          </Text>
         </Surface>
       ))}
     </ul>

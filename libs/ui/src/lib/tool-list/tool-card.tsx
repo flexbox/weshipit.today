@@ -28,7 +28,7 @@ export function ToolCard({
   });
 
   return (
-    <Surface radius="2xl" interactive className="overflow-hidden">
+    <Surface radius="2xl" transition="shadow" className="overflow-hidden">
       <Link href={toolHref(slug)}>
         <div className="flex h-full flex-col justify-between">
           <div className="justify-start">

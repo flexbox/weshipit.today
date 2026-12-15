@@ -306,7 +306,7 @@ function ProgrammeSection() {
         <div className="space-y-4">
           {weeks.map((item) => (
             <Surface
-              interactive
+              transition="interactive"
               key={item.week}
               className="grid gap-4 md:grid-cols-[180px_1fr]"
             >
@@ -509,7 +509,7 @@ function InclusSection() {
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
-            <Surface interactive key={item.title}>
+            <Surface transition="interactive" key={item.title}>
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
                 <AnimatedIcon icon={item.icon} tone="accent" />
               </div>

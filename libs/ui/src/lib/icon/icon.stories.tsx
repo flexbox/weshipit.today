@@ -339,7 +339,7 @@ export const Animated: Story = {
           { icon: AnimatedSparklesIcon, title: 'Un Sprint par mois' },
           { icon: AnimatedRocketLaunchIcon, title: 'Un live chaque vendredi' },
         ].map(({ icon, title }) => (
-          <Surface interactive key={title}>
+          <Surface transition="interactive" key={title}>
             <div className="mb-4 flex size-10 items-center justify-center rounded-lg bg-secondary">
               <AnimatedIcon icon={icon} tone="accent" />
             </div>
