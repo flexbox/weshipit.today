@@ -631,7 +631,7 @@ export default async function HqBusiness({
                     {dateTimeFormat.format(new Date(activity.created_at))}
                   </time>
                   <span className={muted}>{actorLabel(activity.actor)}</span>
-                  <span className="break-words text-slate-900 dark:text-white">
+                  <span className="wrap-anywhere text-slate-900 dark:text-white">
                     {activityLabel(activity.type, activity.detail)}
                   </span>
                 </li>

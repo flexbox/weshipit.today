@@ -56,8 +56,8 @@ export function BusinessCard({
       <div
         className={
           canWrite
-            ? 'grid gap-6 @3xl:grid-cols-[minmax(0,19rem)_minmax(0,42rem)] @3xl:gap-x-10'
-            : 'grid gap-6'
+            ? 'grid grid-cols-1 gap-6 @3xl:grid-cols-[minmax(0,19rem)_minmax(0,42rem)] @3xl:gap-x-10'
+            : 'grid grid-cols-1 gap-6'
         }
       >
         <div className="space-y-4">

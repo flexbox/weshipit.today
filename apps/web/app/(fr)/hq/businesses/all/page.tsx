@@ -147,7 +147,7 @@ export default async function HqBusinessesAll({
                           ? `${view.primary.first_name} ${view.primary.last_name}`
                           : business.domain}
                       </span>
-                      <span className="text-slate-500 sm:truncate dark:text-slate-400">
+                      <span className="wrap-anywhere text-slate-500 sm:truncate dark:text-slate-400">
                         {detail}
                       </span>
                     </Link>

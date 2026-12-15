@@ -138,7 +138,7 @@ export function ExternalLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="break-words text-blue-600 hover:underline dark:text-blue-400"
+      className="wrap-anywhere text-blue-600 hover:underline dark:text-blue-400"
     >
       {children}
     </a>
