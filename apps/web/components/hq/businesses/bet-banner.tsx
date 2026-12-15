@@ -1,3 +1,5 @@
+import { Surface } from '@weshipit/ui/surface/surface';
+import { Text } from '@weshipit/ui/text/text';
 import {
   BET_ALERT_LABELS,
   type BetCounters,
@@ -5,14 +7,17 @@ import {
 } from '../../../utils/hq/businesses/bet';
 import { formatDay } from './format';
 
+/** The same card as the figures of the dashboard (app/(fr)/hq/page.tsx). */
 function Counter({ label, value }: { label: string; value: string | number }) {
   return (
-    <div>
-      <dt className="text-sm text-slate-500 dark:text-slate-400">{label}</dt>
-      <dd className="mt-1 text-2xl font-semibold text-slate-900 tabular-nums dark:text-white">
+    <Surface padding="sm" radius="2xl">
+      <Text as="dt" tone="muted" variant="c2">
+        {label}
+      </Text>
+      <Text as="dd" variant="h5" className="mt-2 tabular-nums">
         {value}
-      </dd>
-    </div>
+      </Text>
+    </Surface>
   );
 }
 
@@ -22,8 +27,8 @@ function Counter({ label, value }: { label: string; value: string | number }) {
  */
 export function BetBanner({ bet }: { bet: BetCounters }) {
   return (
-    <section aria-label="Le pari" className="mb-10">
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-6">
+    <section aria-label="Le pari">
+      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
         <Counter label="Lundis tenus" value={bet.weeksHeld} />
         <Counter label="Boîtes contactées" value={bet.contacted} />
         <Counter label="Réponses" value={bet.replies} />

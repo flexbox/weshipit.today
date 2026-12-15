@@ -1,4 +1,5 @@
 import { LinkButton } from '@weshipit/ui/button/link-button';
+import { Text } from '@weshipit/ui/text/text';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { BetBanner } from '../../../../components/hq/businesses/bet-banner';
@@ -38,14 +39,14 @@ function Section({
 }) {
   if (count === 0) return null;
   return (
-    <section className="mb-12">
-      <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+    <section className="mt-14">
+      <Text as="h2" variant="h6">
         {title}{' '}
         <span className="font-normal text-slate-500 dark:text-slate-400">
           {count}
         </span>
-      </h2>
-      <div className="space-y-6">{children}</div>
+      </Text>
+      <div className="mt-4 space-y-6">{children}</div>
     </section>
   );
 }
@@ -113,10 +114,10 @@ export default async function HqBusinesses({
       <BetBanner bet={bet} />
 
       {total === 0 && (
-        <p className="mb-12 text-sm text-slate-500 dark:text-slate-400">
+        <Text variant="c1" className="mt-14 max-w-2xl">
           Rien à traiter aujourd’hui. La veille du lundi écrit ici les boîtes
           prêtes à contacter, et les relances reviennent à leur date.
-        </p>
+        </Text>
       )}
       <Section title="Relances à faire" count={week.followUps.length}>
         {cards(week.followUps)}
@@ -128,7 +129,7 @@ export default async function HqBusinesses({
         {cards(week.ready)}
       </Section>
 
-      <p className="text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-14 text-sm text-slate-500 dark:text-slate-400">
         {week.later.length} plus tard · {week.preparing.length} en préparation
         {' · '}
         <Link href="/hq/businesses/all" className="hover:underline">

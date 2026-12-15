@@ -9,8 +9,7 @@ import { Button, buttonVariants } from '@weshipit/ui/button/button';
 import { Input, Label, Textarea } from '@weshipit/ui/field/field';
 import { useEffect, useState } from 'react';
 import { DRAFT_MAX } from '../../../utils/hq/businesses/model';
-import { ActButton } from './buttons';
-import { Spinner } from '../spinner';
+import { ActButton, ActForm } from './buttons';
 
 export interface DraftFormProps {
   businessId: string;
@@ -38,7 +37,6 @@ export function DraftForm(props: DraftFormProps) {
   const [subject, setSubject] = useState(props.subject);
   const [body, setBody] = useState(props.body);
   const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle');
-  const [pending, setPending] = useState<string | null>(null);
   const edited = subject !== props.subject || body !== props.body;
   const id = `draft-${actionId}`;
 
@@ -58,36 +56,16 @@ export function DraftForm(props: DraftFormProps) {
     }
   }
 
-  const submitLabel = (intent: string, label: string) =>
-    pending === intent ? (
-      <>
-        <Spinner /> {label}
-      </>
-    ) : (
-      label
-    );
-
   return (
-    <form
-      method="post"
-      action="/api/hq/businesses/act"
-      onSubmit={(event) => {
-        const submitter = (event.nativeEvent as SubmitEvent)
-          .submitter as HTMLButtonElement | null;
-        // The Shipmail button opens another tab: this page doesn't reload.
-        if (submitter?.value !== 'shipmail') {
-          setPending(submitter?.value ?? 'save');
-        }
-      }}
+    <ActForm
+      returnTo={props.returnTo}
+      businessId={props.businessId}
+      actionId={actionId}
       className="space-y-4"
     >
-      <input type="hidden" name="businessId" value={props.businessId} />
-      <input type="hidden" name="actionId" value={actionId} />
-      <input type="hidden" name="returnTo" value={props.returnTo} />
-
       <p className="text-sm">
         <span className="text-slate-500 dark:text-slate-400">À </span>
-        <span className="break-all text-slate-900 dark:text-white">
+        <span className="wrap-anywhere text-slate-900 dark:text-white">
           {props.to}
         </span>
       </p>
@@ -147,7 +125,7 @@ export function DraftForm(props: DraftFormProps) {
               : 'Copier'}
         </button>
         {channel === 'email' && props.shipmailReady && (
-          <ActButton intent="shipmail" formTarget="_blank" className="gap-1.5">
+          <ActButton intent="shipmail" formTarget="_blank">
             Ouvrir dans Shipmail
             <ArrowTopRightOnSquareIcon className="size-4" aria-hidden="true" />
           </ActButton>
@@ -165,18 +143,19 @@ export function DraftForm(props: DraftFormProps) {
             <ArrowTopRightOnSquareIcon className="size-4" aria-hidden="true" />
           </Button>
         )}
-        {edited && (
-          <ActButton intent="save" variant="ghost" className="gap-1.5">
-            {submitLabel('save', 'Enregistrer')}
-          </ActButton>
-        )}
-        <ActButton intent="done" variant="primary" className="ml-auto gap-1.5">
-          {submitLabel('done', 'Fait')}
+        {edited && <ActButton intent="save">Enregistrer</ActButton>}
+        <ActButton
+          intent="done"
+          variant="primary"
+          icon={<CheckIcon className="size-4 shrink-0" aria-hidden="true" />}
+          className="ml-auto"
+        >
+          Fait
         </ActButton>
       </div>
       <span role="status" className="sr-only">
         {copied === 'copied' ? 'Message copié' : ''}
       </span>
-    </form>
+    </ActForm>
   );
 }

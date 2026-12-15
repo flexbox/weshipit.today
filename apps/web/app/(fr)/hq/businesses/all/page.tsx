@@ -1,10 +1,16 @@
-import { Input, Label } from '@weshipit/ui/field/field';
+import {
+  ArrowPathIcon,
+  PaperAirplaneIcon,
+  PlusIcon,
+} from '@heroicons/react/20/solid';
 import { LinkButton } from '@weshipit/ui/button/link-button';
+import { Input, Label } from '@weshipit/ui/field/field';
+import { Surface } from '@weshipit/ui/surface/surface';
+import { Text } from '@weshipit/ui/text/text';
 import Link from 'next/link';
 import {
-  ACT_URL,
   ActButton,
-  ActFields,
+  ActForm,
 } from '../../../../../components/hq/businesses/buttons';
 import {
   Banners,
@@ -31,20 +37,24 @@ export const metadata = hqMetadata('Toutes les boîtes');
 const RETURN_TO = '/hq/businesses/all';
 
 /** The two scheduled jobs (apps/web/vercel.json), with a button each. */
-const AUTOMATIC_TASKS = [
+const SCHEDULED_JOBS = [
   {
     button: 'Lancer le contrôle',
     detail:
-      'Chaque jour à 6 h. Ouvre chaque offre d’emploi et marque celles qui ont disparu, puis met à jour les actions. Le contrôle peut durer une minute.',
+      'Chaque jour à 6 h. Ouvre chaque offre d’emploi et marque celles qui ont disparu. Peut durer une minute.',
+    icon: <ArrowPathIcon className="size-4 shrink-0" aria-hidden="true" />,
     intent: 'run_freshness',
     name: 'Contrôle des offres',
+    pendingLabel: 'Contrôle en cours…',
   },
   {
     button: 'Envoyer le rappel',
     detail:
       'Chaque lundi à 9 h. Envoie sur Slack ce qui attend dans la session.',
+    icon: <PaperAirplaneIcon className="size-4 shrink-0" aria-hidden="true" />,
     intent: 'run_reminder',
     name: 'Rappel du lundi',
+    pendingLabel: 'Envoi…',
   },
 ];
 
@@ -102,24 +112,24 @@ export default async function HqBusinessesAll({
     >
       <Banners params={params} />
       {views.length === 0 && (
-        <p className="mb-10 text-sm text-slate-500 dark:text-slate-400">
+        <Text variant="c1" className="max-w-2xl">
           Aucune boîte pour l’instant. La veille du lundi les ajoute ici ; tu
           peux aussi en ajouter une à la main ci-dessous.
-        </p>
+        </Text>
       )}
 
       {GROUP_ORDER.map((group) => {
         const rows = views.filter((view) => view.group === group);
         if (rows.length === 0) return null;
         return (
-          <section key={group} className="mb-10">
-            <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">
+          <section key={group} className="mt-10 first-of-type:mt-0">
+            <Text as="h2" variant="h6">
               {GROUP_LABELS[group]}{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">
                 {rows.length}
               </span>
-            </h2>
-            <ul className="-mx-3 space-y-1">
+            </Text>
+            <ul className="-mx-3 mt-3 space-y-1">
               {rows.map((view) => {
                 const { business } = view.bundle;
                 const detail = detailOf(view);
@@ -137,7 +147,7 @@ export default async function HqBusinessesAll({
                           ? `${view.primary.first_name} ${view.primary.last_name}`
                           : business.domain}
                       </span>
-                      <span className="truncate text-slate-500 dark:text-slate-400">
+                      <span className="text-slate-500 sm:truncate dark:text-slate-400">
                         {detail}
                       </span>
                     </Link>
@@ -149,60 +159,77 @@ export default async function HqBusinessesAll({
         );
       })}
 
-      <section className="mb-12 max-w-xl">
-        <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">
-          Ajouter une boîte
-        </h2>
-        <form method="post" action={ACT_URL} className="space-y-4">
-          <ActFields returnTo={RETURN_TO} />
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <Label htmlFor="add-name">Nom</Label>
-              <Input
-                id="add-name"
-                name="name"
-                required
-                maxLength={160}
-                className="mt-2"
-              />
+      <div className="mt-14 grid gap-4 lg:grid-cols-2">
+        <Surface as="section" radius="2xl">
+          <Text as="h2" variant="h6">
+            Ajouter une boîte
+          </Text>
+          <ActForm returnTo={RETURN_TO} className="mt-4 space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="add-name">Nom</Label>
+                <Input
+                  id="add-name"
+                  name="name"
+                  required
+                  maxLength={160}
+                  className="mt-2"
+                />
+              </div>
+              <div>
+                <Label htmlFor="add-domain">Site web</Label>
+                <Input
+                  id="add-domain"
+                  name="domain"
+                  required
+                  placeholder="example.com"
+                  className="mt-2"
+                />
+              </div>
             </div>
-            <div>
-              <Label htmlFor="add-domain">Site web</Label>
-              <Input
-                id="add-domain"
-                name="domain"
-                required
-                placeholder="example.com"
-                className="mt-2"
-              />
-            </div>
-          </div>
-          <ActButton intent="add_business">Ajouter</ActButton>
-        </form>
-      </section>
+            <ActButton
+              intent="add_business"
+              icon={<PlusIcon className="size-4 shrink-0" aria-hidden="true" />}
+            >
+              Ajouter
+            </ActButton>
+          </ActForm>
+        </Surface>
 
-      <section className="max-w-xl">
-        <h2 className="mb-1 text-lg font-semibold text-slate-900 dark:text-white">
-          Tâches automatiques
-        </h2>
-        <p className="mb-5 text-sm text-slate-500 dark:text-slate-400">
-          Elles tournent seules. Lance-les ici pour vérifier qu’elles marchent.
-        </p>
-        <form method="post" action={ACT_URL} className="space-y-6">
-          <ActFields returnTo={RETURN_TO} />
-          {AUTOMATIC_TASKS.map((task) => (
-            <div key={task.intent}>
-              <h3 className="text-sm font-medium text-slate-900 dark:text-white">
-                {task.name}
-              </h3>
-              <p className="mt-1 mb-3 text-sm text-slate-500 dark:text-slate-400">
-                {task.detail}
-              </p>
-              <ActButton intent={task.intent}>{task.button}</ActButton>
-            </div>
-          ))}
-        </form>
-      </section>
+        <Surface as="section" radius="2xl">
+          <Text as="h2" variant="h6">
+            Automatismes
+          </Text>
+          <Text variant="small" tone="muted" className="mt-1">
+            Ils tournent seuls. Lance-les ici pour vérifier qu’ils marchent.
+          </Text>
+          <ActForm returnTo={RETURN_TO} className="mt-5 space-y-5">
+            {SCHEDULED_JOBS.map((job) => (
+              <div
+                key={job.intent}
+                className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3"
+              >
+                <div className="min-w-0 flex-1 basis-56">
+                  <Text as="h3" variant="c2">
+                    {job.name}
+                  </Text>
+                  <Text variant="small" tone="muted" className="mt-1">
+                    {job.detail}
+                  </Text>
+                </div>
+                <ActButton
+                  intent={job.intent}
+                  icon={job.icon}
+                  pendingLabel={job.pendingLabel}
+                  className="shrink-0"
+                >
+                  {job.button}
+                </ActButton>
+              </div>
+            ))}
+          </ActForm>
+        </Surface>
+      </div>
     </HqShell>
   );
 }
