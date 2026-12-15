@@ -55,7 +55,7 @@ describe('fetchPosting', () => {
       fetchImpl,
     });
 
-    expect(verdict.verdict).toBe('live');
+    expect(verdict?.verdict).toBe('live');
     const [, init] = fetchImpl.mock.calls[0];
     expect(init.headers['User-Agent']).toBe(FRESHNESS_USER_AGENT);
     expect(init.redirect).toBe('manual');
@@ -72,7 +72,7 @@ describe('fetchPosting', () => {
       fetchImpl,
     });
 
-    expect(verdict.verdict).toBe('live');
+    expect(verdict?.verdict).toBe('live');
     expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 
@@ -165,7 +165,40 @@ describe('fetchPosting', () => {
         await fetchPosting('https://jobs.example.com/1.pdf', now, {
           fetchImpl,
         })
-      ).verdict,
+      )?.verdict,
     ).toBe('live');
+  });
+
+  it('says nothing about a page still loading when the run stops', async () => {
+    const stop = new AbortController();
+    // A site that never answers: only the signal ends the request.
+    const fetchImpl = jest.fn(
+      (_input: RequestInfo | URL, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () =>
+            reject(new Error('aborted')),
+          );
+        }),
+    ) as unknown as typeof fetch & jest.Mock;
+
+    const visit = fetchPosting('https://jobs.example.com/1', now, {
+      fetchImpl,
+      stop: stop.signal,
+    });
+    stop.abort();
+
+    expect(await visit).toBeNull();
+  });
+
+  it('opens no page once the run has stopped', async () => {
+    const fetchImpl = site({ 'https://jobs.example.com/1': () => html('ok') });
+
+    expect(
+      await fetchPosting('https://jobs.example.com/1', now, {
+        fetchImpl,
+        stop: AbortSignal.abort(),
+      }),
+    ).toBeNull();
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 });

@@ -247,8 +247,8 @@ Branche `feat/hq-businesses`. Ce qui suit sont les choix faits en codant, avec l
 
 - Un site qui répond 200 avec une page vide remplie par JavaScript reste « en ligne » : HQ ne lit que le HTML reçu.
 - Si un site affiche « offre pourvue » à tort, l'offre expire ; la tâche du lundi peut la rétablir en la revoyant en ligne.
+- Le contrôle quotidien dispose de 60 secondes, le maximum de l'offre Vercel du projet (300 secondes demandées au départ : le déploiement était refusé). Il n'ouvre plus de page après 35 secondes et remet le reste au lendemain, en commençant par les offres vues il y a le plus longtemps. Avec 1,5 seconde entre deux pages d'un même site, cela fait une quinzaine d'offres par site et par jour : au-delà, une offre de ce site est revue tous les deux ou trois jours.
 
 ## Questions ouvertes
 
 - Le connecteur personnalisé de claude.ai : la doc (lue le 2026-12-14) dit qu'un en-tête `authorization` fixe est possible sur toutes les offres. Ce n'est pas testé, et la doc ne dit pas si une tâche planifiée peut utiliser un connecteur personnalisé. À vérifier au branchement. Si ce n'est pas possible, il faudra ajouter une connexion OAuth à HQ.
-- Domaines des boîtes de départ : cherchés par Claude, à relire par David avant l'import.

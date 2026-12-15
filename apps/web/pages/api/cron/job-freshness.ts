@@ -3,8 +3,11 @@ import { runFreshnessCheck } from '../../../utils/hq/businesses/freshness-runner
 import { bearerMatches } from '../../../utils/hq/businesses/token';
 import { getHqAdmin } from '../../../utils/hq/supabase';
 
-/** The check waits between pages of one site: give it room. */
-export const config = { maxDuration: 300 };
+/**
+ * 60 seconds is the most Vercel gives this project. The check stops by
+ * itself before that (freshness-runner.ts) and leaves the rest for tomorrow.
+ */
+export const config = { maxDuration: 60 };
 
 /**
  * Daily, from Vercel (apps/web/vercel.json): checks that the job postings

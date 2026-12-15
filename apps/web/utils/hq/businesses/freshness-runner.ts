@@ -20,14 +20,22 @@ const SAME_HOST_DELAY_MS = 1_500;
 const HOST_CONCURRENCY = 4;
 const MAX_REDIRECTS = 5;
 const MAX_HTML_LENGTH = 2_000_000;
-/** Stops before the function's own limit; the rest waits for tomorrow. */
-const TIME_BUDGET_MS = 240_000;
+/**
+ * The function has 60 seconds on Vercel (pages/api/cron/job-freshness.ts).
+ * No new page is opened after TIME_BUDGET_MS, and a page still loading is
+ * dropped GRACE_MS later: the rest waits for tomorrow, and the time left
+ * goes to the actions to update.
+ */
+const TIME_BUDGET_MS = 35_000;
+const GRACE_MS = 8_000;
 const MAX_POSTINGS = 400;
 
 export interface FreshnessOptions {
   now?: Date;
   fetchImpl?: typeof fetch;
   timeBudgetMs?: number;
+  /** Time given to a page still loading when the budget ends. */
+  graceMs?: number;
   sameHostDelayMs?: number;
   /** Tests only: lets the check visit a server on this machine. */
   allowPrivateHosts?: boolean;
@@ -71,18 +79,26 @@ export function isPublicHttpUrl(value: string): boolean {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Fetches one page, following redirects by hand to check each hop. */
+/**
+ * Fetches one page, following redirects by hand to check each hop.
+ * Returns null when `stop` fires first: the run is out of time, which says
+ * nothing about the page.
+ */
 export async function fetchPosting(
   url: string,
   now: Date,
   {
     allowPrivateHosts = false,
     fetchImpl = fetch,
-  }: Pick<FreshnessOptions, 'allowPrivateHosts' | 'fetchImpl'> = {},
-): Promise<FreshnessVerdict> {
+    stop,
+  }: Pick<FreshnessOptions, 'allowPrivateHosts' | 'fetchImpl'> & {
+    stop?: AbortSignal;
+  } = {},
+): Promise<FreshnessVerdict | null> {
   let current = url;
   try {
     for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
+      if (stop?.aborted) return null;
       if (isLinkedinUrl(current)) return { verdict: 'blocked' };
       if (!allowPrivateHosts && !isPublicHttpUrl(current)) {
         return { verdict: 'failed' };
@@ -94,7 +110,9 @@ export async function fetchPosting(
           'User-Agent': FRESHNESS_USER_AGENT,
         },
         redirect: 'manual',
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        signal: stop
+          ? AbortSignal.any([AbortSignal.timeout(REQUEST_TIMEOUT_MS), stop])
+          : AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
       const location = response.headers.get('location');
       if (response.status >= 300 && response.status < 400 && location) {
@@ -119,7 +137,7 @@ export async function fetchPosting(
     // A redirect loop: the page can't be read.
     return { verdict: 'failed' };
   } catch {
-    return { verdict: 'failed' };
+    return stop?.aborted ? null : { verdict: 'failed' };
   }
 }
 
@@ -136,7 +154,9 @@ export async function runFreshnessCheck(
   options: FreshnessOptions = {},
 ): Promise<FreshnessSummary> {
   const now = options.now ?? new Date();
-  const deadline = Date.now() + (options.timeBudgetMs ?? TIME_BUDGET_MS);
+  const budget = options.timeBudgetMs ?? TIME_BUDGET_MS;
+  const deadline = Date.now() + budget;
+  const stop = AbortSignal.timeout(budget + (options.graceMs ?? GRACE_MS));
   const delay = options.sameHostDelayMs ?? SAME_HOST_DELAY_MS;
   const summary: FreshnessSummary = {
     checked: 0,
@@ -176,9 +196,13 @@ export async function runFreshnessCheck(
       }
       const linkedin = isLinkedinUrl(posting.url);
       if (index > 0 && !linkedin) await sleep(delay);
-      const verdict: FreshnessVerdict = linkedin
-        ? { verdict: 'blocked' }
-        : await fetchPosting(posting.url, now, options);
+      const verdict = linkedin
+        ? ({ verdict: 'blocked' } satisfies FreshnessVerdict)
+        : await fetchPosting(posting.url, now, { ...options, stop });
+      if (!verdict) {
+        summary.postponed += postings.length - index;
+        return;
+      }
       const update = applyVerdict(
         {
           check_failures: posting.check_failures,
