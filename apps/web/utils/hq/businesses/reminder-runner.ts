@@ -10,10 +10,14 @@ export interface ReminderCounts {
   preparing: number;
 }
 
+/** Slack did not take the message; everything before it worked. */
+export class SlackRefusedError extends Error {}
+
 /**
  * Counts what waits in the session and posts the Monday message to Slack.
- * Throws when Slack refuses it. Shared by the Monday schedule and by the
- * button in HQ.
+ * Throws SlackRefusedError when Slack refuses it, and the database's own
+ * error when the counts can't be read. Shared by the Monday schedule and by
+ * the button in HQ.
  */
 export async function sendMondayReminder(
   db: Db,
@@ -31,13 +35,18 @@ export async function sendMondayReminder(
     ready: week.ready.length,
     reminders: week.reminders.length,
   };
-  await notifySlack(
-    mondayReminderMessage({
-      ...counts,
-      now,
-      sessionUrl,
-      taskLastCallAt: lastCall,
-    }),
-  );
+  const message = mondayReminderMessage({
+    ...counts,
+    now,
+    sessionUrl,
+    taskLastCallAt: lastCall,
+  });
+  try {
+    await notifySlack(message);
+  } catch (error) {
+    throw new SlackRefusedError('Slack refused the Monday reminder', {
+      cause: error,
+    });
+  }
   return counts;
 }

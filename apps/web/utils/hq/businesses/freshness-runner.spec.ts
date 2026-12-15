@@ -213,6 +213,7 @@ describe('freshnessNotice', () => {
     expired: 0,
     failed: 0,
     live: 0,
+    notSaved: 0,
     postponed: 0,
     synced: 0,
     unverifiable: 0,
@@ -237,6 +238,15 @@ describe('freshnessNotice', () => {
       }),
     ).toBe(
       'Contrôle terminé : 7 offres vérifiées (2 en ligne, 1 expirée, 1 illisible, 3 injoignables).',
+    );
+  });
+
+  it('does not call a run empty when its results were not saved', () => {
+    expect(freshnessNotice({ ...none, notSaved: 2 })).toBe(
+      'Contrôle terminé, mais rien n’est enregistré. 2 résultats non enregistrés : la base a refusé l’écriture.',
+    );
+    expect(freshnessNotice({ ...none, checked: 1, live: 1, notSaved: 1 })).toBe(
+      'Contrôle terminé : 1 offre vérifiée (1 en ligne, 0 expirée, 0 illisible, 0 injoignable). 1 résultat non enregistré : la base a refusé l’écriture.',
     );
   });
 

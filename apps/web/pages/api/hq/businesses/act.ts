@@ -10,7 +10,10 @@ import {
   type ActionKind,
   DRAFT_MAX,
 } from '../../../../utils/hq/businesses/model';
-import { sendMondayReminder } from '../../../../utils/hq/businesses/reminder-runner';
+import {
+  sendMondayReminder,
+  SlackRefusedError,
+} from '../../../../utils/hq/businesses/reminder-runner';
 import {
   bookCall,
   BusinessError,
@@ -273,6 +276,8 @@ const HANDLERS: Record<string, Handler> = {
     try {
       await sendMondayReminder(db, `${origin}/hq/businesses`);
     } catch (error) {
+      // Anything else (the database) gets the generic answer below.
+      if (!(error instanceof SlackRefusedError)) throw error;
       console.error('[hq] businesses: reminder not sent', error);
       throw new BusinessError(
         'Slack n’a pas reçu le rappel. Vérifie HQ_SLACK_WEBHOOK_URL sur Vercel.',
