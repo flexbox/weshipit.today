@@ -1,10 +1,19 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { z } from 'zod';
+import { baseUrl } from '../../../../utils/hq/base-url';
 import { finalMessage } from '../../../../utils/hq/businesses/drafts';
+import {
+  freshnessNotice,
+  runFreshnessCheck,
+} from '../../../../utils/hq/businesses/freshness-runner';
 import {
   type ActionKind,
   DRAFT_MAX,
 } from '../../../../utils/hq/businesses/model';
+import {
+  sendMondayReminder,
+  SlackRefusedError,
+} from '../../../../utils/hq/businesses/reminder-runner';
 import {
   bookCall,
   BusinessError,
@@ -42,6 +51,9 @@ import { getOwner } from '../../../../utils/hq/require-owner';
 import { getShipmail } from '../../../../utils/hq/shipmail';
 import { getHqAdmin } from '../../../../utils/hq/supabase';
 
+/** The posting check started by hand can take most of a minute. */
+export const config = { maxDuration: 60 };
+
 /** Only HQ pages, so the redirect can't be pointed somewhere else. */
 function safeReturnTo(value: unknown): string {
   return typeof value === 'string' && /^\/hq\/businesses(\/|\?|$)/.test(value)
@@ -72,7 +84,8 @@ interface Outcome {
 }
 
 type Body = Record<string, unknown>;
-type Handler = (db: Db, body: Body) => Promise<Outcome | void>;
+/** `origin` is the address HQ was opened at, for links sent outside. */
+type Handler = (db: Db, body: Body, origin: string) => Promise<Outcome | void>;
 
 /** Saves the draft shown in the form, when the form carries one. */
 async function saveDraftFrom(
@@ -253,6 +266,26 @@ const HANDLERS: Record<string, Handler> = {
     await markReplied(db, uuid.parse(body.businessId));
   },
 
+  /** The daily posting check, started by hand. */
+  async run_freshness(db) {
+    return { notice: freshnessNotice(await runFreshnessCheck(db)) };
+  },
+
+  /** The Monday Slack message, sent now. */
+  async run_reminder(db, _body, origin) {
+    try {
+      await sendMondayReminder(db, `${origin}/hq/businesses`);
+    } catch (error) {
+      // Anything else (the database) gets the generic answer below.
+      if (!(error instanceof SlackRefusedError)) throw error;
+      console.error('[hq] businesses: reminder not sent', error);
+      throw new BusinessError(
+        'Slack n’a pas reçu le rappel. Vérifie HQ_SLACK_WEBHOOK_URL sur Vercel.',
+      );
+    }
+    return { notice: 'Rappel envoyé sur Slack.' };
+  },
+
   async save(db, body) {
     const { actionId, businessId } = ids(body);
     await saveDraftFrom(db, body, businessId, actionId);
@@ -321,7 +354,7 @@ export default async function handler(
   }
 
   try {
-    const outcome = (await run(getHqAdmin(), body)) ?? {};
+    const outcome = (await run(getHqAdmin(), body, baseUrl(req.headers))) ?? {};
     if (outcome.external) return res.redirect(303, outcome.external);
     return back(
       safeReturnTo(outcome.redirect ?? returnTo),

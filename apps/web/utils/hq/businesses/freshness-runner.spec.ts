@@ -1,6 +1,10 @@
 /** @jest-environment node */
 import { FRESHNESS_USER_AGENT } from './freshness';
-import { fetchPosting, isPublicHttpUrl } from './freshness-runner';
+import {
+  fetchPosting,
+  freshnessNotice,
+  isPublicHttpUrl,
+} from './freshness-runner';
 
 const now = new Date('2026-12-14T08:00:00Z');
 
@@ -200,5 +204,57 @@ describe('fetchPosting', () => {
       }),
     ).toBeNull();
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe('freshnessNotice', () => {
+  const none = {
+    checked: 0,
+    expired: 0,
+    failed: 0,
+    live: 0,
+    notSaved: 0,
+    postponed: 0,
+    synced: 0,
+    unverifiable: 0,
+  };
+
+  it('says so when there is no posting to check', () => {
+    expect(freshnessNotice(none)).toBe(
+      'Contrôle terminé : aucune offre à vérifier.',
+    );
+  });
+
+  it('counts what the check read', () => {
+    expect(
+      freshnessNotice({
+        ...none,
+        checked: 7,
+        expired: 1,
+        // Three postings that did not answer, whatever the number of sites.
+        failed: 3,
+        live: 2,
+        unverifiable: 1,
+      }),
+    ).toBe(
+      'Contrôle terminé : 7 offres vérifiées (2 en ligne, 1 expirée, 1 illisible, 3 injoignables).',
+    );
+  });
+
+  it('does not call a run empty when its results were not saved', () => {
+    expect(freshnessNotice({ ...none, notSaved: 2 })).toBe(
+      'Contrôle terminé, mais rien n’est enregistré. 2 résultats non enregistrés : la base a refusé l’écriture.',
+    );
+    expect(freshnessNotice({ ...none, checked: 1, live: 1, notSaved: 1 })).toBe(
+      'Contrôle terminé : 1 offre vérifiée (1 en ligne, 0 expirée, 0 illisible, 0 injoignable). 1 résultat non enregistré : la base a refusé l’écriture.',
+    );
+  });
+
+  it('says how many postings wait for the next day', () => {
+    expect(
+      freshnessNotice({ ...none, checked: 1, live: 1, postponed: 3 }),
+    ).toBe(
+      'Contrôle terminé : 1 offre vérifiée (1 en ligne, 0 expirée, 0 illisible, 0 injoignable). 3 offres remises à demain, faute de temps.',
+    );
   });
 });

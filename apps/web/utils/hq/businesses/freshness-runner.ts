@@ -49,8 +49,37 @@ export interface FreshnessSummary {
   failed: number;
   /** Postings left for the next run because time ran out. */
   postponed: number;
+  /** Postings read, whose result the database did not save. */
+  notSaved: number;
   /** Businesses whose open action changed afterwards. */
   synced: number;
+}
+
+const count = (value: number, one: string, many: string) =>
+  `${value} ${value > 1 ? many : one}`;
+
+/** One sentence for HQ after a check started by hand. Pure. */
+export function freshnessNotice(summary: FreshnessSummary): string {
+  const notSaved =
+    summary.notSaved > 0
+      ? ` ${count(summary.notSaved, 'résultat non enregistré', 'résultats non enregistrés')} : la base a refusé l’écriture.`
+      : '';
+  if (summary.checked === 0 && summary.postponed === 0) {
+    return summary.notSaved > 0
+      ? `Contrôle terminé, mais rien n’est enregistré.${notSaved}`
+      : 'Contrôle terminé : aucune offre à vérifier.';
+  }
+  const parts = [
+    `${summary.live} en ligne`,
+    count(summary.expired, 'expirée', 'expirées'),
+    count(summary.unverifiable, 'illisible', 'illisibles'),
+    count(summary.failed, 'injoignable', 'injoignables'),
+  ];
+  const postponed =
+    summary.postponed > 0
+      ? ` ${count(summary.postponed, 'offre remise', 'offres remises')} à demain, faute de temps.`
+      : '';
+  return `Contrôle terminé : ${count(summary.checked, 'offre vérifiée', 'offres vérifiées')} (${parts.join(', ')}).${postponed}${notSaved}`;
 }
 
 /**
@@ -163,6 +192,7 @@ export async function runFreshnessCheck(
     expired: 0,
     failed: 0,
     live: 0,
+    notSaved: 0,
     postponed: 0,
     synced: 0,
     unverifiable: 0,
@@ -216,6 +246,7 @@ export async function runFreshnessCheck(
         .eq('id', posting.id);
       if (updateError) {
         console.error('[hq] freshness: posting not saved', updateError);
+        summary.notSaved += 1;
         continue;
       }
       summary.checked += 1;
