@@ -138,7 +138,7 @@ Conversion is `count(leads) / views` per magnet, computed in the `/hq` query wit
 
 **Setup (half a day)**
 
-- [x] New Supabase project "weshipit-hq" (ref `doztcafmauxhqrqxkiol`), linked; migration pushed and types generated on 2026-11-21. `web:db:push` targets the linked project (`--linked`): Supabase CLI 2.119 pushes to the local stack by default.
+- [x] New Supabase project "weshipit-hq" (ref `doztcafmauxhqrqxkiol`), linked; migration pushed and types generated on 2026-11-21. `web:db:push` targets the linked project (`--remote`, `--linked` before Supabase CLI v3): the CLI pushes to the local stack by default.
 - [x] In the Supabase dashboard (done; magic-link sign-in tested locally 2026-11-22):
   - Authentication → Sign In / Providers: turn off "Allow new users to sign up"
   - Authentication → Users → Add user, with "Auto Confirm User" ticked
