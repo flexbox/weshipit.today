@@ -228,14 +228,15 @@ describe('freshnessNotice', () => {
     expect(
       freshnessNotice({
         ...none,
-        checked: 5,
+        checked: 7,
         expired: 1,
-        failed: 1,
+        // Three postings that did not answer, whatever the number of sites.
+        failed: 3,
         live: 2,
         unverifiable: 1,
       }),
     ).toBe(
-      'Contrôle terminé : 5 offres vérifiées (2 en ligne, 1 expirée, 1 illisible, 1 site en panne).',
+      'Contrôle terminé : 7 offres vérifiées (2 en ligne, 1 expirée, 1 illisible, 3 injoignables).',
     );
   });
 
@@ -243,7 +244,7 @@ describe('freshnessNotice', () => {
     expect(
       freshnessNotice({ ...none, checked: 1, live: 1, postponed: 3 }),
     ).toBe(
-      'Contrôle terminé : 1 offre vérifiée (1 en ligne, 0 expirée, 0 illisible, 0 site en panne). 3 offres remises à demain, faute de temps.',
+      'Contrôle terminé : 1 offre vérifiée (1 en ligne, 0 expirée, 0 illisible, 0 injoignable). 3 offres remises à demain, faute de temps.',
     );
   });
 });

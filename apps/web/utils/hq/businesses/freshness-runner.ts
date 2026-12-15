@@ -65,7 +65,7 @@ export function freshnessNotice(summary: FreshnessSummary): string {
     `${summary.live} en ligne`,
     count(summary.expired, 'expirée', 'expirées'),
     count(summary.unverifiable, 'illisible', 'illisibles'),
-    count(summary.failed, 'site en panne', 'sites en panne'),
+    count(summary.failed, 'injoignable', 'injoignables'),
   ];
   const postponed =
     summary.postponed > 0
