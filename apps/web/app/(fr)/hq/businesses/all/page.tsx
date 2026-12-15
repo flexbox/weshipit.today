@@ -30,6 +30,24 @@ export const metadata = hqMetadata('Toutes les boîtes');
 
 const RETURN_TO = '/hq/businesses/all';
 
+/** The two scheduled jobs (apps/web/vercel.json), with a button each. */
+const AUTOMATIC_TASKS = [
+  {
+    button: 'Lancer le contrôle',
+    detail:
+      'Chaque jour à 6 h. Ouvre chaque offre d’emploi et marque celles qui ont disparu, puis met à jour les actions. Le contrôle peut durer une minute.',
+    intent: 'run_freshness',
+    name: 'Contrôle des offres',
+  },
+  {
+    button: 'Envoyer le rappel',
+    detail:
+      'Chaque lundi à 9 h. Envoie sur Slack ce qui attend dans la session.',
+    intent: 'run_reminder',
+    name: 'Rappel du lundi',
+  },
+];
+
 /** What the row says after the name: the one thing worth knowing. */
 function detailOf(view: BusinessView): string {
   const { business } = view.bundle;
@@ -131,7 +149,7 @@ export default async function HqBusinessesAll({
         );
       })}
 
-      <section className="max-w-xl">
+      <section className="mb-12 max-w-xl">
         <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">
           Ajouter une boîte
         </h2>
@@ -160,6 +178,29 @@ export default async function HqBusinessesAll({
             </div>
           </div>
           <ActButton intent="add_business">Ajouter</ActButton>
+        </form>
+      </section>
+
+      <section className="max-w-xl">
+        <h2 className="mb-1 text-lg font-semibold text-slate-900 dark:text-white">
+          Tâches automatiques
+        </h2>
+        <p className="mb-5 text-sm text-slate-500 dark:text-slate-400">
+          Elles tournent seules. Lance-les ici pour vérifier qu’elles marchent.
+        </p>
+        <form method="post" action={ACT_URL} className="space-y-6">
+          <ActFields returnTo={RETURN_TO} />
+          {AUTOMATIC_TASKS.map((task) => (
+            <div key={task.intent}>
+              <h3 className="text-sm font-medium text-slate-900 dark:text-white">
+                {task.name}
+              </h3>
+              <p className="mt-1 mb-3 text-sm text-slate-500 dark:text-slate-400">
+                {task.detail}
+              </p>
+              <ActButton intent={task.intent}>{task.button}</ActButton>
+            </div>
+          ))}
         </form>
       </section>
     </HqShell>

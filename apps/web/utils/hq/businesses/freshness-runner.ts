@@ -53,6 +53,27 @@ export interface FreshnessSummary {
   synced: number;
 }
 
+const count = (value: number, one: string, many: string) =>
+  `${value} ${value > 1 ? many : one}`;
+
+/** One sentence for HQ after a check started by hand. Pure. */
+export function freshnessNotice(summary: FreshnessSummary): string {
+  if (summary.checked === 0 && summary.postponed === 0) {
+    return 'Contrôle terminé : aucune offre à vérifier.';
+  }
+  const parts = [
+    `${summary.live} en ligne`,
+    count(summary.expired, 'expirée', 'expirées'),
+    count(summary.unverifiable, 'illisible', 'illisibles'),
+    count(summary.failed, 'site en panne', 'sites en panne'),
+  ];
+  const postponed =
+    summary.postponed > 0
+      ? ` ${count(summary.postponed, 'offre remise', 'offres remises')} à demain, faute de temps.`
+      : '';
+  return `Contrôle terminé : ${count(summary.checked, 'offre vérifiée', 'offres vérifiées')} (${parts.join(', ')}).${postponed}`;
+}
+
 /**
  * Only public web pages are visited: a posting URL comes from outside, and
  * must not be a way to reach a private address.

@@ -1,6 +1,10 @@
 /** @jest-environment node */
 import { FRESHNESS_USER_AGENT } from './freshness';
-import { fetchPosting, isPublicHttpUrl } from './freshness-runner';
+import {
+  fetchPosting,
+  freshnessNotice,
+  isPublicHttpUrl,
+} from './freshness-runner';
 
 const now = new Date('2026-12-14T08:00:00Z');
 
@@ -200,5 +204,46 @@ describe('fetchPosting', () => {
       }),
     ).toBeNull();
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe('freshnessNotice', () => {
+  const none = {
+    checked: 0,
+    expired: 0,
+    failed: 0,
+    live: 0,
+    postponed: 0,
+    synced: 0,
+    unverifiable: 0,
+  };
+
+  it('says so when there is no posting to check', () => {
+    expect(freshnessNotice(none)).toBe(
+      'Contrôle terminé : aucune offre à vérifier.',
+    );
+  });
+
+  it('counts what the check read', () => {
+    expect(
+      freshnessNotice({
+        ...none,
+        checked: 5,
+        expired: 1,
+        failed: 1,
+        live: 2,
+        unverifiable: 1,
+      }),
+    ).toBe(
+      'Contrôle terminé : 5 offres vérifiées (2 en ligne, 1 expirée, 1 illisible, 1 site en panne).',
+    );
+  });
+
+  it('says how many postings wait for the next day', () => {
+    expect(
+      freshnessNotice({ ...none, checked: 1, live: 1, postponed: 3 }),
+    ).toBe(
+      'Contrôle terminé : 1 offre vérifiée (1 en ligne, 0 expirée, 0 illisible, 0 site en panne). 3 offres remises à demain, faute de temps.',
+    );
   });
 });

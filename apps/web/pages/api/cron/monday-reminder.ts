@@ -1,13 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { baseUrl } from '../../../utils/hq/base-url';
-import { mondayReminderMessage } from '../../../utils/hq/businesses/reminder';
-import {
-  loadBundles,
-  taskLastCallAt,
-} from '../../../utils/hq/businesses/repository';
+import { sendMondayReminder } from '../../../utils/hq/businesses/reminder-runner';
 import { bearerMatches } from '../../../utils/hq/businesses/token';
-import { weekView } from '../../../utils/hq/businesses/week';
-import { notifySlack } from '../../../utils/hq/slack';
 import { getHqAdmin } from '../../../utils/hq/supabase';
 
 /**
@@ -27,26 +21,9 @@ export default async function handler(
     return res.status(405).end();
   }
   try {
-    const db = getHqAdmin();
-    const now = new Date();
-    const [bundles, lastCall] = await Promise.all([
-      loadBundles(db, { statuses: ['prospect', 'contacted', 'in_discussion'] }),
-      taskLastCallAt(db),
-    ]);
-    const week = weekView(bundles, now);
-    const counts = {
-      followUps: week.followUps.length,
-      preparing: week.preparing.length,
-      ready: week.ready.length,
-      reminders: week.reminders.length,
-    };
-    await notifySlack(
-      mondayReminderMessage({
-        ...counts,
-        now,
-        sessionUrl: `${baseUrl(req.headers)}/hq/businesses`,
-        taskLastCallAt: lastCall,
-      }),
+    const counts = await sendMondayReminder(
+      getHqAdmin(),
+      `${baseUrl(req.headers)}/hq/businesses`,
     );
     return res.status(200).json(counts);
   } catch (error) {
