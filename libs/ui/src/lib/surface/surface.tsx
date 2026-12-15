@@ -52,14 +52,18 @@ export const surfaceVariants = cva('border', {
       true: '',
     },
     /**
-     * The card fills with the accent on hover (or keyboard focus inside) and
-     * everything inside takes the fill's ink: copy and icons turn white
-     * (dark in dark mode, where the accent is light), `bg-secondary` boxes
-     * and `border-border` chips turn translucent, `bg-accent` dots take the
-     * ink. For the light variants (`outline`, `muted`).
+     * How the card answers hover (or keyboard focus inside), for cards that
+     * link somewhere.
      */
-    interactive: {
-      true: [
+    transition: {
+      /**
+       * The card fills with the accent and everything inside takes the
+       * fill's ink: copy and icons turn white (dark in dark mode, where the
+       * accent is light), `bg-secondary` boxes and `border-border` chips turn
+       * translucent, `bg-accent` dots take the ink. For the light variants
+       * (`outline`, `muted`).
+       */
+      interactive: [
         // Hovered often while scrolling a grid: a quick colour change only.
         'transition-colors duration-150 ease-out',
         '**:transition-colors **:duration-150 **:ease-out',
@@ -77,6 +81,17 @@ export const surfaceVariants = cva('border', {
         'has-[:focus-visible]:[&_.bg-secondary]:bg-white/15 dark:has-[:focus-visible]:[&_.bg-secondary]:bg-black/10',
         'has-[:focus-visible]:[&_.border-border]:border-current/30',
         'has-[:focus-visible]:[&_.bg-accent]:bg-current',
+      ],
+      /**
+       * The card lifts onto a soft shadow and keeps its colours, for dense
+       * grids of content cards (podcast episodes, tools).
+       */
+      shadow: [
+        'transition-shadow duration-200 ease-out',
+        'hover:shadow-[0_2px_4px_rgba(0,0,0,0.04),0_16px_32px_-12px_rgba(15,23,43,0.25)]',
+        'has-[:focus-visible]:shadow-[0_2px_4px_rgba(0,0,0,0.04),0_16px_32px_-12px_rgba(15,23,43,0.25)]',
+        'dark:hover:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.6)]',
+        'dark:has-[:focus-visible]:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.6)]',
       ],
     },
     padding: {
@@ -138,17 +153,18 @@ export interface SurfaceProps
  * `variant` picks the look (`outline`, `muted`, `primary`, `accent`,
  * `inverse`, `destructive`, `success`); `gradient` turns `primary` or
  * `accent` into a filled call-to-action block. `padding`, `radius`,
- * `elevation` and `interactive` (accent fill on hover) adjust the frame. It is also a hover area:
- * an `AnimatedIcon` inside plays when the surface is hovered.
+ * `elevation` and `transition` (`interactive` accent fill or `shadow` lift
+ * on hover) adjust the frame. It is also a hover area: an `AnimatedIcon`
+ * inside plays when the surface is hovered.
  */
 export function Surface({
   as: Element = 'div',
   className,
   elevation,
   gradient,
-  interactive,
   padding,
   radius,
+  transition,
   variant,
   ...props
 }: SurfaceProps) {
@@ -159,9 +175,9 @@ export function Surface({
         surfaceVariants({
           elevation,
           gradient,
-          interactive,
           padding,
           radius,
+          transition,
           variant,
         }),
         className,

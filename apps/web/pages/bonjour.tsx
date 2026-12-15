@@ -319,7 +319,7 @@ function TestimonialsSection() {
         <div className="mb-16 grid gap-6 md:grid-cols-3">
           {testimonials.map((item, index) => (
             <Surface
-              interactive
+              transition="interactive"
               key={index}
               className="group relative flex flex-col"
             >
@@ -424,7 +424,11 @@ function ProcessSection() {
 
         <div className="grid gap-6 md:grid-cols-3">
           {steps.map((step) => (
-            <Surface interactive key={step.number} className="group relative">
+            <Surface
+              transition="interactive"
+              key={step.number}
+              className="group relative"
+            >
               <div className="mb-6 flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-xl font-bold text-neutral-950 dark:text-neutral-200">
                   {step.number}

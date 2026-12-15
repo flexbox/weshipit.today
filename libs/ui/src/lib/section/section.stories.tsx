@@ -216,7 +216,7 @@ export const LandingPage: Story = {
           />
           <div className="grid gap-4 md:grid-cols-3">
             {FEATURES.map((feature) => (
-              <Surface key={feature.title} interactive>
+              <Surface key={feature.title} transition="interactive">
                 <feature.icon className="mb-3 size-6 text-accent" />
                 <Text variant="h6" as="h3" className="mb-2">
                   {feature.title}

@@ -11,9 +11,9 @@ describe('Surface', () => {
     expect(element.className).toContain('p-6');
   });
 
-  it('fills with the accent on hover when interactive', () => {
+  it('fills with the accent on hover with the interactive transition', () => {
     const { getByText } = render(
-      <Surface as="li" interactive padding="none">
+      <Surface as="li" transition="interactive" padding="none">
         Content
       </Surface>,
     );
@@ -23,6 +23,16 @@ describe('Surface', () => {
     expect(element.className).toContain('hover:**:text-inherit');
     expect(element.className).toContain('has-[:focus-visible]:bg-accent');
     expect(element.className).not.toContain('p-6');
+  });
+
+  it('lifts onto a shadow on hover with the shadow transition', () => {
+    const { getByText } = render(
+      <Surface transition="shadow">Content</Surface>,
+    );
+    const { className } = getByText('Content');
+    expect(className).toContain('hover:shadow-');
+    expect(className).toContain('has-[:focus-visible]:shadow-');
+    expect(className).not.toContain('hover:bg-accent');
   });
 
   it('adds a shadow when raised', () => {

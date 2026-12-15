@@ -212,7 +212,7 @@ function PourquoiSection() {
 
         <div className="grid gap-6 md:grid-cols-3">
           {cards.map((card) => (
-            <Surface interactive key={card.title}>
+            <Surface transition="interactive" key={card.title}>
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
                 <AnimatedIcon icon={card.icon} tone="accent" />
               </div>
@@ -279,7 +279,11 @@ function ProgrammeSection() {
 
         <div className="grid gap-6 md:grid-cols-2">
           {lives.map((live) => (
-            <Surface interactive key={live.number} className="group relative">
+            <Surface
+              transition="interactive"
+              key={live.number}
+              className="group relative"
+            >
               <div className="mb-6 flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-xl font-bold text-neutral-950 dark:text-neutral-200">
                   {live.number}
