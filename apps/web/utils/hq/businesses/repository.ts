@@ -1077,43 +1077,57 @@ export async function takeTaskLaunch(
   now = new Date(),
 ): Promise<TaskLaunch> {
   const freeBefore = new Date(now.getTime() - TASK_LAUNCH_HOLD_MS);
-  const { data, error } = await db
-    .from('business_task_heartbeat')
-    .update({ launched_at: now.toISOString() })
-    .eq('id', true)
-    .lt('launched_at', freeBefore.toISOString())
-    .select('id');
-  if (error) throw error;
-  if (data.length > 0) return { taken: true };
+  // Twice at most: the launch that kept this one out can be given back
+  // before its date is read, and then it is free to take.
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const { data, error } = await db
+      .from('business_task_heartbeat')
+      .update({ launched_at: now.toISOString() })
+      .eq('id', true)
+      .lt('launched_at', freeBefore.toISOString())
+      .select('id');
+    if (error) throw error;
+    if (data.length > 0) return { taken: true };
 
-  const { data: row, error: readError } = await db
-    .from('business_task_heartbeat')
-    .select('launched_at')
-    .eq('id', true)
-    .maybeSingle();
-  if (readError) throw readError;
-  const elapsed = row
-    ? Math.max(0, now.getTime() - new Date(row.launched_at).getTime())
-    : 0;
-  return {
-    minutesAgo: Math.floor(elapsed / 60_000),
-    minutesLeft: Math.max(
-      1,
-      Math.ceil((TASK_LAUNCH_HOLD_MS - elapsed) / 60_000),
-    ),
-    taken: false,
-  };
+    const { data: row, error: readError } = await db
+      .from('business_task_heartbeat')
+      .select('launched_at')
+      .eq('id', true)
+      .maybeSingle();
+    if (readError) throw readError;
+    // '-infinity' (never launched, or given back) is not a date.
+    const elapsed = row
+      ? now.getTime() - new Date(row.launched_at).getTime()
+      : Number.NaN;
+    if (elapsed >= 0 && elapsed < TASK_LAUNCH_HOLD_MS) {
+      return {
+        minutesAgo: Math.floor(elapsed / 60_000),
+        minutesLeft: Math.max(
+          1,
+          Math.ceil((TASK_LAUNCH_HOLD_MS - elapsed) / 60_000),
+        ),
+        taken: false,
+      };
+    }
+  }
+  // Taken and given back around each try: someone else is launching now.
+  return { minutesAgo: 0, minutesLeft: 1, taken: false };
 }
 
 /**
  * Gives the launch back, when Claude refused it and nothing runs. Only the
- * launch taken at `takenAt` is given back, never a later one.
+ * launch taken at `takenAt` is given back, never a later one. False when
+ * the database refused: the launch then stays taken until it expires.
  */
-export async function releaseTaskLaunch(db: Db, takenAt: Date) {
+export async function releaseTaskLaunch(
+  db: Db,
+  takenAt: Date,
+): Promise<boolean> {
   const { error } = await db
     .from('business_task_heartbeat')
     .update({ launched_at: '-infinity' })
     .eq('id', true)
     .eq('launched_at', takenAt.toISOString());
   if (error) console.error('[hq] businesses: launch not released', error);
+  return !error;
 }

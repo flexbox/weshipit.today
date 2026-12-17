@@ -90,6 +90,9 @@ export async function fireMondayTask({
     response = await fetchImpl(`${base}/${taskId}/fire`, {
       body: '{}',
       headers: {
+        // Optional for now, says the API reference. Sent all the same: it
+        // names the version of the preview this code was written against.
+        'anthropic-beta': 'experimental-cc-routine-2026-04-01',
         'anthropic-version': '2023-06-01',
         authorization: `Bearer ${token}`,
         'content-type': 'application/json',

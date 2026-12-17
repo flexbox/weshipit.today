@@ -325,8 +325,14 @@ const HANDLERS: Record<string, Handler> = {
     if (!result.ok) {
       // A clear "no" from Claude: nothing runs, the next click may try again.
       // Without an answer a run may exist, so the launch stays taken.
-      if (result.reason !== 'unconfirmed') await releaseTaskLaunch(db, now);
-      throw new BusinessError(MONDAY_TASK_FAILURES[result.reason]);
+      const stillHeld =
+        result.reason !== 'unconfirmed' && !(await releaseTaskLaunch(db, now));
+      throw new BusinessError(
+        MONDAY_TASK_FAILURES[result.reason] +
+          (stillHeld
+            ? ' HQ n’a pas pu libérer le bouton : il reste bloqué 15 minutes.'
+            : ''),
+      );
     }
     return {
       link: result.sessionUrl ?? undefined,

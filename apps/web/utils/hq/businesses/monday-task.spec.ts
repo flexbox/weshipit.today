@@ -43,6 +43,7 @@ describe('fireMondayTask', () => {
     );
     expect(init?.method).toBe('POST');
     expect(init?.headers).toMatchObject({
+      'anthropic-beta': 'experimental-cc-routine-2026-04-01',
       'anthropic-version': '2023-06-01',
       authorization: 'Bearer secret-token',
     });
