@@ -4,7 +4,6 @@ import {
   type BusinessStatus,
   STATUS_LABELS,
 } from '../../../utils/hq/businesses/model';
-import { sessionUrlFrom } from '../../../utils/hq/businesses/monday-task';
 import type { BusinessGroup } from '../../../utils/hq/businesses/week';
 
 /** Shared by the Businesses screens. No hooks: server and client. */
@@ -110,11 +109,7 @@ export function Banner({
   );
 }
 
-/**
- * The `?error=` and `?notice=` a form action redirected with. A notice can
- * come with a `?link=` to follow a run on claude.ai; any other address is
- * dropped, since anyone can write a query string.
- */
+/** The `?error=` and `?notice=` a form action redirected with. */
 export function Banners({
   params,
 }: {
@@ -122,28 +117,10 @@ export function Banners({
 }) {
   const error = typeof params.error === 'string' ? params.error : null;
   const notice = typeof params.notice === 'string' ? params.notice : null;
-  const link = notice ? sessionUrlFrom(params.link) : null;
   return (
     <>
       {error && <Banner tone="error">{error}</Banner>}
-      {notice && (
-        <Banner tone="notice">
-          {notice}
-          {link && (
-            <>
-              {' '}
-              <a
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold underline"
-              >
-                Suivre sur claude.ai
-              </a>
-            </>
-          )}
-        </Banner>
-      )}
+      {notice && <Banner tone="notice">{notice}</Banner>}
     </>
   );
 }

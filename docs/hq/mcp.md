@@ -60,7 +60,7 @@ Le bouton en haut de `/hq/businesses` démarre la tâche du lundi tout de suite.
 
 > **Non testé avec la vraie tâche.** Le bouton a été vérifié en local contre un faux service. La doc ne dit pas si une tâche créée sur claude.ai sans dépôt de code accepte un déclencheur API : à vérifier à l'étape 3.
 
-1. Pousser la migration `20261217120000_hq_monday_task_launch` (`bun nx db-push web`). Elle ajoute la date du dernier lancement. Sans elle, le bouton le dit et ne lance rien ; le reste de HQ marche.
+1. Pousser les deux migrations `20261217120000_hq_monday_task_launch` et `20261217130000_hq_monday_task_launch_link` (`bun nx db-push web` passe les deux). Elles ajoutent la date du dernier lancement et le lien vers son exécution. Sans elles, le bouton le dit et ne lance rien ; le reste de HQ marche.
 2. Sur claude.ai, ouvrir la tâche planifiée du lundi, puis **Edit**.
 3. Ajouter un déclencheur **API**, puis **Generate token**. Le jeton n'est affiché qu'une fois.
 4. Sur Vercel, projet `weshipit-today`, environnement Production :
@@ -72,7 +72,8 @@ Le jeton ne sert qu'à lancer cette tâche. Il lance tout de même une exécutio
 
 Ce que fait le bouton :
 
-- Il répond dès que l'exécution est créée, sans attendre sa fin. Le message propose « Suivre sur claude.ai ». Recharger HQ quelques minutes plus tard pour voir les boîtes.
+- Il répond dès que l'exécution est créée, sans attendre sa fin. Pendant 15 minutes, l'écran dit que la veille tourne et propose « Suivre sur claude.ai ». Recharger HQ quelques minutes plus tard pour voir les boîtes.
+- Le lien vers l'exécution est gardé en base, jamais dans l'adresse de la page HQ, que les outils de mesure d'audience enregistrent.
 - Un lancement bloque le suivant pendant 15 minutes, même depuis un autre onglet : une seconde exécution referait les mêmes recherches.
 - Si Claude refuse (jeton, tâche en pause, limite horaire), le bouton le dit et peut être recliqué aussitôt. Si Claude ne répond pas, l'exécution existe peut-être : vérifier la tâche sur claude.ai avant de relancer.
 - Claude limite les lancements à 30 par heure et par tâche. Une tâche en pause n'est pas lancée.

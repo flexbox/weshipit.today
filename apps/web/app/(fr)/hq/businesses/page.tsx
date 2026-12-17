@@ -22,11 +22,13 @@ import {
 } from '../../../../components/hq/businesses/format';
 import { HqShell } from '../../../../components/hq/hq-shell';
 import { betCounters } from '../../../../utils/hq/businesses/bet';
+import { sessionUrlFrom } from '../../../../utils/hq/businesses/monday-task';
 import { MISSING_LABELS } from '../../../../utils/hq/businesses/readiness';
 import { taskSilence } from '../../../../utils/hq/businesses/reminder';
 import {
   getHunterBudget,
   loadBundles,
+  runningTaskLaunch,
   taskLastCallAt,
 } from '../../../../utils/hq/businesses/repository';
 import {
@@ -185,15 +187,17 @@ export default async function HqBusinesses({
   const now = new Date();
   const db = getHqAdmin();
 
-  const [bundles, activitiesResult, budget, lastCall] = await Promise.all([
-    loadBundles(db),
-    db
-      .from('business_activities')
-      .select('business_id, type, created_at, detail')
-      .in('type', ['message_sent', 'replied', 'call_booked']),
-    getHunterBudget(db, { now }),
-    taskLastCallAt(db),
-  ]);
+  const [bundles, activitiesResult, budget, lastCall, launch] =
+    await Promise.all([
+      loadBundles(db),
+      db
+        .from('business_activities')
+        .select('business_id, type, created_at, detail')
+        .in('type', ['message_sent', 'replied', 'call_booked']),
+      getHunterBudget(db, { now }),
+      taskLastCallAt(db),
+      runningTaskLaunch(db, now),
+    ]);
   if (activitiesResult.error) throw activitiesResult.error;
 
   const week = weekView(bundles, now);
@@ -203,6 +207,8 @@ export default async function HqBusinesses({
     now,
   });
   const silence = taskSilence(lastCall, now);
+  // Only a page on claude.ai is ever linked, whatever the database holds.
+  const runUrl = sessionUrlFrom(launch?.sessionUrl);
   const shipmailReady = Boolean(
     process.env.SHIPMAIL_API_KEY && process.env.SHIPMAIL_PROSPECTING_MAILBOX_ID,
   );
@@ -244,6 +250,23 @@ export default async function HqBusinesses({
       }
     >
       <Banners params={params} />
+      {runUrl && launch && (
+        <Banner tone="notice">
+          {launch.minutesAgo === 0
+            ? 'Veille lancée à l’instant.'
+            : `Veille lancée il y a ${launch.minutesAgo} min.`}{' '}
+          Elle prend quelques minutes : recharge la page pour voir ce qu’elle a
+          trouvé.{' '}
+          <a
+            href={runUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline"
+          >
+            Suivre sur claude.ai
+          </a>
+        </Banner>
+      )}
       {silence && <Banner tone="error">{silence}</Banner>}
       <BetBanner bet={bet} />
 

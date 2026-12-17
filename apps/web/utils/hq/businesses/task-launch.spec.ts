@@ -2,6 +2,8 @@
 import {
   type Db,
   releaseTaskLaunch,
+  runningTaskLaunch,
+  saveTaskLaunchSession,
   TASK_LAUNCH_HOLD_MS,
   takeTaskLaunch,
 } from './repository';
@@ -13,9 +15,15 @@ import {
  * docs/hq/businesses-journal.md); this
  * covers what a database can't replay on demand.
  */
+interface Row {
+  launched_at: string;
+  launch_session_url: string | null;
+}
+
 function scripted(script: {
   updates: (boolean | Error)[];
-  reads?: (string | null | Error)[];
+  /** A `launched_at`, or the whole row. */
+  reads?: (string | Row | null | Error)[];
 }) {
   const updates = [...script.updates];
   const reads = [...(script.reads ?? [])];
@@ -31,7 +39,9 @@ function scripted(script: {
           maybeSingle: async () => {
             calls.reads += 1;
             return answer(reads.shift() ?? null, (value) =>
-              value === null ? null : { launched_at: value },
+              typeof value === 'string'
+                ? { launch_session_url: null, launched_at: value }
+                : value,
             );
           },
         }),
@@ -109,22 +119,24 @@ describe('takeTaskLaunch', () => {
     expect(calls).toEqual({ reads: 2, updates: 2 });
   });
 
-  it('retries a launch that expired in between, and one from the future', async () => {
+  it('retries a launch that expired in between', async () => {
     const expired = new Date(
       NOW.getTime() - TASK_LAUNCH_HOLD_MS - 1,
     ).toISOString();
-    const first = scripted({ reads: [expired], updates: [false, true] });
-    expect(await takeTaskLaunch(first.db, NOW)).toEqual({ taken: true });
+    const { db } = scripted({ reads: [expired], updates: [false, true] });
+    expect(await takeTaskLaunch(db, NOW)).toEqual({ taken: true });
+  });
 
-    const ahead = scripted({
-      reads: [minutesAgo(-2), minutesAgo(-2)],
-      updates: [false, false],
-    });
-    expect(await takeTaskLaunch(ahead.db, NOW)).toEqual({
+  it('counts a launch a few milliseconds ahead as taken just now', async () => {
+    // The request that won read its clock after this one did.
+    const ahead = new Date(NOW.getTime() + 5).toISOString();
+    const { calls, db } = scripted({ reads: [ahead], updates: [false] });
+    expect(await takeTaskLaunch(db, NOW)).toEqual({
       minutesAgo: 0,
-      minutesLeft: 1,
+      minutesLeft: 15,
       taken: false,
     });
+    expect(calls).toEqual({ reads: 1, updates: 1 });
   });
 
   it('throws when the database refuses, so nothing is launched', async () => {
@@ -152,6 +164,66 @@ describe('releaseTaskLaunch', () => {
         NOW,
       ),
     ).toBe(false);
+    expect(logged).toHaveBeenCalledTimes(1);
+    logged.mockRestore();
+  });
+});
+
+describe('saveTaskLaunchSession', () => {
+  it('says whether the page of the run was saved', async () => {
+    const logged = jest
+      .spyOn(console, 'error')
+      .mockImplementation(() => undefined);
+    const url = 'https://claude.ai/code/session_1';
+    expect(
+      await saveTaskLaunchSession(scripted({ updates: [true] }).db, NOW, url),
+    ).toBe(true);
+    // No row had that launch date: nothing was written.
+    expect(
+      await saveTaskLaunchSession(scripted({ updates: [false] }).db, NOW, url),
+    ).toBe(false);
+    expect(
+      await saveTaskLaunchSession(
+        scripted({ updates: [new Error('database down')] }).db,
+        NOW,
+        url,
+      ),
+    ).toBe(false);
+    logged.mockRestore();
+  });
+});
+
+describe('runningTaskLaunch', () => {
+  const url = 'https://claude.ai/code/session_1';
+  const running = (row: Row | null | Error) =>
+    runningTaskLaunch(scripted({ reads: [row], updates: [] }).db, NOW);
+
+  it('gives the run started from HQ in the last 15 minutes', async () => {
+    expect(
+      await running({ launch_session_url: url, launched_at: minutesAgo(4.2) }),
+    ).toEqual({ minutesAgo: 4, sessionUrl: url });
+  });
+
+  it('is null without a page to follow, after 15 minutes, or at rest', async () => {
+    expect(
+      await running({ launch_session_url: null, launched_at: minutesAgo(4) }),
+    ).toBeNull();
+    expect(
+      await running({ launch_session_url: url, launched_at: minutesAgo(15) }),
+    ).toBeNull();
+    expect(
+      await running({ launch_session_url: url, launched_at: '-infinity' }),
+    ).toBeNull();
+    expect(await running(null)).toBeNull();
+  });
+
+  it('is null, and does not throw, when the database refuses', async () => {
+    const logged = jest
+      .spyOn(console, 'error')
+      .mockImplementation(() => undefined);
+    expect(
+      await running(new Error('column launch_session_url does not exist')),
+    ).toBeNull();
     expect(logged).toHaveBeenCalledTimes(1);
     logged.mockRestore();
   });

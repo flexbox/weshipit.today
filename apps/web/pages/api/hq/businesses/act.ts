@@ -34,6 +34,7 @@ import {
   reopen,
   saveDraft,
   saveNote,
+  saveTaskLaunchSession,
   setBusinessAction,
   setPrimaryContact,
   snooze,
@@ -87,8 +88,6 @@ const draftFields = z.object({
 interface Outcome {
   redirect?: string;
   notice?: string;
-  /** A page to offer next to the notice (the run of the Monday task). */
-  link?: string;
   /** An absolute URL outside HQ (the Shipmail review page). */
   external?: string;
 }
@@ -309,7 +308,7 @@ const HANDLERS: Record<string, Handler> = {
     } catch (error) {
       console.error('[hq] businesses: launch not taken', error);
       throw new BusinessError(
-        'La base n’a pas pu noter le lancement, la veille n’est pas lancée. Si la migration 20261217120000 n’est pas passée : bun nx db-push web.',
+        'La base n’a pas pu noter le lancement, la veille n’est pas lancée. Si les migrations du 17 décembre (hq_monday_task_launch) ne sont pas passées : bun nx db-push web.',
       );
     }
     if (!launch.taken) {
@@ -334,10 +333,15 @@ const HANDLERS: Record<string, Handler> = {
             : ''),
       );
     }
+    // With its page saved, the screen itself says the run is on and links
+    // to it. The address of that page stays out of HQ's own address.
+    const linked =
+      result.sessionUrl !== null &&
+      (await saveTaskLaunchSession(db, now, result.sessionUrl));
     return {
-      link: result.sessionUrl ?? undefined,
-      notice:
-        'Veille lancée. Elle prend quelques minutes : recharge la page pour voir ce qu’elle a trouvé.',
+      notice: linked
+        ? undefined
+        : 'Veille lancée. Elle prend quelques minutes : recharge la page pour voir ce qu’elle a trouvé.',
     };
   },
 
@@ -393,18 +397,11 @@ export default async function handler(
 
   const body: Body = { ...(req.body ?? {}) };
   const returnTo = safeReturnTo(body.returnTo);
-  const back = (
-    target: string,
-    key?: 'error' | 'notice',
-    message?: string,
-    link?: string,
-  ) => {
+  const back = (target: string, key?: 'error' | 'notice', message?: string) => {
     const url = new URL(target, 'http://hq');
     url.searchParams.delete('error');
     url.searchParams.delete('notice');
-    url.searchParams.delete('link');
     if (key && message) url.searchParams.set(key, message);
-    if (key === 'notice' && message && link) url.searchParams.set('link', link);
     return res.redirect(303, `${url.pathname}${url.search}`);
   };
 
@@ -422,7 +419,6 @@ export default async function handler(
       safeReturnTo(outcome.redirect ?? returnTo),
       outcome.notice ? 'notice' : undefined,
       outcome.notice,
-      outcome.link,
     );
   } catch (error) {
     if (error instanceof BusinessError) {
