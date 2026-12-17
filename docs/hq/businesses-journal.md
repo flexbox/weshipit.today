@@ -258,11 +258,13 @@ Deux décisions de David, qui changent la spec sur ces points.
 
 **Choix techniques (Claude)**
 
-- Si la tâche a écrit dans HQ dans les 10 dernières minutes, HQ refuse de la relancer : elle tourne sans doute encore, et une seconde exécution referait les mêmes recherches. Entre le clic et la première écriture de la tâche (environ une minute), rien n'empêche un second lancement depuis un autre onglet.
+- **Un lancement réserve les 15 minutes suivantes.** HQ note l'heure du lancement en base avant d'appeler Claude, par une seule mise à jour qui ne passe que si le lancement précédent a plus de 15 minutes : deux clics au même instant n'en obtiennent qu'un. Une seconde exécution referait les mêmes recherches. Si Claude refuse nettement (jeton, tâche inconnue ou en pause, limite horaire), la réservation est rendue. Sans réponse de Claude, elle est gardée : l'exécution existe peut-être, et HQ dit de vérifier sur claude.ai avant de relancer.
+- Ce garde-fou ne regarde pas le dernier appel du connecteur : un appel depuis une simple conversation (le test du branchement, par exemple) aurait bloqué le bouton à tort. Première version écartée après la revue de la PR.
+- Une exécution qui dure plus de 15 minutes peut donc être doublée par un second clic. Le lien « Suivre sur claude.ai » montre si elle tourne encore.
 - Le bouton ne retient ni le jeton ni l'adresse de la tâche dans le dépôt : deux variables d'environnement. Sans elles, il dit qu'il n'est pas branché.
 - Après le lancement, HQ propose un lien « Suivre sur claude.ai ». Seule une adresse `https://claude.ai/…` est affichée.
 
-**Vérifié** (2026-12-17, base locale et faux service à la place de Claude) : l'écran unique à 320, 390 et 1440 px et en mode sombre ; le renvoi de l'ancienne adresse ; le bouton (attente, un seul appel, message, lien) ; le refus pendant une exécution.
+**Vérifié** (2026-12-17, base locale et faux service à la place de Claude) : l'écran unique à 320, 390 et 1440 px et en mode sombre ; le renvoi de l'ancienne adresse ; le bouton (attente, un seul appel, message, lien) ; la réservation contre une base PostgreSQL (douze lancements au même instant, un seul passe ; refus net de Claude ; réponse perdue ; migration absente).
 
 **Pas encore vérifié** : un vrai lancement. Il faut le jeton, que seul David peut générer, et un lancement écrit dans la base de production et peut dépenser des crédits Hunter. La doc ne dit pas si une tâche créée sur claude.ai sans dépôt de code accepte un déclencheur API.
 

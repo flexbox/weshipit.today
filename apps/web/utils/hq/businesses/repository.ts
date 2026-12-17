@@ -1051,3 +1051,69 @@ export async function taskLastCallAt(db: Db): Promise<Date | null> {
   const date = data ? new Date(data.last_call_at) : null;
   return date && !Number.isNaN(date.getTime()) ? date : null;
 }
+
+/* ------------------------------------------------------------------ */
+/* Starting the Monday task from HQ                                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * How long a launch from HQ keeps the next one out. A run takes several
+ * minutes, and a second one would redo the same searches.
+ */
+export const TASK_LAUNCH_HOLD_MS = 15 * 60 * 1000;
+
+export type TaskLaunch =
+  | { taken: true }
+  /** Someone launched it `minutesAgo` minutes ago; free again in `minutesLeft`. */
+  | { taken: false; minutesAgo: number; minutesLeft: number };
+
+/**
+ * Takes the launch of the Monday task for the next 15 minutes. One UPDATE
+ * that only passes when the last launch is older than that, so two clicks
+ * at the same moment can't both get it.
+ */
+export async function takeTaskLaunch(
+  db: Db,
+  now = new Date(),
+): Promise<TaskLaunch> {
+  const freeBefore = new Date(now.getTime() - TASK_LAUNCH_HOLD_MS);
+  const { data, error } = await db
+    .from('business_task_heartbeat')
+    .update({ launched_at: now.toISOString() })
+    .eq('id', true)
+    .lt('launched_at', freeBefore.toISOString())
+    .select('id');
+  if (error) throw error;
+  if (data.length > 0) return { taken: true };
+
+  const { data: row, error: readError } = await db
+    .from('business_task_heartbeat')
+    .select('launched_at')
+    .eq('id', true)
+    .maybeSingle();
+  if (readError) throw readError;
+  const elapsed = row
+    ? Math.max(0, now.getTime() - new Date(row.launched_at).getTime())
+    : 0;
+  return {
+    minutesAgo: Math.floor(elapsed / 60_000),
+    minutesLeft: Math.max(
+      1,
+      Math.ceil((TASK_LAUNCH_HOLD_MS - elapsed) / 60_000),
+    ),
+    taken: false,
+  };
+}
+
+/**
+ * Gives the launch back, when Claude refused it and nothing runs. Only the
+ * launch taken at `takenAt` is given back, never a later one.
+ */
+export async function releaseTaskLaunch(db: Db, takenAt: Date) {
+  const { error } = await db
+    .from('business_task_heartbeat')
+    .update({ launched_at: '-infinity' })
+    .eq('id', true)
+    .eq('launched_at', takenAt.toISOString());
+  if (error) console.error('[hq] businesses: launch not released', error);
+}

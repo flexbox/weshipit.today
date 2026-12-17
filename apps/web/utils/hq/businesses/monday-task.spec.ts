@@ -2,7 +2,7 @@
 import {
   fireMondayTask,
   MONDAY_TASK_FAILURES,
-  runningSince,
+  mondayTaskConfigured,
   sessionUrlFrom,
 } from './monday-task';
 
@@ -91,19 +91,19 @@ describe('fireMondayTask', () => {
     [403, 'unauthorized'],
     [404, 'not_found'],
     [429, 'rate_limited'],
-    [500, 'unreachable'],
-    [503, 'unreachable'],
+    [500, 'unconfirmed'],
+    [503, 'unconfirmed'],
   ] as const)('reads status %i as %s', async (status, reason) => {
     const result = await fireMondayTask({ env, fetchImpl: answering(status) });
     expect(result).toEqual({ ok: false, reason });
   });
 
-  it('answers "unreachable" when the request fails', async () => {
+  it('answers "unconfirmed" when the request fails: a run may exist', async () => {
     const fetchImpl = jest.fn(async () => {
       throw new TypeError('fetch failed');
     });
     const result = await fireMondayTask({ env, fetchImpl });
-    expect(result).toEqual({ ok: false, reason: 'unreachable' });
+    expect(result).toEqual({ ok: false, reason: 'unconfirmed' });
   });
 
   it('never logs the token', async () => {
@@ -146,24 +146,15 @@ describe('sessionUrlFrom', () => {
   });
 });
 
-describe('runningSince', () => {
-  const now = new Date('2026-12-17T10:00:00Z');
-  const minutesAgo = (minutes: number) =>
-    new Date(now.getTime() - minutes * 60_000);
-
-  it('is null when the task never wrote', () => {
-    expect(runningSince(null, now)).toBeNull();
-  });
-
-  it('gives the minutes since a recent write', () => {
-    expect(runningSince(minutesAgo(0), now)).toBe(0);
-    expect(runningSince(minutesAgo(3), now)).toBe(3);
-    expect(runningSince(minutesAgo(9.9), now)).toBe(9);
-  });
-
-  it('is null once the write is 10 minutes old, or in the future', () => {
-    expect(runningSince(minutesAgo(10), now)).toBeNull();
-    expect(runningSince(minutesAgo(60 * 24 * 3), now)).toBeNull();
-    expect(runningSince(minutesAgo(-5), now)).toBeNull();
+describe('mondayTaskConfigured', () => {
+  it('needs a task id of the right shape and a token', () => {
+    expect(mondayTaskConfigured(env)).toBe(true);
+    expect(mondayTaskConfigured({})).toBe(false);
+    expect(mondayTaskConfigured({ ...env, HQ_MONDAY_TASK_TOKEN: '' })).toBe(
+      false,
+    );
+    expect(mondayTaskConfigured({ ...env, HQ_MONDAY_TASK_ID: 'task-1' })).toBe(
+      false,
+    );
   });
 });

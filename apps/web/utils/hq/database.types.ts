@@ -294,15 +294,18 @@ export type Database = {
         Row: {
           id: boolean;
           last_call_at: string;
+          launched_at: string;
         };
         ComputedFields: never;
         Insert: {
           id?: boolean;
           last_call_at?: string;
+          launched_at?: string;
         };
         Update: {
           id?: boolean;
           last_call_at?: string;
+          launched_at?: string;
         };
         Relationships: [];
       };

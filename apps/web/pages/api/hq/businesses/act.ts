@@ -13,7 +13,7 @@ import {
 import {
   fireMondayTask,
   MONDAY_TASK_FAILURES,
-  runningSince,
+  mondayTaskConfigured,
 } from '../../../../utils/hq/businesses/monday-task';
 import {
   sendMondayReminder,
@@ -30,13 +30,15 @@ import {
   markDone,
   markReplied,
   optOutContact,
+  releaseTaskLaunch,
   reopen,
   saveDraft,
   saveNote,
   setBusinessAction,
   setPrimaryContact,
   snooze,
-  taskLastCallAt,
+  takeTaskLaunch,
+  type TaskLaunch,
   upsertBusiness,
   upsertContact,
   upsertJobPosting,
@@ -296,17 +298,36 @@ const HANDLERS: Record<string, Handler> = {
 
   /** The Monday task, started now instead of next Monday. */
   async run_search(db) {
-    const minutes = runningSince(await taskLastCallAt(db), new Date());
-    if (minutes !== null) {
+    if (!mondayTaskConfigured()) {
+      throw new BusinessError(MONDAY_TASK_FAILURES.not_configured);
+    }
+    // Taken before the call, so that two clicks can't both start a run.
+    const now = new Date();
+    let launch: TaskLaunch;
+    try {
+      launch = await takeTaskLaunch(db, now);
+    } catch (error) {
+      console.error('[hq] businesses: launch not taken', error);
       throw new BusinessError(
-        minutes === 0
-          ? 'La veille tourne déjà : elle vient d’écrire dans HQ. Laisse-la finir.'
-          : `La veille tourne déjà : elle a écrit dans HQ il y a ${minutes} min. Laisse-la finir.`,
+        'La base n’a pas pu noter le lancement, la veille n’est pas lancée. Si la migration 20261217120000 n’est pas passée : bun nx db-push web.',
+      );
+    }
+    if (!launch.taken) {
+      throw new BusinessError(
+        `La veille ${
+          launch.minutesAgo === 0
+            ? 'vient d’être lancée'
+            : `a été lancée il y a ${launch.minutesAgo} min`
+        }. Laisse-la finir : nouveau lancement possible dans ${launch.minutesLeft} min.`,
       );
     }
     const result = await fireMondayTask();
-    if (!result.ok)
+    if (!result.ok) {
+      // A clear "no" from Claude: nothing runs, the next click may try again.
+      // Without an answer a run may exist, so the launch stays taken.
+      if (result.reason !== 'unconfirmed') await releaseTaskLaunch(db, now);
       throw new BusinessError(MONDAY_TASK_FAILURES[result.reason]);
+    }
     return {
       link: result.sessionUrl ?? undefined,
       notice:

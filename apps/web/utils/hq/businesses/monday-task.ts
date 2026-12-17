@@ -11,9 +11,6 @@
 const FIRE_URL = 'https://api.anthropic.com/v1/claude_code/routines';
 const TIMEOUT_MS = 15_000;
 
-/** A run that wrote in HQ this recently is taken as still running. */
-export const RUNNING_WINDOW_MS = 10 * 60 * 1000;
-
 export type MondayTaskFailure =
   /** HQ_MONDAY_TASK_ID or HQ_MONDAY_TASK_TOKEN is missing or malformed. */
   | 'not_configured'
@@ -25,8 +22,11 @@ export type MondayTaskFailure =
   | 'refused'
   /** Too many runs this hour. */
   | 'rate_limited'
-  /** No answer, or an answer that isn't one of the above. */
-  | 'unreachable';
+  /**
+   * No answer, or a server error: Claude may have created the run before the
+   * answer was lost, so this is not a "no".
+   */
+  | 'unconfirmed';
 
 export type MondayTaskResult =
   | { ok: true; sessionUrl: string | null }
@@ -53,6 +53,21 @@ export function sessionUrlFrom(value: unknown): string | null {
   }
 }
 
+/** The id of the task and its token, or null when HQ doesn't have both. */
+function configOf(env: Record<string, string | undefined>) {
+  const taskId = env.HQ_MONDAY_TASK_ID?.trim();
+  const token = env.HQ_MONDAY_TASK_TOKEN?.trim();
+  // The id goes into the URL: only the shape Claude gives it is let through.
+  return taskId && token && /^trig_[A-Za-z0-9]+$/.test(taskId)
+    ? { taskId, token }
+    : null;
+}
+
+/** True when the button has what it needs to start the task. */
+export const mondayTaskConfigured = (
+  env: Record<string, string | undefined> = process.env,
+) => configOf(env) !== null;
+
 export async function fireMondayTask({
   env = process.env,
   fetchImpl = fetch,
@@ -60,12 +75,9 @@ export async function fireMondayTask({
   env?: Record<string, string | undefined>;
   fetchImpl?: typeof fetch;
 } = {}): Promise<MondayTaskResult> {
-  const taskId = env.HQ_MONDAY_TASK_ID?.trim();
-  const token = env.HQ_MONDAY_TASK_TOKEN?.trim();
-  // The id goes into the URL: only the shape Claude gives it is let through.
-  if (!taskId || !token || !/^trig_[A-Za-z0-9]+$/.test(taskId)) {
-    return { ok: false, reason: 'not_configured' };
-  }
+  const config = configOf(env);
+  if (!config) return { ok: false, reason: 'not_configured' };
+  const { taskId, token } = config;
 
   // Outside production the address can point at a stand-in, to try the
   // button without starting a real run.
@@ -88,10 +100,10 @@ export async function fireMondayTask({
   } catch (error) {
     // The name only: the error of a failed request can carry its headers.
     console.error(
-      '[hq] businesses: Monday task not started',
+      '[hq] businesses: Monday task launch not confirmed',
       error instanceof Error ? error.name : 'unknown error',
     );
-    return { ok: false, reason: 'unreachable' };
+    return { ok: false, reason: 'unconfirmed' };
   }
 
   if (!response.ok) {
@@ -100,7 +112,7 @@ export async function fireMondayTask({
     );
     return {
       ok: false,
-      reason: FAILURE_BY_STATUS[response.status] ?? 'unreachable',
+      reason: FAILURE_BY_STATUS[response.status] ?? 'unconfirmed',
     };
   }
   const answer: unknown = await response.json().catch(() => null);
@@ -113,7 +125,7 @@ export async function fireMondayTask({
   };
 }
 
-/** What HQ says when the task did not start. */
+/** What HQ says when the task did not start, or may not have. */
 export const MONDAY_TASK_FAILURES: Record<MondayTaskFailure, string> = {
   not_configured:
     'La veille n’est pas branchée sur ce bouton. Ajoute HQ_MONDAY_TASK_ID et HQ_MONDAY_TASK_TOKEN sur Vercel (docs/hq/mcp.md).',
@@ -125,21 +137,6 @@ export const MONDAY_TASK_FAILURES: Record<MondayTaskFailure, string> = {
     'Claude a refusé de lancer la veille. Vérifie que la tâche n’est pas en pause.',
   unauthorized:
     'Claude a refusé le jeton. Génère-en un nouveau dans la tâche, puis mets-le dans HQ_MONDAY_TASK_TOKEN sur Vercel.',
-  unreachable: 'Claude n’a pas répondu, la veille n’est pas lancée. Réessaie.',
+  unconfirmed:
+    'Claude n’a pas confirmé le lancement : la veille tourne peut-être. Vérifie la tâche sur claude.ai avant de relancer. HQ bloque un nouveau lancement pendant 15 minutes.',
 };
-
-/**
- * Minutes since the task last wrote in HQ when that is recent enough to
- * mean a run is in progress, else null. A second run would redo the same
- * searches.
- */
-export function runningSince(
-  taskLastCallAt: Date | null,
-  now: Date,
-): number | null {
-  if (!taskLastCallAt) return null;
-  const elapsed = now.getTime() - taskLastCallAt.getTime();
-  return elapsed >= 0 && elapsed < RUNNING_WINDOW_MS
-    ? Math.floor(elapsed / 60_000)
-    : null;
-}
