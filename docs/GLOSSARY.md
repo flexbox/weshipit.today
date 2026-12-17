@@ -72,11 +72,11 @@ The message of an Action, written by the Monday Task or by David, that David edi
 _Avoid_: template, email
 
 **Monday Task**:
-The scheduled Claude task that searches for Businesses every Monday and writes what it finds into HQ through the MCP server.
+The scheduled Claude task that searches for Businesses every Monday and writes what it finds into HQ through the MCP server. David can also start it from HQ at any time ("Lancer la veille"); it is the same task and the same run.
 _Avoid_: veille (in code), bot, agent, scraper
 
 **Monday Session**:
-The 30 minutes on Monday morning when David goes through the "This week" screen: follow-ups due, reminders, then ready Businesses.
+The 30 minutes on Monday morning when David goes through "This week", the top of the Businesses screen: follow-ups due, reminders, then ready Businesses. Every other Business is listed under it, one line each.
 
 **Ready**:
 A Business that has everything needed to be contacted: a live Job Posting, a reachable primary Contact, a Signal and a Draft. Until then it is "in preparation", and HQ says what is missing.

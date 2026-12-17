@@ -54,6 +54,30 @@ Sans jeton, la réponse est `401`.
 
 Coller le contenu de [`docs/veille-prompt.md`](../veille-prompt.md) dans la tâche planifiée du lundi, et activer le connecteur `weshipit HQ` pour cette tâche.
 
+## 5. Brancher le bouton « Lancer la veille »
+
+Le bouton en haut de `/hq/businesses` démarre la tâche du lundi tout de suite. HQ appelle le déclencheur API de la tâche ; la recherche tourne chez Claude, avec le prompt enregistré et le connecteur, comme un lundi.
+
+> **Non testé avec la vraie tâche.** Le bouton a été vérifié en local contre un faux service. La doc ne dit pas si une tâche créée sur claude.ai sans dépôt de code accepte un déclencheur API : à vérifier à l'étape 2.
+
+1. Sur claude.ai, ouvrir la tâche planifiée du lundi, puis **Edit**.
+2. Ajouter un déclencheur **API**, puis **Generate token**. Le jeton n'est affiché qu'une fois.
+3. Sur Vercel, projet `weshipit-today`, environnement Production :
+   - `HQ_MONDAY_TASK_ID` : l'identifiant de la tâche, qui commence par `trig_`. Il est dans l'adresse de la tâche sur claude.ai.
+   - `HQ_MONDAY_TASK_TOKEN` : le jeton.
+4. Redéployer.
+
+Le jeton ne sert qu'à lancer cette tâche. Il lance tout de même une exécution sur le compte Claude, qui écrit dans le CRM et peut dépenser des crédits Hunter : ne pas le coller dans un fichier du dépôt ni dans une conversation. Pour le changer, **Regenerate** dans la tâche (l'ancien cesse de marcher aussitôt), puis mettre le nouveau sur Vercel.
+
+Ce que fait le bouton :
+
+- Il répond dès que l'exécution est créée, sans attendre sa fin. Le message propose « Suivre sur claude.ai ». Recharger HQ quelques minutes plus tard pour voir les boîtes.
+- Si la tâche a écrit dans HQ dans les 10 dernières minutes, il refuse : elle tourne encore.
+- Claude limite les lancements à 30 par heure et par tâche. Une tâche en pause n'est pas lancée.
+- Sans les deux variables, il dit qu'il n'est pas branché, et le reste de HQ marche comme avant.
+
+Sources : [Routines](https://code.claude.com/docs/en/routines) et [Fire a routine](https://platform.claude.com/docs/en/api/claude-code/routines-fire), lues le 2026-12-17. La fonction est en aperçu : l'adresse et les limites peuvent changer.
+
 ## Ce que la tâche peut faire
 
 | Outil                     | Rôle                                                                                    |

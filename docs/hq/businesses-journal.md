@@ -249,6 +249,23 @@ Branche `feat/hq-businesses`. Ce qui suit sont les choix faits en codant, avec l
 - Si un site affiche « offre pourvue » à tort, l'offre expire ; la tâche du lundi peut la rétablir en la revoyant en ligne.
 - Le contrôle quotidien dispose de 60 secondes, le maximum de l'offre Vercel du projet (300 secondes demandées au départ : le déploiement était refusé). Il n'ouvre plus de page après 35 secondes et remet le reste au lendemain, en commençant par les offres vues il y a le plus longtemps. Avec 1,5 seconde entre deux pages d'un même site, cela fait une quinzaine d'offres par site et par jour : au-delà, une offre de ce site est revue tous les deux ou trois jours.
 
+## Un seul écran, et la veille à la demande (2026-12-17)
+
+Deux décisions de David, qui changent la spec sur ces points.
+
+- **« Cette semaine » et « Toutes les boîtes » ne font plus qu'un écran**, `/hq/businesses`. En haut, la session du lundi, inchangée : relances dues, rappels, boîtes prêtes, sous forme de cartes. En dessous, « Les autres boîtes », une ligne par boîte : celles reportées à plus tard, puis en discussion, en préparation (avec ce qui manque), en attente de réponse, clientes, sans réponse, écartées. Chaque boîte n'apparaît qu'une fois. L'ancienne adresse `/hq/businesses/all` y renvoie. Là où la spec dit « Cette semaine » ou « Toutes les boîtes », lire : la moitié haute ou basse de cet écran. Le principe 1 tient : une boîte inachevée n'a pas de carte dans la session.
+- **Un bouton « Lancer la veille »** démarre la tâche du lundi sans attendre lundi. La carte des fonctionnalités excluait « recherche lancée depuis l'UI » (F4) : cette exclusion est levée. HQ ne cherche toujours rien lui-même. Le bouton appelle le déclencheur API de la tâche planifiée (`apps/web/utils/hq/businesses/monday-task.ts`), qui tourne chez Claude avec son prompt et le connecteur HQ, comme un lundi. Branchement : `docs/hq/mcp.md`, section 5.
+
+**Choix techniques (Claude)**
+
+- Si la tâche a écrit dans HQ dans les 10 dernières minutes, HQ refuse de la relancer : elle tourne sans doute encore, et une seconde exécution referait les mêmes recherches. Entre le clic et la première écriture de la tâche (environ une minute), rien n'empêche un second lancement depuis un autre onglet.
+- Le bouton ne retient ni le jeton ni l'adresse de la tâche dans le dépôt : deux variables d'environnement. Sans elles, il dit qu'il n'est pas branché.
+- Après le lancement, HQ propose un lien « Suivre sur claude.ai ». Seule une adresse `https://claude.ai/…` est affichée.
+
+**Vérifié** (2026-12-17, base locale et faux service à la place de Claude) : l'écran unique à 320, 390 et 1440 px et en mode sombre ; le renvoi de l'ancienne adresse ; le bouton (attente, un seul appel, message, lien) ; le refus pendant une exécution.
+
+**Pas encore vérifié** : un vrai lancement. Il faut le jeton, que seul David peut générer, et un lancement écrit dans la base de production et peut dépenser des crédits Hunter. La doc ne dit pas si une tâche créée sur claude.ai sans dépôt de code accepte un déclencheur API.
+
 ## Questions ouvertes
 
 - Le connecteur personnalisé de claude.ai : la doc (lue le 2026-12-14) dit qu'un en-tête `authorization` fixe est possible sur toutes les offres. Ce n'est pas testé, et la doc ne dit pas si une tâche planifiée peut utiliser un connecteur personnalisé. À vérifier au branchement. Si ce n'est pas possible, il faudra ajouter une connexion OAuth à HQ.

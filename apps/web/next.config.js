@@ -90,6 +90,12 @@ const nextConfig = {
         permanent: true,
         source,
       })),
+      // "All businesses" is now the lower half of the Businesses screen.
+      {
+        destination: '/hq/businesses',
+        permanent: true,
+        source: '/hq/businesses/all',
+      },
       // Transcripts are now part of the episode page.
       {
         destination: '/podcast/:slug#transcript',

@@ -11,6 +11,11 @@ import {
   DRAFT_MAX,
 } from '../../../../utils/hq/businesses/model';
 import {
+  fireMondayTask,
+  MONDAY_TASK_FAILURES,
+  runningSince,
+} from '../../../../utils/hq/businesses/monday-task';
+import {
   sendMondayReminder,
   SlackRefusedError,
 } from '../../../../utils/hq/businesses/reminder-runner';
@@ -31,6 +36,7 @@ import {
   setBusinessAction,
   setPrimaryContact,
   snooze,
+  taskLastCallAt,
   upsertBusiness,
   upsertContact,
   upsertJobPosting,
@@ -79,6 +85,8 @@ const draftFields = z.object({
 interface Outcome {
   redirect?: string;
   notice?: string;
+  /** A page to offer next to the notice (the run of the Monday task). */
+  link?: string;
   /** An absolute URL outside HQ (the Shipmail review page). */
   external?: string;
 }
@@ -286,6 +294,26 @@ const HANDLERS: Record<string, Handler> = {
     return { notice: 'Rappel envoyé sur Slack.' };
   },
 
+  /** The Monday task, started now instead of next Monday. */
+  async run_search(db) {
+    const minutes = runningSince(await taskLastCallAt(db), new Date());
+    if (minutes !== null) {
+      throw new BusinessError(
+        minutes === 0
+          ? 'La veille tourne déjà : elle vient d’écrire dans HQ. Laisse-la finir.'
+          : `La veille tourne déjà : elle a écrit dans HQ il y a ${minutes} min. Laisse-la finir.`,
+      );
+    }
+    const result = await fireMondayTask();
+    if (!result.ok)
+      throw new BusinessError(MONDAY_TASK_FAILURES[result.reason]);
+    return {
+      link: result.sessionUrl ?? undefined,
+      notice:
+        'Veille lancée. Elle prend quelques minutes : recharge la page pour voir ce qu’elle a trouvé.',
+    };
+  },
+
   async save(db, body) {
     const { actionId, businessId } = ids(body);
     await saveDraftFrom(db, body, businessId, actionId);
@@ -338,11 +366,18 @@ export default async function handler(
 
   const body: Body = { ...(req.body ?? {}) };
   const returnTo = safeReturnTo(body.returnTo);
-  const back = (target: string, key?: 'error' | 'notice', message?: string) => {
+  const back = (
+    target: string,
+    key?: 'error' | 'notice',
+    message?: string,
+    link?: string,
+  ) => {
     const url = new URL(target, 'http://hq');
     url.searchParams.delete('error');
     url.searchParams.delete('notice');
+    url.searchParams.delete('link');
     if (key && message) url.searchParams.set(key, message);
+    if (key === 'notice' && message && link) url.searchParams.set('link', link);
     return res.redirect(303, `${url.pathname}${url.search}`);
   };
 
@@ -360,6 +395,7 @@ export default async function handler(
       safeReturnTo(outcome.redirect ?? returnTo),
       outcome.notice ? 'notice' : undefined,
       outcome.notice,
+      outcome.link,
     );
   } catch (error) {
     if (error instanceof BusinessError) {

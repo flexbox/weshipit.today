@@ -42,18 +42,19 @@ export const GROUP_LABELS: Record<BusinessGroup, string> = {
   waiting: 'En attente de réponse',
 };
 
-/** Order of the groups on the "all businesses" screen. */
-export const GROUP_ORDER: BusinessGroup[] = [
-  'ready',
-  'follow_up',
-  'reminder',
+/**
+ * Order of the groups under the session, on the Businesses screen. The
+ * three groups with an action are not here: what is due is in the session,
+ * and what is planned is in "later".
+ */
+export const REST_ORDER = [
   'in_discussion',
   'preparing',
   'waiting',
   'customer',
   'no_reply',
   'disqualified',
-];
+] as const satisfies readonly BusinessGroup[];
 
 export interface BusinessView {
   bundle: BusinessBundle;
@@ -134,6 +135,8 @@ export interface WeekView {
   /** Ready or planned, but pushed to a later day. */
   later: BusinessView[];
   preparing: BusinessView[];
+  /** Every business without an action, by group, in `REST_ORDER`. */
+  rest: { group: (typeof REST_ORDER)[number]; views: BusinessView[] }[];
 }
 
 const byDate =
@@ -142,7 +145,11 @@ const byDate =
     direction *
     (new Date(pick(a) ?? 0).getTime() - new Date(pick(b) ?? 0).getTime());
 
-/** The Monday session: what is due, in the order to handle it. */
+/**
+ * The Businesses screen: the Monday session (what is due, in the order to
+ * handle it), then every other business. Each business is in one list only,
+ * `preparing` aside, which is also the "preparing" group of `rest`.
+ */
 export function weekView(
   bundles: readonly BusinessBundle[],
   now: Date,
@@ -150,6 +157,9 @@ export function weekView(
   const views = bundles.map((bundle) => viewOf(bundle, now));
   const due = (group: BusinessGroup) =>
     views.filter((view) => view.group === group && view.due);
+  const preparing = views
+    .filter((view) => view.group === 'preparing')
+    .sort(byDate((view) => view.latestSignalAt, -1));
   return {
     followUps: due('follow_up').sort(byDate((view) => view.dueAt, 1)),
     later: views
@@ -161,12 +171,17 @@ export function weekView(
             view.group === 'reminder'),
       )
       .sort(byDate((view) => view.dueAt, 1)),
-    preparing: views
-      .filter((view) => view.group === 'preparing')
-      .sort(byDate((view) => view.latestSignalAt, -1)),
+    preparing,
     // The freshest signal first: a posting from last week beats an old one.
     ready: due('ready').sort(byDate((view) => view.latestSignalAt, -1)),
     reminders: due('reminder').sort(byDate((view) => view.dueAt, 1)),
+    rest: REST_ORDER.map((group) => ({
+      group,
+      views:
+        group === 'preparing'
+          ? preparing
+          : views.filter((view) => view.group === group),
+    })).filter((entry) => entry.views.length > 0),
   };
 }
 
