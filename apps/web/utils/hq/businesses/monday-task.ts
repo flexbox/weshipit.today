@@ -141,5 +141,5 @@ export const MONDAY_TASK_FAILURES: Record<MondayTaskFailure, string> = {
   unauthorized:
     'Claude a refusé le jeton. Génère-en un nouveau dans la tâche, puis mets-le dans HQ_MONDAY_TASK_TOKEN sur Vercel.',
   unconfirmed:
-    'Claude n’a pas confirmé le lancement : la veille tourne peut-être. Vérifie la tâche sur claude.ai avant de relancer. HQ bloque un nouveau lancement pendant 15 minutes.',
+    'Claude n’a pas confirmé le lancement : la veille tourne peut-être. Vérifie la tâche sur claude.ai avant de relancer.',
 };

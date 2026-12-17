@@ -21,6 +21,12 @@ export const dateTimeFormat = new Intl.DateTimeFormat('fr-FR', {
   timeZone: 'Europe/Paris',
 });
 
+/** "14:32", in Paris. */
+export const timeFormat = new Intl.DateTimeFormat('fr-FR', {
+  timeStyle: 'short',
+  timeZone: 'Europe/Paris',
+});
+
 export const formatDay = (value: string | Date) =>
   dayFormat.format(typeof value === 'string' ? new Date(value) : value);
 

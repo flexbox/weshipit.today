@@ -72,7 +72,7 @@ Le jeton ne sert qu'à lancer cette tâche. Il lance tout de même une exécutio
 
 Ce que fait le bouton :
 
-- Il répond dès que l'exécution est créée, sans attendre sa fin. Pendant 15 minutes, l'écran dit que la veille tourne et propose « Suivre sur claude.ai ». Recharger HQ quelques minutes plus tard pour voir les boîtes.
+- Il répond dès que l'exécution est créée, sans attendre sa fin. Pendant 15 minutes, l'écran dit à quelle heure la veille a été lancée et propose « Suivre sur claude.ai ». Si Claude n'a pas donné de lien, il dit de vérifier sur claude.ai et à quelle heure un nouveau lancement sera possible. Recharger HQ quelques minutes plus tard pour voir les boîtes.
 - Le lien vers l'exécution est gardé en base, jamais dans l'adresse de la page HQ, que les outils de mesure d'audience enregistrent.
 - Un lancement bloque le suivant pendant 15 minutes, même depuis un autre onglet : une seconde exécution referait les mêmes recherches.
 - Si Claude refuse (jeton, tâche en pause, limite horaire), le bouton le dit et peut être recliqué aussitôt. Si Claude ne répond pas, l'exécution existe peut-être : vérifier la tâche sur claude.ai avant de relancer.

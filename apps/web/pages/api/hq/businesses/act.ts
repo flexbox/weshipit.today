@@ -333,16 +333,13 @@ const HANDLERS: Record<string, Handler> = {
             : ''),
       );
     }
-    // With its page saved, the screen itself says the run is on and links
-    // to it. The address of that page stays out of HQ's own address.
-    const linked =
-      result.sessionUrl !== null &&
-      (await saveTaskLaunchSession(db, now, result.sessionUrl));
-    return {
-      notice: linked
-        ? undefined
-        : 'Veille lancée. Elle prend quelques minutes : recharge la page pour voir ce qu’elle a trouvé.',
-    };
+    // The screen reads the launch from the database and says the run is on,
+    // with a link when its page was saved. The address of that page stays
+    // out of HQ's own address.
+    if (result.sessionUrl !== null) {
+      await saveTaskLaunchSession(db, now, result.sessionUrl);
+    }
+    return {};
   },
 
   async save(db, body) {

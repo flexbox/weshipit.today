@@ -1163,15 +1163,28 @@ export async function saveTaskLaunchSession(
   return !error && data.length > 0;
 }
 
+/** A launch from HQ that still keeps the next one out. */
+export interface HeldTaskLaunch {
+  launchedAt: Date;
+  /** When "Lancer la veille" can start a run again. */
+  freeAt: Date;
+  /**
+   * The page of the run on claude.ai. Null when Claude gave none, did not
+   * answer (a run may exist all the same), or the page could not be saved.
+   */
+  sessionUrl: string | null;
+}
+
 /**
- * The run started from HQ in the last 15 minutes, when Claude confirmed it
- * with a page to follow it; else null. Never throws: the screen must work
- * before the migrations are pushed, and without this line.
+ * The launch from HQ of the last 15 minutes, with or without a page to
+ * follow it; else null. Read by the screen on every load, so another tab
+ * sees it too. Never throws: the screen must work before the migrations
+ * are pushed, and without this line.
  */
-export async function runningTaskLaunch(
+export async function heldTaskLaunch(
   db: Db,
   now = new Date(),
-): Promise<{ minutesAgo: number; sessionUrl: string } | null> {
+): Promise<HeldTaskLaunch | null> {
   const { data, error } = await db
     .from('business_task_heartbeat')
     .select('launched_at, launch_session_url')
@@ -1181,11 +1194,11 @@ export async function runningTaskLaunch(
     console.error('[hq] businesses: launch not read', error);
     return null;
   }
-  const elapsed = heldFor(data?.launched_at, now);
-  return elapsed !== null && data?.launch_session_url
-    ? {
-        minutesAgo: Math.floor(elapsed / 60_000),
-        sessionUrl: data.launch_session_url,
-      }
-    : null;
+  if (heldFor(data?.launched_at, now) === null || !data) return null;
+  const launchedAt = new Date(data.launched_at);
+  return {
+    freeAt: new Date(launchedAt.getTime() + TASK_LAUNCH_HOLD_MS),
+    launchedAt,
+    sessionUrl: data.launch_session_url,
+  };
 }

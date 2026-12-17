@@ -1,8 +1,8 @@
 /** @jest-environment node */
 import {
   type Db,
+  heldTaskLaunch,
   releaseTaskLaunch,
-  runningTaskLaunch,
   saveTaskLaunchSession,
   TASK_LAUNCH_HOLD_MS,
   takeTaskLaunch,
@@ -193,21 +193,32 @@ describe('saveTaskLaunchSession', () => {
   });
 });
 
-describe('runningTaskLaunch', () => {
+describe('heldTaskLaunch', () => {
   const url = 'https://claude.ai/code/session_1';
   const running = (row: Row | null | Error) =>
-    runningTaskLaunch(scripted({ reads: [row], updates: [] }).db, NOW);
+    heldTaskLaunch(scripted({ reads: [row], updates: [] }).db, NOW);
 
-  it('gives the run started from HQ in the last 15 minutes', async () => {
+  it('gives the launch of the last 15 minutes and when the next is free', async () => {
     expect(
-      await running({ launch_session_url: url, launched_at: minutesAgo(4.2) }),
-    ).toEqual({ minutesAgo: 4, sessionUrl: url });
+      await running({ launch_session_url: url, launched_at: minutesAgo(4) }),
+    ).toEqual({
+      freeAt: new Date('2026-12-17T10:11:00.000Z'),
+      launchedAt: new Date('2026-12-17T09:56:00.000Z'),
+      sessionUrl: url,
+    });
   });
 
-  it('is null without a page to follow, after 15 minutes, or at rest', async () => {
+  it('gives it without a page to follow too: a run may exist', async () => {
     expect(
       await running({ launch_session_url: null, launched_at: minutesAgo(4) }),
-    ).toBeNull();
+    ).toEqual({
+      freeAt: new Date('2026-12-17T10:11:00.000Z'),
+      launchedAt: new Date('2026-12-17T09:56:00.000Z'),
+      sessionUrl: null,
+    });
+  });
+
+  it('is null after 15 minutes, or at rest', async () => {
     expect(
       await running({ launch_session_url: url, launched_at: minutesAgo(15) }),
     ).toBeNull();

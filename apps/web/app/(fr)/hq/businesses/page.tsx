@@ -19,6 +19,7 @@ import {
   Banner,
   Banners,
   formatDay,
+  timeFormat,
 } from '../../../../components/hq/businesses/format';
 import { HqShell } from '../../../../components/hq/hq-shell';
 import { betCounters } from '../../../../utils/hq/businesses/bet';
@@ -27,8 +28,8 @@ import { MISSING_LABELS } from '../../../../utils/hq/businesses/readiness';
 import { taskSilence } from '../../../../utils/hq/businesses/reminder';
 import {
   getHunterBudget,
+  heldTaskLaunch,
   loadBundles,
-  runningTaskLaunch,
   taskLastCallAt,
 } from '../../../../utils/hq/businesses/repository';
 import {
@@ -196,7 +197,7 @@ export default async function HqBusinesses({
         .in('type', ['message_sent', 'replied', 'call_booked']),
       getHunterBudget(db, { now }),
       taskLastCallAt(db),
-      runningTaskLaunch(db, now),
+      heldTaskLaunch(db, now),
     ]);
   if (activitiesResult.error) throw activitiesResult.error;
 
@@ -250,21 +251,30 @@ export default async function HqBusinesses({
       }
     >
       <Banners params={params} />
-      {runUrl && launch && (
+      {launch && (
+        // Clock times, not "il y a 3 min": a tab left open stays true.
         <Banner tone="notice">
-          {launch.minutesAgo === 0
-            ? 'Veille lancée à l’instant.'
-            : `Veille lancée il y a ${launch.minutesAgo} min.`}{' '}
-          Elle prend quelques minutes : recharge la page pour voir ce qu’elle a
-          trouvé.{' '}
-          <a
-            href={runUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold underline"
-          >
-            Suivre sur claude.ai
-          </a>
+          {runUrl ? (
+            <>
+              Veille lancée à {timeFormat.format(launch.launchedAt)}. Elle prend
+              quelques minutes : recharge la page pour voir ce qu’elle a trouvé.{' '}
+              <a
+                href={runUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline"
+              >
+                Suivre sur claude.ai
+              </a>
+            </>
+          ) : (
+            <>
+              Lancement de la veille demandé à{' '}
+              {timeFormat.format(launch.launchedAt)}, sans lien pour la suivre.
+              Vérifie sur claude.ai qu’elle tourne. Nouveau lancement possible à{' '}
+              {timeFormat.format(launch.freeAt)}.
+            </>
+          )}
         </Banner>
       )}
       {silence && <Banner tone="error">{silence}</Banner>}
