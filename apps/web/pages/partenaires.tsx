@@ -9,6 +9,7 @@ import {
   Section,
   Surface,
   Text,
+  FitCheck,
 } from '@weshipit/ui';
 
 import {
@@ -19,7 +20,6 @@ import {
   MicrophoneIcon,
   PlayCircleIcon,
   UserGroupIcon,
-  XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -696,67 +696,14 @@ function AudienceFitSection() {
           </Text>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          <Surface variant="accent">
-            <Text
-              tone="accent"
-              variant="h4"
-              as="h3"
-              className="mb-4 flex items-center gap-2"
-            >
-              ✅ On devrait se parler
-            </Text>
-            <ul className="space-y-3">
-              {yes.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 text-sm text-neutral-950 dark:text-neutral-200"
-                >
-                  <Icon icon={CheckIcon} className="mt-0.5" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Surface>
-
-          <Surface>
-            <Text
-              tone="muted"
-              variant="h4"
-              as="h3"
-              className="mb-4 flex items-center gap-2"
-            >
-              ❌ Ce n&apos;est pas le bon média
-            </Text>
-            <ul className="space-y-3">
-              {no.map((item) => (
-                <Text
-                  as="li"
-                  variant="small"
-                  tone="muted"
-                  key={item}
-                  className="flex items-start gap-3"
-                >
-                  <Icon
-                    icon={XMarkIcon}
-                    tone="destructive"
-                    className="mt-0.5"
-                  />
-                  {item}
-                </Text>
-              ))}
-            </ul>
-            <Text
-              variant="small"
-              tone="muted"
-              className="mt-6 border-t border-border pt-4"
-            >
-              Indépendance éditoriale : je ne présente que des produits que
-              j&apos;utiliserais dans une app cliente. Chaque contenu sponsorisé
-              est annoncé comme tel.
-            </Text>
-          </Surface>
-        </div>
+        <FitCheck>
+          <FitCheck.Yes title="On devrait se parler" items={yes} />
+          <FitCheck.No title="Ce n’est pas le bon média" items={no}>
+            Indépendance éditoriale : je ne présente que des produits que
+            j&apos;utiliserais dans une app cliente. Chaque contenu sponsorisé
+            est annoncé comme tel.
+          </FitCheck.No>
+        </FitCheck>
       </Container>
     </Section>
   );

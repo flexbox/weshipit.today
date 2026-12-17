@@ -9,6 +9,7 @@ import {
   Section,
   Surface,
   Text,
+  FitCheck,
 } from '@weshipit/ui';
 
 import {
@@ -21,7 +22,6 @@ import {
   StarIcon,
   TagIcon,
   UsersIcon,
-  XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -863,48 +863,10 @@ function PourQuiSection() {
           </Text>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          <Surface variant="accent">
-            <Text tone="accent" variant="h4" as="h3" className="mb-4">
-              ✅ Achète sans hésiter
-            </Text>
-            <ul className="space-y-3">
-              {yes.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 text-sm text-neutral-950 dark:text-neutral-200"
-                >
-                  <Icon icon={CheckIcon} className="mt-0.5" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Surface>
-
-          <Surface>
-            <Text tone="muted" variant="h4" as="h3" className="mb-4">
-              ❌ Passe ton chemin
-            </Text>
-            <ul className="space-y-3">
-              {no.map((item) => (
-                <Text
-                  as="li"
-                  variant="small"
-                  tone="muted"
-                  key={item}
-                  className="flex items-start gap-3"
-                >
-                  <Icon
-                    icon={XMarkIcon}
-                    tone="destructive"
-                    className="mt-0.5"
-                  />
-                  {item}
-                </Text>
-              ))}
-            </ul>
-          </Surface>
-        </div>
+        <FitCheck>
+          <FitCheck.Yes title="Achète sans hésiter" items={yes} />
+          <FitCheck.No title="Passe ton chemin" items={no} />
+        </FitCheck>
       </Container>
     </Section>
   );

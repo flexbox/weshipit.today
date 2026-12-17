@@ -9,6 +9,7 @@ import {
   Icon,
   Surface,
   Text,
+  FitCheck,
 } from '@weshipit/ui';
 import Head from 'next/head';
 import Image from 'next/image';
@@ -29,7 +30,6 @@ import {
   VideoCameraIcon,
   WrenchScrewdriverIcon,
   XCircleIcon,
-  XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { Layout } from '../components/layout';
 import { linksApi } from '../utils/links';
@@ -334,34 +334,10 @@ function WhoItsFor() {
           Who this is for
         </Text>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Surface variant="accent" padding="lg">
-          <Text tone="accent" variant="h4" as="h3" className="mb-4">
-            ✅ Good fit
-          </Text>
-          <ul className="space-y-3 text-slate-900 dark:text-slate-100">
-            {goodFit.map((item) => (
-              <li key={item} className="flex gap-3">
-                <Icon icon={CheckIcon} className="mt-0.5" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </Surface>
-        <Surface padding="lg">
-          <Text tone="muted" variant="h4" as="h3" className="mb-4">
-            ❌ Not the right fit
-          </Text>
-          <ul className="space-y-3 text-slate-900 dark:text-slate-100">
-            {notFit.map((item) => (
-              <li key={item} className="flex gap-3">
-                <Icon icon={XMarkIcon} tone="destructive" className="mt-0.5" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </Surface>
-      </div>
+      <FitCheck>
+        <FitCheck.Yes title="Good fit" items={goodFit} />
+        <FitCheck.No title="Not the right fit" items={notFit} />
+      </FitCheck>
     </section>
   );
 }

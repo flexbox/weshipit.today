@@ -52,3 +52,4 @@ export * from './lib/section-header/section-header';
 export * from './lib/check-list/check-list';
 export * from './lib/icon-card/icon-card';
 export * from './lib/timeline/timeline';
+export * from './lib/fit-check/fit-check';
