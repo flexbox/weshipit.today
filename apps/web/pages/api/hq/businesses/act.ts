@@ -11,6 +11,11 @@ import {
   DRAFT_MAX,
 } from '../../../../utils/hq/businesses/model';
 import {
+  fireMondayTask,
+  MONDAY_TASK_FAILURES,
+  mondayTaskConfigured,
+} from '../../../../utils/hq/businesses/monday-task';
+import {
   sendMondayReminder,
   SlackRefusedError,
 } from '../../../../utils/hq/businesses/reminder-runner';
@@ -25,12 +30,16 @@ import {
   markDone,
   markReplied,
   optOutContact,
+  releaseTaskLaunch,
   reopen,
   saveDraft,
   saveNote,
+  saveTaskLaunchSession,
   setBusinessAction,
   setPrimaryContact,
   snooze,
+  takeTaskLaunch,
+  type TaskLaunch,
   upsertBusiness,
   upsertContact,
   upsertJobPosting,
@@ -284,6 +293,53 @@ const HANDLERS: Record<string, Handler> = {
       );
     }
     return { notice: 'Rappel envoyé sur Slack.' };
+  },
+
+  /** The Monday task, started now instead of next Monday. */
+  async run_search(db) {
+    if (!mondayTaskConfigured()) {
+      throw new BusinessError(MONDAY_TASK_FAILURES.not_configured);
+    }
+    // Taken before the call, so that two clicks can't both start a run.
+    const now = new Date();
+    let launch: TaskLaunch;
+    try {
+      launch = await takeTaskLaunch(db, now);
+    } catch (error) {
+      console.error('[hq] businesses: launch not taken', error);
+      throw new BusinessError(
+        'La base n’a pas pu noter le lancement, la veille n’est pas lancée. Si les migrations du 17 décembre (hq_monday_task_launch) ne sont pas passées : bun nx db-push web.',
+      );
+    }
+    if (!launch.taken) {
+      throw new BusinessError(
+        `La veille ${
+          launch.minutesAgo === 0
+            ? 'vient d’être lancée'
+            : `a été lancée il y a ${launch.minutesAgo} min`
+        }. Laisse-la finir : nouveau lancement possible dans ${launch.minutesLeft} min.`,
+      );
+    }
+    const result = await fireMondayTask();
+    if (!result.ok) {
+      // A clear "no" from Claude: nothing runs, the next click may try again.
+      // Without an answer a run may exist, so the launch stays taken.
+      const stillHeld =
+        result.reason !== 'unconfirmed' && !(await releaseTaskLaunch(db, now));
+      throw new BusinessError(
+        MONDAY_TASK_FAILURES[result.reason] +
+          (stillHeld
+            ? ' HQ n’a pas pu libérer le bouton : il reste bloqué 15 minutes.'
+            : ''),
+      );
+    }
+    // The screen reads the launch from the database and says the run is on,
+    // with a link when its page was saved. The address of that page stays
+    // out of HQ's own address.
+    if (result.sessionUrl !== null) {
+      await saveTaskLaunchSession(db, now, result.sessionUrl);
+    }
+    return {};
   },
 
   async save(db, body) {

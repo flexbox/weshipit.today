@@ -6,7 +6,7 @@ import {
 } from '../../../utils/hq/businesses/model';
 import type { BusinessGroup } from '../../../utils/hq/businesses/week';
 
-/** Shared by the three Businesses screens. No hooks: server and client. */
+/** Shared by the Businesses screens. No hooks: server and client. */
 
 export const dayFormat = new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',
@@ -17,6 +17,12 @@ export const dayFormat = new Intl.DateTimeFormat('fr-FR', {
 
 export const dateTimeFormat = new Intl.DateTimeFormat('fr-FR', {
   dateStyle: 'short',
+  timeStyle: 'short',
+  timeZone: 'Europe/Paris',
+});
+
+/** "14:32", in Paris. */
+export const timeFormat = new Intl.DateTimeFormat('fr-FR', {
   timeStyle: 'short',
   timeZone: 'Europe/Paris',
 });

@@ -164,7 +164,7 @@ export default async function HqBusiness({
     <HqShell
       title={business.name}
       actions={
-        <LinkButton href="/hq/businesses/all" variant="outline" size="lg">
+        <LinkButton href="/hq/businesses" variant="outline" size="lg">
           Toutes les boîtes
         </LinkButton>
       }

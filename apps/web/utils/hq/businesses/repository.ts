@@ -1051,3 +1051,154 @@ export async function taskLastCallAt(db: Db): Promise<Date | null> {
   const date = data ? new Date(data.last_call_at) : null;
   return date && !Number.isNaN(date.getTime()) ? date : null;
 }
+
+/* ------------------------------------------------------------------ */
+/* Starting the Monday task from HQ                                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * How long a launch from HQ keeps the next one out. A run takes several
+ * minutes, and a second one would redo the same searches.
+ */
+export const TASK_LAUNCH_HOLD_MS = 15 * 60 * 1000;
+
+export type TaskLaunch =
+  | { taken: true }
+  /** Someone launched it `minutesAgo` minutes ago; free again in `minutesLeft`. */
+  | { taken: false; minutesAgo: number; minutesLeft: number };
+
+/**
+ * Milliseconds since a launch that still keeps the next one out, else null.
+ * A date slightly ahead of `now` counts as "just now": two requests a few
+ * milliseconds apart don't read the clock in the order they are served.
+ * '-infinity' (never launched, or given back) is not a date.
+ */
+function heldFor(launchedAt: string | null | undefined, now: Date) {
+  const elapsed = now.getTime() - new Date(launchedAt ?? '').getTime();
+  return Number.isFinite(elapsed) && elapsed < TASK_LAUNCH_HOLD_MS
+    ? Math.max(0, elapsed)
+    : null;
+}
+
+/**
+ * Takes the launch of the Monday task for the next 15 minutes. One UPDATE
+ * that only passes when the last launch is older than that, so two clicks
+ * at the same moment can't both get it.
+ */
+export async function takeTaskLaunch(
+  db: Db,
+  now = new Date(),
+): Promise<TaskLaunch> {
+  const freeBefore = new Date(now.getTime() - TASK_LAUNCH_HOLD_MS);
+  // Twice at most: the launch that kept this one out can be given back
+  // before its date is read, and then it is free to take.
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const { data, error } = await db
+      .from('business_task_heartbeat')
+      .update({ launch_session_url: null, launched_at: now.toISOString() })
+      .eq('id', true)
+      .lt('launched_at', freeBefore.toISOString())
+      .select('id');
+    if (error) throw error;
+    if (data.length > 0) return { taken: true };
+
+    const { data: row, error: readError } = await db
+      .from('business_task_heartbeat')
+      .select('launched_at')
+      .eq('id', true)
+      .maybeSingle();
+    if (readError) throw readError;
+    const elapsed = heldFor(row?.launched_at, now);
+    if (elapsed !== null) {
+      return {
+        minutesAgo: Math.floor(elapsed / 60_000),
+        minutesLeft: Math.max(
+          1,
+          Math.ceil((TASK_LAUNCH_HOLD_MS - elapsed) / 60_000),
+        ),
+        taken: false,
+      };
+    }
+  }
+  // Taken and given back around each try: someone else is launching now.
+  return { minutesAgo: 0, minutesLeft: 1, taken: false };
+}
+
+/**
+ * Gives the launch back, when Claude refused it and nothing runs. Only the
+ * launch taken at `takenAt` is given back, never a later one. False when
+ * the database refused: the launch then stays taken until it expires.
+ */
+export async function releaseTaskLaunch(
+  db: Db,
+  takenAt: Date,
+): Promise<boolean> {
+  const { error } = await db
+    .from('business_task_heartbeat')
+    .update({ launched_at: '-infinity' })
+    .eq('id', true)
+    .eq('launched_at', takenAt.toISOString());
+  if (error) console.error('[hq] businesses: launch not released', error);
+  return !error;
+}
+
+/**
+ * Keeps the page of the run on claude.ai with the launch taken at
+ * `takenAt`, so HQ can link to it while it runs. In the database and not in
+ * the address of the page: addresses are sent to the analytics. False when
+ * it was not saved, the screen then has no link to show.
+ */
+export async function saveTaskLaunchSession(
+  db: Db,
+  takenAt: Date,
+  sessionUrl: string,
+): Promise<boolean> {
+  const { data, error } = await db
+    .from('business_task_heartbeat')
+    .update({ launch_session_url: sessionUrl })
+    .eq('id', true)
+    .eq('launched_at', takenAt.toISOString())
+    .select('id');
+  if (error) console.error('[hq] businesses: run link not saved', error);
+  return !error && data.length > 0;
+}
+
+/** A launch from HQ that still keeps the next one out. */
+export interface HeldTaskLaunch {
+  launchedAt: Date;
+  /** When "Lancer la veille" can start a run again. */
+  freeAt: Date;
+  /**
+   * The page of the run on claude.ai. Null when Claude gave none, did not
+   * answer (a run may exist all the same), or the page could not be saved.
+   */
+  sessionUrl: string | null;
+}
+
+/**
+ * The launch from HQ of the last 15 minutes, with or without a page to
+ * follow it; else null. Read by the screen on every load, so another tab
+ * sees it too. Never throws: the screen must work before the migrations
+ * are pushed, and without this line.
+ */
+export async function heldTaskLaunch(
+  db: Db,
+  now = new Date(),
+): Promise<HeldTaskLaunch | null> {
+  const { data, error } = await db
+    .from('business_task_heartbeat')
+    .select('launched_at, launch_session_url')
+    .eq('id', true)
+    .maybeSingle();
+  if (error) {
+    console.error('[hq] businesses: launch not read', error);
+    return null;
+  }
+  if (heldFor(data?.launched_at, now) === null || !data) return null;
+  const launchedAt = new Date(data.launched_at);
+  return {
+    freeAt: new Date(launchedAt.getTime() + TASK_LAUNCH_HOLD_MS),
+    launchedAt,
+    sessionUrl: data.launch_session_url,
+  };
+}
