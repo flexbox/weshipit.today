@@ -179,6 +179,46 @@ export function isNewsletterSource(source: string): boolean {
   return source === NEWSLETTER_SOURCE || source === NEWSLETTER_PAGE_SOURCE;
 }
 
+/** Source sent by the waiting list form of weshipit.today/agentic-sprint (French). */
+export const AGENTIC_SPRINT_WAITLIST_SOURCE = 'agentic-sprint-waitlist';
+
+export interface WaitlistEmailInput {
+  unsubscribeUrl: string;
+}
+
+/**
+ * Confirmation for the Agentic Sprint waiting list. The page is in French,
+ * so this one is too.
+ */
+export function agenticSprintWaitlistEmail({
+  unsubscribeUrl,
+}: WaitlistEmailInput): EmailContent {
+  const subject = 'Tu es sur la liste d’attente de l’Agentic Sprint';
+  const intro =
+    'C’est noté : tu es sur la liste d’attente du prochain batch de l’Agentic Sprint.';
+  const next =
+    'Tu auras les dates et l’ouverture des inscriptions avant tout le monde, par email.';
+  const ask =
+    'En attendant : quelle tâche tu aimerais confier à un agent sur ton app React Native ? Réponds à cet email, je lis tout.';
+  const unsubscribe = 'Se désabonner';
+
+  const text = [
+    intro,
+    '',
+    next,
+    '',
+    ask,
+    '',
+    `${unsubscribe} : ${unsubscribeUrl}`,
+  ].join('\n');
+  const html = wrapHtml(
+    [escapeHtml(intro), escapeHtml(next), escapeHtml(ask)],
+    link(unsubscribeUrl, unsubscribe),
+    'fr',
+  );
+  return { html, subject, text };
+}
+
 export interface NewsletterEmailInput {
   unsubscribeUrl: string;
 }

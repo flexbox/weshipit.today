@@ -4,6 +4,7 @@
 import fc from 'fast-check';
 import { audienceFor, type AudienceName, target } from './audience';
 import {
+  AGENTIC_SPRINT_WAITLIST_SOURCE,
   isNewsletterSource,
   NEWSLETTER_PAGE_SOURCE,
   NEWSLETTER_SOURCE,
@@ -15,11 +16,16 @@ afterEach(() => {
 });
 
 const VAR: Record<AudienceName, string> = {
+  'agentic-sprint': 'SHIPMAIL_AGENTIC_SPRINT_AUDIENCE_ID',
   leads: 'SHIPMAIL_LEADS_AUDIENCE_ID',
   newsletter: 'SHIPMAIL_NEWSLETTER_AUDIENCE_ID',
 };
 
-const name = fc.constantFrom<AudienceName>('newsletter', 'leads');
+const name = fc.constantFrom<AudienceName>(
+  'newsletter',
+  'leads',
+  'agentic-sprint',
+);
 /** Unset, empty, or a value. */
 const maybe = fc.oneof(
   fc.constant(undefined),
@@ -35,8 +41,7 @@ function setEnv(
 ) {
   process.env = { ...ENV, NODE_ENV: nodeEnv } as NodeJS.ProcessEnv;
   delete process.env.SHIPMAIL_API_KEY;
-  delete process.env[VAR.leads];
-  delete process.env[VAR.newsletter];
+  for (const variable of Object.values(VAR)) delete process.env[variable];
   if (key !== undefined) process.env.SHIPMAIL_API_KEY = key;
   if (id !== undefined) process.env[VAR[audience]] = id;
 }
@@ -88,20 +93,23 @@ describe('target (aaf85cc6)', () => {
 });
 
 describe('audienceFor', () => {
-  // Proof: audienceFor is `isNewsletterSource(s) ? 'newsletter' : 'leads'`,
-  // a total two-valued function of a boolean. The test covers both
-  // newsletter sources by example and arbitrary strings for the rest.
-  it('is always newsletter or leads, and newsletter exactly for newsletter sources', () => {
+  // audienceFor is total over three values: newsletter for the newsletter
+  // sources, agentic-sprint for the waiting list, leads for everything else.
+  it('is newsletter exactly for newsletter sources, agentic-sprint exactly for the waiting list, leads otherwise', () => {
     fc.assert(
       fc.property(fc.string(), (source) => {
         const audience = audienceFor(source);
-        expect(['newsletter', 'leads']).toContain(audience);
+        expect(['newsletter', 'leads', 'agentic-sprint']).toContain(audience);
         expect(audience === 'newsletter').toBe(isNewsletterSource(source));
+        expect(audience === 'agentic-sprint').toBe(
+          source === AGENTIC_SPRINT_WAITLIST_SOURCE,
+        );
       }),
       {
         examples: [
           [NEWSLETTER_SOURCE],
           [NEWSLETTER_PAGE_SOURCE],
+          [AGENTIC_SPRINT_WAITLIST_SOURCE],
           ['audit:security'],
         ],
       },

@@ -1,25 +1,35 @@
 import { NotFoundError } from 'shipmail';
-import { isNewsletterSource } from './emails';
+import { AGENTIC_SPRINT_WAITLIST_SOURCE, isNewsletterSource } from './emails';
 import { getShipmail } from './shipmail';
 
 /**
- * Opted-in leads go to one of two Shipmail audiences:
+ * Opted-in leads go to one of three Shipmail audiences:
  * - Newsletter (SHIPMAIL_NEWSLETTER_AUDIENCE_ID): the newsletter forms (davidl.fr, /newsletter).
+ * - Agentic Sprint waiting list (SHIPMAIL_AGENTIC_SPRINT_AUDIENCE_ID): the /agentic-sprint form.
  * - Leads (SHIPMAIL_LEADS_AUDIENCE_ID): lead magnets (/r/) and self-audits.
- * An HQ unsubscribe link removes them from both. Shipmail handles its own
+ * An HQ unsubscribe link removes them from all three. Shipmail handles its own
  * unsubscribes and bounces, and never re-adds someone who left an audience.
  * Without the env vars (local dev) the calls do nothing.
  */
-export type AudienceName = 'newsletter' | 'leads';
+export type AudienceName = 'newsletter' | 'leads' | 'agentic-sprint';
+
+export const AUDIENCE_NAMES: readonly AudienceName[] = [
+  'newsletter',
+  'leads',
+  'agentic-sprint',
+];
 
 const ENV: Record<AudienceName, string> = {
+  'agentic-sprint': 'SHIPMAIL_AGENTIC_SPRINT_AUDIENCE_ID',
   leads: 'SHIPMAIL_LEADS_AUDIENCE_ID',
   newsletter: 'SHIPMAIL_NEWSLETTER_AUDIENCE_ID',
 };
 
 /** Which audience a signup belongs to, from the form it came from. */
 export function audienceFor(source: string): AudienceName {
-  return isNewsletterSource(source) ? 'newsletter' : 'leads';
+  if (isNewsletterSource(source)) return 'newsletter';
+  if (source === AGENTIC_SPRINT_WAITLIST_SOURCE) return 'agentic-sprint';
+  return 'leads';
 }
 
 function audienceId(name: AudienceName): string | undefined {
@@ -86,27 +96,26 @@ async function removeFrom(name: AudienceName, email: string) {
   );
 }
 
-async function forBoth(
+async function forAll(
   run: (name: AudienceName, email: string) => Promise<void>,
   email: string,
 ) {
-  const results = await Promise.allSettled([
-    run('newsletter', email),
-    run('leads', email),
-  ]);
+  const results = await Promise.allSettled(
+    AUDIENCE_NAMES.map((name) => run(name, email)),
+  );
   const failed = results.find((result) => result.status === 'rejected');
   if (failed) throw (failed as PromiseRejectedResult).reason;
 }
 
-/** An HQ unsubscribe link means "no more emails": leave both audiences. */
+/** An HQ unsubscribe link means "no more emails": leave every audience. */
 export function unsubscribeFromAudiences(email: string): Promise<void> {
-  return forBoth(unsubscribeFrom, email);
+  return forAll(unsubscribeFrom, email);
 }
 
 /**
- * Deleting a lead in HQ (my own test signups) removes the address from both
+ * Deleting a lead in HQ (my own test signups) removes the address from every
  * audiences. Unlike an unsubscribe, a removed address can sign up again.
  */
 export function removeFromAudiences(email: string): Promise<void> {
-  return forBoth(removeFrom, email);
+  return forAll(removeFrom, email);
 }

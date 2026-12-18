@@ -19,6 +19,8 @@ export const FORM_CONSENT_LABELS: Record<string, string> = {
     'Subscribed through the davidl.fr newsletter form (“Subscribe?”): signing up is the opt-in.',
   'newsletter-page':
     'Subscribed through the weshipit.today/newsletter form: signing up is the opt-in.',
+  'agentic-sprint-waitlist':
+    'Joined the waiting list on weshipit.today/agentic-sprint: signing up is the opt-in to hear about the next batch.',
 };
 
 /**

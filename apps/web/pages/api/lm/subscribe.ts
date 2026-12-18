@@ -6,6 +6,8 @@ import { addToAudience } from '../../../utils/hq/audience';
 import { parseGaps } from '../../../utils/audits/answers';
 import { SELF_AUDITS, selfAuditIdFrom } from '../../../utils/audits/registry';
 import {
+  AGENTIC_SPRINT_WAITLIST_SOURCE,
+  agenticSprintWaitlistEmail,
   type EmailContent,
   isNewsletterSource,
   newsletterEmail,
@@ -26,7 +28,7 @@ const UNIQUE_VIOLATION = '23505';
 
 /**
  * Every capture form posts here: /r/[slug] pages, the self-audit quizzes and
- * the davidl.fr newsletter. It stores the lead, emails the visitor, pings me
+ * the davidl.fr newsletter and the Agentic Sprint waiting list. It stores the lead, emails the visitor, pings me
  * on Slack when the lead is new, adds opted-in leads to the Shipmail
  * newsletter audience and returns the access token when there is a magnet.
  * The answer is the same whether or not the email was already known.
@@ -146,9 +148,15 @@ export default async function handler(
   // would wrongly say "nothing to fix", so those get the score email.
   const answers = input.meta?.answers;
 
+  // The form just submitted picks the email and the audience: a returning
+  // lead keeps the source of its first signup (one row per address), so a
+  // newsletter subscriber who joins the waiting list must still get the
+  // waiting list email and audience.
   let content: EmailContent;
-  if (isNewsletterSource(lead.source) && !magnet) {
+  if (isNewsletterSource(input.source) && !magnet) {
     content = newsletterEmail({ unsubscribeUrl });
+  } else if (input.source === AGENTIC_SPRINT_WAITLIST_SOURCE && !magnet) {
+    content = agenticSprintWaitlistEmail({ unsubscribeUrl });
   } else if (audit && score !== null && typeof answers === 'string') {
     // The Report is built here from the Check ids: the browser only sends
     // which answers weren't Yes, never the copy (docs/adr/0001).
@@ -196,7 +204,7 @@ export default async function handler(
     ? addToAudience({
         email: lead.email,
         firstName: lead.first_name,
-        source: lead.source,
+        source: input.source,
       })
     : Promise.resolve();
   const [email, audience] = await Promise.allSettled([emailSend, audienceAdd]);
