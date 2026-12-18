@@ -18,8 +18,8 @@ import {
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
+import { AgenticSprintWaitlistForm } from '../components/agentic-sprint-waitlist-form';
 import { Layout } from '../components/layout';
-import { linksApi } from '../utils/links';
 import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
 import { BoltIcon as AnimatedBoltIcon } from '@heroicons-animated/react/bolt';
 import { BookOpenIcon as AnimatedBookOpenIcon } from '@heroicons-animated/react/book-open';
@@ -32,10 +32,11 @@ import { ShieldCheckIcon as AnimatedShieldCheckIcon } from '@heroicons-animated/
 import { WrenchScrewdriverIcon as AnimatedWrenchScrewdriverIcon } from '@heroicons-animated/react/wrench-screwdriver';
 import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
-const CTA_LABEL = 'Réserver ma place — 490 € HT';
-const CTA_LABEL_SHORT = 'Réserver ma place';
+const CTA_LABEL_SHORT = 'Rejoindre la liste d’attente';
 
-const CTA_URL = linksApi.notion.AGENTIC_SPRINT_FORM;
+/** The waiting list form at the bottom of the page. */
+const WAITLIST_ID = 'liste-attente';
+const CTA_URL = `#${WAITLIST_ID}`;
 
 const PRICE_FOUNDING = 490;
 const PRICE_BATCH_2 = 690;
@@ -87,7 +88,7 @@ const faqs = [
   },
   {
     answer:
-      "Intégralement jusqu'au 11 septembre, veille du sprint. Après le début, c'est la garantie semaine 1 qui s'applique : si ton agent n'a pas ouvert sa première PR sur ton app à la fin de la semaine 1, en ayant fait les exercices, on te rembourse à 100 %.",
+      "Intégralement jusqu'à la veille du sprint. Après le début, c'est la garantie semaine 1 qui s'applique : si ton agent n'a pas ouvert sa première PR sur ton app à la fin de la semaine 1, en ayant fait les exercices, on te rembourse à 100 %.",
     id: 'faq-as-8',
     question: "C'est remboursable si je change d'avis ?",
   },
@@ -103,7 +104,7 @@ function HeroSection() {
       <Container size="lg" className="relative text-center">
         <Badge variant="accent" className="mb-6">
           <CalendarDaysIcon className="h-4 w-4" />
-          Batch en ligne · 14 septembre – 9 octobre 2026 · {SPOTS} places
+          Batch 2 en préparation · {SPOTS} places · liste d&apos;attente ouverte
         </Badge>
 
         <Text variant="h1" as="h1" className="mb-6 text-balance">
@@ -124,26 +125,24 @@ function HeroSection() {
           Garanti, ou remboursé.
         </Text>
 
-        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Button
-            iconRight={ArrowRightIcon}
-            href={CTA_URL}
-            as="a"
-            size="xl"
-            variant="primary"
-            isExternalLink
-            withExternalLinkIcon={false}
-          >
-            {CTA_LABEL}
-          </Button>
-          <Button as="a" href="#programme" size="xl" variant="outline">
-            Voir le programme
-          </Button>
+        <Text variant="inherit" className="mx-auto mb-4 max-w-xl font-medium">
+          Le batch 1 a eu lieu à l&apos;automne 2026. Laisse ton email&nbsp;:
+          les dates du batch 2 et l&apos;ouverture des inscriptions arrivent
+          d&apos;abord à la liste d&apos;attente.
+        </Text>
+
+        <div className="mx-auto max-w-xl text-left">
+          <AgenticSprintWaitlistForm id="waitlist-hero" />
         </div>
 
-        <Text as="div" variant="small" tone="muted" className="mt-4">
-          Tarif founding batch 1 · paiement en une fois · passe à{' '}
-          {PRICE_BATCH_2} € dès le batch 2
+        <Text as="div" variant="small" tone="muted" className="mt-6">
+          Batch 2 à {PRICE_BATCH_2} € HT ·{' '}
+          <a
+            href="#programme"
+            className="font-medium text-accent underline-offset-2 hover:underline"
+          >
+            Voir le programme
+          </a>
         </Text>
 
         <Text
@@ -255,15 +254,15 @@ function ProblemeSection() {
 function ProgrammeSection() {
   const weeks = [
     {
-      date: 'Live mardi 15 septembre · 12h30–14h',
+      date: 'Live le mardi · 12h30–14h',
       description:
-        'Les 4 actifs IA appliqués à React Native : le CLAUDE.md de ton projet, tes skills, ton design system, tes tâches programmées. Le scaffolding se fait sur ton repo, en live. Objectif de la semaine — et condition de la garantie : ton agent ouvre sa première PR avant le vendredi 18.',
+        'Les 4 actifs IA appliqués à React Native : le CLAUDE.md de ton projet, tes skills, ton design system, tes tâches programmées. Le scaffolding se fait sur ton repo, en live. Objectif de la semaine — et condition de la garantie : ton agent ouvre sa première PR avant le vendredi.',
       icon: AnimatedCommandLineIcon,
       title: 'Ton repo, lisible par un agent',
       week: 'Semaine 1',
     },
     {
-      date: 'Live mardi 22 septembre · 12h30–14h',
+      date: 'Live le mardi · 12h30–14h',
       description:
         'Pipeline crash → fix : Sentry en entrée, PR de correctif en sortie. Tu configures le triage automatique sur tes vrais crashs et tu apprends à cadrer ce que l’agent a le droit de toucher.',
       icon: AnimatedWrenchScrewdriverIcon,
@@ -271,7 +270,7 @@ function ProgrammeSection() {
       week: 'Semaine 2',
     },
     {
-      date: 'Live mardi 29 septembre · 12h30–14h',
+      date: 'Live le mardi · 12h30–14h',
       description:
         'L’agent Maestro : chaque bug corrigé génère son test E2E de non-régression. Ta suite de tests arrête de pourrir — elle grandit toute seule, à chaque fix.',
       icon: AnimatedClipboardDocumentCheckIcon,
@@ -279,9 +278,9 @@ function ProgrammeSection() {
       week: 'Semaine 3',
     },
     {
-      date: 'Live mardi 6 octobre · 12h30–14h',
+      date: 'Live le mardi · 12h30–14h',
       description:
-        'Upgrade Expo SDK assisté par agent, builds EAS, changelog et notes de version générés. Démo finale le vendredi 9 octobre : chaque participant montre une PR d’agent mergée sur son app.',
+        'Upgrade Expo SDK assisté par agent, builds EAS, changelog et notes de version générés. Démo finale le vendredi : chaque participant montre une PR d’agent mergée sur son app.',
       icon: AnimatedRocketLaunchIcon,
       title: "L'agent qui release",
       week: 'Semaine 4',
@@ -420,7 +419,7 @@ function InclusSection() {
   const items = [
     {
       description:
-        '4 lives de 1h30 (replays à vie), exercices guidés sur ton repo, review de repos en groupe, démo finale le 9 octobre.',
+        '4 lives de 1h30 (replays à vie), exercices guidés sur ton repo, review de repos en groupe, démo finale en fin de sprint.',
       icon: AnimatedCalendarDaysIcon,
       title: 'Le sprint complet',
     },
@@ -438,7 +437,7 @@ function InclusSection() {
     },
     {
       description:
-        'Slack privé du batch, réponses de David & Matthys jusqu’au 9 novembre — le temps que tes agents tournent sans nous.',
+        'Slack privé du batch, réponses de David & Matthys pendant 30 jours après le sprint — le temps que tes agents tournent sans nous.',
       icon: AnimatedChatBubbleLeftRightIcon,
       title: 'Bonus 3 — 30 jours de support async',
     },
@@ -535,12 +534,12 @@ function PrixSection() {
       <Container size="md">
         <div className="mb-12 text-center">
           <Text variant="h2" as="h2" className="mb-4 text-balance">
-            {PRICE_FOUNDING} € HT — tarif founding du batch 1
+            {PRICE_BATCH_2} € HT — batch 2
           </Text>
           <Text variant="inherit" tone="muted" className="mx-auto max-w-2xl">
-            Le batch 2 sera à {PRICE_BATCH_2} € HT. Ce n&apos;est pas une menace
-            marketing&nbsp;: c&apos;est le mécanisme de toutes les premiers
-            batchs — le tarif founding paie l&apos;absence de témoignages.
+            Le batch 1 (14 septembre – 9 octobre 2026) était au tarif founding
+            de {PRICE_FOUNDING} € HT, qui payait l&apos;absence de témoignages.
+            Le batch 2 passe à {PRICE_BATCH_2} € HT, comme annoncé.
           </Text>
         </div>
 
@@ -548,10 +547,10 @@ function PrixSection() {
           <div className="grid md:grid-cols-2">
             <div className="border-b border-border p-8 md:border-b-0 md:border-r">
               <div className="mb-2 text-sm font-medium text-accent">
-                Batch 1 · 14 septembre – 9 octobre 2026
+                Batch 2 · dates annoncées à la liste d&apos;attente
               </div>
               <div className="mb-1 text-4xl font-bold text-neutral-950 dark:text-neutral-100">
-                {PRICE_FOUNDING} €{' '}
+                {PRICE_BATCH_2} €{' '}
                 <span className="text-lg font-normal">HT</span>
               </div>
               <Text as="div" variant="small" tone="muted" className="mb-6">
@@ -564,8 +563,6 @@ function PrixSection() {
                 as="a"
                 size="lg"
                 variant="primary"
-                isExternalLink
-                withExternalLinkIcon={false}
                 className="w-full justify-center"
               >
                 {CTA_LABEL_SHORT}
@@ -584,8 +581,8 @@ function PrixSection() {
                   en live.
                 </div>
                 <div>
-                  Inscriptions closes le <strong>vendredi 11 septembre</strong>{' '}
-                  — ou avant, si c&apos;est complet.
+                  La liste d&apos;attente reçoit les dates et l&apos;ouverture
+                  des inscriptions avant tout le monde.
                 </div>
               </Text>
             </div>
@@ -660,7 +657,7 @@ function QuiSection() {
 
 function CtaFinalSection() {
   return (
-    <Section>
+    <Section id={WAITLIST_ID}>
       <Container>
         <Surface
           padding="none"
@@ -674,10 +671,10 @@ function CtaFinalSection() {
           <div className="relative px-8 py-16 text-center md:py-24">
             <Badge variant="accent" className="mb-6">
               <CalendarDaysIcon className="h-4 w-4" />
-              {SPOTS} places · inscriptions closes le 11 septembre
+              Batch 2 · {SPOTS} places · liste d&apos;attente ouverte
             </Badge>
             <Text variant="h2" as="h2" className="mb-6 text-balance">
-              Le 14 septembre, ton app a son premier agent.{' '}
+              Au prochain batch, ton app a son premier agent.{' '}
               <span className="text-accent">Ou pas.</span>
             </Text>
             <Text
@@ -690,18 +687,9 @@ function CtaFinalSection() {
               qui t&apos;attend au réveil.
             </Text>
 
-            <Button
-              iconRight={ArrowRightIcon}
-              href={CTA_URL}
-              as="a"
-              size="xxl"
-              variant="primary"
-              isExternalLink
-              withExternalLinkIcon={false}
-              className="mx-auto justify-center"
-            >
-              {CTA_LABEL}
-            </Button>
+            <div className="mx-auto max-w-xl text-left">
+              <AgenticSprintWaitlistForm id="waitlist-final" />
+            </div>
 
             <Text
               as="div"
@@ -768,17 +756,14 @@ export default function AgenticSprintPage() {
       '@type': 'CourseInstance',
       courseMode: 'online',
       courseWorkload: 'PT3H',
-      endDate: '2026-10-09',
       inLanguage: 'fr',
-      startDate: '2026-09-14',
     },
     name: 'Agentic Sprint React Native',
     offers: {
       '@type': 'Offer',
-      availability: 'https://schema.org/InStock',
-      price: String(PRICE_FOUNDING),
+      availability: 'https://schema.org/PreOrder',
+      price: String(PRICE_BATCH_2),
       priceCurrency: 'EUR',
-      priceValidUntil: '2026-09-11',
       url: 'https://weshipit.today/agentic-sprint',
     },
     provider: {
@@ -818,7 +803,7 @@ export default function AgenticSprintPage() {
       </Head>
       <Layout
         seoTitle="Agentic Sprint React Native : agents IA"
-        seoDescription="Batch en ligne d'un mois pour développeurs React Native : monte des agents IA qui triagent tes crashs Sentry, écrivent tes tests Maestro et préparent tes releases EAS — sur ta propre app. Un live par semaine, du 14 septembre au 9 octobre 2026. 25 places, 490 € HT."
+        seoDescription="Batch en ligne d'un mois pour développeurs React Native : monte des agents IA qui triagent tes crashs Sentry, écrivent tes tests Maestro et préparent tes releases EAS — sur ta propre app. Un live par semaine pendant un mois. Batch 2 : 25 places, 690 € HT, liste d'attente ouverte."
         ogImageTitle="Agentic Sprint React Native"
         ogImageKicker="Batch IA pour devs React Native"
         ogImageAlt="Agentic Sprint — batch d'un mois pour développeurs React Native : des agents IA sur ta propre app"
@@ -827,7 +812,6 @@ export default function AgenticSprintPage() {
         withFooter
         callToActionButton={{
           href: CTA_URL,
-          isExternalLink: true,
           name: CTA_LABEL_SHORT,
         }}
       >
@@ -847,7 +831,7 @@ export default function AgenticSprintPage() {
                 FAQ — Agentic Sprint
               </Text>
               <Text variant="inherit" tone="muted">
-                Tout ce qu&apos;il faut savoir avant de réserver ta place.
+                Tout ce qu&apos;il faut savoir avant de rejoindre le batch 2.
               </Text>
             </div>
             <Faq faqs={faqs} title="" headingId="faq-as-heading" />

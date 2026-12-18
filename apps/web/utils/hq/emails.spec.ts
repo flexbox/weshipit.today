@@ -3,6 +3,7 @@ import {
   escapeHtml,
   followupEmail,
   leadLocale,
+  agenticSprintWaitlistEmail,
   newsletterEmail,
   NEWSLETTER_LINKS,
   selfAuditReportEmail,
@@ -132,6 +133,18 @@ describe('newsletterEmail', () => {
     expect(email.text).not.toContain('davidl.fr/blog');
     expect(email.text).toContain(unsubscribeUrl);
     expect(email.html).toContain('lang="en"');
+    expectStraightToThePoint(email);
+  });
+});
+
+describe('agenticSprintWaitlistEmail', () => {
+  it('confirms the waiting list in French, with the unsubscribe link', () => {
+    const email = agenticSprintWaitlistEmail({ unsubscribeUrl });
+    expect(email.subject).toContain('liste d’attente');
+    expect(email.text.startsWith('C’est noté')).toBe(true);
+    expect(email.text).toContain(unsubscribeUrl);
+    expect(email.html).toContain(`href="${unsubscribeUrl}"`);
+    expect(email.html).toContain('lang="fr"');
     expectStraightToThePoint(email);
   });
 });
