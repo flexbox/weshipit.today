@@ -63,6 +63,10 @@ export interface AnimatedIconProps {
  * Use it for the one heading icon of a card; keep list icons static (`Icon`).
  * It plays only for a hover-capable pointer or keyboard focus, never under
  * `prefers-reduced-motion`, and stops when the pointer or focus leaves.
+ *
+ * The icon renders a `<div>`, so never put it in a `<p>`, which a `Text`
+ * without `as` renders: the browser closes the paragraph before the icon and
+ * hydration fails. Use `as="div"`, `as="span"` or a heading.
  */
 export function AnimatedIcon({
   className,

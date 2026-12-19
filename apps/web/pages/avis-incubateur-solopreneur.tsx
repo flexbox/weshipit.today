@@ -746,7 +746,12 @@ function ComparatifAlternativesSection() {
           </table>
         </div>
 
-        <Text variant="small" tone="muted" className="mt-6 text-center">
+        <Text
+          as="div"
+          variant="small"
+          tone="muted"
+          className="mt-6 text-center"
+        >
           Comparaison détaillée avec Marketing Mania&nbsp;:{' '}
           <Link
             href="/incubateur-solopreneur-vs-marketing-mania"

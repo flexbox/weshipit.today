@@ -236,7 +236,7 @@ export default function XcodeDeviceHubAlternatives() {
                     >
                       “{need}”
                     </Text>
-                    <Text as="p" variant="h6" className="mt-3">
+                    <Text as="div" variant="h6" className="mt-3">
                       {nameOf(pick)}
                       <AnimatedIcon
                         icon={ArrowRightIcon}
