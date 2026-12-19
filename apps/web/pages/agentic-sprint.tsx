@@ -4,6 +4,7 @@ import {
   Button,
   Container,
   Faq,
+  Highlight,
   Icon,
   Section,
   Surface,
@@ -102,10 +103,12 @@ function HeroSection() {
       className="relative overflow-hidden"
     >
       <Container size="lg" className="relative text-center">
-        <Badge variant="accent" className="mb-6">
-          <CalendarDaysIcon className="h-4 w-4" />
-          Batch 1 en préparation · {SPOTS} places · liste d&apos;attente ouverte
-        </Badge>
+        <Text variant="h6" className="mb-6">
+          <Highlight tone="yellow">
+            Batch 1 en préparation · {SPOTS} places · liste d&apos;attente
+            ouverte
+          </Highlight>
+        </Text>
 
         <Text variant="h1" as="h1" className="mb-6 text-balance">
           Agentic Sprint <br />
