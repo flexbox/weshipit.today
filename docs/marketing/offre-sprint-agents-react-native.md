@@ -122,9 +122,9 @@ Le sprint est aussi un **générateur de leads B2B** : un dev salarié convaincu
 ## 8. Décisions (tranchées le 2026-07-17)
 
 1. ✅ **Format : batch d'1 mois, un live par semaine** (vocabulaire officiel : « batch », pas « cohorte ») (mardi 12h30–14h) — remplace le format « 2 semaines » de la v1
-2. ✅ **Batch 1 : du lundi 14 septembre au vendredi 9 octobre 2026** — lives les mardis 15, 22, 29 sept et 6 oct ; démo finale vendredi 9 oct ; inscriptions closes le vendredi 11 septembre
+2. ⏳ **Batch 1 : dates à fixer** — les dates prévues (14 septembre → 9 octobre 2026) n'ont pas été tenues, le batch 1 n'a pas encore eu lieu (constaté le 2026-12-19). La page recueille une liste d'attente ; les dates lui seront annoncées en premier
 3. ✅ **Nom définitif : Agentic Sprint React Native**
 4. ✅ **Prix founding : 490 € HT** — paiement en une fois, pas de split — 690 € HT dès le batch 2
 5. ✅ **Page intégrée → `apps/web/pages/agentic-sprint.tsx`** (source de vérité du copy désormais ; `page-vente-agentic-sprint.md` = brouillon v1 au format 2 semaines)
-6. ✅ **Formulaire d'inscription : Notion** (`linksApi.notion.AGENTIC_SPRINT_FORM`) — branché sur les 4 CTAs de la page ; après soumission, David envoie le lien de paiement Stripe sous 48 h (paiement en une fois)
+6. ✅ **Liste d'attente sur la page** (`AgenticSprintWaitlistForm`) en attendant l'ouverture des inscriptions du batch 1 — remplace le formulaire Notion ; à l'ouverture, David envoie le lien de paiement Stripe (paiement en une fois)
 7. ⏭️ Reste : séquence de lancement emails (skill `emails`), OG image, screenshots de PRs d'agents pour renforcer la section « reçus »

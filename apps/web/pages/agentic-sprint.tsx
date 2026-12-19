@@ -39,7 +39,7 @@ const WAITLIST_ID = 'liste-attente';
 const CTA_URL = `#${WAITLIST_ID}`;
 
 const PRICE_FOUNDING = 490;
-const PRICE_BATCH_2 = 690;
+const PRICE_LATER = 690;
 const SPOTS = 25;
 
 const faqs = [
@@ -104,7 +104,7 @@ function HeroSection() {
       <Container size="lg" className="relative text-center">
         <Badge variant="accent" className="mb-6">
           <CalendarDaysIcon className="h-4 w-4" />
-          Batch 2 en préparation · {SPOTS} places · liste d&apos;attente ouverte
+          Batch 1 en préparation · {SPOTS} places · liste d&apos;attente ouverte
         </Badge>
 
         <Text variant="h1" as="h1" className="mb-6 text-balance">
@@ -126,9 +126,9 @@ function HeroSection() {
         </Text>
 
         <Text variant="inherit" className="mx-auto mb-4 max-w-xl font-medium">
-          Le batch 1 a eu lieu à l&apos;automne 2026. Laisse ton email&nbsp;:
-          les dates du batch 2 et l&apos;ouverture des inscriptions arrivent
-          d&apos;abord à la liste d&apos;attente.
+          Le batch 1 se prépare. Laisse ton email&nbsp;: les dates et
+          l&apos;ouverture des inscriptions arrivent d&apos;abord à la liste
+          d&apos;attente.
         </Text>
 
         <div className="mx-auto max-w-xl text-left">
@@ -136,7 +136,7 @@ function HeroSection() {
         </div>
 
         <Text as="div" variant="small" tone="muted" className="mt-6">
-          Batch 2 à {PRICE_BATCH_2} € HT ·{' '}
+          Batch 1 au tarif founding de {PRICE_FOUNDING} € HT ·{' '}
           <a
             href="#programme"
             className="font-medium text-accent underline-offset-2 hover:underline"
@@ -534,12 +534,12 @@ function PrixSection() {
       <Container size="md">
         <div className="mb-12 text-center">
           <Text variant="h2" as="h2" className="mb-4 text-balance">
-            {PRICE_BATCH_2} € HT — batch 2
+            {PRICE_FOUNDING} € HT — batch 1
           </Text>
           <Text variant="inherit" tone="muted" className="mx-auto max-w-2xl">
-            Le batch 1 (14 septembre – 9 octobre 2026) était au tarif founding
-            de {PRICE_FOUNDING} € HT, qui payait l&apos;absence de témoignages.
-            Le batch 2 passe à {PRICE_BATCH_2} € HT, comme annoncé.
+            Le batch 1 est au tarif founding de {PRICE_FOUNDING} € HT, qui paie
+            l&apos;absence de témoignages. Le batch 2 passera à {PRICE_LATER}€
+            HT.
           </Text>
         </div>
 
@@ -547,10 +547,10 @@ function PrixSection() {
           <div className="grid md:grid-cols-2">
             <div className="border-b border-border p-8 md:border-b-0 md:border-r">
               <div className="mb-2 text-sm font-medium text-accent">
-                Batch 2 · dates annoncées à la liste d&apos;attente
+                Batch 1 · dates annoncées à la liste d&apos;attente
               </div>
               <div className="mb-1 text-4xl font-bold text-neutral-950 dark:text-neutral-100">
-                {PRICE_BATCH_2} €{' '}
+                {PRICE_FOUNDING} €{' '}
                 <span className="text-lg font-normal">HT</span>
               </div>
               <Text as="div" variant="small" tone="muted" className="mb-6">
@@ -671,10 +671,10 @@ function CtaFinalSection() {
           <div className="relative px-8 py-16 text-center md:py-24">
             <Badge variant="accent" className="mb-6">
               <CalendarDaysIcon className="h-4 w-4" />
-              Batch 2 · {SPOTS} places · liste d&apos;attente ouverte
+              Batch 1 · {SPOTS} places · liste d&apos;attente ouverte
             </Badge>
             <Text variant="h2" as="h2" className="mb-6 text-balance">
-              Au prochain batch, ton app a son premier agent.{' '}
+              Au batch 1, ton app a son premier agent.{' '}
               <span className="text-accent">Ou pas.</span>
             </Text>
             <Text
@@ -762,7 +762,7 @@ export default function AgenticSprintPage() {
     offers: {
       '@type': 'Offer',
       availability: 'https://schema.org/PreOrder',
-      price: String(PRICE_BATCH_2),
+      price: String(PRICE_FOUNDING),
       priceCurrency: 'EUR',
       url: 'https://weshipit.today/agentic-sprint',
     },
@@ -803,7 +803,7 @@ export default function AgenticSprintPage() {
       </Head>
       <Layout
         seoTitle="Agentic Sprint React Native : agents IA"
-        seoDescription="Batch en ligne d'un mois pour développeurs React Native : monte des agents IA qui triagent tes crashs Sentry, écrivent tes tests Maestro et préparent tes releases EAS — sur ta propre app. Un live par semaine pendant un mois. Batch 2 : 25 places, 690 € HT, liste d'attente ouverte."
+        seoDescription="Batch en ligne d'un mois pour développeurs React Native : monte des agents IA qui triagent tes crashs Sentry, écrivent tes tests Maestro et préparent tes releases EAS — sur ta propre app. Un live par semaine pendant un mois. Batch 1 : 25 places, 490 € HT, liste d'attente ouverte."
         ogImageTitle="Agentic Sprint React Native"
         ogImageKicker="Batch IA pour devs React Native"
         ogImageAlt="Agentic Sprint — batch d'un mois pour développeurs React Native : des agents IA sur ta propre app"
@@ -831,7 +831,7 @@ export default function AgenticSprintPage() {
                 FAQ — Agentic Sprint
               </Text>
               <Text variant="inherit" tone="muted">
-                Tout ce qu&apos;il faut savoir avant de rejoindre le batch 2.
+                Tout ce qu&apos;il faut savoir avant de rejoindre le batch 1.
               </Text>
             </div>
             <Faq faqs={faqs} title="" headingId="faq-as-heading" />

@@ -1,6 +1,6 @@
 # Page de vente — Agentic Sprint · React Native
 
-> ⚠️ **Document historique.** Copy v1 au format « 2 semaines ». Le format retenu est un batch d'1 mois avec un live par semaine (vocabulaire : « batch », pas « cohorte ») (14 sept → 9 oct 2026). La source de vérité du copy est désormais le code : `apps/web/pages/agentic-sprint.tsx`.
+> ⚠️ **Document historique.** Copy v1 au format « 2 semaines ». Le format retenu est un batch d'1 mois avec un live par semaine (vocabulaire : « batch », pas « cohorte ») (dates du batch 1 à fixer : les dates de septembre ci-dessous n'ont pas été tenues). La source de vérité du copy est désormais le code : `apps/web/pages/agentic-sprint.tsx`.
 
 **Statut :** copy v1 prête à intégrer (2026-07-17)
 **URL cible :** `weshipit.today/fr/agentic-sprint` (couche commerciale, règle plan v1)
