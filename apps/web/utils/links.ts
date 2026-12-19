@@ -16,8 +16,6 @@ export const linksApi = {
       'https://github.com/flexbox/weshipit.today/blob/main/apps/web/fixtures/tools.fixture.ts',
   },
   notion: {
-    AGENTIC_SPRINT_FORM:
-      'https://flexbox.notion.site/6b32a3a0d6534d2aa90fcde1efb5513d?pvs=105',
     CUSTOMER_CRM_FORM:
       'https://flexbox.notion.site/2fbf478bcb8c8033859bf78cf7646db9?pvs=105',
     PODCAST_FORM:
