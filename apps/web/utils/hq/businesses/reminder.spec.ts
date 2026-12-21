@@ -34,7 +34,7 @@ describe('mondayReminderMessage', () => {
     expect(mondayReminderMessage(input).text).toBe(
       [
         '*Session du lundi*',
-        '• 4 boîtes prêtes à contacter',
+        '• 4 entreprises prêtes à contacter',
         '• 2 relances à faire',
         '• 1 rappel',
         '',
@@ -58,10 +58,10 @@ describe('mondayReminderMessage', () => {
       ready: 1,
       reminders: 0,
     });
-    expect(text).toContain('• 1 boîte prête à contacter');
+    expect(text).toContain('• 1 entreprise prête à contacter');
     expect(text).toContain('• 1 relance à faire');
     expect(text).toContain('• 0 rappel');
-    expect(text).toContain('3 boîtes en préparation.');
+    expect(text).toContain('3 entreprises en préparation.');
   });
 
   it('warns when the Monday task has been silent', () => {

@@ -68,11 +68,11 @@ export type RefusalReason =
 export const REFUSAL_LABELS: Record<RefusalReason, string> = {
   budget_exhausted:
     'Budget Hunter du mois épuisé : passer par LinkedIn, ou réessayer le mois prochain.',
-  disqualified: 'Boîte écartée : aucune recherche.',
+  disqualified: 'Entreprise écartée : aucune recherche.',
   email_known: 'Email déjà connu.',
   not_configured: 'Hunter n’est pas configuré (HUNTER_API_KEY).',
   not_found_recently: `Hunter n’a rien trouvé il y a moins de ${NOT_FOUND_COOLDOWN_DAYS} jours.`,
-  not_primary: 'Recherche réservée au contact principal de la boîte.',
+  not_primary: 'Recherche réservée au contact principal de l’entreprise.',
   opted_out: 'Ce contact refuse d’être contacté : aucune recherche.',
 };
 

@@ -49,7 +49,7 @@ export const BET_ALERT_LABELS: Record<BetAlert, string> = {
   mondays_skipped: `${SKIPPED_MONDAYS_LIMIT} lundis sautés de suite`,
   no_call: `${CALL_DEADLINE_MONTHS} mois sans appel`,
   no_customer: `${CUSTOMER_DEADLINE_MONTHS} mois sans client`,
-  no_reply_limit: `${NO_REPLY_LIMIT} boîtes closes sans réponse`,
+  no_reply_limit: `${NO_REPLY_LIMIT} entreprises closes sans réponse`,
 };
 
 /**

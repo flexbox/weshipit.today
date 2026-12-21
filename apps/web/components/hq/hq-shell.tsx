@@ -82,7 +82,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         />
         <NavItem
           href="/hq/businesses"
-          label="Businesses"
+          label="Entreprises"
           icon={BuildingOffice2Icon}
           current={pathname.startsWith('/hq/businesses')}
           onNavigate={onNavigate}

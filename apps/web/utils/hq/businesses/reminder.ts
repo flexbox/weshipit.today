@@ -43,12 +43,14 @@ export function mondayReminderMessage(input: ReminderInput): { text: string } {
     ...(total === 0
       ? ['Rien à traiter aujourd’hui.']
       : [
-          `• ${plural(input.ready, 'boîte prête à contacter', 'boîtes prêtes à contacter')}`,
+          `• ${plural(input.ready, 'entreprise prête à contacter', 'entreprises prêtes à contacter')}`,
           `• ${plural(input.followUps, 'relance à faire', 'relances à faire')}`,
           `• ${plural(input.reminders, 'rappel', 'rappels')}`,
         ]),
     ...(input.preparing > 0
-      ? [`${plural(input.preparing, 'boîte', 'boîtes')} en préparation.`]
+      ? [
+          `${plural(input.preparing, 'entreprise', 'entreprises')} en préparation.`,
+        ]
       : []),
   ];
   const silence = taskSilence(input.taskLastCallAt, input.now);

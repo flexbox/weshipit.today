@@ -128,7 +128,7 @@ async function shipmailDraft(db: Db, businessId: string): Promise<string> {
   const open = bundle && openAction(bundle.actions);
   const contact = bundle && primaryContact(bundle.contacts);
   if (!bundle || !open || open.channel !== 'email' || !contact?.email) {
-    throw new BusinessError('Aucun email à préparer pour cette boîte.');
+    throw new BusinessError('Aucun email à préparer pour cette entreprise.');
   }
   if (contact.opted_out) {
     throw new BusinessError('Ce contact refuse d’être contacté.');
@@ -184,7 +184,7 @@ const HANDLERS: Record<string, Handler> = {
       }),
     );
     return {
-      notice: created ? undefined : 'Cette boîte existait déjà.',
+      notice: created ? undefined : 'Cette entreprise existait déjà.',
       redirect: `/hq/businesses/${business.id}`,
     };
   },
@@ -229,7 +229,7 @@ const HANDLERS: Record<string, Handler> = {
   async disqualify(db, body) {
     const reason = field(body.reason);
     if (!reason)
-      throw new BusinessError('Écarter une boîte demande une raison.');
+      throw new BusinessError('Écarter une entreprise demande une raison.');
     await disqualify(db, uuid.parse(body.businessId), reason.slice(0, 300));
   },
 

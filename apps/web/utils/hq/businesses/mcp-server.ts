@@ -37,20 +37,20 @@ import { type BusinessView, viewOf } from './week';
  * HQ: the task only asks HQ to look an email up.
  */
 
-export const MCP_INSTRUCTIONS = `HQ est le CRM de prospection de weshipit.today. Tu y écris le résultat de la veille du lundi : des boîtes (« businesses ») qui recrutent en React Native, leurs offres, un décideur, et le brouillon du premier message. David relit et envoie lui-même.
+export const MCP_INSTRUCTIONS = `HQ est le CRM de prospection de weshipit.today. Tu y écris le résultat de la veille du lundi : des entreprises (« businesses ») qui recrutent en React Native, leurs offres, un décideur, et le brouillon du premier message. David relit et envoie lui-même.
 
 Ordre des appels :
 1. list_businesses et get_hunter_budget, pour savoir ce qui existe déjà.
-2. D’abord terminer les boîtes « en préparation » (champ missing), puis en chercher de nouvelles. Objectif : 6 boîtes prêtes par semaine.
-3. Pour chaque boîte : upsert_business → upsert_job_posting (une par offre) → upsert_business_contact (le décideur) → find_contact_email (si le budget le permet) → set_business_action (raison + brouillon).
+2. D’abord terminer les entreprises « en préparation » (champ missing), puis en chercher de nouvelles. Objectif : 6 entreprises prêtes par semaine.
+3. Pour chaque entreprise : upsert_business → upsert_job_posting (une par offre) → upsert_business_contact (le décideur) → find_contact_email (si le budget le permet) → set_business_action (raison + brouillon).
 
 Règles :
-- Une boîte = un domaine. Une offre = une URL. Rappeler un outil avec les mêmes valeurs ne crée pas de doublon.
+- Une entreprise = un domaine. Une offre = une URL. Rappeler un outil avec les mêmes valeurs ne crée pas de doublon.
 - Ne jamais inventer une URL, un nom ou un email. Un contact sans source_url (page publique où son nom et son poste sont écrits) est refusé.
 - LinkedIn : ne garder que l’URL d’un profil trouvée par une recherche web publique. Ne pas ouvrir ni copier le contenu d’un profil.
-- Une boîte au statut disqualified ne se rouvre pas : la laisser. Un contact opted_out ne se modifie plus.
-- Décideur visé selon l’effectif : moins de 50 personnes, CTO puis cofondateur ou CEO ; de 50 à 300, CTO, VP Engineering, Head of Mobile ou Engineering Manager Mobile ; plus de 300, Head of Mobile ou Engineering Manager Mobile. Le CPO en second si l’offre parle de roadmap produit. Trois contacts au plus par boîte, un seul principal.
-- Hunter : un seul find_contact_email par boîte, pour le contact principal. Si le budget est épuisé ou si rien n’est trouvé, le message partira par LinkedIn : écrire alors le brouillon sans objet.
+- Une entreprise au statut disqualified ne se rouvre pas : la laisser. Un contact opted_out ne se modifie plus.
+- Décideur visé selon l’effectif : moins de 50 personnes, CTO puis cofondateur ou CEO ; de 50 à 300, CTO, VP Engineering, Head of Mobile ou Engineering Manager Mobile ; plus de 300, Head of Mobile ou Engineering Manager Mobile. Le CPO en second si l’offre parle de roadmap produit. Trois contacts au plus par entreprise, un seul principal.
+- Hunter : un seul find_contact_email par entreprise, pour le contact principal. Si le budget est épuisé ou si rien n’est trouvé, le message partira par LinkedIn : écrire alors le brouillon sans objet.
 - Brouillon : en français, court, sans jargon, signé « David — weshipit.today ». Offre en ligne depuis moins de 60 jours : proposer un renfort le temps du recrutement. Depuis 60 jours ou plus : poste non pourvu, proposer une mission. Ne pas écrire de mention de désinscription ni d’origine du contact : HQ les ajoute à chaque email.
 - Tu ne peux ni envoyer, ni supprimer, ni changer un statut.`;
 
@@ -127,7 +127,7 @@ export function createBusinessesMcpServer(db: Db): McpServer {
     {
       annotations: { readOnlyHint: true },
       description:
-        'Liste toutes les boîtes déjà dans HQ avec leur statut, leur groupe et ce qui leur manque (missing). À appeler en premier. Les groupes : ready (prête à contacter), preparing (recherche à terminer), follow_up, waiting, reminder, in_discussion, customer, no_reply, disqualified.',
+        'Liste toutes les entreprises déjà dans HQ avec leur statut, leur groupe et ce qui leur manque (missing). À appeler en premier. Les groupes : ready (prête à contacter), preparing (recherche à terminer), follow_up, waiting, reminder, in_discussion, customer, no_reply, disqualified.',
       inputSchema: {
         group: z
           .string()
@@ -150,7 +150,7 @@ export function createBusinessesMcpServer(db: Db): McpServer {
     {
       annotations: { readOnlyHint: true },
       description:
-        'Tout ce que HQ sait d’une boîte : offres, contacts, brouillon en cours, historique récent. Donner son id ou son domaine.',
+        'Tout ce que HQ sait d’une entreprise : offres, contacts, brouillon en cours, historique récent. Donner son id ou son domaine.',
       inputSchema: {
         domain: z
           .string()
@@ -230,12 +230,14 @@ export function createBusinessesMcpServer(db: Db): McpServer {
     'upsert_business',
     {
       description:
-        'Crée une boîte ou complète celle qui existe déjà pour ce domaine. Ne change jamais son statut. rn_confirmed demande rn_evidence_url ; une levée de fonds demande last_funding_source_url. Laisser vide ce qui n’est pas connu.',
+        'Crée une entreprise ou complète celle qui existe déjà pour ce domaine. Ne change jamais son statut. rn_confirmed demande rn_evidence_url ; une levée de fonds demande last_funding_source_url. Laisser vide ce qui n’est pas connu.',
       inputSchema: {
         city: z.string().optional(),
         domain: z
           .string()
-          .describe('Domaine du site de la boîte, par exemple "example.com".'),
+          .describe(
+            'Domaine du site de l’entreprise, par exemple "example.com".',
+          ),
         headcount: z.number().optional().describe('Effectif approximatif.'),
         last_funding_amount_eur: z.number().optional(),
         last_funding_date: z.string().optional().describe('AAAA-MM-JJ'),
@@ -264,7 +266,7 @@ export function createBusinessesMcpServer(db: Db): McpServer {
         id: business.id,
         note:
           business.status === 'disqualified'
-            ? 'Boîte écartée par David : ne rien préparer pour elle.'
+            ? 'Entreprise écartée par David : ne rien préparer pour elle.'
             : undefined,
         status: business.status,
       };
@@ -299,7 +301,7 @@ export function createBusinessesMcpServer(db: Db): McpServer {
     'upsert_business_contact',
     {
       description:
-        'Enregistre un décideur de la boîte. source_url est obligatoire : la page publique où son nom et son poste sont écrits. Trois contacts au plus, un seul principal (le premier l’est d’office). linkedin_url : seulement l’adresse d’un profil (linkedin.com/in/…), trouvée par une recherche web. email : seulement s’il est écrit sur une page publique, sinon utiliser find_contact_email.',
+        'Enregistre un décideur de l’entreprise. source_url est obligatoire : la page publique où son nom et son poste sont écrits. Trois contacts au plus, un seul principal (le premier l’est d’office). linkedin_url : seulement l’adresse d’un profil (linkedin.com/in/…), trouvée par une recherche web. email : seulement s’il est écrit sur une page publique, sinon utiliser find_contact_email.',
       inputSchema: {
         business_id: z.string(),
         email: z.string().optional(),
@@ -350,7 +352,7 @@ export function createBusinessesMcpServer(db: Db): McpServer {
     'find_contact_email',
     {
       description:
-        'Demande à Hunter l’email du contact principal d’une boîte (1 crédit, 0,5 de plus si une vérification est nécessaire). HQ refuse si l’email est déjà connu, si Hunter n’a rien trouvé il y a moins de 90 jours, si le contact s’est opposé ou si le budget est épuisé. Un refus n’est pas une erreur : passer par LinkedIn.',
+        'Demande à Hunter l’email du contact principal d’une entreprise (1 crédit, 0,5 de plus si une vérification est nécessaire). HQ refuse si l’email est déjà connu, si Hunter n’a rien trouvé il y a moins de 90 jours, si le contact s’est opposé ou si le budget est épuisé. Un refus n’est pas une erreur : passer par LinkedIn.',
       inputSchema: { contact_id: z.string() },
     },
     guarded<{ contact_id: string }>(async ({ contact_id }, now) => {
@@ -377,7 +379,7 @@ export function createBusinessesMcpServer(db: Db): McpServer {
     'set_business_action',
     {
       description:
-        'Écrit la raison de contacter la boîte maintenant (signal) et le brouillon du message : premier message d’une boîte repérée, ou relance ouverte d’une boîte déjà contactée. Le canal n’est pas un choix : email si un email est connu (draft_subject obligatoire), LinkedIn sinon (pas d’objet). Demande un contact principal joignable.',
+        'Écrit la raison de contacter l’entreprise maintenant (signal) et le brouillon du message : premier message d’une entreprise repérée, ou relance ouverte d’une entreprise déjà contactée. Le canal n’est pas un choix : email si un email est connu (draft_subject obligatoire), LinkedIn sinon (pas d’objet). Demande un contact principal joignable.',
       inputSchema: {
         business_id: z.string(),
         draft_body: z
@@ -401,7 +403,7 @@ export function createBusinessesMcpServer(db: Db): McpServer {
     'log_business_activity',
     {
       description:
-        'Ajoute une note à l’historique d’une boîte : une information utile à David qui n’a pas sa place ailleurs.',
+        'Ajoute une note à l’historique d’une entreprise : une information utile à David qui n’a pas sa place ailleurs.',
       inputSchema: {
         business_id: z.string(),
         text: z.string().describe('Une ou deux phrases.'),
@@ -415,7 +417,7 @@ export function createBusinessesMcpServer(db: Db): McpServer {
         })
         .parse(args);
       const bundle = await loadBundle(db, input.business_id);
-      if (!bundle) throw new BusinessError('Boîte introuvable.');
+      if (!bundle) throw new BusinessError('Entreprise introuvable.');
       await logActivity(db, input.business_id, 'note', 'task', {
         text: input.text,
       });

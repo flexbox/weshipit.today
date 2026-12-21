@@ -44,7 +44,7 @@ import { getHqAdmin } from '../../../../utils/hq/supabase';
 // Private, per request: never prerendered or cached.
 export const dynamic = 'force-dynamic';
 
-export const metadata = hqMetadata('Businesses');
+export const metadata = hqMetadata('Entreprises');
 
 const RETURN_TO = '/hq/businesses';
 
@@ -231,7 +231,7 @@ export default async function HqBusinesses({
 
   return (
     <HqShell
-      title="Businesses"
+      title="Entreprises"
       actions={
         <ActForm returnTo={RETURN_TO}>
           <ActButton
@@ -283,9 +283,10 @@ export default async function HqBusinesses({
       <Part title="Cette semaine" total={inSession}>
         {inSession === 0 && (
           <Text variant="c1" className="mt-4 max-w-2xl">
-            Rien à traiter aujourd’hui. La veille écrit ici les boîtes prêtes à
-            contacter : elle tourne seule le lundi à 8 h, et « Lancer la veille
-            » la démarre tout de suite. Les relances reviennent à leur date.
+            Rien à traiter aujourd’hui. La veille écrit ici les entreprises
+            prêtes à contacter : elle tourne seule le lundi à 8 h, et « Lancer
+            la veille » la démarre tout de suite. Les relances reviennent à leur
+            date.
           </Text>
         )}
         <Group title="Relances à faire" total={week.followUps.length}>
@@ -300,7 +301,7 @@ export default async function HqBusinesses({
       </Part>
 
       {bundles.length > inSession && (
-        <Part title="Les autres boîtes" total={bundles.length - inSession}>
+        <Part title="Les autres entreprises" total={bundles.length - inSession}>
           <Group title="Plus tard" total={week.later.length}>
             <Rows views={week.later} />
           </Group>
@@ -315,7 +316,7 @@ export default async function HqBusinesses({
       <div className="mt-16 grid gap-4 lg:grid-cols-2">
         <Surface as="section" radius="2xl">
           <Text as="h2" variant="h6">
-            Ajouter une boîte
+            Ajouter une entreprise
           </Text>
           <ActForm returnTo={RETURN_TO} className="mt-4 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">

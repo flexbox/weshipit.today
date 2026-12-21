@@ -30,7 +30,7 @@ export function BetBanner({ bet }: { bet: BetCounters }) {
     <section aria-label="Le pari">
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
         <Counter label="Lundis tenus" value={bet.weeksHeld} />
-        <Counter label="Boîtes contactées" value={bet.contacted} />
+        <Counter label="Entreprises contactées" value={bet.contacted} />
         <Counter label="Réponses" value={bet.replies} />
         <Counter label="Appels" value={bet.calls} />
         <Counter label="Clientes" value={bet.customers} />

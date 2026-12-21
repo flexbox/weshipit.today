@@ -121,7 +121,7 @@ export async function loadBundle(
 
 async function requireBundle(db: Db, id: string): Promise<BusinessBundle> {
   const bundle = await loadBundle(db, id);
-  if (!bundle) throw new BusinessError('Boîte introuvable.');
+  if (!bundle) throw new BusinessError('Entreprise introuvable.');
   return bundle;
 }
 
@@ -298,7 +298,7 @@ export async function upsertJobPosting(
   if (readError) throw readError;
   if (existing && existing.business_id !== input.business_id) {
     throw new BusinessError(
-      'Cette offre est déjà rattachée à une autre boîte.',
+      'Cette offre est déjà rattachée à une autre entreprise.',
     );
   }
 
@@ -410,7 +410,7 @@ export async function upsertContact(
     if (!existing) {
       if (bundle.contacts.length >= MAX_CONTACTS_PER_BUSINESS) {
         throw new BusinessError(
-          `Déjà ${MAX_CONTACTS_PER_BUSINESS} contacts pour cette boîte : c’est le maximum.`,
+          `Déjà ${MAX_CONTACTS_PER_BUSINESS} contacts pour cette entreprise : c’est le maximum.`,
         );
       }
       if (wantsPrimary) await demoteOtherPrimary(db, input.business_id);
@@ -486,7 +486,7 @@ export async function setBusinessAction(
   const { business } = bundle;
   if (business.status !== 'prospect' && business.status !== 'contacted') {
     throw new BusinessError(
-      `Aucun message à préparer pour une boîte au statut « ${business.status} ».`,
+      `Aucun message à préparer pour une entreprise au statut « ${business.status} ».`,
     );
   }
   const primary = primaryContact(bundle.contacts);
@@ -520,7 +520,7 @@ export async function setBusinessAction(
   if (business.status === 'contacted') {
     if (!open || open.kind === 'first_message' || open.kind === 'reminder') {
       throw new BusinessError(
-        'Aucune relance ouverte pour cette boîte : rien à rédiger.',
+        'Aucune relance ouverte pour cette entreprise : rien à rédiger.',
       );
     }
     const { data, error } = await db
@@ -861,7 +861,7 @@ export async function markReplied(
 ) {
   const bundle = await requireBundle(db, businessId);
   if (!['contacted', 'no_reply'].includes(bundle.business.status)) {
-    throw new BusinessError('Cette boîte n’attend pas de réponse.');
+    throw new BusinessError('Cette entreprise n’attend pas de réponse.');
   }
   await setStatus(db, bundle, 'in_discussion', {}, now);
   await logActivity(db, businessId, 'replied', 'owner');
@@ -872,7 +872,9 @@ export async function markReplied(
 export async function bookCall(db: Db, businessId: string, now = new Date()) {
   const bundle = await requireBundle(db, businessId);
   if (['disqualified', 'prospect'].includes(bundle.business.status)) {
-    throw new BusinessError('Un appel se note sur une boîte déjà contactée.');
+    throw new BusinessError(
+      'Un appel se note sur une entreprise déjà contactée.',
+    );
   }
   if (bundle.business.status !== 'customer') {
     await setStatus(db, bundle, 'in_discussion', {}, now);
