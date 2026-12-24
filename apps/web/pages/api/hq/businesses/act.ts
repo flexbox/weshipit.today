@@ -25,6 +25,7 @@ import {
   type Db,
   disqualify,
   findContactEmail,
+  findDecisionMakers,
   loadBundle,
   markCustomer,
   markDone,
@@ -243,6 +244,15 @@ const HANDLERS: Record<string, Handler> = {
     const { message } = await findContactEmail(
       db,
       uuid.parse(body.contactId),
+      'owner',
+    );
+    return { notice: message };
+  },
+
+  async find_decision_makers(db, body) {
+    const { message } = await findDecisionMakers(
+      db,
+      uuid.parse(body.businessId),
       'owner',
     );
     return { notice: message };

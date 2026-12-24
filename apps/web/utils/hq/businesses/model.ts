@@ -102,6 +102,8 @@ export const ACTIVITY_TYPES = [
   'posting_revived',
   'email_found',
   'email_not_found',
+  'contacts_found',
+  'contacts_not_found',
   'message_sent',
   'replied',
   'call_booked',

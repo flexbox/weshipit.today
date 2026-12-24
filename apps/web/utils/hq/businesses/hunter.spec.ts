@@ -146,4 +146,101 @@ describe('Hunter client', () => {
       ).account(),
     ).resolves.toMatchObject({ searchesRemaining: 12 });
   });
+
+  describe('Domain Search', () => {
+    const search = {
+      domain: 'example.com',
+      jobTitles: ['CTO', 'Co-founder'],
+      limit: 2,
+    };
+
+    it('filters by job title with a small limit, key in a header', async () => {
+      const fetchImpl = fakeFetch(200, { data: { emails: [] } });
+      await createHunterClient('secret-key', fetchImpl).searchDomain(search);
+      const [url, init] = fetchImpl.mock.calls[0];
+      expect(String(url)).toBe(
+        'https://api.hunter.io/v2/domain-search?domain=example.com&job_titles=CTO%2CCo-founder&limit=2&type=personal',
+      );
+      expect(init.headers['X-API-KEY']).toBe('secret-key');
+    });
+
+    it('reads named people, their sources and what it cost', async () => {
+      const fetchImpl = fakeFetch(
+        200,
+        {
+          data: {
+            emails: [
+              {
+                confidence: 94,
+                first_name: 'Jane',
+                last_name: 'Doe',
+                linkedin: 'jane-doe',
+                position: 'Co-founder & CTO',
+                sources: [
+                  { still_on_page: false, uri: 'https://old.example.com/a' },
+                  { still_on_page: true, uri: 'https://example.com/team' },
+                ],
+                value: 'Jane@Example.com',
+                verification: { status: 'valid' },
+              },
+              // No name: dropped, but still charged.
+              { confidence: 80, first_name: null, value: 'x@example.com' },
+            ],
+          },
+        },
+        { 'X-Credits-Used': '2' },
+      );
+      await expect(
+        createHunterClient('k', fetchImpl).searchDomain(search),
+      ).resolves.toEqual({
+        credits: 2,
+        people: [
+          {
+            confidence: 94,
+            email: 'jane@example.com',
+            firstName: 'Jane',
+            lastName: 'Doe',
+            linkedin: 'https://www.linkedin.com/in/jane-doe',
+            position: 'Co-founder & CTO',
+            sources: ['https://example.com/team', 'https://old.example.com/a'],
+            verification: 'valid',
+          },
+        ],
+      });
+    });
+
+    it('counts 1 credit per address when the response says nothing', async () => {
+      const result = await createHunterClient(
+        'k',
+        fakeFetch(200, {
+          data: {
+            emails: [
+              { first_name: 'A', last_name: 'B', value: 'a@example.com' },
+              { first_name: 'C', last_name: 'D', value: 'c@example.com' },
+            ],
+          },
+        }),
+      ).searchDomain(search);
+      expect(result.credits).toBe(2);
+      expect(result.people).toHaveLength(2);
+    });
+
+    it('charges nothing when nobody is found', async () => {
+      await expect(
+        createHunterClient(
+          'k',
+          fakeFetch(200, { data: { emails: [] } }),
+        ).searchDomain(search),
+      ).resolves.toEqual({ credits: 0, people: [] });
+    });
+
+    it('turns a refused key into an auth error', async () => {
+      await expect(
+        createHunterClient(
+          'k',
+          fakeFetch(401, { errors: [{ details: 'bad key' }] }),
+        ).searchDomain(search),
+      ).rejects.toMatchObject({ kind: 'auth' });
+    });
+  });
 });

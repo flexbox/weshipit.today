@@ -1,4 +1,5 @@
 import {
+  type DomainSearchPerson,
   type FinderResult,
   HunterError,
   type HunterClient,
@@ -6,6 +7,10 @@ import {
 } from './hunter';
 import {
   budgetState,
+  decisionMakerLimit,
+  decisionMakerTitles,
+  emailStatusOf,
+  rankDecisionMakers,
   type GuardInput,
   lookUpEmail,
   monthlyBudget,
@@ -52,6 +57,7 @@ function mockHunter(
       if (verifier instanceof HunterError) throw verifier;
       return verifier;
     }),
+    searchDomain: jest.fn(),
   } satisfies HunterClient;
   const logUsage = jest.fn(async () => undefined);
   return { deps: { hunter, logUsage }, hunter, logUsage };
@@ -320,5 +326,120 @@ describe('lookUpEmail', () => {
       { error, ok: false, reason: 'hunter_error' },
     );
     expect(logUsage).not.toHaveBeenCalled();
+  });
+});
+
+describe('decision-makers', () => {
+  const person = (
+    position: string | null,
+    confidence = 80,
+  ): DomainSearchPerson => ({
+    confidence,
+    email: `${position ?? 'x'}@example.com`.replace(/\s/g, ''),
+    firstName: 'Jane',
+    lastName: position ?? 'Doe',
+    linkedin: null,
+    position,
+    sources: [],
+    verification: null,
+  });
+
+  it('asks for the titles the headcount calls for', () => {
+    expect(decisionMakerTitles(12)).toEqual(['CTO', 'Co-founder', 'CEO']);
+    expect(decisionMakerTitles(120)).toEqual([
+      'CTO',
+      'VP Engineering',
+      'Head of Mobile',
+      'Engineering Manager',
+    ]);
+    expect(decisionMakerTitles(800)).toEqual([
+      'Head of Mobile',
+      'Engineering Manager',
+    ]);
+    expect(decisionMakerTitles(null)).toEqual([
+      'CTO',
+      'VP Engineering',
+      'Head of Mobile',
+      'Engineering Manager',
+      'Co-founder',
+      'CEO',
+    ]);
+  });
+
+  it('puts the best title first, then the surest address', () => {
+    const titles = decisionMakerTitles(12);
+    const ranked = rankDecisionMakers(
+      [
+        person('CEO', 99),
+        person('Co-founder & CTO', 70),
+        person('Head of Sales', 95),
+        person('Cofondatrice', 90),
+      ],
+      titles,
+    );
+    expect(ranked.map((p) => p.position)).toEqual([
+      'Co-founder & CTO',
+      'Cofondatrice',
+      'CEO',
+      'Head of Sales',
+    ]);
+  });
+
+  const limitInput = (
+    overrides: Partial<Parameters<typeof decisionMakerLimit>[0]> = {},
+  ) => ({
+    businessStatus: 'prospect',
+    contactCount: 0,
+    lastSearchAt: null,
+    now: NOW,
+    remaining: 50,
+    ...overrides,
+  });
+
+  it('returns two people at most, fewer when slots or credits are short', () => {
+    expect(decisionMakerLimit(limitInput())).toEqual({ limit: 2, ok: true });
+    expect(decisionMakerLimit(limitInput({ contactCount: 2 }))).toEqual({
+      limit: 1,
+      ok: true,
+    });
+    expect(decisionMakerLimit(limitInput({ remaining: 1.5 }))).toEqual({
+      limit: 1,
+      ok: true,
+    });
+  });
+
+  it('refuses before any call when a rule says no', () => {
+    expect(
+      decisionMakerLimit(limitInput({ businessStatus: 'disqualified' })),
+    ).toEqual({ ok: false, reason: 'disqualified' });
+    expect(decisionMakerLimit(limitInput({ contactCount: 3 }))).toEqual({
+      ok: false,
+      reason: 'contacts_full',
+    });
+    expect(
+      decisionMakerLimit(limitInput({ lastSearchAt: daysAgo(30) })),
+    ).toEqual({ ok: false, reason: 'searched_recently' });
+    expect(decisionMakerLimit(limitInput({ remaining: 0.5 }))).toEqual({
+      ok: false,
+      reason: 'budget_exhausted',
+    });
+  });
+
+  it('searches again once the 90 days have passed', () => {
+    expect(
+      decisionMakerLimit(limitInput({ lastSearchAt: daysAgo(91) })),
+    ).toEqual({ limit: 2, ok: true });
+  });
+
+  it('counts an address as verified when Hunter says valid or scores 90+', () => {
+    expect(emailStatusOf({ confidence: 60, verification: 'valid' })).toBe(
+      'verified',
+    );
+    expect(emailStatusOf({ confidence: 92, verification: null })).toBe(
+      'verified',
+    );
+    expect(emailStatusOf({ confidence: 80, verification: 'accept_all' })).toBe(
+      'found_unverified',
+    );
   });
 });

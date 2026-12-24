@@ -1,10 +1,12 @@
 import {
+  DOMAIN_SEARCH_CREDITS_PER_EMAIL,
+  type DomainSearchPerson,
   FINDER_CREDITS,
   HunterError,
   VERIFIER_CREDITS,
   type HunterClient,
 } from './hunter';
-import { DAY_MS, type EmailStatus } from './model';
+import { DAY_MS, type EmailStatus, MAX_CONTACTS_PER_BUSINESS } from './model';
 
 /**
  * The guard in front of every Hunter call. Hunter credits are few (50 a
@@ -219,4 +221,129 @@ export async function lookUpEmail(
     }
     throw error;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Decision-makers (Domain Search)                                      */
+/* ------------------------------------------------------------------ */
+
+/** At most this many people per search: each one costs a credit. */
+export const DECISION_MAKERS_PER_SEARCH = 2;
+/** One search per business in this many days, whatever it returned. */
+export const DOMAIN_SEARCH_COOLDOWN_DAYS = 90;
+
+/**
+ * The titles asked of Hunter, best first, from the headcount (the same
+ * targeting as the Monday task). Hunter matches equivalents: "CTO" also
+ * finds "Co-founder & CTO".
+ */
+export function decisionMakerTitles(headcount: number | null): string[] {
+  if (headcount !== null && headcount < 50) {
+    return ['CTO', 'Co-founder', 'CEO'];
+  }
+  if (headcount !== null && headcount > 300) {
+    return ['Head of Mobile', 'Engineering Manager'];
+  }
+  const mid = [
+    'CTO',
+    'VP Engineering',
+    'Head of Mobile',
+    'Engineering Manager',
+  ];
+  // Unknown size: a small company's founders are worth a try too.
+  return headcount === null ? [...mid, 'Co-founder', 'CEO'] : mid;
+}
+
+const TITLE_PATTERNS: Record<string, RegExp> = {
+  CEO: /\b(ceo|chief executive)\b/i,
+  'Co-founder': /\b(co-?founder|cofondat|fondat|founder)/i,
+  CTO: /\b(cto|chief technology)\b/i,
+  'Engineering Manager': /\bengineering manager\b/i,
+  'Head of Mobile': /\bhead of (mobile|apps?)\b/i,
+  'VP Engineering': /\b(vp|vice president)\b.*\bengineering\b/i,
+};
+
+/** Rank of a position in the titles asked: lower is better. */
+function titleRank(position: string | null, titles: readonly string[]): number {
+  if (!position) return titles.length;
+  const index = titles.findIndex((title) =>
+    (TITLE_PATTERNS[title] ?? new RegExp(title, 'i')).test(position),
+  );
+  return index === -1 ? titles.length : index;
+}
+
+/** The people, best decision-maker first, then the surest address. */
+export function rankDecisionMakers(
+  people: readonly DomainSearchPerson[],
+  titles: readonly string[],
+): DomainSearchPerson[] {
+  return [...people].sort(
+    (a, b) =>
+      titleRank(a.position, titles) - titleRank(b.position, titles) ||
+      b.confidence - a.confidence,
+  );
+}
+
+export type DecisionMakerRefusal =
+  | 'disqualified'
+  | 'contacts_full'
+  | 'searched_recently'
+  | 'budget_exhausted'
+  | 'not_configured';
+
+export const DECISION_MAKER_REFUSAL_LABELS: Record<
+  DecisionMakerRefusal,
+  string
+> = {
+  budget_exhausted:
+    'Budget Hunter du mois épuisé : chercher le décideur sur le web, ou réessayer le mois prochain.',
+  contacts_full: `Déjà ${MAX_CONTACTS_PER_BUSINESS} contacts pour cette entreprise : c’est le maximum.`,
+  disqualified: 'Entreprise écartée : aucune recherche.',
+  not_configured: 'Hunter n’est pas configuré (HUNTER_API_KEY).',
+  searched_recently: `Hunter a déjà cherché les décideurs de cette entreprise il y a moins de ${DOMAIN_SEARCH_COOLDOWN_DAYS} jours.`,
+};
+
+export interface DecisionMakerGuardInput {
+  businessStatus: string;
+  contactCount: number;
+  /** Last Domain Search for this business, null when never. */
+  lastSearchAt: string | null;
+  remaining: number;
+  now: Date;
+}
+
+/**
+ * How many people the search may return (its limit, so its highest cost),
+ * or why it may not run. Checked before any call.
+ */
+export function decisionMakerLimit(
+  input: DecisionMakerGuardInput,
+): { ok: true; limit: number } | { ok: false; reason: DecisionMakerRefusal } {
+  if (input.businessStatus === 'disqualified') {
+    return { ok: false, reason: 'disqualified' };
+  }
+  const slots = MAX_CONTACTS_PER_BUSINESS - input.contactCount;
+  if (slots <= 0) return { ok: false, reason: 'contacts_full' };
+  if (
+    input.lastSearchAt &&
+    input.now.getTime() - new Date(input.lastSearchAt).getTime() <
+      DOMAIN_SEARCH_COOLDOWN_DAYS * DAY_MS
+  ) {
+    return { ok: false, reason: 'searched_recently' };
+  }
+  const affordable = Math.floor(
+    input.remaining / DOMAIN_SEARCH_CREDITS_PER_EMAIL,
+  );
+  const limit = Math.min(DECISION_MAKERS_PER_SEARCH, slots, affordable);
+  if (limit < 1) return { ok: false, reason: 'budget_exhausted' };
+  return { limit, ok: true };
+}
+
+/** At or above this score, or valid for Hunter, an address is verified. */
+export function emailStatusOf(
+  person: Pick<DomainSearchPerson, 'confidence' | 'verification'>,
+): Extract<EmailStatus, 'verified' | 'found_unverified'> {
+  return person.verification === 'valid' || person.confidence >= VERIFIED_SCORE
+    ? 'verified'
+    : 'found_unverified';
 }

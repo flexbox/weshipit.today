@@ -203,6 +203,14 @@ export function activityLabel(type: string, detail: unknown): string {
       return data.claimed
         ? 'Hunter : cette personne a demandé à ne plus être traitée'
         : 'Hunter n’a pas trouvé d’email';
+    case 'contacts_found': {
+      const names = Array.isArray(data.names)
+        ? data.names.map((name) => text(name)).filter(Boolean)
+        : [];
+      return `Décideurs trouvés par Hunter${names.length ? ` : ${names.join(', ')}` : ''}`;
+    }
+    case 'contacts_not_found':
+      return 'Hunter n’a pas trouvé de décideur';
     case 'message_sent':
       return `${KINDS[text(data.kind)] ?? 'Message'} envoyé${
         data.channel === 'linkedin' ? ' sur LinkedIn' : ' par email'
