@@ -1,10 +1,21 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../database.types';
 import { isLinkedinUrl } from './freshness';
-import { getHunter, type HunterClient } from './hunter';
+import {
+  type DomainSearchPerson,
+  getHunter,
+  HunterError,
+  type HunterClient,
+} from './hunter';
 import {
   type BudgetState,
   budgetState,
+  DECISION_MAKER_REFUSAL_LABELS,
+  type DecisionMakerRefusal,
+  decisionMakerLimit,
+  decisionMakerTitles,
+  emailStatusOf,
+  rankDecisionMakers,
   lookUpEmail,
   type LookupOutcome,
   monthlyBudget,
@@ -711,6 +722,194 @@ export async function findContactEmail(
         ? 'Cette personne a demandé à Hunter de ne plus traiter ses données : pas d’email, LinkedIn seulement.'
         : 'Hunter n’a rien trouvé : passer par LinkedIn.',
     outcome,
+  };
+}
+
+export type FindDecisionMakersResult = {
+  /** The contacts added, best first; empty when refused or none found. */
+  added: BusinessContact[];
+  refused: DecisionMakerRefusal | 'hunter_error' | null;
+  credits: number;
+  /** One sentence for the person or the task that asked. */
+  message: string;
+  budget: HunterBudget;
+};
+
+/** Where the contact's name and title can be checked: a public page, else Hunter. */
+const hunterSourceOf = (person: DomainSearchPerson, domain: string) =>
+  person.sources[0] ?? `https://hunter.io/search/${domain}`;
+
+/**
+ * Asks Hunter for a business's decision-makers (a Domain Search filtered by
+ * the titles its headcount calls for), behind the budget guard, and records
+ * up to two of them with their email. The best one becomes the primary
+ * contact when the business has none. A refusal or an outage changes
+ * nothing: the web search stays the way in.
+ */
+export async function findDecisionMakers(
+  db: Db,
+  businessId: string,
+  actor: ActivityActor,
+  {
+    hunter = getHunter(),
+    now = new Date(),
+  }: { hunter?: HunterClient | null; now?: Date } = {},
+): Promise<FindDecisionMakersResult> {
+  const bundle = await requireBundle(db, businessId);
+  const { business } = bundle;
+
+  const { data: lastSearch, error: lastError } = await db
+    .from('hunter_usage')
+    .select('created_at')
+    .eq('business_id', businessId)
+    .eq('endpoint', 'domain-search')
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (lastError) throw lastError;
+
+  const before = await getHunterBudget(db, { askHunter: true, hunter, now });
+  const refuse = (
+    reason: DecisionMakerRefusal | 'hunter_error',
+    message: string,
+  ): FindDecisionMakersResult => ({
+    added: [],
+    budget: before,
+    credits: 0,
+    message,
+    refused: reason,
+  });
+
+  const guard = decisionMakerLimit({
+    businessStatus: business.status,
+    contactCount: bundle.contacts.length,
+    lastSearchAt: lastSearch?.created_at ?? null,
+    now,
+    remaining: before.remaining,
+  });
+  if (!hunter) {
+    return refuse(
+      'not_configured',
+      DECISION_MAKER_REFUSAL_LABELS.not_configured,
+    );
+  }
+  if (!guard.ok) {
+    return refuse(guard.reason, DECISION_MAKER_REFUSAL_LABELS[guard.reason]);
+  }
+
+  const titles = decisionMakerTitles(business.headcount);
+  let found: Awaited<ReturnType<HunterClient['searchDomain']>>;
+  try {
+    found = await hunter.searchDomain({
+      domain: business.domain,
+      jobTitles: titles,
+      limit: guard.limit,
+    });
+  } catch (error) {
+    if (!(error instanceof HunterError)) throw error;
+    return refuse(
+      'hunter_error',
+      `Hunter ne répond pas (${error.kind}) : chercher le décideur sur le web, ou réessayer plus tard.`,
+    );
+  }
+  // Recorded even at 0 credits: it starts the 90 days before a new search.
+  const { error: usageError } = await db.from('hunter_usage').insert({
+    business_id: businessId,
+    credits: found.credits,
+    endpoint: 'domain-search',
+  });
+  if (usageError) throw usageError;
+
+  const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+  const known = (person: DomainSearchPerson) =>
+    bundle.contacts.some(
+      (contact) =>
+        same(contact.first_name, person.firstName) &&
+        same(contact.last_name, person.lastName),
+    );
+  const people = rankDecisionMakers(found.people, titles).filter(
+    (person) => !known(person),
+  );
+
+  const added: BusinessContact[] = [];
+  let hasPrimary = bundle.contacts.some((contact) => contact.is_primary);
+  for (const person of people) {
+    if (bundle.contacts.length + added.length >= MAX_CONTACTS_PER_BUSINESS) {
+      break;
+    }
+    const row = {
+      business_id: businessId,
+      email: person.email,
+      email_status: emailStatusOf(person),
+      first_name: person.firstName,
+      hunter_checked_at: now.toISOString(),
+      hunter_score: Math.round(person.confidence),
+      is_primary: !hasPrimary,
+      last_name: person.lastName,
+      linkedin_url:
+        person.linkedin && isLinkedinUrl(person.linkedin)
+          ? person.linkedin
+          : null,
+      source: 'hunter' as const,
+      source_fetched_at: now.toISOString(),
+      source_url: hunterSourceOf(person, business.domain),
+      title: person.position,
+    };
+    let { data, error } = await db
+      .from('business_contacts')
+      .insert(row)
+      .select('*')
+      .single();
+    // A LinkedIn profile already on another contact: keep the person without it.
+    if (error?.code === UNIQUE_VIOLATION && row.linkedin_url) {
+      ({ data, error } = await db
+        .from('business_contacts')
+        .insert({ ...row, linkedin_url: null })
+        .select('*')
+        .single());
+    }
+    if (error?.code === UNIQUE_VIOLATION) continue;
+    if (error) throw error;
+    if (data) {
+      added.push(data);
+      hasPrimary = true;
+    }
+  }
+
+  await logActivity(
+    db,
+    businessId,
+    added.length ? 'contacts_found' : 'contacts_not_found',
+    actor,
+    {
+      credits: found.credits,
+      names: added.map((contact) =>
+        [`${contact.first_name} ${contact.last_name}`, contact.title]
+          .filter(Boolean)
+          .join(', '),
+      ),
+      titles,
+    },
+  );
+  if (added.length) await syncBusiness(db, businessId, now);
+
+  const budget = await getHunterBudget(db, { hunter, now });
+  return {
+    added,
+    budget,
+    credits: found.credits,
+    message: added.length
+      ? `${added.length === 1 ? 'Un décideur trouvé' : `${added.length} décideurs trouvés`} par Hunter : ${added
+          .map((contact) =>
+            contact.title
+              ? `${contact.first_name} ${contact.last_name} (${contact.title})`
+              : `${contact.first_name} ${contact.last_name}`,
+          )
+          .join(', ')}.`
+      : found.people.length
+        ? 'Hunter n’a trouvé que des personnes déjà enregistrées.'
+        : 'Hunter n’a trouvé aucun décideur : chercher sur le web (page équipe, article, conférence).',
+    refused: null,
   };
 }
 

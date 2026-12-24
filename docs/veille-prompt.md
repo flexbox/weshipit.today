@@ -47,17 +47,26 @@ Selon l'effectif :
 - plus de 300 : Head of Mobile ou Engineering Manager Mobile.
 Le CPO vient en second, si l'offre parle de roadmap produit. Trois contacts au
 plus par boîte, un seul principal.
-Il te faut une page publique où le nom et le poste sont écrits (page équipe,
-article, interview, conférence). Sans cette page, pas de contact.
+Commence par find_decision_makers (voir l'étape 4) : Hunter cherche lui-même
+le décideur et son email. S'il refuse ou ne trouve personne, cherche sur le
+web : il te faut une page publique où le nom et le poste sont écrits (page
+équipe, article, interview, conférence). Sans cette page, pas de contact.
 
 ÉTAPE 4 — ÉCRIRE DANS HQ
 Pour chaque boîte, dans cet ordre :
 1. upsert_business : domaine, nom, ville, effectif, preuve React Native.
+   L'effectif choisit les postes que Hunter cherche : donne-le dès que tu le
+   connais.
 2. upsert_job_posting : une fois par offre.
-3. upsert_business_contact : le décideur, avec source_url.
-4. find_contact_email : une seule fois par boîte, pour le contact principal, et
-   seulement s'il reste du budget Hunter. Si HQ refuse ou ne trouve rien, ce
-   n'est pas une erreur : le message partira par LinkedIn.
+3. find_decision_makers, si la boîte n'a pas encore de contact. HQ demande à
+   Hunter les décideurs qui correspondent à l'effectif et en enregistre deux
+   au plus, avec leur email (1 crédit par personne trouvée, une recherche tous
+   les 90 jours par boîte). Si HQ refuse ou si Hunter ne trouve personne, ce
+   n'est pas une erreur : passe au point 4.
+4. Seulement sans décideur après le point 3 : upsert_business_contact (le
+   décideur trouvé sur le web, avec source_url), puis find_contact_email, une
+   seule fois, pour le contact principal, et seulement s'il reste du budget
+   Hunter. Si HQ refuse ou ne trouve rien, le message partira par LinkedIn.
 5. set_business_action : la raison (signal) et le brouillon.
 Si une offre déjà dans HQ a disparu du site, signale-la avec
 upsert_job_posting et seen: "expired".
@@ -79,8 +88,8 @@ upsert_job_posting et seen: "expired".
 RÈGLES
 - N'invente jamais une URL, un nom, un poste ou un email. Ce que tu ne sais
   pas reste vide.
-- Ne devine pas un email à partir d'un format. Seul find_contact_email en
-  cherche un.
+- Ne devine pas un email à partir d'un format. Seuls find_decision_makers et
+  find_contact_email en cherchent un.
 - Si un outil HQ refuse une valeur, lis le message, corrige, et réessaie une
   fois. Ensuite passe à la boîte suivante.
 - Si le connecteur HQ ne répond pas, arrête-toi et dis-le en première ligne du

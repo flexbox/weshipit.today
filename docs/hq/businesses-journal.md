@@ -271,6 +271,24 @@ Deux décisions de David, qui changent la spec sur ces points.
 
 **Pas encore vérifié** : le message d'une réservation qui n'a pas pu être rendue (pas de panne de base à la demande). Et un vrai lancement. Il faut le jeton, que seul David peut générer, et un lancement écrit dans la base de production et peut dépenser des crédits Hunter. La doc ne dit pas si une tâche créée sur claude.ai sans dépôt de code accepte un déclencheur API.
 
+## Hunter trouve le décideur (2026-12-24)
+
+Décision de David : quand la veille ne trouve pas le décideur sur le web, Hunter le cherche. Les 17 boîtes « en préparation » attendaient toutes un contact. La v1 excluait la Domain Search de Hunter pour garder les crédits ; cette exclusion est levée.
+
+- **Deux déclencheurs** : l'outil MCP `find_decision_makers`, que la veille appelle avant de chercher sur le web, et le bouton « Trouver les décideurs » sur la fiche d'une boîte.
+- **Deux personnes au plus par recherche.** À partir du 2027-01-12, une Domain Search filtrée par poste coûte 1 crédit par email renvoyé (1 pour 10 avant). HQ compte toujours 1 crédit par email quand Hunter ne dit pas ce qu'il a facturé : le budget n'est jamais sous-estimé.
+
+**Choix techniques (Claude)**
+
+- Les postes demandés suivent l'effectif, comme le ciblage de la veille : moins de 50 personnes, CTO, cofondateur, CEO ; de 50 à 300, CTO, VP Engineering, Head of Mobile, Engineering Manager ; plus de 300, Head of Mobile, Engineering Manager ; effectif inconnu, les six. HQ classe ensuite les réponses par poste, puis par fiabilité de l'email ; le meilleur devient contact principal s'il n'y en a pas.
+- **Une recherche par boîte tous les 90 jours, quel que soit le résultat.** Chaque recherche laisse une ligne dans `hunter_usage`, même à 0 crédit, et une dans l'historique (`contacts_found` ou `contacts_not_found`). D'où la migration `20261224120000`, qui élargit les deux contraintes.
+- La source d'un contact Hunter est la première page publique où Hunter a vu l'email (encore en ligne de préférence), sinon la page Hunter du domaine. `source` vaut `hunter`. Le profil LinkedIn donné par Hunter est gardé s'il pointe vers linkedin.com et n'est pas déjà sur un autre contact.
+- Une personne déjà enregistrée (même prénom et nom, opposée ou non) n'est ni recréée ni modifiée. Hunter ne renvoie que des adresses nominatives (`type=personal`) ; une adresse sans nom est écartée, mais elle est facturée.
+
+**Vérifié** (2026-12-24) : tests unitaires du client (requête, lecture des sources, crédits) et des règles (postes, classement, limite, refus). Contre une base PostgreSQL locale avec toutes les migrations et un faux Hunter : deux décideurs enregistrés, le CTO principal devant le CEO, statut d'email, source, profil LinkedIn, crédits déduits du budget, ligne d'historique ; seconde recherche refusée (90 jours) sans appel à Hunter ; recherche vide notée à 0 crédit et bloquant la suivante. La migration et son annulation passent, dans les deux sens.
+
+**Pas encore vérifié** : une vraie Domain Search avec la clé de production, et donc le format exact de la réponse de Hunter (il vient de sa doc, lue le 2026-12-24).
+
 ## Questions ouvertes
 
-- Le connecteur personnalisé de claude.ai : la doc (lue le 2026-12-14) dit qu'un en-tête `authorization` fixe est possible sur toutes les offres. Ce n'est pas testé, et la doc ne dit pas si une tâche planifiée peut utiliser un connecteur personnalisé. À vérifier au branchement. Si ce n'est pas possible, il faudra ajouter une connexion OAuth à HQ.
+- Le connecteur personnalisé de claude.ai : branché le 2026-12-24 avec une clé API (« Connected »), et ajouté à la tâche planifiée Claude Code. Reste à voir la tâche écrire en base un lundi.

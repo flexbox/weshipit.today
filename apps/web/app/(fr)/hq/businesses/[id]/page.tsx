@@ -1,4 +1,8 @@
-import { MagnifyingGlassIcon, PlusIcon } from '@heroicons/react/20/solid';
+import {
+  MagnifyingGlassIcon,
+  PlusIcon,
+  UserGroupIcon,
+} from '@heroicons/react/20/solid';
 import { Badge } from '@weshipit/ui/badge/badge';
 import { LinkButton } from '@weshipit/ui/button/link-button';
 import { Input, Label, Textarea } from '@weshipit/ui/field/field';
@@ -425,9 +429,32 @@ export default async function HqBusiness({
                 </li>
               ))}
             </ul>
+            {budget.configured &&
+              status !== 'disqualified' &&
+              bundle.contacts.length < MAX_CONTACTS_PER_BUSINESS && (
+                <ActForm
+                  returnTo={returnTo}
+                  businessId={bundle.business.id}
+                  className="mt-5"
+                >
+                  <ActButton
+                    intent="find_decision_makers"
+                    size="sm"
+                    pendingLabel="Recherche…"
+                    icon={
+                      <UserGroupIcon
+                        className="size-4 shrink-0"
+                        aria-hidden="true"
+                      />
+                    }
+                  >
+                    Trouver les décideurs
+                  </ActButton>
+                </ActForm>
+              )}
             <p className={`mt-5 text-sm ${muted}`}>
               {budget.configured
-                ? `Hunter : ${budget.used}/${budget.budget} crédits ce mois-ci.`
+                ? `Hunter : ${budget.used}/${budget.budget} crédits ce mois-ci. « Trouver les décideurs » coûte 1 crédit par personne trouvée, 2 au plus.`
                 : 'Hunter : non configuré.'}
             </p>
             {bundle.contacts.length < MAX_CONTACTS_PER_BUSINESS && (

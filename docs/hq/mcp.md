@@ -2,7 +2,7 @@
 
 HQ expose un serveur MCP à l'adresse `https://weshipit.today/api/mcp`. La tâche planifiée du lundi s'y connecte pour lire les boîtes déjà suivies et écrire ce qu'elle trouve. Le code est dans `apps/web/utils/hq/businesses/mcp-server.ts`, la route dans `apps/web/pages/api/mcp.ts`.
 
-> **Non testé avec claude.ai.** Le serveur a été vérifié en local avec des appels HTTP (refus sans jeton, `initialize`, `tools/list`, `tools/call`). Le branchement comme connecteur sur claude.ai et son usage depuis une tâche planifiée restent à vérifier au premier essai. La doc de claude.ai ne dit pas si une tâche planifiée peut utiliser un connecteur personnalisé.
+> Branché sur claude.ai le 2026-12-24 : le connecteur est « Connected » et `list_businesses` / `get_hunter_budget` répondent depuis Claude. Une écriture faite par la tâche planifiée reste à constater au premier lundi.
 
 ## 1. Créer le jeton
 
@@ -19,9 +19,12 @@ Le jeton donne le droit d'écrire dans le CRM et de dépenser des crédits Hunte
 1. Ouvrir `claude.ai/customize/connectors`.
 2. **Add**, puis **Add custom connector**.
 3. URL : `https://weshipit.today/api/mcp`. Nom : `weshipit HQ`.
-4. Choisir **API key** (ou la section **Request headers**, selon la forme de la fenêtre) :
+4. Choisir **API key** comme **Sign-in method** (ou la section **Request headers**, selon la forme de la fenêtre). Sans ce choix, le connecteur s'enregistre en « Sign-in required » et **Connect** échoue avec « Couldn't reach weshipit HQ » : HQ n'a pas d'OAuth.
+
+   Avec **API key** :
    - nom de l'en-tête : `authorization` ;
    - valeur : `Bearer ` suivi du jeton, avec l'espace. Si la fenêtre propose **Send as → Authorization: Bearer**, saisir le jeton seul.
+
 5. **Add**.
 
 Les réglages d'authentification d'un connecteur ne se modifient pas après coup. Pour changer de jeton : supprimer le connecteur, puis le recréer.
@@ -58,15 +61,15 @@ Coller le contenu de [`docs/veille-prompt.md`](../veille-prompt.md) dans la tâc
 
 Le bouton en haut de `/hq/businesses` démarre la tâche du lundi tout de suite. HQ appelle le déclencheur API de la tâche ; la recherche tourne chez Claude, avec le prompt enregistré et le connecteur, comme un lundi.
 
-> **Non testé avec la vraie tâche.** Le bouton a été vérifié en local contre un faux service. La doc ne dit pas si une tâche créée sur claude.ai sans dépôt de code accepte un déclencheur API : à vérifier à l'étape 3.
+> Testé avec la vraie tâche le 2026-12-24 : le bouton lance l'exécution et affiche « Suivre sur claude.ai ».
 
 1. Pousser les deux migrations `20261217120000_hq_monday_task_launch` et `20261217130000_hq_monday_task_launch_link` (`bun nx db-push web` passe les deux). Elles ajoutent la date du dernier lancement et le lien vers son exécution. Sans elles, le bouton le dit et ne lance rien ; le reste de HQ marche.
-2. Sur claude.ai, ouvrir la tâche planifiée du lundi, puis **Edit**.
-3. Ajouter un déclencheur **API**, puis **Generate token**. Le jeton n'est affiché qu'une fois.
+2. Sur `claude.ai/code/routines`, ouvrir la tâche planifiée du lundi, puis **⋯** à côté de son nom et **Edit**. La tâche doit avoir un dépôt (`flexbox/weshipit.today`) : une tâche sans dépôt est une tâche de chat claude.ai, qui n'a pas de déclencheur API. Vérifié le 2026-12-24 : la première tâche, créée sans dépôt, n'avait pas l'option et a été recréée.
+3. Sur la ligne **Trigger**, **+** puis **API**, puis **Generate token**. Le jeton n'est affiché qu'une fois. Le connecteur `weshipit HQ` s'ajoute dans **Advanced settings → Connectors**.
 4. Sur Vercel, projet `weshipit-today`, environnement Production :
-   - `HQ_MONDAY_TASK_ID` : l'identifiant de la tâche, qui commence par `trig_`. Il est dans l'adresse de la tâche sur claude.ai.
+   - `HQ_MONDAY_TASK_ID` : l'identifiant de la tâche, qui commence par `trig_`. Il est dans la **Fire URL** affichée avec le jeton (`…/routines/trig_…/fire`).
    - `HQ_MONDAY_TASK_TOKEN` : le jeton.
-5. Redéployer.
+5. Redéployer. Attention : un **Redeploy** de Vercel est annulé quand le code n'a pas changé depuis le dernier build (`tools/vercel/ignore-build.sh`). Pour ne prendre que de nouvelles variables, déployer depuis le CLI une copie des fichiers de `main` sans `.git` (`git archive origin/main`), que le script d'ignore laisse construire.
 
 Le jeton ne sert qu'à lancer cette tâche. Il lance tout de même une exécution sur le compte Claude, qui écrit dans le CRM et peut dépenser des crédits Hunter : ne pas le coller dans un fichier du dépôt ni dans une conversation. Pour le changer, **Regenerate** dans la tâche (l'ancien cesse de marcher aussitôt), puis mettre le nouveau sur Vercel.
 
@@ -91,6 +94,7 @@ Sources : [Routines](https://code.claude.com/docs/en/routines) et [Fire a routin
 | `upsert_job_posting`      | Enregistrer une offre vue en ligne, ou signaler qu'elle a disparu. Une offre = une URL. |
 | `upsert_business_contact` | Enregistrer un décideur. La page publique où il a été trouvé est obligatoire.           |
 | `get_hunter_budget`       | Lire les crédits Hunter restants ce mois-ci.                                            |
+| `find_decision_makers`    | Demander à HQ de trouver avec Hunter deux décideurs au plus, avec leur email.           |
 | `find_contact_email`      | Demander à HQ de chercher l'email du contact principal avec Hunter.                     |
 | `set_business_action`     | Écrire la raison de contacter et le brouillon du message.                               |
 | `log_business_activity`   | Laisser une note dans l'historique d'une boîte.                                         |
@@ -103,5 +107,6 @@ Sources : [Routines](https://code.claude.com/docs/en/routines) et [Fire a routin
 - Modifier un contact qui a refusé d'être contacté.
 - Lire la clé Hunter. La tâche demande une recherche, HQ appelle Hunter et applique le budget.
 - Dépasser le budget Hunter du mois : HQ refuse, et le message partira par LinkedIn.
+- Relancer une recherche de décideurs sur une boîte déjà cherchée il y a moins de 90 jours.
 
 Rappeler un outil avec les mêmes valeurs ne crée pas de doublon. Une règle refusée revient à la tâche sous forme de texte, qu'elle peut lire et corriger.

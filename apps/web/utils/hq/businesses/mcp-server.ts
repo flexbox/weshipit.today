@@ -10,6 +10,7 @@ import {
   BusinessError,
   type Db,
   findContactEmail,
+  findDecisionMakers,
   getHunterBudget,
   loadBundle,
   loadBundles,
@@ -34,7 +35,7 @@ import { type BusinessView, viewOf } from './week';
  * The MCP server the Monday task talks to. It can read the businesses and
  * write what it found; it cannot send a message, delete anything, change a
  * status or reopen a business that was set aside. The Hunter key stays in
- * HQ: the task only asks HQ to look an email up.
+ * HQ: the task only asks HQ to look a decision-maker or an email up.
  */
 
 export const MCP_INSTRUCTIONS = `HQ est le CRM de prospection de weshipit.today. Tu y écris le résultat de la veille du lundi : des entreprises (« businesses ») qui recrutent en React Native, leurs offres, un décideur, et le brouillon du premier message. David relit et envoie lui-même.
@@ -42,7 +43,7 @@ export const MCP_INSTRUCTIONS = `HQ est le CRM de prospection de weshipit.today.
 Ordre des appels :
 1. list_businesses et get_hunter_budget, pour savoir ce qui existe déjà.
 2. D’abord terminer les entreprises « en préparation » (champ missing), puis en chercher de nouvelles. Objectif : 6 entreprises prêtes par semaine.
-3. Pour chaque entreprise : upsert_business → upsert_job_posting (une par offre) → upsert_business_contact (le décideur) → find_contact_email (si le budget le permet) → set_business_action (raison + brouillon).
+3. Pour chaque entreprise : upsert_business (avec l’effectif) → upsert_job_posting (une par offre) → find_decision_makers si elle n’a pas encore de contact (Hunter cherche le décideur et son email) → sinon, ou si Hunter ne trouve rien : upsert_business_contact (le décideur trouvé sur le web) puis find_contact_email → set_business_action (raison + brouillon).
 
 Règles :
 - Une entreprise = un domaine. Une offre = une URL. Rappeler un outil avec les mêmes valeurs ne crée pas de doublon.
@@ -50,7 +51,7 @@ Règles :
 - LinkedIn : ne garder que l’URL d’un profil trouvée par une recherche web publique. Ne pas ouvrir ni copier le contenu d’un profil.
 - Une entreprise au statut disqualified ne se rouvre pas : la laisser. Un contact opted_out ne se modifie plus.
 - Décideur visé selon l’effectif : moins de 50 personnes, CTO puis cofondateur ou CEO ; de 50 à 300, CTO, VP Engineering, Head of Mobile ou Engineering Manager Mobile ; plus de 300, Head of Mobile ou Engineering Manager Mobile. Le CPO en second si l’offre parle de roadmap produit. Trois contacts au plus par entreprise, un seul principal.
-- Hunter : un seul find_contact_email par entreprise, pour le contact principal. Si le budget est épuisé ou si rien n’est trouvé, le message partira par LinkedIn : écrire alors le brouillon sans objet.
+- Hunter : find_decision_makers une fois par entreprise (2 crédits au plus, une seule recherche tous les 90 jours), puis un seul find_contact_email par entreprise, pour un contact principal trouvé sur le web. Si le budget est épuisé ou si rien n’est trouvé, le message partira par LinkedIn : écrire alors le brouillon sans objet.
 - Brouillon : en français, court, sans jargon, signé « David — weshipit.today ». Offre en ligne depuis moins de 60 jours : proposer un renfort le temps du recrutement. Depuis 60 jours ou plus : poste non pourvu, proposer une mission. Ne pas écrire de mention de désinscription ni d’origine du contact : HQ les ajoute à chaque email.
 - Tu ne peux ni envoyer, ni supprimer, ni changer un statut.`;
 
@@ -334,7 +335,7 @@ export function createBusinessesMcpServer(db: Db): McpServer {
     {
       annotations: { readOnlyHint: true },
       description:
-        'Crédits Hunter restants ce mois-ci. À zéro, find_contact_email refuse : préparer alors un message LinkedIn.',
+        'Crédits Hunter restants ce mois-ci. À zéro, find_decision_makers et find_contact_email refusent : chercher le décideur sur le web et préparer un message LinkedIn.',
       inputSchema: {},
     },
     guarded(async (_args, now) => {
@@ -371,6 +372,38 @@ export function createBusinessesMcpServer(db: Db): McpServer {
         found: outcome.ok && Boolean(outcome.result.email),
         message,
         refused: !outcome.ok,
+      };
+    }),
+  );
+
+  server.registerTool(
+    'find_decision_makers',
+    {
+      description:
+        'Demande à Hunter les décideurs d’une entreprise (CTO, CEO, cofondateur, VP Engineering, Head of Mobile ou Engineering Manager, selon l’effectif) et les enregistre avec leur email : deux au plus, 1 crédit par personne trouvée. Le meilleur devient le contact principal s’il n’y en a pas. À appeler avant de chercher un décideur sur le web. HQ refuse si l’entreprise a déjà 3 contacts, si Hunter a déjà cherché il y a moins de 90 jours ou si le budget est épuisé. Un refus ou un résultat vide n’est pas une erreur : chercher alors sur le web.',
+      inputSchema: { business_id: z.string() },
+    },
+    guarded<{ business_id: string }>(async ({ business_id }, now) => {
+      const { added, budget, message, refused } = await findDecisionMakers(
+        db,
+        z
+          .string()
+          .regex(/^[0-9a-f-]{36}$/i)
+          .parse(business_id),
+        'task',
+        { now },
+      );
+      return {
+        contacts: added.map((contact) => ({
+          email_status: contact.email_status,
+          id: contact.id,
+          is_primary: contact.is_primary,
+          name: `${contact.first_name} ${contact.last_name}`,
+          title: contact.title,
+        })),
+        credits_remaining: budget.remaining,
+        message,
+        refused: refused !== null,
       };
     }),
   );
