@@ -1,22 +1,20 @@
 import {
   AuthorDisclosure,
-  Badge,
   Button,
   Container,
   Faq,
+  FitCheck,
+  Highlight,
   Icon,
   LinkButton,
   Section,
   Surface,
   Text,
-  FitCheck,
 } from '@weshipit/ui';
 
 import {
-  CalendarDaysIcon,
   CheckCircleIcon,
   CheckIcon,
-  TagIcon,
   UsersIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
@@ -102,10 +100,11 @@ function HeroSection() {
       className="relative overflow-hidden"
     >
       <Container size="lg" className="relative text-center">
-        <Badge variant="accent" className="mb-6">
-          <CalendarDaysIcon className="h-4 w-4" />
-          Sprint Incubateur Solopreneur — du 9 au 30 octobre 2026
-        </Badge>
+        <Text variant="h6" className="mb-6">
+          <Highlight tone="yellow">
+            Sprint Incubateur Solopreneur — du 9 au 30 octobre 2026
+          </Highlight>
+        </Text>
 
         <Text variant="h1" as="h1" className="mb-6 text-balance">
           Sprint <span className="text-accent">Solo SaaS</span>&nbsp;: construis
@@ -471,10 +470,9 @@ function OnLeFaitEnsembleSection() {
     <Section>
       <Container size="md">
         <Surface padding="xl" radius="2xl">
-          <Badge variant="neutral" size="sm" className="mb-4">
-            <UsersIcon className="h-3.5 w-3.5" />
-            Plus on est de fous
-          </Badge>
+          <Text variant="h6" className="mb-4">
+            <Highlight tone="yellow">Plus on est de fous</Highlight>
+          </Text>
           <Text variant="h3" as="h2" className="mb-3">
             Je fais ce Sprint aussi. On peut le faire en binôme.
           </Text>
@@ -572,10 +570,11 @@ function CtaFinalSection() {
           </div>
 
           <div className="relative px-8 py-16 text-center md:py-24">
-            <Badge variant="accent" className="mb-6">
-              <TagIcon className="h-4 w-4" />
-              Premier live le vendredi 9 octobre 2026
-            </Badge>
+            <Text variant="h6" className="mb-6">
+              <Highlight tone="yellow">
+                Premier live le vendredi 9 octobre 2026
+              </Highlight>
+            </Text>
             <Text variant="h2" as="h2" className="mb-6 text-balance">
               Fin octobre, ton SaaS tourne{' '}
               <span className="text-accent">avec de vrais utilisateurs</span>

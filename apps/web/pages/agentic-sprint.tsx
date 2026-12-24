@@ -1,15 +1,14 @@
 import {
   AuthorDisclosure,
-  Badge,
   Button,
   Container,
   Faq,
+  FitCheck,
   Highlight,
   Icon,
   Section,
   Surface,
   Text,
-  FitCheck,
 } from '@weshipit/ui';
 
 import {
@@ -672,10 +671,11 @@ function CtaFinalSection() {
           </div>
 
           <div className="relative px-8 py-16 text-center md:py-24">
-            <Badge variant="accent" className="mb-6">
-              <CalendarDaysIcon className="h-4 w-4" />
-              Batch 1 · {SPOTS} places · liste d&apos;attente ouverte
-            </Badge>
+            <Text variant="h6" className="mb-6">
+              <Highlight tone="yellow">
+                Batch 1 · {SPOTS} places · liste d&apos;attente ouverte
+              </Highlight>
+            </Text>
             <Text variant="h2" as="h2" className="mb-6 text-balance">
               Au batch 1, ton app a son premier agent.{' '}
               <span className="text-accent">Ou pas.</span>

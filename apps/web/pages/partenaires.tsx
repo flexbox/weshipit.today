@@ -1,19 +1,18 @@
 import {
   AuthorDisclosure,
-  Badge,
   Button,
   Container,
   CountUp,
   Faq,
+  FitCheck,
+  Highlight,
   Icon,
   Section,
   Surface,
   Text,
-  FitCheck,
 } from '@weshipit/ui';
 
 import {
-  BriefcaseIcon,
   CheckIcon,
   EnvelopeIcon,
   MegaphoneIcon,
@@ -79,10 +78,11 @@ function HeroSection() {
         {/* Same shape as the homepage hero: copy on the left, phone on the right. */}
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
-            <Badge variant="accent" className="mb-6">
-              <MicrophoneIcon className="h-4 w-4" />
-              Kit média · Le Cross Platform Show
-            </Badge>
+            <Text variant="h6" className="mb-6">
+              <Highlight tone="yellow">
+                Kit média · Le Cross Platform Show
+              </Highlight>
+            </Text>
 
             <Text variant="h1" as="h1" className="mb-6 text-balance">
               Accède aux équipes qui choisissent{' '}
@@ -775,10 +775,9 @@ function FinalCtaSection() {
           </div>
 
           <div className="relative px-8 py-16 text-center md:py-24">
-            <Badge variant="accent" className="mb-6">
-              <BriefcaseIcon className="h-4 w-4" />
-              Un seul sponsor par trimestre
-            </Badge>
+            <Text variant="h6" className="mb-6">
+              <Highlight tone="yellow">Un seul sponsor par trimestre</Highlight>
+            </Text>
             <Text variant="h2" as="h2" className="mb-6 text-balance">
               Construisons l&apos;activation{' '}
               <span className="text-accent">adaptée à ton objectif</span>

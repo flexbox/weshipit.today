@@ -1,15 +1,15 @@
 import {
   AuthorDisclosure,
-  Badge,
   Button,
   Container,
   Faq,
+  FitCheck,
+  Highlight,
   Icon,
   LinkButton,
   Section,
   Surface,
   Text,
-  FitCheck,
 } from '@weshipit/ui';
 
 import {
@@ -127,10 +127,11 @@ function HeroSection() {
       className="relative overflow-hidden"
     >
       <Container size="lg" className="relative text-center">
-        <Badge variant="accent" className="mb-6">
-          <TagIcon className="h-4 w-4" />
-          Mis à jour décembre 2026 — Tarif parrainage vérifié
-        </Badge>
+        <Text variant="h6" className="mb-6">
+          <Highlight tone="yellow">
+            Mis à jour décembre 2026 — Tarif parrainage vérifié
+          </Highlight>
+        </Text>
 
         <Text variant="h1" as="h1" className="mb-6 text-balance">
           Code réduction{' '}
@@ -224,10 +225,11 @@ function CestQuoiSection() {
     <Section spacing="md">
       <Container size="md">
         <Surface padding="xl" radius="2xl">
-          <Badge variant="neutral" size="sm" className="mb-4">
-            <Icon icon={SparklesIcon} size="xs" />
-            Tu découvres ? L&apos;essentiel en 3 points
-          </Badge>
+          <Text variant="h6" className="mb-4">
+            <Highlight tone="yellow">
+              Tu découvres ? L&apos;essentiel en 3 points
+            </Highlight>
+          </Text>
           <Text variant="h3" as="h2" className="mb-3">
             C&apos;est quoi l&apos;Incubateur Solopreneur&nbsp;?
           </Text>
@@ -425,10 +427,9 @@ function ProchainSprintSection() {
     <Section id="prochain-sprint">
       <Container size="lg">
         <div className="mb-12 text-center">
-          <Badge variant="accent" className="mb-4">
-            <CalendarDaysIcon className="h-4 w-4" />
-            Du 9 au 30 octobre 2026
-          </Badge>
+          <Text variant="h6" className="mb-4">
+            <Highlight tone="yellow">Du 9 au 30 octobre 2026</Highlight>
+          </Text>
           <Text variant="h3" as="h2" className="mb-4 text-balance">
             Le prochain Sprint&nbsp;: construire un SaaS qui bosse à ta place
           </Text>
@@ -824,10 +825,11 @@ function CtaFinalSection() {
           </div>
 
           <div className="relative px-8 py-16 text-center md:py-24">
-            <Badge variant="accent" className="mb-6">
-              <TagIcon className="h-4 w-4" />
-              Tarif plancher — 910 € d&apos;économie
-            </Badge>
+            <Text variant="h6" className="mb-6">
+              <Highlight tone="yellow">
+                Tarif plancher — 910 € d&apos;économie
+              </Highlight>
+            </Text>
             <Text variant="h2" as="h2" className="mb-6 text-balance">
               Active ton code réduction{' '}
               <span className="text-accent">Solopreneur</span> en 1 clic

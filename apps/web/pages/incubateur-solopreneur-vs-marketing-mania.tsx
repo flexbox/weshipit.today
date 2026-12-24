@@ -1,9 +1,9 @@
 import {
   AuthorDisclosure,
-  Badge,
   Button,
   Container,
   Faq,
+  Highlight,
   Icon,
   LinkButton,
   Section,
@@ -21,7 +21,6 @@ import {
   CurrencyEuroIcon,
   FireIcon,
   PencilSquareIcon,
-  ScaleIcon,
   UsersIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
@@ -119,10 +118,11 @@ function HeroSection() {
       className="relative overflow-hidden"
     >
       <Container size="lg" className="relative text-center">
-        <Badge variant="accent" className="mb-6">
-          <ScaleIcon className="h-4 w-4" />
-          Comparaison indépendante — Mise à jour 2026
-        </Badge>
+        <Text variant="h6" className="mb-6">
+          <Highlight tone="yellow">
+            Comparaison indépendante — Mise à jour 2026
+          </Highlight>
+        </Text>
 
         <Text variant="h1" as="h1" className="mb-6 text-balance">
           <span className="text-accent">Incubateur Solopreneur</span> vs{' '}
@@ -851,10 +851,9 @@ function CtaFinalSection() {
           </div>
 
           <div className="relative px-8 py-16 text-center md:py-24">
-            <Badge variant="accent" className="mb-6">
-              <ScaleIcon className="h-4 w-4" />
-              Décision facilitée
-            </Badge>
+            <Text variant="h6" className="mb-6">
+              <Highlight tone="yellow">Décision facilitée</Highlight>
+            </Text>
             <Text variant="h2" as="h2" className="mb-6 text-balance">
               Ton choix est fait&nbsp;? Prochaine étape.
             </Text>

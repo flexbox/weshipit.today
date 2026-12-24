@@ -1,15 +1,15 @@
 import {
   AuthorDisclosure,
-  Badge,
   Button,
   Container,
   Faq,
+  FitCheck,
+  Highlight,
   Icon,
   LinkButton,
   Section,
   Surface,
   Text,
-  FitCheck,
 } from '@weshipit/ui';
 
 import {
@@ -20,7 +20,6 @@ import {
   ExclamationTriangleIcon,
   ShieldCheckIcon,
   StarIcon,
-  TagIcon,
   UsersIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
@@ -145,10 +144,9 @@ function HeroSection() {
       className="relative overflow-hidden"
     >
       <Container size="lg" className="relative text-center">
-        <Badge variant="accent" className="mb-6">
-          <ShieldCheckIcon className="h-4 w-4" />
-          Avis vérifié — Incubé depuis 2025
-        </Badge>
+        <Text variant="h6" className="mb-6">
+          <Highlight tone="yellow">Avis vérifié — Incubé depuis 2025</Highlight>
+        </Text>
 
         <Text variant="h1" as="h1" className="mb-6 text-balance">
           Avis <span className="text-accent">Incubateur Solopreneur</span> 2026
@@ -1024,10 +1022,11 @@ function CtaFinalSection() {
           </div>
 
           <div className="relative px-8 py-16 text-center md:py-24">
-            <Badge variant="accent" className="mb-6">
-              <TagIcon className="h-4 w-4" />
-              Verdict&nbsp;: recommandé, sous conditions
-            </Badge>
+            <Text variant="h6" className="mb-6">
+              <Highlight tone="yellow">
+                Verdict&nbsp;: recommandé, sous conditions
+              </Highlight>
+            </Text>
             <Text variant="h2" as="h2" className="mb-6 text-balance">
               Prêt à rejoindre l’
               <span className="text-accent">Incubateur Solopreneur</span>

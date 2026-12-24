@@ -1,9 +1,9 @@
 import {
   AuthorDisclosure,
-  Badge,
   Button,
   Container,
   Faq,
+  Highlight,
   Icon,
   LinkButton,
   Section,
@@ -11,12 +11,7 @@ import {
   Text,
 } from '@weshipit/ui';
 
-import {
-  CheckCircleIcon,
-  CheckIcon,
-  ShieldCheckIcon,
-  UserCircleIcon,
-} from '@heroicons/react/24/outline';
+import { CheckIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
 import { Layout } from '../components/layout';
@@ -97,10 +92,11 @@ function HeroSection() {
       className="relative overflow-hidden"
     >
       <Container size="lg" className="relative text-center">
-        <Badge variant="accent" className="mb-6">
-          <UserCircleIcon className="h-4 w-4" />
-          Profil vérifié — Fondatrice de l’Incubateur Solopreneur
-        </Badge>
+        <Text variant="h6" className="mb-6">
+          <Highlight tone="yellow">
+            Profil vérifié — Fondatrice de l’Incubateur Solopreneur
+          </Highlight>
+        </Text>
 
         <Text variant="h1" as="h1" className="mb-6 text-balance">
           <span className="text-accent">Flavie Prevot</span>&nbsp;: avis,
@@ -604,10 +600,11 @@ function CtaFinalSection() {
           </div>
 
           <div className="relative px-8 py-16 text-center md:py-24">
-            <Badge variant="accent" className="mb-6">
-              <Icon icon={CheckCircleIcon} size="sm" />
-              Profil sérieux, approche vérifiée
-            </Badge>
+            <Text variant="h6" className="mb-6">
+              <Highlight tone="yellow">
+                Profil sérieux, approche vérifiée
+              </Highlight>
+            </Text>
             <Text variant="h2" as="h2" className="mb-6 text-balance">
               L’étape suivante&nbsp;: lire mon avis complet sur son
               <span className="text-accent"> Incubateur</span>
