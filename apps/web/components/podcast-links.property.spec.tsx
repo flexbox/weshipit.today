@@ -51,7 +51,9 @@ const episodeArb: fc.Arbitrary<PodcastEpisode> = fc.record({
 });
 
 describe('5a6287ad: podcast links exist only when the episode has a URL', () => {
-  it('5a6287ad: the card links to its page, then to exactly the platforms that have a URL', () => {
+  // 78c62e01: the platform buttons are real links (`as="a"`), not buttons
+  // with an href that goes nowhere.
+  it('5a6287ad, 78c62e01: the card links to its page, then to exactly the platforms that have a URL', () => {
     fc.assert(
       fc.property(episodeArb, (episode) => {
         const html = renderToStaticMarkup(
