@@ -13,7 +13,6 @@ import { cache, type ReactNode } from 'react';
 import {
   BusinessCard,
   DisqualifyForm,
-  StatusMenu,
 } from '../../../../../components/hq/businesses/business-card';
 import {
   ActButton,
@@ -32,6 +31,7 @@ import {
   hostOf,
   UNVERIFIABLE_NOTE,
 } from '../../../../../components/hq/businesses/format';
+import { StatusMenu } from '../../../../../components/hq/businesses/status-menu';
 import { HqShell } from '../../../../../components/hq/hq-shell';
 import {
   DRAFT_MAX,
@@ -258,7 +258,6 @@ export default async function HqBusiness({
             returnTo={returnTo}
             businessId={business.id}
             status={status}
-            size="md"
           />
           {status !== 'disqualified' && !view.open && (
             <DisqualifyForm

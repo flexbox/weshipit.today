@@ -4,6 +4,7 @@ export * from './lib/section/section';
 export * from './lib/container/container';
 export * from './lib/surface/surface';
 export * from './lib/field/field';
+export * from './lib/dropdown/dropdown';
 export * from './lib/utils/cn';
 export * from './lib/spot-left/spot-left';
 export * from './lib/faq/faq';

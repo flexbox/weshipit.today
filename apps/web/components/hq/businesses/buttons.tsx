@@ -24,6 +24,9 @@ const ACT_URL = '/api/hq/businesses/act';
 /** The `intent` being sent, or null while the form is at rest. */
 const PendingIntent = createContext<string | null>(null);
 
+/** The `intent` its `ActForm` is sending, for a control drawn outside `ActButton`. */
+export const usePendingIntent = () => useContext(PendingIntent);
+
 type Variant = 'outline' | 'ghost' | 'primary';
 type Size = 'sm' | 'md' | 'lg';
 
