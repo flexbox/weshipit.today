@@ -4,7 +4,6 @@ import {
   UserGroupIcon,
 } from '@heroicons/react/20/solid';
 import { Badge } from '@weshipit/ui/badge/badge';
-import { LinkButton } from '@weshipit/ui/button/link-button';
 import { Input, Label, Textarea } from '@weshipit/ui/field/field';
 import { Text } from '@weshipit/ui/text/text';
 import type { Metadata } from 'next';
@@ -170,11 +169,7 @@ export default async function HqBusiness({
   return (
     <HqShell
       title={business.name}
-      actions={
-        <LinkButton href="/hq/businesses" variant="outline" size="lg">
-          Toutes les entreprises
-        </LinkButton>
-      }
+      back={{ href: '/hq/businesses', label: 'Entreprises' }}
     >
       <Banners params={query} />
 

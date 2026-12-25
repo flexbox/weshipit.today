@@ -1,12 +1,12 @@
 'use client';
 
 import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
+import { ChevronLeftIcon } from '@heroicons/react/16/solid';
 import {
   ArrowRightStartOnRectangleIcon,
   BuildingOffice2Icon,
   ChartBarIcon,
   HomeIcon,
-  PlusIcon,
   UsersIcon,
 } from '@heroicons/react/20/solid';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
@@ -51,9 +51,8 @@ function NavItem({
 
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname() ?? '';
-  const isNewMagnet = pathname === '/hq/magnets/new';
-  const isDashboard =
-    pathname === '/hq' || (pathname.startsWith('/hq/magnets/') && !isNewMagnet);
+  // Magnets are listed on the dashboard, so their pages belong to it.
+  const isDashboard = pathname === '/hq' || pathname.startsWith('/hq/magnets/');
 
   return (
     <nav className="flex h-full min-h-0 flex-col">
@@ -94,13 +93,6 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           current={pathname === '/hq/metrics'}
           onNavigate={onNavigate}
         />
-        <NavItem
-          href="/hq/magnets/new"
-          label="Nouveau magnet"
-          icon={PlusIcon}
-          current={isNewMagnet}
-          onNavigate={onNavigate}
-        />
         <div aria-hidden="true" className="mt-8 flex-1" />
       </div>
       <div className="border-t border-slate-950/5 p-4 dark:border-white/5">
@@ -122,10 +114,13 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
  */
 export function HqShell({
   actions,
+  back,
   children,
   title,
 }: {
   title: string;
+  /** The list a detail page belongs to, linked above its title. */
+  back?: { href: string; label: string };
   /** Buttons shown to the right of the page title. */
   actions?: ReactNode;
   children: ReactNode;
@@ -181,6 +176,22 @@ export function HqShell({
       <main className="flex flex-1 flex-col pb-2 lg:min-w-0 lg:pt-2 lg:pr-2 lg:pl-64">
         <div className="grow p-6 lg:rounded-lg lg:bg-white lg:p-10 lg:shadow-xs lg:ring-1 lg:ring-slate-950/5 dark:lg:bg-slate-900 dark:lg:ring-white/10">
           <div className="mx-auto max-w-6xl">
+            {back && (
+              // The padding widens the hit area; the negative margin keeps
+              // the link's text on the page's top edge.
+              <div className="-mt-1 mb-3">
+                <Link
+                  href={back.href}
+                  className="inline-flex items-center gap-2 py-1 text-sm/6 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                >
+                  <ChevronLeftIcon
+                    className="size-4 shrink-0 fill-current opacity-70"
+                    aria-hidden="true"
+                  />
+                  {back.label}
+                </Link>
+              </div>
+            )}
             <div className="flex flex-wrap items-end justify-between gap-4">
               <Text as="h1" variant="h5">
                 {title}

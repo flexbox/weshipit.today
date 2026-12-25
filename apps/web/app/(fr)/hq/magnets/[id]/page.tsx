@@ -65,7 +65,10 @@ export default async function MagnetPage({
   const error = typeof query.error === 'string' ? query.error : null;
 
   return (
-    <HqShell title={magnet ? magnet.title : 'Nouveau magnet'}>
+    <HqShell
+      title={magnet ? magnet.title : 'Nouveau magnet'}
+      back={{ href: '/hq', label: 'Tableau de bord' }}
+    >
       {query.saved === '1' && (
         <p
           role="status"
