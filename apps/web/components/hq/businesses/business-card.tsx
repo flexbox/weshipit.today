@@ -9,7 +9,13 @@ import { postingAgeDays } from '../../../utils/hq/businesses/readiness';
 import type { BusinessView } from '../../../utils/hq/businesses/week';
 import { ActButton, ActForm, Disclosure } from './buttons';
 import { DraftForm } from './draft-form';
-import { ChannelBadge, ExternalLink, formatDay, hostOf } from './format';
+import {
+  ChannelBadge,
+  ExternalLink,
+  formatDay,
+  hostOf,
+  VOUCHED_HINT,
+} from './format';
 
 const KIND_LABELS: Record<ActionKind, string> = {
   first_message: 'Premier message',
@@ -83,12 +89,9 @@ export function BusinessCard({
                 </Badge>
               )}
               {view.vouchedOnly && (
-                <Badge
-                  size="sm"
-                  variant="gray-light"
-                  title="HQ ne peut pas lire cette page. La veille l’a vue en ligne il y a moins de 7 jours."
-                >
-                  Offre non vérifiable, vue récemment
+                // The words and the green of the board: it counts as live.
+                <Badge size="sm" variant="green" title={VOUCHED_HINT}>
+                  Offre vue en ligne
                 </Badge>
               )}
             </div>

@@ -58,6 +58,47 @@ export function livePostingAgeDays(
   return Math.max(...live.map((posting) => postingAgeDays(posting, now)));
 }
 
+/** What the postings of a business amount to, as one badge on its card. */
+export interface PostingSummary {
+  /**
+   * `live`: HQ read at least one live. `vouched`: none read live, but the
+   * Monday task saw one in the last 7 days, which counts as live too.
+   * `unverifiable` and `expired`: nothing counts as live any more.
+   */
+  status: 'live' | 'vouched' | 'unverifiable' | 'expired' | 'none';
+  /** How many postings are in that state; live and vouched count together. */
+  count: number;
+  /** Days since the freshest posting that counts as live was first seen. */
+  ageDays: number | null;
+}
+
+/**
+ * The same rule as `livePostings`, so a card never says "live" about a
+ * business that still lacks a live posting.
+ */
+export function postingSummary(
+  postings: readonly PostingLike[],
+  now: Date,
+): PostingSummary {
+  const live = livePostings(postings, now);
+  if (live.length > 0) {
+    return {
+      ageDays: Math.min(...live.map((posting) => postingAgeDays(posting, now))),
+      count: live.length,
+      status: live.some((posting) => posting.status === 'live')
+        ? 'live'
+        : 'vouched',
+    };
+  }
+  for (const status of ['unverifiable', 'expired'] as const) {
+    const count = postings.filter(
+      (posting) => posting.status === status,
+    ).length;
+    if (count > 0) return { ageDays: null, count, status };
+  }
+  return { ageDays: null, count: 0, status: 'none' };
+}
+
 /** Each label completes the sentence "Il manque : …". */
 export const MISSING_LABELS = {
   contact: 'un contact',
