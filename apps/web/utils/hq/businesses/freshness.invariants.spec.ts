@@ -201,25 +201,21 @@ describe('"LinkedIn is never fetched" (freshness.ts:43)', () => {
   });
 
   /**
-   * REFUTED: a host can be written with the root dot ("linkedin.com."),
-   * which names the same site. `isLinkedinUrl` compares the host as typed.
-   * Reachable by a posting URL written that way (the Monday task or the
-   * posting form). Impact: HQ fetches a LinkedIn page, which its terms
-   * forbid and this file promises never to do.
+   * Was refuted until the fix that came with this change: a host can be
+   * written with the root dot ("linkedin.com."), which names the same site,
+   * and `isLinkedinUrl` compared the host as typed. Such a posting URL (from
+   * the Monday task or the posting form) made HQ fetch a LinkedIn page.
    */
-  it.failing(
-    'never opens LinkedIn written with the root dot of a full domain name',
-    async () => {
-      const url = 'https://www.linkedin.com./jobs/view/1';
-      const fetchImpl = jest.fn(
-        async () => new Response('', { status: 200 }),
-      ) as unknown as typeof fetch & jest.Mock;
+  it('never opens LinkedIn written with the root dot of a full domain name', async () => {
+    const url = 'https://www.linkedin.com./jobs/view/1';
+    const fetchImpl = jest.fn(
+      async () => new Response('', { status: 200 }),
+    ) as unknown as typeof fetch & jest.Mock;
 
-      expect(isLinkedinUrl(url)).toBe(true);
-      await fetchPosting(url, NOW, { fetchImpl });
-      expect(fetchImpl).not.toHaveBeenCalled();
-    },
-  );
+    expect(isLinkedinUrl(url)).toBe(true);
+    await fetchPosting(url, NOW, { fetchImpl });
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
 });
 
 describe('"only public web pages are visited" (freshness-runner.ts:85-88)', () => {
@@ -267,25 +263,22 @@ describe('"only public web pages are visited" (freshness-runner.ts:85-88)', () =
   });
 
   /**
-   * REFUTED: same root dot. "localhost." is localhost, and it passes the
-   * test on names without a dot. A second hole stays open whatever the
-   * spelling: a public name whose DNS record points at a private address
-   * passes too, since only the name is read, never the address it resolves
-   * to. Not tested here (it needs the network).
-   * Reachable by a posting URL (the Monday task or the posting form).
-   * Impact: the daily check sends one GET to a host of the private network
-   * and stores "live" or "expired" for it; the body never comes back.
+   * Was refuted until the fix that came with this change: "localhost." is
+   * localhost, and it passed the test on names without a dot.
+   *
+   * OPEN, whatever the spelling: a public name whose DNS record points at a
+   * private address passes, since only the name is read, never the address
+   * it resolves to. Not tested here (it needs the network). The daily check
+   * would send one GET to that host and store "live" or "expired" for it;
+   * the body never comes back.
    */
-  it.failing(
-    'refuses a local name written with the root dot of a full domain name',
-    () => {
-      for (const url of [
-        'http://localhost./admin',
-        'http://printer.local./x',
-        'http://db.internal./x',
-      ]) {
-        expect(isPublicHttpUrl(url)).toBe(false);
-      }
-    },
-  );
+  it('refuses a local name written with the root dot of a full domain name', () => {
+    for (const url of [
+      'http://localhost./admin',
+      'http://printer.local./x',
+      'http://db.internal./x',
+    ]) {
+      expect(isPublicHttpUrl(url)).toBe(false);
+    }
+  });
 });
