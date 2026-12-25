@@ -649,6 +649,39 @@ describe('counterexamples', () => {
   );
 
   /**
+   * REFUTED: "a business only shows in the Monday session once the
+   * research is done" (readiness.ts:11-14) is a rule of the screens only.
+   * `markDone` checks the contact and the body (repository.ts:957-965), not
+   * what `missingPieces` lists: here the only posting has expired, the
+   * business is back "en préparation" with no "Fait" button, and the call
+   * passes all the same.
+   * Reachable by a hand-made request, or by a card left open in a tab while
+   * the posting expires. Impact: a business contacted, and counted in the
+   * bet, on a reason that no longer holds.
+   */
+  it.failing(
+    'a first message is only marked done while the business is ready',
+    async () => {
+      const scene = await readyBusiness();
+      await upsertJobPosting(
+        scene.client,
+        {
+          business_id: scene.businessId,
+          seen: 'expired',
+          source: 'other',
+          title: 'Développeur React Native',
+          url: 'https://jobs.example/alpha/react-native',
+        },
+        'task',
+        scene.at(day(2)),
+      );
+      expect(viewOf(await scene.bundle(), day(2)).group).toBe('preparing');
+
+      await expect(done(scene, day(2))).rejects.toThrow();
+    },
+  );
+
+  /**
    * REFUTED: 'the Monday task never changes a business set aside'.
    * The task is told to leave it ("Écartée ou contact opposé : ignorée",
    * docs/hq/businesses-journal.md:140; mcp-server.ts:52). Only

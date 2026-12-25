@@ -153,7 +153,7 @@ describe('classifyPage, for every HTTP status from 100 to 999', () => {
   });
 });
 
-describe('"LinkedIn is never fetched" (freshness.ts:43)', () => {
+describe('"LinkedIn is never fetched" (freshness.ts:44)', () => {
   const linkedinHosts = fc
     .tuple(
       fc.constantFrom('', 'www.', 'fr.', 'uk.', 'WWW.', 'a.b.'),

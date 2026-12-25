@@ -15,7 +15,7 @@ import { FakeDb } from './testing/fake-db';
  *
  * Not covered here, and proved from the code instead (docs/invariants.md):
  * two requests at the same instant. `takeTaskLaunch` is one UPDATE with its
- * condition in the WHERE (repository.ts:1323-1328), and PostgreSQL checks
+ * condition in the WHERE (repository.ts:1327-1332), and PostgreSQL checks
  * that condition again on the row once the first writer has committed.
  */
 const T0 = Date.parse('2026-03-02T09:00:00.000Z');
@@ -57,8 +57,8 @@ describe('a second launch, for every second of 20 minutes and every millisecond 
 
   /**
    * REFUTED, for one millisecond: "the button and the screen agree". Taking
-   * asks for a launch strictly older than 15 minutes (repository.ts:1327,
-   * `lt`); holding asks for one strictly younger (:1308, `<`). At 15 minutes
+   * asks for a launch strictly older than 15 minutes (repository.ts:1331,
+   * `lt`); holding asks for one strictly younger (:1309, `<`). At 15 minutes
    * exactly neither is true: the launch is refused, the screen shows none,
    * and the message says someone else launched it just now.
    * Theoretical: one millisecond in 15 minutes, and the next click passes.

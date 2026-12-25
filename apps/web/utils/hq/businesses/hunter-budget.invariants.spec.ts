@@ -311,9 +311,9 @@ describe('the score a lookup stores', () => {
   /**
    * REFUTED: `hunter_score` is "integer check (hunter_score between 0 and
    * 100)" (migration 20261214120000:79). The address that is kept is
-   * rounded and bounded (hunter-budget.ts:214); the one the check throws
-   * out is stored with the verifier's score as it came (:195), and the
-   * client lets any finite number through (hunter.ts:309).
+   * rounded and bounded (hunter-budget.ts:215); the one the check throws
+   * out is stored with the verifier's score as it came (:196), and the
+   * client lets any finite number through (hunter.ts:308).
    * Theoretical: Hunter documents whole scores from 0 to 100. If one ever
    * came with a decimal, the update of the contact would be refused after
    * the credits were spent, and the same search would be paid again.

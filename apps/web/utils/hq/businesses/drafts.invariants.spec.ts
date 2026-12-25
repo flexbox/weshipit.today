@@ -147,7 +147,7 @@ describe('followUpSubject', () => {
 
   /**
    * REFUTED: "a subject HQ writes can be saved". The form and the route
-   * accept 150 characters (model.ts:139, act.ts:82-87). HQ writes
+   * accept 150 characters (model.ts:139, act.ts:92-99). HQ writes
    * "Re: " in front of a first subject that may already be 150 long, and
    * "React Native chez " in front of a business name that may be 160 long
    * (schemas.ts:97). Nothing checks the result: the sync writes it straight
@@ -268,7 +268,7 @@ describe('the text that leaves HQ, for every kind × channel × contact', () => 
   /**
    * The one way an email leaves without the opt-out line: no contact is
    * given. Both callers pass the primary contact and stop before when there
-   * is none (act.ts:132, and the business page), so this is unreachable
+   * is none (act.ts:145, and the business page), so this is unreachable
    * today; nothing in the signature says so.
    */
   it('an email with no contact carries no legal line (current behaviour, unreachable)', () => {
