@@ -34,7 +34,8 @@ export const MAX_CHECK_FAILURES = 2;
 
 function hostOf(url: string): string | null {
   try {
-    return new URL(url).hostname.toLowerCase();
+    // "linkedin.com." (with the root dot) is the same site as "linkedin.com".
+    return new URL(url).hostname.toLowerCase().replace(/\.+$/, '');
   } catch {
     return null;
   }

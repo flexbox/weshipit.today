@@ -94,7 +94,8 @@ export function isPublicHttpUrl(value: string): boolean {
     return false;
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
-  const host = url.hostname.toLowerCase();
+  // "localhost." (with the root dot) is the same machine as "localhost".
+  const host = url.hostname.toLowerCase().replace(/\.+$/, '');
   if (
     !host.includes('.') ||
     host.endsWith('.local') ||
