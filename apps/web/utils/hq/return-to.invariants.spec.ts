@@ -89,38 +89,29 @@ const BENT = STARTS.flatMap((start) =>
 
 describe.each(ROUTES)('the redirect of /api/hq/%s', (_name, handler, home) => {
   /**
-   * REFUTED: the address is checked as typed, then sent back as `new URL()`
-   * rewrites it, and "/hq/../..//evil.example" is rewritten to
-   * "//evil.example", which a browser reads as another site.
-   * Reachable only by a request the signed-in owner sends: the pages build
-   * `returnTo` themselves. See docs/invariants.md.
+   * Was refuted until the fix that came right after this spec: the address
+   * was checked as typed, then sent back as `new URL()` rewrites it, and
+   * "/hq/../..//evil.example" is rewritten to "//evil.example", which a
+   * browser reads as another site. See docs/invariants.md.
    */
-  it.failing(
-    'stays on this site, under /hq, for 64,420 bent addresses',
-    async () => {
-      expect(BENT).toHaveLength(4 * 16_105);
-      for (const returnTo of BENT) {
-        const location = await locationOf(handler, returnTo);
-        const seen = new URL(location, `${SITE}/api/hq/x`);
-        if (seen.origin !== SITE || !/^\/hq(\/|$)/.test(seen.pathname)) {
-          throw new Error(
-            `${JSON.stringify(returnTo)} → Location: ${location}`,
-          );
-        }
+  it('stays on this site, under /hq, for 64,420 bent addresses', async () => {
+    expect(BENT).toHaveLength(4 * 16_105);
+    for (const returnTo of BENT) {
+      const location = await locationOf(handler, returnTo);
+      const seen = new URL(location, `${SITE}/api/hq/x`);
+      if (seen.origin !== SITE || !/^\/hq(\/|$)/.test(seen.pathname)) {
+        throw new Error(`${JSON.stringify(returnTo)} → Location: ${location}`);
       }
-    },
-  );
+    }
+  });
 
-  it.failing(
-    'minimal case: dot segments that climb out, then a host',
-    async () => {
-      const location = await locationOf(
-        handler,
-        `${home}/../../..//evil.example`,
-      );
-      expect(new URL(location, `${SITE}/api/hq/x`).origin).toBe(SITE);
-    },
-  );
+  it('minimal case: dot segments that climb out, then a host', async () => {
+    const location = await locationOf(
+      handler,
+      `${home}/../../..//evil.example`,
+    );
+    expect(new URL(location, `${SITE}/api/hq/x`).origin).toBe(SITE);
+  });
 
   it('goes home for anything that is not an HQ page', async () => {
     for (const returnTo of [

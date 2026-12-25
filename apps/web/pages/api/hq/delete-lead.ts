@@ -3,10 +3,22 @@ import { removeFromAudiences } from '../../../utils/hq/audience';
 import { getOwner } from '../../../utils/hq/require-owner';
 import { getHqAdmin } from '../../../utils/hq/supabase';
 
-/** Only HQ pages, so the redirect can't be pointed somewhere else. */
+/**
+ * Only HQ pages, so the redirect can't be pointed somewhere else. Judged as
+ * a browser reads it: "/hq/../..//example.com" is "//example.com", another
+ * site.
+ */
 function safeReturnTo(value: unknown): string {
-  return typeof value === 'string' && /^\/hq(\/|\?|$)/.test(value)
-    ? value
+  if (typeof value !== 'string') return '/hq/leads';
+  let url: URL;
+  try {
+    url = new URL(value, 'http://hq');
+  } catch {
+    return '/hq/leads';
+  }
+  const page = `${url.pathname}${url.search}`;
+  return url.origin === 'http://hq' && /^\/hq(\/|\?|$)/.test(page)
+    ? page
     : '/hq/leads';
 }
 

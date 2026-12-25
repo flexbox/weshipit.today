@@ -66,10 +66,22 @@ import { getHqAdmin } from '../../../../utils/hq/supabase';
 /** The posting check started by hand can take most of a minute. */
 export const config = { maxDuration: 60 };
 
-/** Only HQ pages, so the redirect can't be pointed somewhere else. */
+/**
+ * Only HQ pages, so the redirect can't be pointed somewhere else. Judged as
+ * a browser reads it: "/hq/../..//example.com" is "//example.com", another
+ * site.
+ */
 function safeReturnTo(value: unknown): string {
-  return typeof value === 'string' && /^\/hq\/businesses(\/|\?|$)/.test(value)
-    ? value
+  if (typeof value !== 'string') return '/hq/businesses';
+  let url: URL;
+  try {
+    url = new URL(value, 'http://hq');
+  } catch {
+    return '/hq/businesses';
+  }
+  const page = `${url.pathname}${url.search}`;
+  return url.origin === 'http://hq' && /^\/hq\/businesses(\/|\?|$)/.test(page)
+    ? page
     : '/hq/businesses';
 }
 
