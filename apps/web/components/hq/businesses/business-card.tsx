@@ -89,8 +89,9 @@ export function BusinessCard({
                 </Badge>
               )}
               {view.vouchedOnly && (
-                <Badge size="sm" variant="gray-light" title={VOUCHED_HINT}>
-                  Offre non vérifiable, vue récemment
+                // The words and the green of the board: it counts as live.
+                <Badge size="sm" variant="green" title={VOUCHED_HINT}>
+                  Offre vue en ligne
                 </Badge>
               )}
             </div>

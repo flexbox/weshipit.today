@@ -28,6 +28,7 @@ import {
   formatDay,
   GroupBadge,
   hostOf,
+  UNVERIFIABLE_NOTE,
 } from '../../../../../components/hq/businesses/format';
 import { HqShell } from '../../../../../components/hq/hq-shell';
 import {
@@ -570,6 +571,9 @@ export default async function HqBusiness({
                 );
               })}
             </ul>
+            {bundle.postings.some(
+              (posting) => posting.status === 'unverifiable',
+            ) && <p className={`mt-4 text-sm ${muted}`}>{UNVERIFIABLE_NOTE}</p>}
             <Disclosure
               label="Ajouter une offre"
               icon={plusIcon}

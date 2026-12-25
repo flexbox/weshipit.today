@@ -16,22 +16,31 @@ import type { BusinessView } from '../../../utils/hq/businesses/week';
 import { Disclosure } from './buttons';
 import { formatDay, VOUCHED_HINT } from './format';
 
-/** Cards shown in a column; the rest is behind "Afficher les N autres". */
+/** Cards shown in a column; the rest is behind "N autres entreprises". */
 const VISIBLE_CARDS = 8;
 
-/** What a card says last: the one thing worth knowing. */
+/** Keeps a value in one piece: "12 j", "21 déc. 2026", the space before ":". */
+const NBSP = '\u00a0';
+
+/**
+ * What a card says last: the one thing worth knowing. A date is only given
+ * for what is planned: on a due card it would read as the day it was done.
+ */
 function detailOf(view: BusinessView): string {
   const { business } = view.bundle;
-  const on = view.dueAt ? ` le ${formatDay(view.dueAt)}` : '';
+  const on = (todo: string) =>
+    view.due || !view.dueAt
+      ? todo
+      : `le ${formatDay(view.dueAt).replaceAll(' ', NBSP)}`;
   switch (view.group) {
     case 'ready':
-      return `Premier message${on}`;
+      return `Premier message ${on('à envoyer')}`;
     case 'follow_up':
-      return `${view.open?.kind === 'follow_up_2' ? 'Relance 2' : 'Relance 1'}${on}`;
+      return `${view.open?.kind === 'follow_up_2' ? 'Relance 2' : 'Relance 1'} ${on('à faire')}`;
     case 'reminder':
-      return `Rappel${on}`;
+      return `Rappel ${on('à traiter')}`;
     case 'preparing':
-      return `Il manque : ${view.missing.map((piece) => MISSING_LABELS[piece]).join(', ')}`;
+      return `Il manque${NBSP}: ${view.missing.map((piece) => MISSING_LABELS[piece]).join(', ')}`;
     case 'waiting':
       return 'Deux relances envoyées';
     case 'disqualified':
@@ -81,7 +90,9 @@ function PostingBadge({ postings }: { postings: PostingSummary }) {
       variant={postings.ageDays === null ? 'gray-light' : 'green'}
       title={postings.status === 'vouched' ? VOUCHED_HINT : undefined}
     >
-      {postings.ageDays === null ? label : `${label} · ${postings.ageDays} j`}
+      {postings.ageDays === null
+        ? label
+        : `${label}${NBSP}· ${postings.ageDays}${NBSP}j`}
     </Badge>
   );
 }
@@ -90,6 +101,8 @@ function PostingBadge({ postings }: { postings: PostingSummary }) {
 function Card({ card: { postings, view } }: { card: BoardCard }) {
   const { business } = view.bundle;
   const detail = detailOf(view);
+  // Only a note has no end: what HQ writes itself is short and shown whole.
+  const note = view.group === 'in_discussion';
   return (
     // No padding on the surface: the link fills the card, so it carries it.
     <Surface as="li" padding="none" transition="shadow" className="min-w-0">
@@ -118,8 +131,9 @@ function Card({ card: { postings, view } }: { card: BoardCard }) {
           <Text
             variant="caption"
             tone="muted"
-            title={detail}
-            className="line-clamp-3 wrap-anywhere"
+            // Three lines of small text need more air than a one-line caption.
+            className={`leading-normal wrap-anywhere ${note ? 'line-clamp-3' : ''}`}
+            title={note ? detail : undefined}
           >
             {detail}
           </Text>
@@ -129,8 +143,8 @@ function Card({ card: { postings, view } }: { card: BoardCard }) {
   );
 }
 
-/** Stacked in a column on a wide screen, two abreast when columns stack. */
-const cardList = 'grid gap-2 sm:grid-cols-2 lg:grid-cols-1';
+/** Stacked in a column of the board, two abreast when the columns stack. */
+const cardList = 'grid gap-2 @xl:grid-cols-2 @5xl:grid-cols-1';
 
 const empty = (
   <Text variant="caption" tone="muted">
@@ -161,10 +175,11 @@ function Column({ cards, title }: { title: string; cards: BoardCard[] }) {
       {hidden.length > 0 && (
         <Disclosure
           className="mt-2"
+          // True open or closed: the chevron says which.
           label={
             hidden.length === 1
-              ? 'Afficher 1 autre'
-              : `Afficher les ${hidden.length} autres`
+              ? '1 autre entreprise'
+              : `${hidden.length} autres entreprises`
           }
         >
           {list(hidden)}
@@ -210,13 +225,14 @@ function ClosedRows({ views }: { views: BusinessView[] }) {
  * sheet of its business, where the buttons are. The two dead ends (no
  * reply, set aside) are folded under the board.
  *
- * Five columns side by side on a wide screen; under that they stack, never
- * a board to scroll sideways.
+ * Five columns side by side once the board itself is 64rem wide, whatever
+ * the sidebar takes of the window: under that a card is too narrow for its
+ * badge. Then the columns stack, never a board to scroll sideways.
  */
 export function BusinessBoard({ board }: { board: BoardView }) {
   return (
-    <>
-      <div className="mt-6 grid gap-x-4 gap-y-10 lg:grid-cols-5">
+    <div className="@container">
+      <div className="mt-6 grid gap-x-4 gap-y-10 @5xl:grid-cols-5">
         {board.columns.map(({ cards, id }) => (
           <Column key={id} title={BOARD_COLUMN_LABELS[id]} cards={cards} />
         ))}
@@ -231,6 +247,6 @@ export function BusinessBoard({ board }: { board: BoardView }) {
           </Disclosure>
         ))}
       </div>
-    </>
+    </div>
   );
 }

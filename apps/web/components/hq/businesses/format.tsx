@@ -42,6 +42,10 @@ export function relativeDays(days: number): string {
 export const VOUCHED_HINT =
   'HQ ne peut pas lire cette page. La veille l’a vue en ligne il y a moins de 7 jours.';
 
+/** The same rule in full, under the postings of a sheet: no hover needed. */
+export const UNVERIFIABLE_NOTE =
+  '« Non vérifiable » : HQ ne peut pas lire la page. L’offre compte comme en ligne (« vue en ligne ») tant que la veille l’a vue il y a moins de 7 jours.';
+
 type BadgeVariant = 'yellow' | 'blue' | 'green' | 'red' | 'gray-light';
 
 const STATUS_VARIANTS: Record<BusinessStatus, BadgeVariant> = {
