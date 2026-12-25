@@ -26,8 +26,8 @@ Run them: `cd apps/web && npx jest invariants`.
 | proved: exhaustive    | 57                                    |
 | proved: structural    | 8                                     |
 | tested                | 35                                    |
-| refuted, left failing | 24 rows, for 22 counterexamples       |
-| fixed                 | 2                                     |
+| refuted, left failing | 20 rows, for 18 counterexamples       |
+| fixed                 | 6                                     |
 | open                  | 2, and 3 more questions without a row |
 
 ## The ledger
@@ -129,15 +129,15 @@ All rows: Model, unless said otherwise.
 | E18 | The Monday task never writes to a contact who opted out. Naming another primary contact demotes them: the only change.                         | `repository.ts:411`                                      | "Un contact opted_out ne se modifie plus."                         | tested (400 sequences)                                                             | repository                                                                  |
 | E19 | A call of the Monday task made twice changes nothing the second time.                                                                          | upserts in `repository.ts:256-580`                       | "Rappeler un outil avec les mêmes valeurs ne crée pas de doublon." | tested (200 sequences)                                                             | repository                                                                  |
 | E20 | A failed line of history never blocks a click, and changes nothing else.                                                                       | `repository.ts:152`                                      | Every call.                                                        | tested (60 sequences)                                                              | repository                                                                  |
-| E21 | The status menu lands on the status picked.                                                                                                    | `repository.ts:1152-1178`                                | "Changer le statut".                                               | refuted, [CE1](#ce1)                                                               | repository                                                                  |
+| E21 | The status menu lands on the status picked.                                                                                                    | `repository.ts:1152-1178`                                | "Changer le statut".                                               | fixed, [CE1](#ce1); now tested in the generated runs                               | repository                                                                  |
 | E22 | A refused call changes nothing.                                                                                                                | `repository.ts:427-446`                                  | Every refusal message.                                             | refuted, [CE2](#ce2)                                                               | repository                                                                  |
 | E23 | A business with contacts keeps a primary one.                                                                                                  | `repository.ts:417-418, 463`                             | `nextActionFor`.                                                   | refuted, [CE3](#ce3)                                                               | repository                                                                  |
 | E24 | A contacted business with nothing open is waiting for the 14 days.                                                                             | `week.ts:74`                                             | The "waiting" group.                                               | refuted, [CE4](#ce4)                                                               | repository                                                                  |
 | E25 | No open message targets a contact who opted out.                                                                                               | `sync.ts:142-144`                                        | The law.                                                           | refuted, [CE5](#ce5)                                                               | repository                                                                  |
 | E26 | A draft HQ wrote greets the contact it is addressed to.                                                                                        | `sync.ts:196-216`                                        | The drafts.                                                        | refuted, [CE6](#ce6)                                                               | repository                                                                  |
-| E27 | `disqualified_reason` is set exactly when the business is set aside.                                                                           | `repository.ts:1091`; migration:39 checks one direction. | The page.                                                          | refuted, [CE9](#ce9)                                                               | repository                                                                  |
-| E28 | `remind_at` is only kept in discussion.                                                                                                        | `repository.ts:1165-1174`                                | The reminders.                                                     | refuted, [CE10](#ce10)                                                             | repository                                                                  |
-| E29 | A follow-up answers a first message marked done.                                                                                               | `repository.ts:1170`                                     | The follow-up text, the bet.                                       | refuted, [CE11](#ce11)                                                             | repository                                                                  |
+| E27 | `disqualified_reason` is set exactly when the business is set aside.                                                                           | `repository.ts:1091`; migration:39 checks one direction. | The page.                                                          | fixed, [CE9](#ce9); now tested in the generated runs                               | repository                                                                  |
+| E28 | `remind_at` is only kept in discussion.                                                                                                        | `repository.ts:1165-1174`                                | The reminders.                                                     | fixed, [CE10](#ce10); now tested in the generated runs                             | repository                                                                  |
+| E29 | A follow-up answers a first message marked done.                                                                                               | `repository.ts:1170`                                     | The follow-up text, the bet.                                       | fixed, [CE11](#ce11); now tested in the generated runs                             | repository                                                                  |
 | E30 | Follow-up 2 only after follow-up 1 of the same round.                                                                                          | `sync.ts:76`                                             | The rhythm.                                                        | refuted, [CE12](#ce12)                                                             | repository                                                                  |
 | E31 | The Monday task leaves a business set aside as it is.                                                                                          | `mcp-server.ts:52`; `docs/hq/businesses-journal.md:140`  | "Écartée : ignorée."                                               | refuted, [CE13](#ce13)                                                             | repository                                                                  |
 | E32 | A call cut off between two writes is repaired by the next sync.                                                                                | `next-action.ts:15-17`; `sync.ts:17-21`                  | No transaction is used.                                            | refuted, [CE14](#ce14)                                                             | repository                                                                  |
@@ -249,6 +249,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: UI, the page of the business.
 - Impact: the menu does nothing but add two lines to the history. A new round needs "Rouvrir" first.
 - Suggested fix: start a new round (`contacted_at = now`) when the menu moves a closed business to "Contactée", or do not offer that entry for a closed business.
+- Fixed: "Contactée" picked by hand now starts a round (`contacted_at` is the moment of the click).
 
 ### CE2
 
@@ -326,6 +327,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Why: `markCustomer` leaves `disqualified_reason` (`repository.ts:1091`); the CHECK only looks the other way (migration:39).
 - Reachable: UI. Impact: a stale reason, shown nowhere today.
 - Suggested fix: clear it in `markCustomer`.
+- Fixed: `markCustomer` clears the reason.
 
 ### CE10
 
@@ -336,6 +338,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: UI.
 - Impact: a reminder for a date picked in another conversation.
 - Suggested fix: clear `remind_at` whenever the status leaves "en discussion".
+- Fixed: `changeStatus` clears `remind_at` unless the status picked is "en discussion". The `saveNote` case by a hand-made request is still open.
 
 ### CE11
 
@@ -345,6 +348,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: UI. It is what the menu is for when the message left outside HQ.
 - Impact: the draft the task wrote is cancelled, the history has no message, and the bet does not count the business as contacted (`bet.ts:98-102`).
 - Suggested fix: write a `message_sent` line (first message, sent outside HQ) when the menu moves a prospect to "Contactée".
+- Fixed: "Contactée" picked by hand records a first message sent outside HQ: the open draft is marked done, or a line with no draft is written, and the history gets a `message_sent` line the bet counts.
 
 ### CE12
 
@@ -369,7 +373,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 
 **A call cut off between two writes is not always repaired.** Rule E32.
 
-- Reproduction: each call is run once per write it makes, with that write refused, then `syncAll` runs. Eight cuts stay broken; the snapshot in the spec lists them. Five kinds: a first message done on a business still "repérée"; a business closed with its action still open (`syncAll` only reads active businesses, `repository.ts:230`); a contact opted out with the business not set aside; a business reopened without its draft; a primary contact demoted with the new one not written.
+- Reproduction: each call is run once per write it makes, with that write refused, then `syncAll` runs. Nine cuts stay broken; the snapshot in the spec lists them. Five kinds: a first message done on a business still "repérée" (from "Fait", or from "Contactée" picked by hand); a business closed with its action still open (`syncAll` only reads active businesses, `repository.ts:230`); a contact opted out with the business not set aside; a business reopened without its draft; a primary contact demoted with the new one not written.
 - Reachable: theoretical. It takes a database error in the middle of a request.
 - Impact: a state no button leads out of cleanly.
 - Suggested fix: one database function per call that makes several writes, or let `syncAll` also read closed businesses with an open action.

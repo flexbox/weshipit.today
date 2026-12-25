@@ -107,12 +107,7 @@ function edgeAllowed(command: Command, from: string, to: string): boolean {
     case 'reopen':
       return to === 'prospect';
     case 'changeStatus':
-      return (
-        to !== 'disqualified' &&
-        // "contacted" can be closed by the sync of the same call: see
-        // 'the status menu lands on the status picked'.
-        (to === command.to || (command.to === 'contacted' && to === 'no_reply'))
-      );
+      return to !== 'disqualified' && to === command.to;
     default:
       return closed;
   }
@@ -595,15 +590,11 @@ export const REFUTED: InvariantName[] = [
   'a business with contacts keeps a primary one',
   'a contacted business with nothing open is waiting for the 14 days',
   'a draft HQ wrote greets the contact it is addressed to',
-  'a follow-up answers a first message marked done',
   'a refused call changes nothing',
   'an open LinkedIn message has no subject',
-  'disqualified_reason is set exactly when disqualified',
   'follow-up 2 only after follow-up 1 of the same round',
   'no open message targets an opted-out contact',
-  'remind_at is only kept in discussion',
   'the Monday task never changes a business set aside',
-  'the status menu lands on the status picked',
 ];
 
 export const HELD = (Object.keys(INVARIANTS) as InvariantName[]).filter(

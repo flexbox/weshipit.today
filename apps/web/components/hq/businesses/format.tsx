@@ -213,7 +213,11 @@ export function activityLabel(type: string, detail: unknown): string {
       return 'Hunter n’a pas trouvé de décideur';
     case 'message_sent':
       return `${KINDS[text(data.kind)] ?? 'Message'} envoyé${
-        data.channel === 'linkedin' ? ' sur LinkedIn' : ' par email'
+        data.outside
+          ? ' hors de HQ'
+          : data.channel === 'linkedin'
+            ? ' sur LinkedIn'
+            : ' par email'
       }`;
     case 'replied':
       return 'A répondu';

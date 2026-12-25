@@ -290,15 +290,11 @@ describe('the list of refuted rules', () => {
       'a business with contacts keeps a primary one',
       'a contacted business with nothing open is waiting for the 14 days',
       'a draft HQ wrote greets the contact it is addressed to',
-      'a follow-up answers a first message marked done',
       'a refused call changes nothing',
       'an open LinkedIn message has no subject',
-      'disqualified_reason is set exactly when disqualified',
       'follow-up 2 only after follow-up 1 of the same round',
       'no open message targets an opted-out contact',
-      'remind_at is only kept in discussion',
       'the Monday task never changes a business set aside',
-      'the status menu lands on the status picked',
     ]);
   });
 });
@@ -310,7 +306,7 @@ describe('the list of refuted rules', () => {
  */
 describe('counterexamples', () => {
   /**
-   * REFUTED: 'the status menu lands on the status picked'.
+   * FIXED (was refuted): 'the status menu lands on the status picked'.
    * `changeStatus` keeps the old `contacted_at` (repository.ts:1170), so the
    * sync that ends the same call still sees two follow-ups and 14 days of
    * silence, and closes the business again.
@@ -318,24 +314,21 @@ describe('counterexamples', () => {
    * "Changer le statut" → "Contactée". Impact: the menu does nothing but add
    * two lines to the history; a new round needs "Rouvrir" first.
    */
-  it.failing(
-    '"Contactée" picked by hand on a business closed without reply stays',
-    async () => {
-      const scene = await readyBusiness();
-      await followedUpTwice(scene);
-      await syncAll(scene.client, scene.at(day(40)));
-      expect((await scene.business()).status).toBe('no_reply');
+  it('"Contactée" picked by hand on a business closed without reply stays', async () => {
+    const scene = await readyBusiness();
+    await followedUpTwice(scene);
+    await syncAll(scene.client, scene.at(day(40)));
+    expect((await scene.business()).status).toBe('no_reply');
 
-      await changeStatus(
-        scene.client,
-        scene.businessId,
-        'contacted',
-        scene.at(day(41)),
-      );
+    await changeStatus(
+      scene.client,
+      scene.businessId,
+      'contacted',
+      scene.at(day(41)),
+    );
 
-      expect((await scene.business()).status).toBe('contacted');
-    },
-  );
+    expect((await scene.business()).status).toBe('contacted');
+  });
 
   /**
    * REFUTED: 'a refused call changes nothing'.
@@ -505,61 +498,55 @@ describe('counterexamples', () => {
   );
 
   /**
-   * REFUTED: 'disqualified_reason is set exactly when disqualified'.
+   * FIXED (was refuted): 'disqualified_reason is set exactly when disqualified'.
    * `markCustomer` leaves the reason in place (repository.ts:1091); the
    * database only checks the other direction. Reachable from the page of a
    * business set aside: "Changer le statut" → "Cliente". Impact: a stale
    * reason on a customer, shown nowhere today.
    */
-  it.failing(
-    'a business that is no longer set aside has no reason left',
-    async () => {
-      const scene = await readyBusiness();
-      await disqualify(
-        scene.client,
-        scene.businessId,
-        'Hors cible',
-        scene.at(day(1)),
-      );
+  it('a business that is no longer set aside has no reason left', async () => {
+    const scene = await readyBusiness();
+    await disqualify(
+      scene.client,
+      scene.businessId,
+      'Hors cible',
+      scene.at(day(1)),
+    );
 
-      await markCustomer(scene.client, scene.businessId, scene.at(day(2)));
+    await markCustomer(scene.client, scene.businessId, scene.at(day(2)));
 
-      expect((await scene.business()).disqualified_reason).toBeNull();
-    },
-  );
+    expect((await scene.business()).disqualified_reason).toBeNull();
+  });
 
   /**
-   * REFUTED: 'remind_at is only kept in discussion'.
+   * FIXED (was refuted): 'remind_at is only kept in discussion'.
    * `changeStatus` does not clear the date (repository.ts:1165-1174), when
    * `markCustomer`, `disqualify` and `reopen` do. Reachable from the page:
    * a business in discussion with a reminder, "Changer le statut" →
    * "Contactée", then "A répondu" weeks later. Impact: the old reminder
    * comes back, due at once, for a date picked in another conversation.
    */
-  it.failing(
-    'a reminder date does not outlive the discussion it was set in',
-    async () => {
-      const scene = await readyBusiness();
-      await done(scene, day(0));
-      await markReplied(scene.client, scene.businessId, scene.at(day(3)));
-      await saveNote(
-        scene.client,
-        scene.businessId,
-        { note: null, remindAt: '2026-03-20' },
-        scene.at(day(3)),
-      );
+  it('a reminder date does not outlive the discussion it was set in', async () => {
+    const scene = await readyBusiness();
+    await done(scene, day(0));
+    await markReplied(scene.client, scene.businessId, scene.at(day(3)));
+    await saveNote(
+      scene.client,
+      scene.businessId,
+      { note: null, remindAt: '2026-03-20' },
+      scene.at(day(3)),
+    );
 
-      await changeStatus(
-        scene.client,
-        scene.businessId,
-        'contacted',
-        scene.at(day(4)),
-      );
-      expect((await scene.business()).remind_at).toBeNull();
-    },
-  );
+    await changeStatus(
+      scene.client,
+      scene.businessId,
+      'contacted',
+      scene.at(day(4)),
+    );
+    expect((await scene.business()).remind_at).toBeNull();
+  });
 
-  it('…and comes back as a reminder already late when the business replies again', async () => {
+  it('…so no reminder comes back when the business replies again', async () => {
     const scene = await readyBusiness();
     await done(scene, day(0));
     await markReplied(scene.client, scene.businessId, scene.at(day(3)));
@@ -578,15 +565,11 @@ describe('counterexamples', () => {
 
     await markReplied(scene.client, scene.businessId, scene.at(day(90)));
 
-    const open = await openOf(scene);
-    expect(open?.kind).toBe('reminder');
-    expect(new Date(open?.due_at ?? 0).getTime()).toBeLessThan(
-      day(90).getTime(),
-    );
+    expect((await openOf(scene))?.kind).not.toBe('reminder');
   });
 
   /**
-   * REFUTED: 'a follow-up answers a first message marked done'.
+   * FIXED (was refuted): 'a follow-up answers a first message marked done'.
    * "Contactée" picked by hand starts the round now and plans a follow-up
    * (repository.ts:1170), with HQ's text: "Je reviens vers vous au sujet de
    * mon message de la semaine dernière", subject "Re: …".
@@ -595,29 +578,26 @@ describe('counterexamples', () => {
    * is cancelled, no message is in the history, and the bet does not count
    * the business as contacted (bet.ts:98-102).
    */
-  it.failing(
-    'a business contacted by hand counts as contacted in the bet',
-    async () => {
-      const scene = await readyBusiness();
+  it('a business contacted by hand counts as contacted in the bet', async () => {
+    const scene = await readyBusiness();
 
-      await changeStatus(
-        scene.client,
-        scene.businessId,
-        'contacted',
-        scene.at(day(1)),
-      );
+    await changeStatus(
+      scene.client,
+      scene.businessId,
+      'contacted',
+      scene.at(day(1)),
+    );
 
-      const { activities, bundles } = readState(scene.db);
-      expect((await openOf(scene))?.kind).toBe('follow_up_1');
-      expect(
-        betCounters({
-          activities,
-          businesses: bundles.map((bundle) => bundle.business),
-          now: day(1),
-        }).contacted,
-      ).toBe(1);
-    },
-  );
+    const { activities, bundles } = readState(scene.db);
+    expect((await openOf(scene))?.kind).toBe('follow_up_1');
+    expect(
+      betCounters({
+        activities,
+        businesses: bundles.map((bundle) => bundle.business),
+        now: day(1),
+      }).contacted,
+    ).toBe(1);
+  });
 
   /**
    * REFUTED: 'follow-up 2 only after follow-up 1 of the same round'.
@@ -944,11 +924,11 @@ describe('a call cut off between two writes, then the daily sync', () => {
 
   /**
    * REFUTED. Not reachable on demand: it takes a database error between
-   * two writes of one request. The eight cuts in the snapshot below are
+   * two writes of one request. The nine cuts in the snapshot below are
    * never repaired. They are of five kinds:
-   * - the first message marked done, the business still "spotted": it goes
-   *   back to "en préparation", and the Monday task writes it a new first
-   *   message;
+   * - the first message marked done, the business still "spotted" (from
+   *   "Fait", or from "Contactée" picked by hand): it goes back to "en
+   *   préparation", and the Monday task writes it a new first message;
    * - a business closed (set aside, customer, primary contact opted out),
    *   its open action not cancelled: `syncAll` only reads active businesses
    *   (repository.ts:230), so the action stays open for good;
@@ -969,6 +949,7 @@ describe('a call cut off between two writes, then the daily sync', () => {
         "disqualify: cut at write 3 of 3 (update business_actions)",
         "markCustomer: cut at write 3 of 3 (update business_actions)",
         "reopen: cut at write 3 of 3 (update business_actions)",
+        "changeStatus to contacted: cut at write 3 of 5 (update businesses)",
         "optOutContact, primary contact: cut at write 2 of 4 (update businesses)",
         "optOutContact, primary contact: cut at write 4 of 4 (update business_actions)",
         "setPrimaryContact: cut at write 2 of 3 (update business_contacts)",

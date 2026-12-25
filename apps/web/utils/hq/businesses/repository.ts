@@ -1088,7 +1088,13 @@ export async function markCustomer(
   now = new Date(),
 ) {
   const bundle = await requireBundle(db, businessId);
-  await setStatus(db, bundle, 'customer', { remind_at: null }, now);
+  await setStatus(
+    db,
+    bundle,
+    'customer',
+    { disqualified_reason: null, remind_at: null },
+    now,
+  );
   await syncBusiness(db, businessId, now);
 }
 
@@ -1146,6 +1152,60 @@ export async function reopen(db: Db, businessId: string, now = new Date()) {
 }
 
 /**
+ * "Contactée" picked by hand: a first message left outside HQ. It is
+ * recorded like one sent from HQ (the open draft marked done, or a line
+ * with no draft), so the round has the first message its follow-ups answer
+ * and the bet counts the business.
+ */
+async function recordOutsideMessage(
+  db: Db,
+  bundle: BusinessBundle,
+  at: string,
+): Promise<void> {
+  const businessId = bundle.business.id;
+  const open = openAction(bundle.actions);
+  const primary = primaryContact(bundle.contacts);
+  let sent: { channel: string | null; contact_id: string | null };
+  if (open?.kind === 'first_message') {
+    const { error } = await db
+      .from('business_actions')
+      .update({ done_at: at, updated_at: at })
+      .eq('id', open.id)
+      .is('done_at', null)
+      .is('cancelled_at', null);
+    if (error) throw error;
+    sent = { channel: open.channel, contact_id: open.contact_id };
+  } else {
+    sent = {
+      // A message needs a channel: email when nothing says otherwise.
+      channel:
+        contactChannel(
+          primary && {
+            emailStatus: primary.email_status as EmailStatus,
+            hasLinkedin: Boolean(primary.linkedin_url),
+            optedOut: primary.opted_out,
+          },
+        ) ?? 'email',
+      contact_id: primary?.id ?? null,
+    };
+    const { error } = await db.from('business_actions').insert({
+      ...sent,
+      business_id: businessId,
+      done_at: at,
+      due_at: at,
+      kind: 'first_message',
+      signal: 'Message envoyé hors de HQ.',
+    });
+    if (error) throw error;
+  }
+  await logActivity(db, businessId, 'message_sent', 'owner', {
+    ...sent,
+    kind: 'first_message',
+    outside: true,
+  });
+}
+
+/**
  * The status picked by hand from the business page, for when the screens'
  * buttons don't fit what happened. "Écartée" needs a reason: `disqualify`.
  */
@@ -1162,13 +1222,20 @@ export async function changeStatus(
   if (to === 'customer') return markCustomer(db, businessId, now);
   const bundle = await requireBundle(db, businessId);
   if (bundle.business.status === to) return;
+  const at = now.toISOString();
+  // "Contactée" starts a round now: with the dates of an old one, the sync
+  // below would close a business without reply again at once.
+  if (to === 'contacted') await recordOutsideMessage(db, bundle, at);
   await setStatus(
     db,
     bundle,
     to,
     {
-      contacted_at: bundle.business.contacted_at ?? now.toISOString(),
+      contacted_at:
+        to === 'contacted' ? at : (bundle.business.contacted_at ?? at),
       disqualified_reason: null,
+      // A reminder belongs to the discussion it was set in.
+      ...(to === 'in_discussion' ? {} : { remind_at: null }),
     },
     now,
   );

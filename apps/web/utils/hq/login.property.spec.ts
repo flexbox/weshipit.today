@@ -49,10 +49,17 @@ function reset() {
   mockAuthClient.mockReset();
 }
 
+// Nx loads the app's .env files: with HQ_SITE_URL set, links are built on
+// it and not on the request host these properties check.
+const siteUrl = process.env.HQ_SITE_URL;
 beforeEach(() => {
+  delete process.env.HQ_SITE_URL;
   jest.spyOn(console, 'error').mockImplementation(() => undefined);
 });
-afterEach(() => jest.restoreAllMocks());
+afterEach(() => {
+  jest.restoreAllMocks();
+  if (siteUrl !== undefined) process.env.HQ_SITE_URL = siteUrl;
+});
 
 /** A token hash as Supabase makes them, or any other string in its place. */
 const tokenHash = fc.oneof(
