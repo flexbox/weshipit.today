@@ -10,6 +10,7 @@ import type { BusinessView } from '../../../utils/hq/businesses/week';
 import { ActButton, ActForm, Disclosure } from './buttons';
 import { DraftForm } from './draft-form';
 import {
+  BusinessIcon,
   ChannelBadge,
   ExternalLink,
   formatDay,
@@ -69,10 +70,11 @@ export function BusinessCard({
         <div className="space-y-4">
           <header className="space-y-2">
             {!hideIdentity && (
-              <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+              <h3 className="flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-white">
+                <BusinessIcon domain={business.domain} size={20} />
                 <Link
                   href={`/hq/businesses/${business.id}`}
-                  className="hover:underline"
+                  className="min-w-0 hover:underline"
                 >
                   {business.name}
                 </Link>

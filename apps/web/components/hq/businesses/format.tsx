@@ -239,3 +239,32 @@ export function activityLabel(type: string, detail: unknown): string {
       return type;
   }
 }
+
+/**
+ * The favicon of a business's website, from Google's favicon service: it
+ * answers for any domain, with a plain globe when the site has none, so the
+ * icon never breaks and needs no client code. Decorative: the name is next
+ * to it.
+ */
+export function BusinessIcon({
+  className = '',
+  domain,
+  size = 16,
+}: {
+  domain: string;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=${size * 2}`}
+      alt=""
+      aria-hidden="true"
+      width={size}
+      height={size}
+      loading="lazy"
+      className={`inline-block shrink-0 rounded-sm ${className}`}
+    />
+  );
+}
