@@ -12,11 +12,7 @@ import {
   Text,
 } from '@weshipit/ui';
 
-import {
-  CheckCircleIcon,
-  CheckIcon,
-  UsersIcon,
-} from '@heroicons/react/24/outline';
+import { CheckCircleIcon, CheckIcon } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
 import { Layout } from '../components/layout';

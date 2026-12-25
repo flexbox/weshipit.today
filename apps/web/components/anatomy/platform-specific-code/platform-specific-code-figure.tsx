@@ -153,7 +153,7 @@ interface Sim {
 const LABEL =
   'Platform-specific code drawn as a sorting bench. Four file cards feed one at a time along a track to a gate: App.tsx, Picker.ios.tsx, Picker.android.tsx and styles.ts. A dial on the gate housing is set to iOS or Android, because Metro builds one bundle per platform. Cards that belong in this platform’s bundle cross into a bin labelled main.jsbundle or index.android.bundle; the other platform’s Picker file is flapped down a chute into a tray marked never shipped. styles.ts, which uses Platform.select, goes into both bundles with only its own platform’s branch lit.';
 
-export function PlatformBench() {
+function PlatformBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

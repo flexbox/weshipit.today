@@ -19,7 +19,7 @@ export const HEIGHT = 380;
 
 const BASE: Plan = { d: 116, r: 10, w: 172, x: -150, y: -70 };
 
-export const LANE_Y = { js: -28, ui: 10 } as const;
+const LANE_Y = { js: -28, ui: 10 } as const;
 export type Lane = keyof typeof LANE_Y;
 
 /** Crank housing at each lane start; the wheel sits on its front face. */
@@ -27,10 +27,10 @@ const HOUSE_X = -140;
 const HOUSE_W = 40;
 const HOUSE_D = 20;
 const HOUSE_TOP = 32;
-export const WHEEL_X = HOUSE_X + HOUSE_W / 2;
-export const WHEEL_Z = 18;
-export const CRANK = 12;
-export const ROD_LEN = 56;
+const WHEEL_X = HOUSE_X + HOUSE_W / 2;
+const WHEEL_Z = 18;
+const CRANK = 12;
+const ROD_LEN = 56;
 const RAIL_X0 = -96;
 const RAIL_X1 = -22;
 const RAIL_TOP = 5;
@@ -75,7 +75,7 @@ export const hingeX = (theta: number) =>
   Math.sqrt(ROD_LEN * ROD_LEN - (CRANK * Math.sin(theta)) ** 2);
 export const HINGE_REST = hingeX(0);
 
-export function laneOf(lane: Lane) {
+function laneOf(lane: Lane) {
   const y0 = LANE_Y[lane];
   const house: Plan = {
     d: HOUSE_D,

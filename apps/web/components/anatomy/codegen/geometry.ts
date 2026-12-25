@@ -21,20 +21,19 @@ const BASE: Plan = { d: 100, r: 10, w: 250, x: -136, y: -62 };
 
 /** Four plates in a row: the spec, then the three generated bindings. */
 export const PITCH = 52;
-export const PLATE_XS = PLATES.map((_, i) => -112 + i * PITCH);
+const PLATE_XS = PLATES.map((_, i) => -112 + i * PITCH);
 const PLATE_Y = -34;
 const PLATE_W = 26;
 const PLATE_D = 18;
 const BED: Plan = { d: 30, r: 2.5, w: 216, x: -122, y: -40 };
 const BED_TOP = 4;
-export const PLATE_TOP = BED_TOP + 1.6;
+const PLATE_TOP = BED_TOP + 1.6;
 
 /** The gantry: rails along y at both ends, a beam along x riding them. */
 const RAIL_XS = [BED.x - 6, BED.x + BED.w + 2];
 const RAIL_TOP = 28;
-export const BEAM_Z = RAIL_TOP;
+const BEAM_Z = RAIL_TOP;
 const BEAM_Y = PLATE_Y + PLATE_D / 2;
-export const HEAD_Z = BEAM_Z - 1;
 
 export const P = fitProjection(
   [

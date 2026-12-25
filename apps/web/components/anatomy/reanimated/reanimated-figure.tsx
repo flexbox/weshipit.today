@@ -135,7 +135,7 @@ const BUSY_FRAMES = Math.round(BUSY * FPS);
 const LABEL =
   'Reanimated drawn as two identical slider-crank rigs on a bench. Each crank wheel drives a connecting rod that slides a carriage, an animated view, along a rail. The back rig is driven from the JavaScript thread, like a setState animation; a tape reader on its housing stands for JavaScript work. The front rig is driven from the UI thread by a worklet. Parsing a large response sets the tape running: the JavaScript lamp turns red and the back carriage stalls and jumps, getting a frame out only between chunks of work, while the front carriage keeps moving smoothly every frame.';
 
-export function ReanimatedBench() {
+function ReanimatedBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current) sim.current = initial();
   const { anchor, say } = useReadout<HTMLDivElement>();

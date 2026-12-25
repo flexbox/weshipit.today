@@ -121,7 +121,7 @@ const TOUR: Action[] = ['state', 'ref', 'ref', 'focus', 'state'];
 const LABEL =
   'Refs drawn as a component housing beside a phone. Its front has a window for count, a piece of state, a drawer holding ref.current, and a re-render lamp. A cable runs from it to a TextInput on the phone: inputRef. Calling setCount changes the window, flashes the lamp and the phone redraws. Writing ref.current slides the drawer out and changes its number, but the lamp stays dark and nothing re-renders. Calling inputRef.current.focus() sends a pulse down the cable and the phone’s text field takes focus, with the keyboard sliding up.';
 
-export function RefsBench() {
+function RefsBench() {
   const sim = React.useRef({
     count: 0,
     drawer: 0,

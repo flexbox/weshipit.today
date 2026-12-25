@@ -124,7 +124,7 @@ const TOUR: Case[] = ['one', 'two', 'fragment'];
 const LABEL =
   'JSX drawn as a card press. A card printed with JSX, a View wrapping a Text, slides along a track under the roller of a press labelled with nothing but its job: compiling. As it passes the roller its face changes to plain function calls, jsx(View, …) wrapping jsx(Text, …), and a pulse runs down a cable to a phone, which shows the real native view: a box with Hi in it. A card with two sibling Text tags and no wrapper jams at the roller and the press lamp turns red. Wrapped in a fragment, it passes, and the phone shows two lines of text with no extra box.';
 
-export function JsxBench() {
+function JsxBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

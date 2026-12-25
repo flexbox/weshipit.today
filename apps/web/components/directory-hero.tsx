@@ -1,7 +1,7 @@
 import { Text } from '@weshipit/ui';
 import type { ReactNode } from 'react';
 
-export interface DirectoryHeroSection {
+interface DirectoryHeroSection {
   href: string;
   label: string;
   count?: number;
@@ -97,7 +97,7 @@ export function DirectoryHeroHighlight({ children }: { children: ReactNode }) {
 }
 
 /** Link style for inline links inside a hero description. */
-export const directoryHeroLinkClassName =
+const directoryHeroLinkClassName =
   'font-semibold text-white underline decoration-white/50 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-cyan-200';
 
 /** Sponsorship line shared by the curated directories. */

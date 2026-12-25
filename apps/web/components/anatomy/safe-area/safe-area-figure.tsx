@@ -205,7 +205,7 @@ interface Sim {
 const LABEL =
   'Safe areas drawn as two phones on one dock, running the same app: an iPhone 15 with a Dynamic Island, rounded corners and a home indicator, and an iPhone SE with a status bar and a home button. A point scale stands between them, and dashed guides on each screen mark the real insets: 59 and 34 points on the iPhone 15, 20 and 0 on the SE. With safe area insets, each header starts below its guide and the button sits above the home indicator. With no insets, the header slides under the clock and island and the button under the home indicator, marked red. With a hardcoded paddingTop of 44, the iPhone 15 header is still 15 points under the island while the SE gets a 24 point gap.';
 
-export function SafeAreaBench() {
+function SafeAreaBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

@@ -85,7 +85,7 @@ const SEND = 0.7;
 const LABEL =
   'Props and state drawn as three housings on a bench. A Parent at the back has a knob and a window showing the name it passes down. Two cables carry that prop to Counter A and Child B in front, whose name windows are marked with a padlock: props are read-only. Counter A also has its own count window: state it owns. Turning the Parent’s knob sends a pulse down both cables and both children’s re-render lamps flash. Counter A’s setCount only flashes A. If Child B tries to write its prop, the window flashes red. Lifting the state moves count into the Parent: then both children show it as a prop, and A tapping sends a pulse up to the Parent, which re-renders all three.';
 
-export function PropsStateBench() {
+function PropsStateBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

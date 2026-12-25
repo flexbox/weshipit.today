@@ -138,7 +138,7 @@ const SW = PHONE.sw;
 const LABEL =
   'Native modules drawn as a JavaScript housing cabled to a phone in a dock, with a Bluetooth radio, the platform API, standing beside it and cabled to the dock. Calling scan with no native module sends a pulse that stops at the dock: the phone shows an error. Installing react-native-ble-plx adds native code, so shipping it over the air is refused. Rebuilding the app autolinks a module cartridge into the dock’s slot; after that the call runs through the cartridge to the radio, its antenna sends out rings, and the phone lists the devices it found.';
 
-export function NativeModuleBench() {
+function NativeModuleBench() {
   const sim = React.useRef({
     drop: 1,
     dropTarget: 1,

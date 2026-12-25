@@ -47,7 +47,7 @@ const PHONES = [
   return { bezelTop, plan, sh, sw, top: z1 + bezelTop, x: x0 + side, z0, z1 };
 });
 
-export const P = fitProjection(
+const P = fitProjection(
   [
     ...boxCorners(BASE, -BASE_H - FOOT_H, 0),
     ...PHONES.map((phone) => boxCorners(phone.plan, 0, phone.top + 1)).flat(),

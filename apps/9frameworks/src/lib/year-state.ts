@@ -23,7 +23,7 @@ export function currentYear(): number {
   return new Date().getFullYear();
 }
 
-export function defaultStart(end = currentYear()): number {
+function defaultStart(end = currentYear()): number {
   return end - 9;
 }
 

@@ -45,7 +45,7 @@ const MONTHS = [
  * own "Week of …" line (some files don't follow ISO numbering); falls back
  * to the Monday of the ISO week in the slug.
  */
-export function weekStartLabel(slug: string, weekLine = ''): string {
+function weekStartLabel(slug: string, weekLine = ''): string {
   const stated = weekLine.match(/([A-Z][a-z]+)\s+(\d{1,2})\D[^]*?(\d{4})/);
   const month = stated && MONTHS.find((m) => stated[1].startsWith(m));
   if (stated && month) return `${month} ${Number(stated[2])}, ${stated[3]}`;

@@ -127,7 +127,7 @@ const pointerOf = (x: number) =>
 const LABEL =
   'The two architectures drawn as a cabinet of five bays, each holding a card, with a lever on the right and a version scale in front. With the lever back, the cards read Bridge, Paper, Eager, By hand and Yoga: an async JSON bridge, the Paper renderer, native modules loaded at startup, hand-written bindings, and Yoga for layout. Throwing the lever swaps the first four cards one after another for JSI, Fabric, Turbo and Codegen, while the Yoga card stays, and the pointer on the scale moves to 0.76, the release that made the New Architecture the default.';
 
-export function ArchitectureBench() {
+function ArchitectureBench() {
   const sim = React.useRef({
     cards: BAYS.map(() => ({
       lift: 0,

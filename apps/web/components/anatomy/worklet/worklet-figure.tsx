@@ -109,7 +109,7 @@ const SOURCE = [
 const LABEL =
   'Worklets drawn as two runtime housings, JavaScript and UI, joined by a cable, with a phone cabled to the UI one. A card on the JavaScript housing holds a useAnimatedStyle function marked worklet; a copy of it sits on the UI housing, which runs it every frame. A dial on the UI housing turns with the shared value progress, and the box on the phone fades in and out with it. Making JavaScript busy turns its lamp red but the box keeps fading. A runOnJS call sends a pulse back to the JavaScript housing, where it waits in a queue lamp until JavaScript is free.';
 
-export function WorkletBench() {
+function WorkletBench() {
   const sim = React.useRef({
     back: false,
     busy: 0,

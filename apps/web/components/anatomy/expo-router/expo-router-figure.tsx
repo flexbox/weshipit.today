@@ -144,7 +144,7 @@ const TOUR: Action[] = [
 const LABEL =
   'Expo Router drawn as an app folder: a tray of file cards standing in slots, index.tsx, settings.tsx and post/[id].tsx in a post folder sleeve, with a _layout.tsx plate behind them all. Each card is engraved with its file name and the URL it serves. A router carriage on a rail in front shows a URL in its window and travels to the card that matches; the card lifts, a pulse runs down the cable to a phone, and the phone opens that screen. A deep link to /post/42 lands on the [id] card with id 42. /profile has no card until profile.tsx is added to the tray.';
 
-export function ExpoRouterBench() {
+function ExpoRouterBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

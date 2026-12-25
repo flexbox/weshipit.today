@@ -60,7 +60,7 @@ export const DOCK_LABELS = [
 const CHIP_W = 5;
 const chipXs = (x0: number, n: number) =>
   Array.from({ length: n }, (_, i) => x0 + i * (CHIP_W + 1.4));
-export const CHIP_Y = -36;
+const CHIP_Y = -36;
 const CHIP: Plan = { d: 5, r: 0.6, w: CHIP_W, x: 0, y: CHIP_Y };
 export const chipOf = (x: number) =>
   solid({ ...CHIP, x }, PHONES[0].dockTop, 2.2, 2, 0.3);
@@ -150,4 +150,3 @@ export const PRESS_ART = {
     0.3,
   ),
 };
-export const PRESS_X_AT = PRESS_X;

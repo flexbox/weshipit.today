@@ -71,7 +71,7 @@ const TOUR: Action[] = [
   'row',
 ];
 
-export function ViewBench() {
+function ViewBench() {
   const sim = React.useRef({
     explode: 0,
     explodeTarget: 0,

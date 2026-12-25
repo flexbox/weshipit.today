@@ -167,7 +167,7 @@ const TOUR: Action[] = ['build', 'build', 'build', 'submit', 'update'];
 const LABEL =
   'EAS drawn as a bench with three lines. On the left, a repository housing. EAS Build is an oven fed from the repository, with a dial for the build profile in eas.json: development, preview or production; each build drops a signed binary on the pad in front of it. EAS Submit carries a production binary along two cables to an App Store mailbox and a Google Play mailbox. EAS Update is a separate cable from the repository straight to an installed phone, carrying JavaScript-only changes over the air.';
 
-export function EasBench() {
+function EasBench() {
   const sim = React.useRef({
     built: null as Profile | null,
     delivered: [false, false],

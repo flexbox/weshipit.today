@@ -155,7 +155,7 @@ const TOUR: Action[] = [
 const LABEL =
   'React Navigation drawn as a tab plate with three spindles, Home, Search and Profile, each holding its own stack of screen cards, beside a phone. The phone shows the top card of the active tab’s stack, with a tab bar at the bottom. Push drops a new card onto the active spindle while the new screen slides in from the right over the old one; back lifts the top card off and the screen slides away. Switching tabs swings a selector arm to another spindle, and that stack comes back exactly as it was left.';
 
-export function ReactNavigationBench() {
+function ReactNavigationBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

@@ -220,7 +220,7 @@ const SETTLED = 0.01;
 const LABEL =
   'The legacy React Native bridge as two conveyor belts between a JavaScript station on the left and a native station on the right. Every call is stamped by a press into a JSON packet and rides the back belt to native, where packets are parsed one at a time. Answers and events ride the front belt back to JavaScript the same way. Measuring a view means sending a packet and waiting for a reply packet: there is no synchronous answer. A fast scroll sends a burst of event packets that queue up at the JavaScript end, and the frame lamps on the native station turn red for the frames they arrive late.';
 
-export function BridgeBench() {
+function BridgeBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current) sim.current = initial();
   const [, rerender] = React.useReducer((count: number) => count + 1, 0);

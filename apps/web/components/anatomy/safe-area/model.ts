@@ -41,7 +41,7 @@ export const DEVICES: Device[] = [
 
 export const MODES = ['insets', 'none', 'hardcoded'] as const;
 export type Mode = (typeof MODES)[number];
-export const HARDCODED_TOP = 44;
+const HARDCODED_TOP = 44;
 
 export const padOf = (mode: Mode, device: Device) => ({
   bottom: mode === 'insets' ? device.bottom : 0,

@@ -27,7 +27,7 @@ const UI: Plan = { d: 30, r: 3, w: 44, x: 48, y: -52 };
 const UI_TOP = 30;
 const UI_FRONT = UI.y + UI.d;
 
-export const P = fitProjection(
+const P = fitProjection(
   [
     ...boxCorners(BASE, -BASE_H - FOOT_H, 0),
     ...boxCorners({ d: 10, r: 0, w: 36, x: -24, y: -50 }, 0, 84),

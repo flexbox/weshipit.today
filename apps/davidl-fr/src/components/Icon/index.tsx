@@ -6,7 +6,7 @@ type Props = {
   size?: number;
 };
 
-export const InlineSvg = styled.svg`
+const InlineSvg = styled.svg`
   position: absolute;
   top: 0;
   right: 0;
@@ -18,7 +18,7 @@ export const InlineSvg = styled.svg`
   fill: currentColor;
 `;
 
-export const SvgWrapper = styled.div`
+const SvgWrapper = styled.div`
   display: inline-block;
   flex: 0 0 ${(props) => (props.size ? `${props.size}px` : '32px')};
   width: ${(props) => (props.size ? `${props.size}px` : '32px')};
@@ -33,7 +33,7 @@ type GlyphProps = {
   glyph: string;
 };
 
-export const Glyph = ({ glyph }: GlyphProps): any => {
+const Glyph = ({ glyph }: GlyphProps): any => {
   switch (glyph) {
     case 'youtube':
       return (

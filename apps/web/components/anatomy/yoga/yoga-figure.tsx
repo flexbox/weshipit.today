@@ -155,7 +155,7 @@ const describe = (st: Style) => [
 const LABEL =
   'Yoga drawn as a C++ engine housing on a bench. A style card on the left lists the layout props; a cable carries it into the engine. Two more cables run from the engine to two trays, one for iOS and one for Android. Changing the style sends the card in and pulses down both cables, and the same rectangles slide into place on both trays, block for block. A lamp on a post between the trays stays lit: the layouts match.';
 
-export function YogaBench() {
+function YogaBench() {
   const sim = React.useRef({
     boxes: layout(DEFAULTS, W, H),
     pulses: [-1, -1, -1],

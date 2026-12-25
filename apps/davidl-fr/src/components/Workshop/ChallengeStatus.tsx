@@ -6,11 +6,7 @@ import {
 } from '~/components/Workshop/StatusItem';
 import { useSWRChallengeStatus } from '~/components/Workshop/useSWRChallenge';
 import { useUser } from '~/lib/useUser';
-import {
-  getChallengeName,
-  getChallengeNumber,
-  getLastChallengeName,
-} from '~/utils/getGitHubSlug';
+import { getChallengeName, getChallengeNumber } from '~/utils/getGitHubSlug';
 
 interface ChallengeStatusWithUserProps {
   email: string;
@@ -68,24 +64,3 @@ export function ChallengeStatus() {
     />
   );
 }
-
-export const ListChallengeStatus = ({ linkHref }: { linkHref: string }) => {
-  const user = useUser();
-
-  if (isNil(user)) {
-    return null;
-  }
-
-  const challengeNamePop = getLastChallengeName(linkHref);
-
-  if (!challengeNamePop) {
-    return null;
-  }
-  return (
-    <ChallengeStatusWithUser
-      email={user?.email}
-      routerQueryId={challengeNamePop}
-      isHomepage
-    />
-  );
-};

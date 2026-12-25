@@ -15,14 +15,14 @@ type DuoPriority = 'first' | 'layout' | 'qa' | 'optional';
 export const IPHONE_DUO_PATH = '/react-native-iphone-duo-readiness';
 
 /** Day rate range used to price the effort, in euros. */
-export const DAY_RATE_LOW = 550;
-export const DAY_RATE_HIGH = 750;
+const DAY_RATE_LOW = 550;
+const DAY_RATE_HIGH = 750;
 /** Productive dev days per week and per developer. */
-export const DEV_DAYS_PER_WEEK = 3.5;
+const DEV_DAYS_PER_WEEK = 3.5;
 /** QA added on top of the fixes: Duo simulator, hinge poses, Split View. */
 export const QA_RATIO = 0.15;
 
-export interface DuoAnswer {
+interface DuoAnswer {
   label: string;
   /** Points lost out of 100. */
   penalty: number;
@@ -295,12 +295,11 @@ export function effortFor(days: number, devs: number) {
   };
 }
 
-export function formatWeeks(weeks: number): string {
+function formatWeeks(weeks: number): string {
   return weeks < 1 ? 'under 1' : weeks.toFixed(weeks < 10 ? 1 : 0);
 }
 
-export const formatEuros = (amount: number) =>
-  `€${amount.toLocaleString('en-US')}`;
+const formatEuros = (amount: number) => `€${amount.toLocaleString('en-US')}`;
 
 /** Points lost per Category, as the quiz sends them: `rail:14,window:13`. */
 export function encodeZones(lost: Record<string, number>): string {

@@ -22,8 +22,8 @@ export const TRACK_Y0 = 0;
 export const TRACK_Y1 = 20;
 
 /** Chassis: the native binary. A back block, the bay floor and a front block. */
-export const CH_X0 = -62;
-export const CH_X1 = 62;
+const CH_X0 = -62;
+const CH_X1 = 62;
 export const BACK: Plan = { d: 48, r: 1.5, w: CH_X1 - CH_X0, x: CH_X0, y: -50 };
 export const BACK_TOP = 34;
 export const BAY: Plan = { d: 24, r: 0, w: CH_X1 - CH_X0, x: CH_X0, y: -2 };

@@ -1,5 +1,5 @@
 /** Share of the curriculum (in %) a student must strictly exceed to unlock the certification. */
-export const CERTIFICATION_PERCENT = 80;
+const CERTIFICATION_PERCENT = 80;
 
 /** Progress in percent, as shown in the certification bar. */
 export const certificationProgress = (done: number, total: number) =>

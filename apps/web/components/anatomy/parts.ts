@@ -87,7 +87,7 @@ export function benchOf(P: Projection, { base, label, ruler }: BenchSpec) {
 
 export type Bench = ReturnType<typeof benchOf>;
 
-export const byDepth = (P: Projection, points: Plane[]) =>
+const byDepth = (P: Projection, points: Plane[]) =>
   [...points].sort(
     (a, b) => depthOf([a[0], a[1], 0], P) - depthOf([b[0], b[1], 0], P),
   );

@@ -306,5 +306,3 @@ export function SelfAuditQuiz({ audit, headingAs = 'h2' }: SelfAuditQuizProps) {
     </section>
   );
 }
-
-export default SelfAuditQuiz;

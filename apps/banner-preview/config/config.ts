@@ -78,5 +78,3 @@ Ici, tu trouveras :
 Abonne-toi et partage cet épisode avec un collègue développeur !`,
   },
 } as const;
-
-export type Config = typeof CONFIG;

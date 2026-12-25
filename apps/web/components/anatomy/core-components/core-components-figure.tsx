@@ -257,7 +257,7 @@ const TOUR: Action[] = [1, 2, 3, 4, 'bare', 0];
 const LABEL =
   'Core components drawn as a type tray of five blocks, View, Text, Image, ScrollView and TextInput, cabled to an iOS phone and an Android phone. Choosing a block lifts it, sends a pulse down both cables, and each phone renders the real native widget for it, named on its dock: UIView and android.view, UITextView and TextView, UIImageView and ImageView, UIScrollView and ScrollView, UITextField and EditText. Putting a bare string inside a View turns both screens red: text only renders inside Text.';
 
-export function CoreComponentsBench() {
+function CoreComponentsBench() {
   const sim = React.useRef({
     broken: false,
     lift: COMPONENTS.map(() => 0),

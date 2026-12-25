@@ -9,7 +9,6 @@ import {
   SectionHeading,
   SectionContainer,
   SectionImg,
-  InnerSectionImg,
   ContentContainer,
   ContentGrid,
   PreviewContentGrid,
@@ -23,7 +22,6 @@ export {
   ContentGrid,
   PreviewContentGrid,
   SectionImg,
-  InnerSectionImg,
   Iframe,
 };
 

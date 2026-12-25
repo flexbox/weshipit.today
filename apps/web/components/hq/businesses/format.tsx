@@ -8,7 +8,7 @@ import type { BusinessGroup } from '../../../utils/hq/businesses/week';
 
 /** Shared by the Businesses screens. No hooks: server and client. */
 
-export const dayFormat = new Intl.DateTimeFormat('fr-FR', {
+const dayFormat = new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',
   month: 'short',
   timeZone: 'Europe/Paris',
@@ -30,14 +30,6 @@ export const timeFormat = new Intl.DateTimeFormat('fr-FR', {
 export const formatDay = (value: string | Date) =>
   dayFormat.format(typeof value === 'string' ? new Date(value) : value);
 
-/** "il y a 3 jours", "aujourd’hui", "dans 5 jours". */
-export function relativeDays(days: number): string {
-  if (days === 0) return 'aujourd’hui';
-  const count = Math.abs(days);
-  const unit = count > 1 ? 'jours' : 'jour';
-  return days < 0 ? `il y a ${count} ${unit}` : `dans ${count} ${unit}`;
-}
-
 /** Why a posting HQ can't read still counts as live. A tooltip. */
 export const VOUCHED_HINT =
   'HQ ne peut pas lire cette page. La veille l’a vue en ligne il y a moins de 7 jours.';
@@ -57,7 +49,7 @@ const STATUS_VARIANTS: Record<BusinessStatus, BadgeVariant> = {
   prospect: 'yellow',
 };
 
-export function StatusBadge({ status }: { status: string }) {
+function StatusBadge({ status }: { status: string }) {
   const known = status in STATUS_LABELS ? (status as BusinessStatus) : null;
   return (
     <Badge size="sm" variant={known ? STATUS_VARIANTS[known] : 'gray-light'}>

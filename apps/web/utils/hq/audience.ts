@@ -13,7 +13,7 @@ import { getShipmail } from './shipmail';
  */
 export type AudienceName = 'newsletter' | 'leads' | 'agentic-sprint';
 
-export const AUDIENCE_NAMES: readonly AudienceName[] = [
+const AUDIENCE_NAMES: readonly AudienceName[] = [
   'newsletter',
   'leads',
   'agentic-sprint',

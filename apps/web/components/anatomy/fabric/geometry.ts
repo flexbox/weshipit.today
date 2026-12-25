@@ -21,7 +21,7 @@ const BASE: Plan = { d: 100, r: 10, w: 296, x: -150, y: -64 };
 /** React element tree on a pegboard. */
 const BOARD: Plan = { d: 44, r: 2.5, w: 44, x: -142, y: -48 };
 const BOARD_TOP = 4;
-export const TREE = {
+const TREE = {
   children: [-132, -120, -108].map((x) => [x, -16] as [number, number]),
   root: [-120, -38] as [number, number],
 };
@@ -32,9 +32,9 @@ const FORME: Plan = { d: 56, r: 2, w: 40, x: -80, y: -50 };
 const FORME_TOP = 3;
 const WALL = 1.6;
 export const FORME_INNER = insetPlan(FORME, WALL + 1);
-export const BLOCK_H = 3;
+const BLOCK_H = 3;
 
-export const P = fitProjection(
+const P = fitProjection(
   [
     ...boxCorners(BASE, -BASE_H - FOOT_H, 0),
     ...boxCorners({ d: 10, r: 0, w: 80, x: 0, y: -46 }, 0, 66),

@@ -8,5 +8,3 @@ interface StackAuditProps {
 export function StackAudit({ headingAs = 'h2' }: StackAuditProps) {
   return <SelfAuditQuiz audit={STACK_AUDIT} headingAs={headingAs} />;
 }
-
-export default StackAudit;
