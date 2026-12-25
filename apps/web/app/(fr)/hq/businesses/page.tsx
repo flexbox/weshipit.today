@@ -7,9 +7,9 @@ import {
 import { Input, Label } from '@weshipit/ui/field/field';
 import { Surface } from '@weshipit/ui/surface/surface';
 import { Text } from '@weshipit/ui/text/text';
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { BetBanner } from '../../../../components/hq/businesses/bet-banner';
+import { BusinessBoard } from '../../../../components/hq/businesses/business-board';
 import { BusinessCard } from '../../../../components/hq/businesses/business-card';
 import {
   ActButton,
@@ -23,8 +23,8 @@ import {
 } from '../../../../components/hq/businesses/format';
 import { HqShell } from '../../../../components/hq/hq-shell';
 import { betCounters } from '../../../../utils/hq/businesses/bet';
+import { boardView } from '../../../../utils/hq/businesses/board';
 import { sessionUrlFrom } from '../../../../utils/hq/businesses/monday-task';
-import { MISSING_LABELS } from '../../../../utils/hq/businesses/readiness';
 import { taskSilence } from '../../../../utils/hq/businesses/reminder';
 import {
   getHunterBudget,
@@ -34,7 +34,6 @@ import {
 } from '../../../../utils/hq/businesses/repository';
 import {
   type BusinessView,
-  GROUP_LABELS,
   weekView,
 } from '../../../../utils/hq/businesses/week';
 import { hqMetadata } from '../../../../utils/hq/metadata';
@@ -76,7 +75,7 @@ const count = (value: number) => (
   </span>
 );
 
-/** One of the two halves of the screen: the session, then the rest. */
+/** One of the two halves of the screen: the session, then the board. */
 function Part({
   children,
   title,
@@ -117,66 +116,11 @@ function Group({
   );
 }
 
-/** What a row says after the name: the one thing worth knowing. */
-function detailOf(view: BusinessView): string {
-  const { business } = view.bundle;
-  const on = view.dueAt ? ` le ${formatDay(view.dueAt)}` : '';
-  switch (view.group) {
-    case 'ready':
-      return `Premier message${on}`;
-    case 'follow_up':
-      return `${view.open?.kind === 'follow_up_2' ? 'Relance 2' : 'Relance 1'}${on}`;
-    case 'reminder':
-      return `Rappel${on}`;
-    case 'preparing':
-      return `Il manque : ${view.missing.map((piece) => MISSING_LABELS[piece]).join(', ')}`;
-    case 'waiting':
-      return 'Deux relances envoyées';
-    case 'disqualified':
-      return business.disqualified_reason ?? '';
-    case 'in_discussion':
-      return business.note ?? '';
-    default:
-      return '';
-  }
-}
-
-/** Businesses as lines: name, who to talk to, where it stands. */
-function Rows({ views }: { views: BusinessView[] }) {
-  return (
-    <ul className="-mx-3 mt-3 space-y-1">
-      {views.map((view) => {
-        const { business } = view.bundle;
-        return (
-          <li key={business.id}>
-            <Link
-              href={`/hq/businesses/${business.id}`}
-              className="grid gap-x-6 gap-y-1 rounded-lg px-3 py-2.5 text-sm hover:bg-slate-950/5 sm:grid-cols-[minmax(0,14rem)_minmax(0,12rem)_minmax(0,1fr)] dark:hover:bg-white/5"
-            >
-              <span className="truncate font-medium text-slate-900 dark:text-white">
-                {business.name}
-              </span>
-              <span className="truncate text-slate-500 dark:text-slate-400">
-                {view.primary
-                  ? `${view.primary.first_name} ${view.primary.last_name}`
-                  : business.domain}
-              </span>
-              <span className="wrap-anywhere text-slate-500 sm:truncate dark:text-slate-400">
-                {detailOf(view)}
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 /**
  * The Businesses screen. On top, the Monday session: follow-ups first (they
  * are owed), then reminders, then the businesses ready for a first message,
- * the freshest signal first. Under it, every other business as a line,
- * including those still in preparation with what they lack.
+ * the freshest signal first. Under it, every business on a board, one column
+ * per step of the pipeline, those of the session included.
  */
 export default async function HqBusinesses({
   searchParams,
@@ -202,6 +146,7 @@ export default async function HqBusinesses({
   if (activitiesResult.error) throw activitiesResult.error;
 
   const week = weekView(bundles, now);
+  const board = boardView(bundles, now);
   const bet = betCounters({
     activities: activitiesResult.data,
     businesses: bundles.map((bundle) => bundle.business),
@@ -300,16 +245,9 @@ export default async function HqBusinesses({
         </Group>
       </Part>
 
-      {bundles.length > inSession && (
-        <Part title="Les autres entreprises" total={bundles.length - inSession}>
-          <Group title="Plus tard" total={week.later.length}>
-            <Rows views={week.later} />
-          </Group>
-          {week.rest.map(({ group, views }) => (
-            <Group key={group} title={GROUP_LABELS[group]} total={views.length}>
-              <Rows views={views} />
-            </Group>
-          ))}
+      {bundles.length > 0 && (
+        <Part title="Toutes les entreprises" total={bundles.length}>
+          <BusinessBoard board={board} now={now} />
         </Part>
       )}
 

@@ -289,6 +289,29 @@ Décision de David : quand la veille ne trouve pas le décideur sur le web, Hunt
 
 **Pas encore vérifié** : une vraie Domain Search avec la clé de production, et donc le format exact de la réponse de Hunter (il vient de sa doc, lue le 2026-12-24).
 
+## Un tableau sous la session (2026-12-25)
+
+Décision de David : la moitié basse de l'écran devient un tableau, une colonne par étape, avec l'état des offres sur chaque carte. But : voir d'un coup d'œil où en est chaque boîte (F3). La liste par groupes ne le permettait plus : 18 boîtes, dont 17 en préparation avec la même phrase.
+
+- **Cinq colonnes** : En préparation, Prêtes, Contactées (relance prévue, ou deux relances envoyées), En discussion (avec ou sans rappel), Clientes. Une colonne se calcule comme les groupes d'avant, elle ne se saisit pas. « Sans réponse » et « Écartées » sont des impasses : sous le tableau, repliées.
+- **Une carte par boîte, en lecture seule** : nom, contact ou domaine, état des offres, et la phrase de l'ancienne ligne (« Il manque : … », « Relance 1 le … »). Pas de glisser-déposer : chaque changement de statut a ses conditions (« Fait » veut un brouillon, « Écarter » une raison), et la carte ouvre la fiche où sont les boutons.
+- **État des offres** : c'est le statut déjà enregistré de chaque offre, pas un nouveau statut. La carte montre le meilleur : en ligne (avec l'âge de la plus récente), sinon non vérifiable, sinon expirée, sinon « Aucune offre ». Le nombre est donné quand il y en a plusieurs.
+- **Toutes les boîtes sont dans le tableau**, celles de la session aussi, avec un badge « Cette semaine ». Ceci remplace « Chaque boîte n'apparaît qu'une fois » (2026-12-17) : un pipeline avec des trous là où il y a du travail ne se lit pas. La session du haut ne change pas. Le titre devient « Toutes les entreprises ».
+- **Limite acceptée par David** : aujourd'hui 17 boîtes sur 18 sont dans la première colonne. Le tableau montre le pipeline, il ne le remplit pas : c'est la veille qui doit finir les préparations.
+
+Écarté pendant la session : une carte par offre (une boîte à trois offres apparaîtrait trois fois), un statut d'offre saisi à la main (tri manuel, exclu par le principe 2), le suivi d'une proposition commerciale (hors périmètre), un bouton pour passer de la liste au tableau (deux vues à tenir).
+
+**Choix techniques (Claude)**
+
+- Ordre dans une colonne, la carte la plus proche de sa prochaine étape en haut. En préparation : les boîtes qui ont une offre en ligne d'abord (sans elle, une boîte ne peut pas devenir prête), puis le signal le plus récent. Prêtes : signal le plus récent. Contactées : prochaine relance, puis celles qui n'attendent plus qu'une réponse. En discussion : date de rappel, puis dernière modification. Clientes : dernière modification.
+- Huit cartes par colonne, le reste derrière « Afficher les N autres » (un `<details>`, sans JavaScript). Pas de défilement dans une colonne.
+- Cinq colonnes côte à côte à partir de 1024 px, dans la largeur actuelle de HQ. En dessous, les colonnes s'empilent (cartes par deux à partir de 640 px) : jamais de tableau à faire défiler de côté. Une colonne vide reste affichée.
+- Aucune bibliothèque ajoutée. Le calcul est dans `apps/web/utils/hq/businesses/board.ts` (`boardView`, `offerSummary`), l'affichage dans `components/hq/businesses/business-board.tsx`. `weekView` ne garde que la session et le compte des boîtes en préparation, dont le rappel du lundi a besoin. Dans le code le mot est « board », jamais « kanban ».
+
+**Vérifié** (2026-12-25) : tests unitaires des colonnes, des ordres et de l'état des offres, dont « chaque boîte est dans le tableau une seule fois ». Le tableau dans Chrome avec 26 boîtes inventées, à 390, 820 et 1440 px et en mode sombre : pas de défilement horizontal, pas d'erreur dans la console, « Afficher les 9 autres » et les deux listes repliées s'ouvrent.
+
+**Pas encore vérifié** : l'écran complet avec les vraies boîtes. La page charge les mêmes données qu'avant, mais le tableau n'a été vu qu'avec des boîtes inventées.
+
 ## Questions ouvertes
 
 - Le connecteur personnalisé de claude.ai : branché le 2026-12-24 avec une clé API (« Connected »), et ajouté à la tâche planifiée Claude Code. Reste à voir la tâche écrire en base un lundi.

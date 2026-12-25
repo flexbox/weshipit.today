@@ -126,7 +126,7 @@ describe('viewOf', () => {
 });
 
 describe('weekView', () => {
-  it('sorts each list and sets aside what is for later', () => {
+  it('keeps what is due, sorted, and leaves the rest to the board', () => {
     const week = weekView(
       [
         ready('old-signal', 40),
@@ -145,47 +145,6 @@ describe('weekView', () => {
     expect(ids(week.ready)).toEqual(['fresh-signal', 'old-signal']);
     expect(ids(week.followUps)).toEqual(['late', 'today']);
     expect(ids(week.reminders)).toEqual([]);
-    expect(ids(week.later)).toEqual(['next-week', 'snoozed']);
     expect(ids(week.preparing)).toEqual(['preparing']);
-    expect(week.rest.map((entry) => [entry.group, ids(entry.views)])).toEqual([
-      ['preparing', ['preparing']],
-      ['customer', ['customer']],
-    ]);
-  });
-
-  it('shows every business once', () => {
-    const bundles = [
-      ready('due', 2),
-      ready('snoozed', 1, 7),
-      followUp('late', -3),
-      followUp('next-week', 5),
-      bundle({ business: business({ id: 'preparing' }), contacts: [] }),
-      ...(
-        ['in_discussion', 'customer', 'no_reply', 'disqualified'] as const
-      ).map((status) => bundle({ business: business({ id: status, status }) })),
-      // Contacted, both follow-ups sent: nothing left to do but wait.
-      bundle({
-        business: business({ id: 'waiting', status: 'contacted' }),
-      }),
-    ];
-    const week = weekView(bundles, NOW);
-    const shown = [
-      ...week.followUps,
-      ...week.reminders,
-      ...week.ready,
-      ...week.later,
-      ...week.rest.flatMap((entry) => entry.views),
-    ].map((view) => view.bundle.business.id);
-    expect([...shown].sort()).toEqual(
-      bundles.map((entry) => entry.business.id).sort(),
-    );
-    expect(week.rest.map((entry) => entry.group)).toEqual([
-      'in_discussion',
-      'preparing',
-      'waiting',
-      'customer',
-      'no_reply',
-      'disqualified',
-    ]);
   });
 });

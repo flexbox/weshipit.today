@@ -76,7 +76,11 @@ The scheduled Claude task that searches for Businesses every Monday and writes w
 _Avoid_: veille (in code), bot, agent, scraper
 
 **Monday Session**:
-The 30 minutes on Monday morning when David goes through "This week", the top of the Businesses screen: follow-ups due, reminders, then ready Businesses. Every other Business is listed under it, one line each.
+The 30 minutes on Monday morning when David goes through "This week", the top of the Businesses screen: follow-ups due, reminders, then ready Businesses. Under it, the Board shows every Business, those of the session included.
+
+**Board**:
+The lower half of the Businesses screen ("Toutes les entreprises"): every Business as a card, in one column per step: in preparation, ready, contacted, in discussion, customer. HQ computes the column; nobody moves a card. Businesses with no reply or Disqualified are listed under it, folded.
+_Avoid_: kanban, pipeline view
 
 **Ready**:
 A Business that has everything needed to be contacted: a live Job Posting, a reachable primary Contact, a Signal and a Draft. Until then it is "in preparation", and HQ says what is missing.
