@@ -17,6 +17,10 @@ import {
 } from './model';
 import { businessInput, contactInput } from './schemas';
 
+// Exhaustive loops take seconds, and more when every project runs at once:
+// the default of 5 s per test and per hook is too tight for them.
+jest.setTimeout(60_000);
+
 const FOLLOW_UPS = ['follow_up_1', 'follow_up_2'] as const;
 const OPT_OUT =
   'Pour ne plus recevoir mes messages : répondre « stop » à cet email.';

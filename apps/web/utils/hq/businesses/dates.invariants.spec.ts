@@ -2,6 +2,10 @@ import { addMonths, weekOf } from './bet';
 import { isDue, parisDayNumber } from './dates';
 import { DAY_MS } from './model';
 
+// Exhaustive loops take seconds, and more when every project runs at once:
+// the default of 5 s per test and per hook is too tight for them.
+jest.setTimeout(60_000);
+
 /**
  * Invariants of the calendar helpers, proved by enumeration over 2015–2035:
  * every hour of those 21 years, both sides of every Paris midnight to the

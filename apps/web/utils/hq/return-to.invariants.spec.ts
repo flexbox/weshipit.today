@@ -4,6 +4,10 @@ import act from '../../pages/api/hq/businesses/act';
 import deleteLead from '../../pages/api/hq/delete-lead';
 import followup from '../../pages/api/hq/followup';
 
+// Exhaustive loops take seconds, and more when every project runs at once:
+// the default of 5 s per test and per hook is too tight for them.
+jest.setTimeout(60_000);
+
 /**
  * The three HQ routes that answer a form with a redirect to `returnTo`.
  * Each says "Only HQ pages, so the redirect can't be pointed somewhere

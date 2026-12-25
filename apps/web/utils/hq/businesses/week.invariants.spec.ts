@@ -31,6 +31,10 @@ import {
   weekView,
 } from './week';
 
+// Exhaustive loops take seconds, and more when every project runs at once:
+// the default of 5 s per test and per hook is too tight for them.
+jest.setTimeout(60_000);
+
 /**
  * Every business the screens can be handed, by class: 6 statuses × 7 open
  * actions × 3 due days × 3 snoozes × 5 primary contacts × 6 sets of

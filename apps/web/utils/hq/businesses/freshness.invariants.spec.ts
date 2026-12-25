@@ -11,6 +11,10 @@ import {
 import { fetchPosting, isPublicHttpUrl } from './freshness-runner';
 import { EXPIRED_REASONS, POSTING_STATUSES } from './model';
 
+// Exhaustive loops take seconds, and more when every project runs at once:
+// the default of 5 s per test and per hook is too tight for them.
+jest.setTimeout(60_000);
+
 const NOW = new Date('2026-12-14T08:00:00Z');
 
 /** Every verdict `classifyPage` can give: 2 + 5 × 2 + 1 + 1. */

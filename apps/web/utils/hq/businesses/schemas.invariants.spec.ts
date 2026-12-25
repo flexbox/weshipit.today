@@ -8,6 +8,10 @@ import {
   normalizeLinkedinProfile,
 } from './schemas';
 
+// Exhaustive loops take seconds, and more when every project runs at once:
+// the default of 5 s per test and per hook is too tight for them.
+jest.setTimeout(60_000);
+
 /** The CHECK of `businesses.domain`, copied; model.invariants.spec.ts keeps it in step. */
 const SQL_DOMAIN =
   /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/;

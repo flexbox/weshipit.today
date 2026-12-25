@@ -25,6 +25,10 @@ import {
 } from './model';
 import { FakeDb } from './testing/fake-db';
 
+// Exhaustive loops take seconds, and more when every project runs at once:
+// the default of 5 s per test and per hook is too tight for them.
+jest.setTimeout(60_000);
+
 /**
  * Two sources of truth that must agree: the lists of `model.ts` (which the
  * zod schemas and the screens are built from) and the CHECK constraints of

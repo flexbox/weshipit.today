@@ -31,6 +31,10 @@ import {
   MAX_CONTACTS_PER_BUSINESS,
 } from './model';
 
+// Exhaustive loops take seconds, and more when every project runs at once:
+// the default of 5 s per test and per hook is too tight for them.
+jest.setTimeout(60_000);
+
 const NOW = new Date('2026-03-18T10:00:00Z');
 const daysAgo = (days: number, ms = 0) =>
   new Date(NOW.getTime() - days * DAY_MS + ms).toISOString();

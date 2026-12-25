@@ -2,6 +2,10 @@
 import fc from 'fast-check';
 import { bearerMatches } from './token';
 
+// Exhaustive loops take seconds, and more when every project runs at once:
+// the default of 5 s per test and per hook is too tight for them.
+jest.setTimeout(60_000);
+
 /** A secret as a password manager makes one: printable, no space. */
 const secret = fc.stringMatching(/^[!-~]{1,64}$/);
 

@@ -10,6 +10,10 @@ import {
 } from './bet';
 import { BUSINESS_STATUSES, DAY_MS } from './model';
 
+// Exhaustive loops take seconds, and more when every project runs at once:
+// the default of 5 s per test and per hook is too tight for them.
+jest.setTimeout(60_000);
+
 /** Monday 2026-03-02, 10:00 in Paris. */
 const FIRST_MONDAY = Date.parse('2026-03-02T09:00:00Z');
 const WEEKS = 10;

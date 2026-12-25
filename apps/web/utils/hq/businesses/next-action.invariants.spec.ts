@@ -15,6 +15,10 @@ import {
   type NextActionInput,
 } from './next-action';
 
+// Exhaustive loops take seconds, and more when every project runs at once:
+// the default of 5 s per test and per hook is too tight for them.
+jest.setTimeout(60_000);
+
 /**
  * Invariants of `computeNextAction`, proved by enumeration.
  *

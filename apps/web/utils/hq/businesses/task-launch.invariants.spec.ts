@@ -9,6 +9,10 @@ import {
 } from './repository';
 import { FakeDb } from './testing/fake-db';
 
+// Exhaustive loops take seconds, and more when every project runs at once:
+// the default of 5 s per test and per hook is too tight for them.
+jest.setTimeout(60_000);
+
 /**
  * The lock on "Lancer la veille", run against the in-memory tables: the
  * real `launched_at` column, with its '-infinity' default.
