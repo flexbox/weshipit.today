@@ -23,6 +23,7 @@ import {
   activityLabel,
   actorLabel,
   Banners,
+  BusinessIcon,
   dateTimeFormat,
   ExternalLink,
   formatDay,
@@ -179,9 +180,12 @@ export default async function HqBusiness({
       <div className="space-y-3 text-sm">
         <div className="flex flex-wrap items-center gap-3">
           <GroupBadge group={view.group} status={status} />
-          <ExternalLink href={`https://${business.domain}`}>
-            {business.domain}
-          </ExternalLink>
+          <span className="inline-flex items-center gap-2">
+            <BusinessIcon domain={business.domain} />
+            <ExternalLink href={`https://${business.domain}`}>
+              {business.domain}
+            </ExternalLink>
+          </span>
           {facts.length > 0 && (
             <span className={muted}>{facts.join(' · ')}</span>
           )}

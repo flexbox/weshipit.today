@@ -14,7 +14,7 @@ import {
 } from '../../../utils/hq/businesses/readiness';
 import type { BusinessView } from '../../../utils/hq/businesses/week';
 import { Disclosure } from './buttons';
-import { formatDay, VOUCHED_HINT } from './format';
+import { BusinessIcon, formatDay, VOUCHED_HINT } from './format';
 
 /** Cards shown in a column; the rest is behind "N autres entreprises". */
 const VISIBLE_CARDS = 8;
@@ -112,8 +112,9 @@ function Card({ card: { postings, view } }: { card: BoardCard }) {
       >
         <div>
           {/* Wrapped, not cut: a column is narrow and the name is the key. */}
-          <Text variant="c2" className="wrap-anywhere">
-            {business.name}
+          <Text variant="c2" className="flex items-start gap-2 wrap-anywhere">
+            <BusinessIcon domain={business.domain} className="mt-0.5" />
+            <span className="min-w-0">{business.name}</span>
           </Text>
           <Text variant="caption" tone="muted" className="wrap-anywhere">
             {contactOrDomain(view)}
@@ -202,8 +203,13 @@ function ClosedRows({ views }: { views: BusinessView[] }) {
               href={`/hq/businesses/${business.id}`}
               className="grid gap-x-6 gap-y-1 rounded-lg px-3 py-2.5 text-sm wrap-anywhere hover:bg-slate-950/5 sm:grid-cols-[minmax(0,14rem)_minmax(0,12rem)_minmax(0,1fr)] dark:hover:bg-white/5"
             >
-              <Text as="span" variant="inherit" className="font-medium">
-                {business.name}
+              <Text
+                as="span"
+                variant="inherit"
+                className="flex items-start gap-2 font-medium"
+              >
+                <BusinessIcon domain={business.domain} className="mt-0.5" />
+                <span className="min-w-0">{business.name}</span>
               </Text>
               <Text as="span" variant="inherit" tone="muted">
                 {contactOrDomain(view)}
