@@ -3,6 +3,7 @@ import {
   livePostingAgeDays,
   livePostings,
   missingPieces,
+  postingSummary,
   type ReadinessInput,
 } from './readiness';
 
@@ -164,5 +165,72 @@ describe('missingPieces', () => {
     expect(
       missingPieces({ action: null, contacts: [], now: NOW, postings: [] }),
     ).toEqual(['contact', 'signal', 'draft', 'live_posting']);
+  });
+});
+
+describe('postingSummary', () => {
+  it('says when a business has no posting', () => {
+    expect(postingSummary([], NOW)).toEqual({
+      ageDays: null,
+      count: 0,
+      status: 'none',
+    });
+  });
+
+  it('counts the live postings and gives the age of the freshest', () => {
+    expect(
+      postingSummary(
+        [
+          posting('live', { firstSeen: 40 }),
+          posting('live', { firstSeen: 12 }),
+          posting('expired'),
+        ],
+        NOW,
+      ),
+    ).toEqual({ ageDays: 12, count: 2, status: 'live' });
+  });
+
+  it('counts a posting seen live this week with those read live', () => {
+    expect(
+      postingSummary(
+        [
+          posting('live', { firstSeen: 30 }),
+          posting('unverifiable', { firstSeen: 5, lastSeen: 2 }),
+        ],
+        NOW,
+      ),
+    ).toEqual({ ageDays: 5, count: 2, status: 'live' });
+  });
+
+  it('calls it vouched when live only on the word of the Monday task', () => {
+    expect(
+      postingSummary(
+        [posting('unverifiable', { firstSeen: 9, lastSeen: 2 })],
+        NOW,
+      ),
+    ).toEqual({ ageDays: 9, count: 1, status: 'vouched' });
+  });
+
+  it('agrees with missingPieces: unseen for 7 days is not live any more', () => {
+    const postings = [posting('unverifiable', { lastSeen: 8 })];
+    expect(postingSummary(postings, NOW)).toEqual({
+      ageDays: null,
+      count: 1,
+      status: 'unverifiable',
+    });
+    expect(missingPieces(ready({ postings }))).toContain('live_posting');
+  });
+
+  it('falls back on expired, counting them', () => {
+    expect(
+      postingSummary([posting('expired'), posting('expired')], NOW),
+    ).toEqual({ ageDays: null, count: 2, status: 'expired' });
+    // An unreadable one says more than an expired one.
+    expect(
+      postingSummary(
+        [posting('expired'), posting('unverifiable', { lastSeen: 30 })],
+        NOW,
+      ).status,
+    ).toBe('unverifiable');
   });
 });

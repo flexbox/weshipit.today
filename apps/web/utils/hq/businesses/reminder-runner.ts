@@ -1,7 +1,7 @@
 import { notifySlack } from '../slack';
 import { mondayReminderMessage } from './reminder';
 import { type Db, loadBundles, taskLastCallAt } from './repository';
-import { weekView } from './week';
+import { viewsOf, weekView } from './week';
 
 export interface ReminderCounts {
   ready: number;
@@ -28,7 +28,7 @@ export async function sendMondayReminder(
     loadBundles(db, { statuses: ['prospect', 'contacted', 'in_discussion'] }),
     taskLastCallAt(db),
   ]);
-  const week = weekView(bundles, now);
+  const week = weekView(viewsOf(bundles, now));
   const counts = {
     followUps: week.followUps.length,
     preparing: week.preparing.length,

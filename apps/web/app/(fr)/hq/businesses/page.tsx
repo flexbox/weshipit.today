@@ -18,7 +18,6 @@ import {
 import {
   Banner,
   Banners,
-  formatDay,
   timeFormat,
 } from '../../../../components/hq/businesses/format';
 import { HqShell } from '../../../../components/hq/hq-shell';
@@ -34,6 +33,7 @@ import {
 } from '../../../../utils/hq/businesses/repository';
 import {
   type BusinessView,
+  viewsOf,
   weekView,
 } from '../../../../utils/hq/businesses/week';
 import { hqMetadata } from '../../../../utils/hq/metadata';
@@ -120,7 +120,7 @@ function Group({
  * The Businesses screen. On top, the Monday session: follow-ups first (they
  * are owed), then reminders, then the businesses ready for a first message,
  * the freshest signal first. Under it, every business on a board, one column
- * per step of the pipeline, those of the session included.
+ * per stage of the pipeline, those of the session included.
  */
 export default async function HqBusinesses({
   searchParams,
@@ -145,8 +145,9 @@ export default async function HqBusinesses({
     ]);
   if (activitiesResult.error) throw activitiesResult.error;
 
-  const week = weekView(bundles, now);
-  const board = boardView(bundles, now);
+  const views = viewsOf(bundles, now);
+  const week = weekView(views);
+  const board = boardView(views, now);
   const bet = betCounters({
     activities: activitiesResult.data,
     businesses: bundles.map((bundle) => bundle.business),
@@ -247,7 +248,7 @@ export default async function HqBusinesses({
 
       {bundles.length > 0 && (
         <Part title="Toutes les entreprises" total={bundles.length}>
-          <BusinessBoard board={board} now={now} />
+          <BusinessBoard board={board} />
         </Part>
       )}
 

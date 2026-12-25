@@ -103,3 +103,30 @@ export const bundle = (
   postings: [posting()],
   ...overrides,
 });
+
+/** Spotted with nothing missing: due now, or snoozed to a later day. */
+export const readyBundle = (
+  id: string,
+  firstSeenDays: number,
+  snoozedDays?: number,
+): BusinessBundle =>
+  bundle({
+    actions: [
+      action({
+        snoozed_until:
+          snoozedDays === undefined ? null : daysFromNow(snoozedDays),
+      }),
+    ],
+    business: business({ id, name: id }),
+    postings: [posting({ first_seen_at: daysAgo(firstSeenDays) })],
+  });
+
+/** Contacted a week ago, first follow-up due in `dueDays` (negative: late). */
+export const followUpBundle = (id: string, dueDays: number): BusinessBundle =>
+  bundle({
+    actions: [
+      action({ done_at: daysAgo(7) }),
+      action({ due_at: daysFromNow(dueDays), kind: 'follow_up_1' }),
+    ],
+    business: business({ contacted_at: daysAgo(7), id, status: 'contacted' }),
+  });

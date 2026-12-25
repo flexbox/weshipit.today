@@ -38,6 +38,10 @@ export function relativeDays(days: number): string {
   return days < 0 ? `il y a ${count} ${unit}` : `dans ${count} ${unit}`;
 }
 
+/** Why a posting HQ can't read still counts as live. A tooltip. */
+export const VOUCHED_HINT =
+  'HQ ne peut pas lire cette page. La veille l’a vue en ligne il y a moins de 7 jours.';
+
 type BadgeVariant = 'yellow' | 'blue' | 'green' | 'red' | 'gray-light';
 
 const STATUS_VARIANTS: Record<BusinessStatus, BadgeVariant> = {

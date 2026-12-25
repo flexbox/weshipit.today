@@ -110,7 +110,14 @@ export interface WeekView {
   preparing: BusinessView[];
 }
 
-const byDate =
+/** Every business as the screens show it. Computed once, read by both halves. */
+export const viewsOf = (
+  bundles: readonly BusinessBundle[],
+  now: Date,
+): BusinessView[] => bundles.map((bundle) => viewOf(bundle, now));
+
+/** Sorts by a date of the view: `1` oldest first, `-1` newest first. */
+export const byDate =
   (pick: (view: BusinessView) => string | null, direction: 1 | -1) =>
   (a: BusinessView, b: BusinessView) =>
     direction *
@@ -120,18 +127,12 @@ const byDate =
  * The Monday session: what is due, in the order to handle it. The board
  * under it (board.ts) shows every business, these included.
  */
-export function weekView(
-  bundles: readonly BusinessBundle[],
-  now: Date,
-): WeekView {
-  const views = bundles.map((bundle) => viewOf(bundle, now));
+export function weekView(views: readonly BusinessView[]): WeekView {
   const due = (group: BusinessGroup) =>
     views.filter((view) => view.group === group && view.due);
   return {
     followUps: due('follow_up').sort(byDate((view) => view.dueAt, 1)),
-    preparing: views
-      .filter((view) => view.group === 'preparing')
-      .sort(byDate((view) => view.latestSignalAt, -1)),
+    preparing: views.filter((view) => view.group === 'preparing'),
     // The freshest signal first: a posting from last week beats an old one.
     ready: due('ready').sort(byDate((view) => view.latestSignalAt, -1)),
     reminders: due('reminder').sort(byDate((view) => view.dueAt, 1)),

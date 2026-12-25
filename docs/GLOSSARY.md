@@ -79,7 +79,7 @@ _Avoid_: veille (in code), bot, agent, scraper
 The 30 minutes on Monday morning when David goes through "This week", the top of the Businesses screen: follow-ups due, reminders, then ready Businesses. Under it, the Board shows every Business, those of the session included.
 
 **Board**:
-The lower half of the Businesses screen ("Toutes les entreprises"): every Business as a card, in one column per step: in preparation, ready, contacted, in discussion, customer. HQ computes the column; nobody moves a card. Businesses with no reply or Disqualified are listed under it, folded.
+The lower half of the Businesses screen ("Toutes les entreprises"): every Business as a card, in one column per stage: in preparation, ready, contacted, in discussion, customer. HQ computes the column; nobody moves a card. Businesses with no reply or Disqualified are listed under it, folded.
 _Avoid_: kanban, pipeline view
 
 **Ready**:

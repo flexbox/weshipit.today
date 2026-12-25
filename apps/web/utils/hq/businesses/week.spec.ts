@@ -5,31 +5,12 @@ import {
   contact,
   daysAgo,
   daysFromNow,
+  followUpBundle as followUp,
   NOW,
   posting,
+  readyBundle as ready,
 } from './fixtures';
-import { viewOf, weekView } from './week';
-
-const ready = (id: string, firstSeenDays: number, snoozedDays?: number) =>
-  bundle({
-    actions: [
-      action({
-        snoozed_until:
-          snoozedDays === undefined ? null : daysFromNow(snoozedDays),
-      }),
-    ],
-    business: business({ id, name: id }),
-    postings: [posting({ first_seen_at: daysAgo(firstSeenDays) })],
-  });
-
-const followUp = (id: string, dueDays: number) =>
-  bundle({
-    actions: [
-      action({ done_at: daysAgo(7) }),
-      action({ due_at: daysFromNow(dueDays), kind: 'follow_up_1' }),
-    ],
-    business: business({ contacted_at: daysAgo(7), id, status: 'contacted' }),
-  });
+import { viewOf, viewsOf, weekView } from './week';
 
 describe('viewOf', () => {
   it('calls a spotted business ready once nothing is missing', () => {
@@ -128,17 +109,21 @@ describe('viewOf', () => {
 describe('weekView', () => {
   it('keeps what is due, sorted, and leaves the rest to the board', () => {
     const week = weekView(
-      [
-        ready('old-signal', 40),
-        ready('fresh-signal', 2),
-        ready('snoozed', 1, 7),
-        followUp('late', -3),
-        followUp('today', 0),
-        followUp('next-week', 5),
-        bundle({ business: business({ id: 'preparing' }), contacts: [] }),
-        bundle({ business: business({ id: 'customer', status: 'customer' }) }),
-      ],
-      NOW,
+      viewsOf(
+        [
+          ready('old-signal', 40),
+          ready('fresh-signal', 2),
+          ready('snoozed', 1, 7),
+          followUp('late', -3),
+          followUp('today', 0),
+          followUp('next-week', 5),
+          bundle({ business: business({ id: 'preparing' }), contacts: [] }),
+          bundle({
+            business: business({ id: 'customer', status: 'customer' }),
+          }),
+        ],
+        NOW,
+      ),
     );
     const ids = (views: { bundle: { business: { id: string } } }[]) =>
       views.map((view) => view.bundle.business.id);

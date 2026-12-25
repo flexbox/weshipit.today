@@ -1,10 +1,9 @@
-import { postingAgeDays } from './readiness';
-import type { BusinessBundle } from './sync';
-import { type BusinessGroup, type BusinessView, viewOf } from './week';
+import { type PostingSummary, postingSummary } from './readiness';
+import { type BusinessGroup, type BusinessView, byDate } from './week';
 
 /**
  * The lower half of the Businesses screen: every business on a board, one
- * column per step of the pipeline, to see where each one stands. Read-only:
+ * column per stage of the pipeline, to see where each one stands. Read-only:
  * a column is computed like the groups it gathers, so nothing is moved by
  * hand. Pure.
  */
@@ -35,113 +34,83 @@ export const CLOSED_LABELS: Record<ClosedGroup, string> = {
   no_reply: 'Sans réponse',
 };
 
-const COLUMN_OF: Record<BusinessGroup, BoardColumnId | null> = {
+/** Where each group shows. A new group has to be placed here to compile. */
+const PLACE_OF: Record<BusinessGroup, BoardColumnId | ClosedGroup> = {
   customer: 'customer',
-  disqualified: null,
+  disqualified: 'disqualified',
   follow_up: 'contacted',
   in_discussion: 'in_discussion',
-  no_reply: null,
+  no_reply: 'no_reply',
   preparing: 'preparing',
   ready: 'ready',
   reminder: 'in_discussion',
   waiting: 'contacted',
 };
 
+/** One business on the board, with what its postings amount to. */
+export interface BoardCard {
+  view: BusinessView;
+  postings: PostingSummary;
+}
+
 export interface BoardView {
   /** The five columns, always all of them, in pipeline order. */
-  columns: { id: BoardColumnId; views: BusinessView[] }[];
+  columns: { id: BoardColumnId; cards: BoardCard[] }[];
   /** The two closed groups, always both. */
   closed: { group: ClosedGroup; views: BusinessView[] }[];
 }
 
 type Compare = (a: BusinessView, b: BusinessView) => number;
 
-const time = (value: string | null) => (value ? new Date(value).getTime() : 0);
-
-/** Oldest date first; a view without one goes last. */
-const soonest =
-  (pick: (view: BusinessView) => string | null): Compare =>
-  (a, b) => {
-    const [left, right] = [pick(a), pick(b)];
-    if (!left || !right) return Number(!left) - Number(!right);
-    return time(left) - time(right);
-  };
-
-const newest =
+/**
+ * Oldest date first, like `byDate`, but a view without a date goes last:
+ * in a column, a business with nothing planned sits under those with a day.
+ */
+const datedFirst =
   (pick: (view: BusinessView) => string | null): Compare =>
   (a, b) =>
-    time(pick(b)) - time(pick(a));
+    Number(!pick(a)) - Number(!pick(b)) || byDate(pick, 1)(a, b);
 
-const lastChange = newest((view) => view.bundle.business.updated_at);
-const freshestSignal = newest((view) => view.latestSignalAt);
+const lastChange = byDate((view) => view.bundle.business.updated_at, -1);
+const freshestSignal = byDate((view) => view.latestSignalAt, -1);
 
 /**
- * The card nearest its next step on top. In preparation, a business with a
- * live posting comes first: without one it can't become ready, whatever
- * else gets filled in.
+ * The card nearest its next move on top. In preparation, a business with a
+ * posting that counts as live comes first: without one it can't become
+ * ready, whatever else gets filled in.
  */
 const COLUMN_ORDER: Record<BoardColumnId, Compare> = {
   // A planned follow-up has a date; two follow-ups sent has none.
-  contacted: soonest((view) => view.dueAt),
+  contacted: datedFirst((view) => view.dueAt),
   customer: lastChange,
   in_discussion: (a, b) =>
-    soonest((view) => view.dueAt)(a, b) || lastChange(a, b),
+    datedFirst((view) => view.dueAt)(a, b) || lastChange(a, b),
   preparing: (a, b) =>
     Number(b.live.length > 0) - Number(a.live.length > 0) ||
     freshestSignal(a, b),
   ready: freshestSignal,
 };
 
+/** Each business in exactly one place: a column, or a closed group. */
 export function boardView(
-  bundles: readonly BusinessBundle[],
+  views: readonly BusinessView[],
   now: Date,
 ): BoardView {
-  const views = bundles.map((bundle) => viewOf(bundle, now));
+  const placed = (place: BoardColumnId | ClosedGroup) =>
+    views.filter((view) => PLACE_OF[view.group] === place);
   return {
     closed: CLOSED_GROUPS.map((group) => ({
       group,
-      views: views.filter((view) => view.group === group).sort(lastChange),
+      views: placed(group).sort(lastChange),
     })),
     columns: BOARD_COLUMNS.map((id) => ({
+      cards: placed(id)
+        .sort(COLUMN_ORDER[id])
+        .map((view) => ({
+          postings: postingSummary(view.bundle.postings, now),
+          view,
+        })),
       id,
-      views: views
-        .filter((view) => COLUMN_OF[view.group] === id)
-        .sort(COLUMN_ORDER[id]),
     })),
   };
-}
-
-/** What the postings of a business say, as one badge on its card. */
-export interface OfferSummary {
-  /**
-   * The best state among the postings: read live by HQ, else unreadable
-   * (the site refuses automated visits), else expired, else none known.
-   */
-  status: 'live' | 'unverifiable' | 'expired' | 'none';
-  /** How many postings are in that state. */
-  count: number;
-  /** Days since the freshest live posting was first seen; null otherwise. */
-  ageDays: number | null;
-}
-
-const OFFER_STATUSES = ['live', 'unverifiable', 'expired'] as const;
-
-export function offerSummary(
-  view: Pick<BusinessView, 'bundle'>,
-  now: Date,
-): OfferSummary {
-  const { postings } = view.bundle;
-  for (const status of OFFER_STATUSES) {
-    const matching = postings.filter((posting) => posting.status === status);
-    if (matching.length === 0) continue;
-    return {
-      ageDays:
-        status === 'live'
-          ? Math.min(...matching.map((posting) => postingAgeDays(posting, now)))
-          : null,
-      count: matching.length,
-      status,
-    };
-  }
-  return { ageDays: null, count: 0, status: 'none' };
 }

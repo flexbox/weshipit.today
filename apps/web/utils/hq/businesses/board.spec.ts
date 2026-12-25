@@ -1,54 +1,36 @@
-import { BOARD_COLUMNS, boardView, offerSummary } from './board';
+import { BOARD_COLUMNS, type BoardColumnId, boardView } from './board';
 import {
   action,
   bundle,
   business,
   daysAgo,
   daysFromNow,
+  followUpBundle as followUp,
   NOW,
   posting,
+  readyBundle as ready,
 } from './fixtures';
 import type { BusinessBundle } from './sync';
-import type { BusinessView } from './week';
+import { type BusinessView, viewsOf } from './week';
+
+const board = (bundles: BusinessBundle[]) =>
+  boardView(viewsOf(bundles, NOW), NOW);
 
 const ids = (views: BusinessView[]) =>
   views.map((view) => view.bundle.business.id);
 
-const column = (
-  bundles: BusinessBundle[],
-  id: (typeof BOARD_COLUMNS)[number],
-) =>
+const column = (bundles: BusinessBundle[], id: BoardColumnId) =>
   ids(
-    boardView(bundles, NOW).columns.find((entry) => entry.id === id)?.views ??
-      [],
+    board(bundles)
+      .columns.find((entry) => entry.id === id)
+      ?.cards.map((card) => card.view) ?? [],
   );
-
-const ready = (id: string, firstSeenDays: number, snoozedDays?: number) =>
-  bundle({
-    actions: [
-      action({
-        snoozed_until:
-          snoozedDays === undefined ? null : daysFromNow(snoozedDays),
-      }),
-    ],
-    business: business({ id }),
-    postings: [posting({ first_seen_at: daysAgo(firstSeenDays) })],
-  });
 
 const preparing = (
   id: string,
   postings: BusinessBundle['postings'],
 ): BusinessBundle =>
   bundle({ business: business({ id }), contacts: [], postings });
-
-const followUp = (id: string, dueDays: number) =>
-  bundle({
-    actions: [
-      action({ done_at: daysAgo(7) }),
-      action({ due_at: daysFromNow(dueDays), kind: 'follow_up_1' }),
-    ],
-    business: business({ contacted_at: daysAgo(7), id, status: 'contacted' }),
-  });
 
 const waiting = (id: string) =>
   bundle({
@@ -75,7 +57,7 @@ const inDiscussion = (id: string, updatedDays: number, remindDays?: number) =>
   });
 
 describe('boardView', () => {
-  it('puts every open business in one column, and the closed ones under', () => {
+  it('puts every business in one place: a column, or a closed group', () => {
     const bundles = [
       preparing('preparing', []),
       ready('ready-due', 2),
@@ -95,50 +77,64 @@ describe('boardView', () => {
         }),
       }),
     ];
-    const board = boardView(bundles, NOW);
+    const { closed, columns } = board(bundles);
+    const inColumns = columns.map(
+      (entry) => [entry.id, ids(entry.cards.map((card) => card.view))] as const,
+    );
+    const inClosed = closed.map(
+      (entry) => [entry.group, ids(entry.views)] as const,
+    );
 
-    expect(board.columns.map((entry) => [entry.id, ids(entry.views)])).toEqual([
+    expect(inColumns).toEqual([
       ['preparing', ['preparing']],
       ['ready', ['ready-snoozed', 'ready-due']],
       ['contacted', ['follow-up-due', 'follow-up-planned', 'waiting']],
       ['in_discussion', ['reminder', 'talking']],
       ['customer', ['customer']],
     ]);
-    expect(
-      board.closed.map((entry) => [entry.group, ids(entry.views)]),
-    ).toEqual([
+    expect(inClosed).toEqual([
       ['no_reply', ['no-reply']],
       ['disqualified', ['disqualified']],
     ]);
 
-    const shown = [...board.columns, ...board.closed].flatMap((entry) =>
-      ids(entry.views),
-    );
+    const shown = [...inColumns, ...inClosed].flatMap(([, list]) => list);
     expect([...shown].sort()).toEqual(
       bundles.map((entry) => entry.business.id).sort(),
     );
   });
 
-  it('keeps the five columns when the pipeline is empty', () => {
-    const board = boardView([], NOW);
-    expect(board.columns.map((entry) => entry.id)).toEqual([...BOARD_COLUMNS]);
-    expect(board.columns.every((entry) => entry.views.length === 0)).toBe(true);
-    expect(board.closed.map((entry) => entry.group)).toEqual([
-      'no_reply',
-      'disqualified',
+  it('keeps the five columns and both closed groups when empty', () => {
+    const { closed, columns } = board([]);
+    expect(columns.map((entry) => entry.id)).toEqual([...BOARD_COLUMNS]);
+    expect(columns.every((entry) => entry.cards.length === 0)).toBe(true);
+    expect(closed).toEqual([
+      { group: 'no_reply', views: [] },
+      { group: 'disqualified', views: [] },
     ]);
   });
 
   it('keeps on the board what the session already shows, marked as due', () => {
-    const board = boardView([ready('due', 2), followUp('late', -1)], NOW);
     expect(
-      board.columns.flatMap((entry) =>
-        entry.views.map((view) => [view.bundle.business.id, view.due]),
+      board([ready('due', 2), followUp('late', -1)]).columns.flatMap((entry) =>
+        entry.cards.map((card) => [
+          card.view.bundle.business.id,
+          card.view.due,
+        ]),
       ),
     ).toEqual([
       ['due', true],
       ['late', true],
     ]);
+  });
+
+  it('gives each card what its postings amount to', () => {
+    const [card] = board([
+      preparing('two-live', [
+        posting({ first_seen_at: daysAgo(40), id: 'a' }),
+        posting({ first_seen_at: daysAgo(12), id: 'b' }),
+      ]),
+    ]).columns[0].cards;
+    expect(card.postings).toEqual({ ageDays: 12, count: 2, status: 'live' });
   });
 
   it('sorts in preparation by live posting first, then freshest signal', () => {
@@ -200,39 +196,5 @@ describe('boardView', () => {
     expect(
       column([customer('old', 60), customer('new', 2)], 'customer'),
     ).toEqual(['new', 'old']);
-  });
-});
-
-describe('offerSummary', () => {
-  const summary = (postings: BusinessBundle['postings']) =>
-    offerSummary({ bundle: bundle({ postings }) }, NOW);
-
-  it('says when a business has no posting', () => {
-    expect(summary([])).toEqual({ ageDays: null, count: 0, status: 'none' });
-  });
-
-  it('counts the live postings and gives the age of the freshest', () => {
-    expect(
-      summary([
-        posting({ first_seen_at: daysAgo(40), id: 'a' }),
-        posting({ first_seen_at: daysAgo(12), id: 'b' }),
-        posting({ id: 'c', status: 'expired' }),
-      ]),
-    ).toEqual({ ageDays: 12, count: 2, status: 'live' });
-  });
-
-  it('falls back on unverifiable, then on expired', () => {
-    expect(
-      summary([
-        posting({ id: 'a', status: 'unverifiable' }),
-        posting({ id: 'b', status: 'expired' }),
-      ]),
-    ).toEqual({ ageDays: null, count: 1, status: 'unverifiable' });
-    expect(
-      summary([
-        posting({ id: 'a', status: 'expired' }),
-        posting({ id: 'b', status: 'expired' }),
-      ]),
-    ).toEqual({ ageDays: null, count: 2, status: 'expired' });
   });
 });
