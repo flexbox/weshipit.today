@@ -113,6 +113,52 @@ describe('NextHead canonical URL (42605acb, d0bb9ae6)', () => {
   });
 });
 
+describe('NextHead head tags (9103579b)', () => {
+  // next/head and next-seo are mocked to render nothing here, so whatever
+  // is left in the markup is a tag NextHead wrote outside <Head>. React 19
+  // hoists such a tag itself, next/head then removes it on navigation, and
+  // the page crashes when it unmounts.
+  it('9103579b: NextHead writes no tag outside <Head>, whatever its props', () => {
+    fc.assert(
+      fc.property(
+        route,
+        fc.record(
+          {
+            locale: fc.constantFrom('en_US', 'fr_FR'),
+            noindex: fc.boolean(),
+            ogImageAlt: fc.string({ maxLength: 20 }),
+            ogImageKicker: fc.string({ maxLength: 20 }),
+            ogImagePodcast: fc.record({
+              episode: fc.integer({ max: 99, min: 1 }),
+              guest: fc.string({ maxLength: 20, minLength: 1 }),
+              title: fc.string({ maxLength: 20, minLength: 1 }),
+              type: fc.constantFrom('podcast' as const, 'transcript' as const),
+            }),
+            ogImageSubline: fc.string({ maxLength: 20 }),
+            ogImageTitle: fc.string({ maxLength: 20 }),
+          },
+          { requiredKeys: [] },
+        ),
+        fc.string({ maxLength: 40, minLength: 1 }),
+        ({ path, pattern }, props, title) => {
+          mockRouter.asPath = path;
+          mockRouter.pathname = pattern;
+          expect(
+            renderToStaticMarkup(
+              <NextHead
+                {...props}
+                seoDescription="Description"
+                seoTitle={title}
+              />,
+            ),
+          ).toBe('');
+        },
+      ),
+      { numRuns: 50 },
+    );
+  });
+});
+
 describe('resolvePageSeo canonical (App Router twin of NextHead)', () => {
   // Proof: absolute(path) is SITE_URL + path, with '/' mapped to ''. For a
   // path made of '/'-joined non-empty segments with no '?', '#' or '//',
