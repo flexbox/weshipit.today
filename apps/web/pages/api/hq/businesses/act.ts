@@ -8,6 +8,7 @@ import {
 } from '../../../../utils/hq/businesses/freshness-runner';
 import {
   type ActionKind,
+  BUSINESS_STATUSES,
   DRAFT_MAX,
 } from '../../../../utils/hq/businesses/model';
 import {
@@ -22,6 +23,7 @@ import {
 import {
   bookCall,
   BusinessError,
+  changeStatus,
   type Db,
   disqualify,
   findContactEmail,
@@ -371,6 +373,15 @@ const HANDLERS: Record<string, Handler> = {
     );
   },
 
+  /** The status picked by hand in the status menu. */
+  async set_status(db, body) {
+    await changeStatus(
+      db,
+      uuid.parse(body.businessId),
+      z.enum(BUSINESS_STATUSES).parse(body.status),
+    );
+  },
+
   async shipmail(db, body) {
     const { actionId, businessId } = ids(body);
     await saveDraftFrom(db, body, businessId, actionId);
@@ -414,6 +425,7 @@ export default async function handler(
 
   const [intent, argument] = String(body.intent ?? '').split(':');
   if (intent === 'snooze' && argument) body.weeks = argument;
+  if (intent === 'set_status' && argument) body.status = argument;
   const run = Object.hasOwn(HANDLERS, intent) ? HANDLERS[intent] : null;
   if (!run) {
     return back(returnTo, 'error', 'Requête invalide. Recharge la page.');

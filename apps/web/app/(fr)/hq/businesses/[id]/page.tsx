@@ -13,6 +13,7 @@ import { cache, type ReactNode } from 'react';
 import {
   BusinessCard,
   DisqualifyForm,
+  StatusMenu,
 } from '../../../../../components/hq/businesses/business-card';
 import {
   ActButton,
@@ -253,6 +254,12 @@ export default async function HqBusiness({
               )}
             </ActForm>
           )}
+          <StatusMenu
+            returnTo={returnTo}
+            businessId={business.id}
+            status={status}
+            size="md"
+          />
           {status !== 'disqualified' && !view.open && (
             <DisqualifyForm
               returnTo={returnTo}

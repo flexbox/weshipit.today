@@ -1145,6 +1145,36 @@ export async function reopen(db: Db, businessId: string, now = new Date()) {
   await syncBusiness(db, businessId, now);
 }
 
+/**
+ * The status picked by hand from the business page, for when the screens'
+ * buttons don't fit what happened. "Écartée" needs a reason: `disqualify`.
+ */
+export async function changeStatus(
+  db: Db,
+  businessId: string,
+  to: BusinessStatus,
+  now = new Date(),
+) {
+  if (to === 'disqualified') {
+    throw new BusinessError('Écarter une entreprise demande une raison.');
+  }
+  if (to === 'prospect') return reopen(db, businessId, now);
+  if (to === 'customer') return markCustomer(db, businessId, now);
+  const bundle = await requireBundle(db, businessId);
+  if (bundle.business.status === to) return;
+  await setStatus(
+    db,
+    bundle,
+    to,
+    {
+      contacted_at: bundle.business.contacted_at ?? now.toISOString(),
+      disqualified_reason: null,
+    },
+    now,
+  );
+  await syncBusiness(db, businessId, now);
+}
+
 /** The note of a business, and the day to come back to it. */
 export async function saveNote(
   db: Db,

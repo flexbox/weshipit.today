@@ -4,7 +4,12 @@ import { Input, Label } from '@weshipit/ui/field/field';
 import { Surface } from '@weshipit/ui/surface/surface';
 import Link from 'next/link';
 import { emailFooter } from '../../../utils/hq/businesses/drafts';
-import type { ActionKind } from '../../../utils/hq/businesses/model';
+import {
+  type ActionKind,
+  BUSINESS_STATUSES,
+  type BusinessStatus,
+  STATUS_LABELS,
+} from '../../../utils/hq/businesses/model';
 import { postingAgeDays } from '../../../utils/hq/businesses/readiness';
 import type { BusinessView } from '../../../utils/hq/businesses/week';
 import { ActButton, ActForm, Disclosure } from './buttons';
@@ -247,6 +252,43 @@ export function DisqualifyForm({
             Écarter
           </ActButton>
         </div>
+      </ActForm>
+    </Disclosure>
+  );
+}
+
+/**
+ * "Statut": sets the status by hand, when the buttons don't fit what
+ * happened (a reply by phone, a business already in talks). "Écartée" is
+ * left to `DisqualifyForm`, which asks for the reason.
+ */
+export function StatusMenu({
+  businessId,
+  returnTo,
+  status,
+  size = 'sm',
+}: {
+  businessId: string;
+  returnTo: string;
+  status: string;
+  size?: 'sm' | 'md';
+}) {
+  const choices = BUSINESS_STATUSES.filter(
+    (choice): choice is Exclude<BusinessStatus, 'disqualified'> =>
+      choice !== status && choice !== 'disqualified',
+  );
+  return (
+    <Disclosure label="Changer le statut" size={size}>
+      <ActForm
+        returnTo={returnTo}
+        businessId={businessId}
+        className="flex flex-wrap gap-2"
+      >
+        {choices.map((choice) => (
+          <ActButton key={choice} intent={`set_status:${choice}`} size="sm">
+            {STATUS_LABELS[choice]}
+          </ActButton>
+        ))}
       </ActForm>
     </Disclosure>
   );
