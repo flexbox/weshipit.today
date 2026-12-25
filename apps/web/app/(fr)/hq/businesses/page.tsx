@@ -1,11 +1,11 @@
 import {
   ArrowPathIcon,
+  BoltIcon,
   MagnifyingGlassIcon,
   PaperAirplaneIcon,
   PlusIcon,
 } from '@heroicons/react/20/solid';
 import { Input, Label } from '@weshipit/ui/field/field';
-import { Surface } from '@weshipit/ui/surface/surface';
 import { Text } from '@weshipit/ui/text/text';
 import type { ReactNode } from 'react';
 import { BetBanner } from '../../../../components/hq/businesses/bet-banner';
@@ -20,13 +20,13 @@ import {
   Banners,
   timeFormat,
 } from '../../../../components/hq/businesses/format';
+import { SidePanel } from '../../../../components/hq/businesses/side-panel';
 import { HqShell } from '../../../../components/hq/hq-shell';
 import { betCounters } from '../../../../utils/hq/businesses/bet';
 import { boardView } from '../../../../utils/hq/businesses/board';
 import { sessionUrlFrom } from '../../../../utils/hq/businesses/monday-task';
 import { taskSilence } from '../../../../utils/hq/businesses/reminder';
 import {
-  getHunterBudget,
   heldTaskLaunch,
   loadBundles,
   taskLastCallAt,
@@ -132,17 +132,15 @@ export default async function HqBusinesses({
   const now = new Date();
   const db = getHqAdmin();
 
-  const [bundles, activitiesResult, budget, lastCall, launch] =
-    await Promise.all([
-      loadBundles(db),
-      db
-        .from('business_activities')
-        .select('business_id, type, created_at, detail')
-        .in('type', ['message_sent', 'replied', 'call_booked']),
-      getHunterBudget(db, { now }),
-      taskLastCallAt(db),
-      heldTaskLaunch(db, now),
-    ]);
+  const [bundles, activitiesResult, lastCall, launch] = await Promise.all([
+    loadBundles(db),
+    db
+      .from('business_activities')
+      .select('business_id, type, created_at, detail')
+      .in('type', ['message_sent', 'replied', 'call_booked']),
+    taskLastCallAt(db),
+    heldTaskLaunch(db, now),
+  ]);
   if (activitiesResult.error) throw activitiesResult.error;
 
   const views = viewsOf(bundles, now);
@@ -179,21 +177,91 @@ export default async function HqBusinesses({
     <HqShell
       title="Entreprises"
       actions={
-        <ActForm returnTo={RETURN_TO}>
-          <ActButton
-            intent="run_search"
-            size="lg"
-            icon={
-              <MagnifyingGlassIcon
-                className="size-4 shrink-0"
-                aria-hidden="true"
-              />
-            }
-            pendingLabel="Lancement…"
+        <>
+          <SidePanel
+            label="Ajouter une entreprise"
+            icon={<PlusIcon className="size-4 shrink-0" aria-hidden="true" />}
           >
-            Lancer la veille
-          </ActButton>
-        </ActForm>
+            <ActForm returnTo={RETURN_TO} className="space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="add-name">Nom</Label>
+                  <Input
+                    id="add-name"
+                    name="name"
+                    required
+                    maxLength={160}
+                    className="mt-2"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="add-domain">Site web</Label>
+                  <Input
+                    id="add-domain"
+                    name="domain"
+                    required
+                    placeholder="example.com"
+                    className="mt-2"
+                  />
+                </div>
+              </div>
+              <ActButton
+                intent="add_business"
+                icon={
+                  <PlusIcon className="size-4 shrink-0" aria-hidden="true" />
+                }
+              >
+                Ajouter
+              </ActButton>
+            </ActForm>
+          </SidePanel>
+          <SidePanel
+            label="Automatismes"
+            icon={<BoltIcon className="size-4 shrink-0" aria-hidden="true" />}
+            description="Ils tournent seuls. Lance-les ici pour vérifier qu’ils marchent."
+          >
+            <ActForm returnTo={RETURN_TO} className="space-y-6">
+              {SCHEDULED_JOBS.map((job) => (
+                <div
+                  key={job.intent}
+                  className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3"
+                >
+                  <div className="min-w-0 flex-1 basis-56">
+                    <Text as="h3" variant="c2">
+                      {job.name}
+                    </Text>
+                    <Text variant="small" tone="muted" className="mt-1">
+                      {job.detail}
+                    </Text>
+                  </div>
+                  <ActButton
+                    intent={job.intent}
+                    icon={job.icon}
+                    pendingLabel={job.pendingLabel}
+                    className="shrink-0"
+                  >
+                    {job.button}
+                  </ActButton>
+                </div>
+              ))}
+            </ActForm>
+          </SidePanel>
+          <ActForm returnTo={RETURN_TO}>
+            <ActButton
+              intent="run_search"
+              size="lg"
+              icon={
+                <MagnifyingGlassIcon
+                  className="size-4 shrink-0"
+                  aria-hidden="true"
+                />
+              }
+              pendingLabel="Lancement…"
+            >
+              Lancer la veille
+            </ActButton>
+          </ActForm>
+        </>
       }
     >
       <Banners params={params} />
@@ -251,84 +319,6 @@ export default async function HqBusinesses({
           <BusinessBoard board={board} />
         </Part>
       )}
-
-      <div className="mt-16 grid gap-4 lg:grid-cols-2">
-        <Surface as="section" radius="2xl">
-          <Text as="h2" variant="h6">
-            Ajouter une entreprise
-          </Text>
-          <ActForm returnTo={RETURN_TO} className="mt-4 space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="add-name">Nom</Label>
-                <Input
-                  id="add-name"
-                  name="name"
-                  required
-                  maxLength={160}
-                  className="mt-2"
-                />
-              </div>
-              <div>
-                <Label htmlFor="add-domain">Site web</Label>
-                <Input
-                  id="add-domain"
-                  name="domain"
-                  required
-                  placeholder="example.com"
-                  className="mt-2"
-                />
-              </div>
-            </div>
-            <ActButton
-              intent="add_business"
-              icon={<PlusIcon className="size-4 shrink-0" aria-hidden="true" />}
-            >
-              Ajouter
-            </ActButton>
-          </ActForm>
-        </Surface>
-
-        <Surface as="section" radius="2xl">
-          <Text as="h2" variant="h6">
-            Automatismes
-          </Text>
-          <Text variant="small" tone="muted" className="mt-1">
-            Ils tournent seuls. Lance-les ici pour vérifier qu’ils marchent.
-          </Text>
-          <ActForm returnTo={RETURN_TO} className="mt-5 space-y-5">
-            {SCHEDULED_JOBS.map((job) => (
-              <div
-                key={job.intent}
-                className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3"
-              >
-                <div className="min-w-0 flex-1 basis-56">
-                  <Text as="h3" variant="c2">
-                    {job.name}
-                  </Text>
-                  <Text variant="small" tone="muted" className="mt-1">
-                    {job.detail}
-                  </Text>
-                </div>
-                <ActButton
-                  intent={job.intent}
-                  icon={job.icon}
-                  pendingLabel={job.pendingLabel}
-                  className="shrink-0"
-                >
-                  {job.button}
-                </ActButton>
-              </div>
-            ))}
-          </ActForm>
-        </Surface>
-      </div>
-
-      <p className="mt-8 text-sm text-slate-500 dark:text-slate-400">
-        {budget.configured
-          ? `Hunter : ${budget.used}/${budget.budget} crédits ce mois-ci`
-          : 'Hunter : non configuré'}
-      </p>
     </HqShell>
   );
 }

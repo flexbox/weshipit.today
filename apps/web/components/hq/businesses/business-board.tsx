@@ -15,9 +15,7 @@ import {
 import type { BusinessView } from '../../../utils/hq/businesses/week';
 import { Disclosure } from './buttons';
 import { BusinessIcon, formatDay, VOUCHED_HINT } from './format';
-
-/** Cards shown in a column; the rest is behind "N autres entreprises". */
-const VISIBLE_CARDS = 8;
+import { StickyHeading } from './sticky-heading';
 
 /** Keeps a value in one piece: "12 j", "21 déc. 2026", the space before ":". */
 const NBSP = '\u00a0';
@@ -154,38 +152,29 @@ const empty = (
 );
 
 function Column({ cards, title }: { title: string; cards: BoardCard[] }) {
-  const hidden = cards.slice(VISIBLE_CARDS);
-  const list = (shown: BoardCard[]) => (
+  const list = (
     <ul className={cardList}>
-      {shown.map((card) => (
+      {cards.map((card) => (
         <Card key={card.view.bundle.business.id} card={card} />
       ))}
     </ul>
   );
   return (
-    <section className="min-w-0">
-      <Text as="h3" variant="c2">
-        {title}{' '}
-        <Text as="span" variant="inherit" tone="muted" className="font-normal">
-          {cards.length}
+    <section className="relative min-w-0">
+      <StickyHeading>
+        <Text as="h3" variant="c2">
+          {title}{' '}
+          <Text
+            as="span"
+            variant="inherit"
+            tone="muted"
+            className="font-normal"
+          >
+            {cards.length}
+          </Text>
         </Text>
-      </Text>
-      <div className="mt-3">
-        {cards.length === 0 ? empty : list(cards.slice(0, VISIBLE_CARDS))}
-      </div>
-      {hidden.length > 0 && (
-        <Disclosure
-          className="mt-2"
-          // True open or closed: the chevron says which.
-          label={
-            hidden.length === 1
-              ? '1 autre entreprise'
-              : `${hidden.length} autres entreprises`
-          }
-        >
-          {list(hidden)}
-        </Disclosure>
-      )}
+      </StickyHeading>
+      <div>{cards.length === 0 ? empty : list}</div>
     </section>
   );
 }
@@ -234,11 +223,15 @@ function ClosedRows({ views }: { views: BusinessView[] }) {
  * Five columns side by side once the board itself is 64rem wide, whatever
  * the sidebar takes of the window: under that a card is too narrow for its
  * badge. Then the columns stack, never a board to scroll sideways.
+ *
+ * Each column title stays at the top of the window while its column
+ * scrolls by. Side by side, the columns stretch to the tallest one, so all
+ * five titles stay up together until the board ends.
  */
 export function BusinessBoard({ board }: { board: BoardView }) {
   return (
     <div className="@container">
-      <div className="mt-6 grid gap-x-4 gap-y-10 @5xl:grid-cols-5">
+      <div className="mt-3 grid gap-x-4 gap-y-7 @5xl:grid-cols-5">
         {board.columns.map(({ cards, id }) => (
           <Column key={id} title={BOARD_COLUMN_LABELS[id]} cards={cards} />
         ))}
