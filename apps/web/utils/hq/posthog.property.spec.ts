@@ -51,6 +51,27 @@ describe('leadFailureEvent (9c47b00c)', () => {
           for (const value of strings(event)) expect(value).not.toMatch(EMAIL);
         },
       ),
+      {
+        examples: [
+          // String() throws on these: the report used to throw with it.
+          [
+            'email',
+            '00000000-0000-1000-8000-000000000000',
+            'r-page',
+            { toString: 0 },
+            null,
+            null,
+          ],
+          [
+            'slack',
+            '00000000-0000-1000-8000-000000000000',
+            'r-page',
+            Object.create(null),
+            null,
+            null,
+          ],
+        ],
+      },
     );
   });
 

@@ -137,8 +137,9 @@ describe('stripMarkdown / truncateAtWord (c083912c)', () => {
   );
 
   // The name is printed as is, so only what follows it is checked for
-  // markdown. A lone "](" in prose is not a link and stays.
-  it('c083912c: the generated meta description is at most 155 characters, with no markdown left from the description', () => {
+  // markers. Links are checked above, on well-formed markdown: in arbitrary
+  // text a "](" is not always a link.
+  it('c083912c: the generated meta description is at most 155 characters, with no emphasis markers left from the description', () => {
     fc.assert(
       fc.property(
         fc.string({ maxLength: 60, minLength: 1 }),
@@ -147,8 +148,12 @@ describe('stripMarkdown / truncateAtWord (c083912c)', () => {
           const seo = toolSeoDescription({ description, name });
           const prose = seo.slice(toolHeading(name).length);
           expect(seo.length).toBeLessThanOrEqual(155);
-          expect(prose).not.toMatch(/\*\*|\[[^\]]*\]\([^)]*\)/);
-          expect(seo.endsWith('...')).toBe(false);
+          expect(prose).not.toMatch(/[*_`]/);
+          // A cut is marked with the ellipsis character.
+          const plain = stripMarkdown(description);
+          if (plain.length > 155 - toolHeading(name).length - 3) {
+            expect(seo.endsWith('…')).toBe(true);
+          }
         },
       ),
       {

@@ -18,10 +18,23 @@ export interface LeadFailureInput {
   score?: number | null;
 }
 
+/**
+ * What was thrown, as text. `String()` itself throws on an object with no
+ * usable `toString` (a null-prototype object, for one), and a report of a
+ * failure must not fail.
+ */
+function reasonText(reason: unknown): string {
+  if (reason instanceof Error) return String(reason.message);
+  try {
+    return String(reason);
+  } catch {
+    return Object.prototype.toString.call(reason);
+  }
+}
+
 /** Pure: the capture payload for one failure, without the API key. */
 export function leadFailureEvent(input: LeadFailureInput) {
-  const reason =
-    input.reason instanceof Error ? input.reason.message : String(input.reason);
+  const reason = reasonText(input.reason);
   return {
     distinct_id: `lead_${input.leadId}`,
     event: `lead_${input.failed}_failed`,
