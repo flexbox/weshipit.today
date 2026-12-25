@@ -1,6 +1,5 @@
 import {
   boxCorners,
-  depthOf,
   fitProjection,
   iso,
   type Plan,
@@ -75,4 +74,3 @@ export const P = fitProjection(
 );
 
 export const at = (point: Point3) => iso(point, P);
-export const depth = (x: number, y: number, z: number) => depthOf([x, y, z], P);

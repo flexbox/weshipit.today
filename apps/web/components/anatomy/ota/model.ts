@@ -10,7 +10,7 @@
 
 export type Change = 'js' | 'asset' | 'native';
 
-export const CHANGES: Record<Change, { label: string; ota: boolean }> = {
+const CHANGES: Record<Change, { label: string; ota: boolean }> = {
   asset: { label: 'new image', ota: true },
   js: { label: 'bug fix', ota: true },
   native: { label: 'native module', ota: false },

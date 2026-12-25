@@ -1,4 +1,4 @@
-import type { StoryFn, Meta } from '@storybook/react';
+import type { Meta } from '@storybook/react';
 import { CalendarDaysIcon, SparklesIcon } from '@heroicons/react/24/outline';
 import { withPageBackdrop } from '../utils/story-backdrop';
 import { Icon } from '../icon/icon';

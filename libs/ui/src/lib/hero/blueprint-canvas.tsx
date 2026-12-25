@@ -43,7 +43,7 @@ export const rgba = (rgb: string, alpha: number) => `rgba(${rgb}, ${alpha})`;
 const FALLBACK_RGB = '22, 89, 233';
 
 /** Builds the palette from the ink colour, per colour scheme. */
-export function createPalette(inkRgb: string, dark: boolean): Palette {
+function createPalette(inkRgb: string, dark: boolean): Palette {
   return dark
     ? {
         ink: `rgb(${inkRgb})`,
@@ -302,7 +302,7 @@ export function createPen(
   };
 }
 
-export type Pen = ReturnType<typeof createPen>;
+type Pen = ReturnType<typeof createPen>;
 
 export interface BlueprintFrame {
   ctx: CanvasRenderingContext2D;

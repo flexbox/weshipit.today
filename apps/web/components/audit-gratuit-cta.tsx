@@ -37,5 +37,3 @@ export function AuditGratuitCta() {
     </Surface>
   );
 }
-
-export default AuditGratuitCta;

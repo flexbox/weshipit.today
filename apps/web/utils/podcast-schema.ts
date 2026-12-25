@@ -3,7 +3,7 @@ import { PUBLISHER_SCHEMA } from './schema';
 
 const SITE_URL = 'https://weshipit.today';
 
-export const PODCAST_SERIES_SCHEMA = {
+const PODCAST_SERIES_SCHEMA = {
   '@type': 'PodcastSeries',
   inLanguage: 'fr',
   name: 'Le Cross Platform Show',
@@ -11,7 +11,7 @@ export const PODCAST_SERIES_SCHEMA = {
 } as const;
 
 /** "1h06" or "58:30" → ISO 8601 duration ("PT1H6M", "PT58M30S"). */
-export function toIsoDuration(duration?: string): string | undefined {
+function toIsoDuration(duration?: string): string | undefined {
   if (!duration) return undefined;
   const hours = duration.match(/^(\d+)h(\d{1,2})?$/);
   if (hours) return `PT${Number(hours[1])}H${Number(hours[2] ?? 0)}M`;

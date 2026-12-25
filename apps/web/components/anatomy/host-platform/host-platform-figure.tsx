@@ -131,7 +131,7 @@ const ORDER = HOSTS.map((_, i) => i).sort(
 const LABEL =
   'Host platforms drawn as a turntable carrying one View block, with five host stations on an arc behind it, each cabled to the turntable: iOS, Android, Web, Windows and macOS. The pointer on the turntable swings to a host and a pulse runs down that cable; the host’s panel lights and shows what the same View becomes there, a UIView, a ViewGroup, a div, a XAML panel or an NSView, and who maintains that host: Meta for iOS and Android, partners for the rest.';
 
-export function HostPlatformBench() {
+function HostPlatformBench() {
   const sim = React.useRef({ angle: angleOf(0), host: 0, lit: 0, pulse: -1 });
   const [, rerender] = React.useReducer((c: number) => c + 1, 0);
   const { anchor, say } = useReadout<HTMLDivElement>();

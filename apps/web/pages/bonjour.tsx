@@ -1,7 +1,6 @@
 import {
   Button,
   Container,
-  CustomersListHomepage,
   Faq,
   Icon,
   Section,

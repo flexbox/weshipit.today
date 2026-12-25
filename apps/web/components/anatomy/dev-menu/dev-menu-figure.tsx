@@ -347,7 +347,7 @@ const REST_READOUT = readouts.rest();
 const LABEL =
   'A dev menu test bench. A phone stands in a dock at the back: the app in a development build. Three cables run across the bench into sockets on the dock. One comes from a two-key keypad, ⌘ and D, the simulator shortcut. One comes from a sled on springs, a physical device being shaken. The third comes from the Metro dev server on port 8081. Pressing the keys or shaking the sled sends a pulse down its cable, and the phone opens the dev menu. Choosing Reload sends a request up the Metro cable and the bundle comes back down it. A switch on the dock picks a debug or release build: in release the pulse still arrives, but the menu has been stripped out and nothing opens.';
 
-export function DevMenuBench() {
+function DevMenuBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current) sim.current = initial();
   const [, rerender] = React.useReducer((count: number) => count + 1, 0);

@@ -47,8 +47,6 @@ export const VERSIONS = [
   },
 ] as const;
 
-export type Mode = 'codegen' | 'hand';
-
 export const readouts = {
   codegen: (name: string) =>
     `Codegen: ${name}() in spec.ts → C++, Java, Obj-C generated · all match`,

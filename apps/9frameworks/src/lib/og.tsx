@@ -2,7 +2,7 @@
 
 export const OG_PAGE = '#09090b';
 export const OG_TILE = '#121215';
-export const OG_ACCENT = '#bef264';
+const OG_ACCENT = '#bef264';
 
 function loadFont(file: string) {
   return fetch(`https://cdn.jsdelivr.net/npm/@fontsource/${file}.woff`).then(

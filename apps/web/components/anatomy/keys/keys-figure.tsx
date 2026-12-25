@@ -147,7 +147,7 @@ const TOUR: Action[] = [
 const LABEL =
   'React keys drawn as list cards standing in numbered slots on a rail, one card per user. Typing into a row clips a lit tab, the input’s state, onto that card and lights the text in its field. Inserting a user at the top slides every card one slot along and drops the new one into slot 0. With key set to the user id, the tab rides along with its card. With key set to the index, the tab stays at its slot number, so it lands on a different user’s card, whose field turns red. A selector at the end of the rail switches the key.';
 
-export function KeysBench() {
+function KeysBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

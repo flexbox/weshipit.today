@@ -6,7 +6,7 @@ export type StarterLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 /**
  * Fields contained in a starter record
  */
-export interface StarterFields {
+interface StarterFields {
   /**
    * GitHub repository URL
    */

@@ -196,7 +196,7 @@ const SETTLED = 0.01;
 const LABEL =
   'JSI drawn as a bench. On the left, a JavaScript engine housing with a swappable engine puck, Hermes or JavaScriptCore, in a socket on top. A square rod leaves it through a C++ flange and runs through two bushings to a caliper on the native side: the rod is JavaScript’s direct reference to a native HostObject. Measuring a view pushes the rod until its jaw closes on the native view, and the pointer on the rod reads the width over a scale on the JavaScript side in the same moment: a synchronous answer, with no JSON and no queue. Swapping the engine leaves the flange and rod unchanged.';
 
-export function JsiBench() {
+function JsiBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current) sim.current = initial();
   const [, rerender] = React.useReducer((count: number) => count + 1, 0);

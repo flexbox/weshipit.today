@@ -14,7 +14,7 @@ export type ConsentLocale = keyof typeof MARKETING_CONSENT_LABELS;
  * Forms where signing up is itself the opt-in, with no checkbox. Their
  * consent text describes the form instead of quoting a checkbox.
  */
-export const FORM_CONSENT_LABELS: Record<string, string> = {
+const FORM_CONSENT_LABELS: Record<string, string> = {
   'davidl-newsletter':
     'Subscribed through the davidl.fr newsletter form (“Subscribe?”): signing up is the opt-in.',
   'newsletter-page':

@@ -28,7 +28,7 @@ const heading = css`
   ${arrows}
 `;
 
-export const h1 = css`
+const h1 = css`
   ${heading};
   font-size: ${defaultTheme.fontSizes[6]};
 
@@ -40,7 +40,7 @@ export const H1 = styled.h1`
   ${h1};
 `;
 
-export const h2 = css`
+const h2 = css`
   ${heading};
   font-size: ${defaultTheme.fontSizes[5]};
   letter-spacing: -0.6px;
@@ -53,7 +53,7 @@ export const H2 = styled.h2`
   }
 `;
 
-export const h3 = css`
+const h3 = css`
   ${heading};
   font-size: ${defaultTheme.fontSizes[4]};
   letter-spacing: -0.6px;
@@ -62,7 +62,7 @@ export const H3 = styled.h3`
   ${h3};
 `;
 
-export const h4 = css`
+const h4 = css`
   ${heading};
   font-weight: 700;
   font-size: ${defaultTheme.fontSizes[3]};
@@ -71,7 +71,7 @@ export const H4 = styled.h4`
   ${h4};
 `;
 
-export const h5 = css`
+const h5 = css`
   ${heading};
   font-weight: 700;
   font-size: ${defaultTheme.fontSizes[2]};
@@ -80,7 +80,7 @@ export const H5 = styled.h5`
   ${h5};
 `;
 
-export const h6 = css`
+const h6 = css`
   ${heading};
   font-weight: 700;
   font-size: ${defaultTheme.fontSizes[0]};
@@ -143,39 +143,7 @@ export const P = styled.p`
   ${p};
 `;
 
-export const blockquote = css`
-  ${p};
-  margin-top: ${defaultTheme.space[4]};
-  margin-bottom: ${defaultTheme.space[5]};
-  padding-top: ${defaultTheme.space[4]};
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  font-size: ${defaultTheme.fontSizes[2]};
-  font-weight: ${defaultTheme.fontWeights.link};
-  color: ${(props) => props.theme.text.quarternary};
-  max-width: 550px;
-
-  &:before {
-    content: '“';
-    font-size: 10rem;
-    line-height: 1;
-    color: ${(props) => props.theme.border.default};
-    position: absolute;
-    left: -${defaultTheme.space[5]};
-    top: -${defaultTheme.space[7]};
-  }
-
-  cite {
-    margin-top: ${defaultTheme.space[2]};
-    font-size: ${defaultTheme.fontSizes[1]};
-  }
-`;
-export const Blockquote = styled.blockquote`
-  ${blockquote};
-`;
-
-export const list = css`
+const list = css`
   ${p};
   margin: ${defaultTheme.space[4]};
   margin-left: ${defaultTheme.space[4]};
@@ -188,62 +156,13 @@ export const Ul = styled.ul`
   ${list};
 `;
 
-export const Ol = styled.ol`
-  ${list};
-`;
-
-export const listItem = css`
+const listItem = css`
   line-height: ${defaultTheme.lineHeights.body};
   padding: ${defaultTheme.space[2]} ${defaultTheme.space[0]};
 `;
 export const Li = styled.li`
   ${listItem}
 `;
-
-export const pre = css`
-  font-size: ${defaultTheme.fontSizes[0]};
-  font-family: ${defaultTheme.fonts.monospace};
-  padding: ${defaultTheme.space[3]};
-  background: ${(props) => props.theme.bg.inset};
-  text-shadow: none;
-  border-radius: 8px;
-  margin: ${defaultTheme.space[5]} 0;
-  overflow-x: scroll;
-  box-shadow:
-    0 0 0 1px ${(props) => props.theme.border.default},
-    inset 0 1px 4px rgba(0, 0, 0, 0.04);
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
-  @media (max-width: ${defaultTheme.breakpoints[4]}) {
-    font-size: ${defaultTheme.fontSizes[0]};
-  }
-`;
-export const Pre = styled.pre`
-  ${pre};
-`;
-
-export const code = css`
-  font-size: ${defaultTheme.fontSizes[0]};
-  font-family: ${defaultTheme.fonts.monospace};
-  padding: ${defaultTheme.space[0]} ${defaultTheme.space[1]};
-  border-radius: 4px;
-  display: inline-block;
-  box-shadow: none;
-  background: ${(props) => props.theme.bg.inset};
-  text-shadow: none;
-
-  @media (max-width: ${defaultTheme.breakpoints[4]}) {
-    font-size: ${defaultTheme.fontSizes[0]};
-  }
-`;
-export const Code = styled.code`
-  ${code};
-`;
-
-export const Hr = styled.hr``;
 
 export const A = styled.a`
   ${arrows}
@@ -271,14 +190,6 @@ export const Rarr = styled.span.attrs({
   className: 'rightArrow',
 })`
   opacity: 0.4;
-  ${baseArrowStyles};
-`;
-
-export const Larr = styled.span.attrs({
-  children: '←',
-  className: 'leftArrow',
-})`
-  transform: translateX(-4px);
   ${baseArrowStyles};
 `;
 
@@ -322,11 +233,6 @@ export const LargeSubheading = styled.h2`
   @media (max-width: ${defaultTheme.breakpoints[4]}) {
     max-width: 100%;
   }
-`;
-
-export const img = css`
-  max-width: 100%;
-  border-radius: 4px;
 `;
 
 export const TextLight = styled.em`

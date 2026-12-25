@@ -17,7 +17,6 @@ export const EXPO_GO_CHIPS = [
   'router',
 ];
 export const DEV_CHIPS = ['camera', 'haptics', 'router'];
-export const NATIVE = 'mmkv';
 
 export const readouts = {
   js: () => `+ date-fns (JavaScript only) · reloads in both · no rebuild`,

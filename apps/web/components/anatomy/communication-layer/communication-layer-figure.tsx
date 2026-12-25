@@ -109,7 +109,7 @@ const ACTIVE: Record<Mode, string[]> = {
 const LABEL =
   'The communication layer drawn as a JavaScript housing and a native housing joined by a call cable, with a second cable, the EventEmitter, running back the other way, and a rack of four plates in front: Bridge, JSI, TurboModules and Codegen. In legacy mode only the Bridge plate is lit: a call crawls across as a JSON message and its reply comes back later, so nothing can be read synchronously. In New Architecture mode JSI, TurboModules and Codegen are lit: the call reaches native code at once and returns a value in the same call. In both modes, native code pushes events up to JavaScript along the EventEmitter cable.';
 
-export function CommunicationBench() {
+function CommunicationBench() {
   const sim = React.useRef({
     dirs: [1, -1, 1] as Array<1 | -1>,
     durs: [1.4, 1.4, 0.9],

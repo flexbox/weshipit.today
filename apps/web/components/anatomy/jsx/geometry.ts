@@ -22,7 +22,7 @@ const BASE: Plan = { d: 104, r: 10, w: 262, x: -150, y: -64 };
 /** The feed track the card rides along x. */
 const TRACK: Plan = { d: 32, r: 2, w: 168, x: -142, y: -40 };
 const TRACK_TOP = 4;
-export const CARD_Z = TRACK_TOP + 0.4;
+const CARD_Z = TRACK_TOP + 0.4;
 const CARD: Plan = { d: 24, r: 1.4, w: 46, x: -23, y: -36 };
 const CARD_H = 1.6;
 export const SLOT = { in: -112, out: 0, press: -58 } as const;

@@ -153,7 +153,7 @@ type Action = (typeof TOUR)[number];
 const LABEL =
   'FlatList drawn as a long rail with a place for each of a thousand rows, sliding under a viewport frame. In FlatList mode only the row blocks inside the render window, the viewport plus a short buffer each side, exist: as a row leaves the window it lifts off and a fresh block drops in at the other edge, so the gauge for mounted views stays near zero. In ScrollView mode every row is mounted, the whole rail fills with blocks and the gauge pegs at a thousand. A knurled wheel at the rail’s end turns as the list scrolls.';
 
-export function FlatListBench() {
+function FlatListBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

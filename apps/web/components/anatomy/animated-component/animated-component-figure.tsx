@@ -105,7 +105,7 @@ type Mode = 'state' | 'native';
 const LABEL =
   'Animated components drawn as a component tree on a pegboard, seven nodes with a re-render lamp each, beside a rail where a carriage, the animated view, slides back and forth. Driven by useState, every frame re-renders the tree: all seven lamps blink and a counter on the board climbs, and when JavaScript is busy the carriage stalls and jumps. Driven as an Animated.View with the native driver, a native motor at the end of the rail moves the carriage directly: the lamps stay dark, the counter stops, and a busy JavaScript thread does not touch the motion.';
 
-export function AnimatedBench() {
+function AnimatedBench() {
   const sim = React.useRef({
     busy: 0,
     clock: 0,

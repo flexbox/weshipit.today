@@ -36,7 +36,7 @@ export function truncateAtWord(text: string, max: number): string {
 }
 
 /** "React Native MMKV for React Native" reads like a typo. */
-export function toolHeading(name: string): string {
+function toolHeading(name: string): string {
   return /react native/i.test(name) ? name : `${name} for React Native`;
 }
 

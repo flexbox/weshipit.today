@@ -23,19 +23,19 @@ const BASE: Plan = { d: 104, r: 10, w: 270, x: -150, y: -72 };
 /** JS engine housing, left. */
 const JS: Plan = { d: 48, r: 3, w: 44, x: -142, y: -58 };
 const JS_TOP = 30;
-export const JS_X1 = JS.x + JS.w;
-export const ENGINE_AT: [number, number] = [-124, -36];
+const JS_X1 = JS.x + JS.w;
+const ENGINE_AT: [number, number] = [-124, -36];
 const ENGINE_R = 9;
 const ENGINE_H = 6;
 
 /** The rod: JavaScript's reference to the native HostObject. */
-export const ROD_Y = -30;
-export const ROD_Z = 18;
+const ROD_Y = -30;
+const ROD_Z = 18;
 const ROD_HALF = 1.3;
 const FLANGE_X = JS_X1;
 const FLANGE_W = 2.4;
 export const ROD_X0 = FLANGE_X + FLANGE_W;
-export const BLOCK_XS = [-62, -22];
+const BLOCK_XS = [-62, -22];
 const BLOCK_W = 8;
 
 /** Native side: a platform carrying the view, the fixed jaw and the native housing. */
@@ -49,7 +49,7 @@ const NAT: Plan = { d: 50, r: 3, w: 40, x: 62, y: -60 };
 const NAT_TOP = 38;
 
 /** Collar on the rod with a pointer over a scale plate in front of it. */
-export const COLLAR_X = -42;
+const COLLAR_X = -42;
 const SCALE: Plan = { d: 5, r: 0.8, w: 34, x: -56, y: ROD_Y + 7 };
 const SCALE_TOP = 9;
 

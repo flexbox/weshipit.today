@@ -123,7 +123,7 @@ function AppScreen({
 const LABEL =
   'Development builds drawn as two phones in docks, both cabled to a Metro server that sends them your JavaScript. On the left, Expo Go: a prebuilt app whose dock carries a sealed row of five native module chips, the Expo SDK. On the right, your development build, whose dock carries the chips for your own native dependencies. Adding date-fns, a JavaScript-only package, sends a pulse down both cables and both apps show it. Adding react-native-mmkv, a native module, turns both screens red: it is not compiled into either. Rebuilding the development build presses an mmkv chip into its dock, and it works; Expo Go’s sealed row cannot take it.';
 
-export function DevBuildBench() {
+function DevBuildBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

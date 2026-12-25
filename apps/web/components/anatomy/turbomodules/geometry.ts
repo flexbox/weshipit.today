@@ -22,11 +22,11 @@ const PLANE: Plan = { d: 22, r: 2, w: 204, x: -142, y: -58 };
 const PLANE_TOP = 6;
 const MOD_W = 20;
 const MOD_D = 15;
-export const MOD_Y = -55;
+const MOD_Y = -55;
 const MOD_FRONT = MOD_Y + MOD_D;
 const MOD_TOP = 28;
 export const MOD_XS = MODULES.map((_, i) => -130 + i * 24);
-export const SOCKET_Z = 14;
+const SOCKET_Z = 14;
 
 /** Rail and the JS carriage in front of the rack. */
 const RAIL: Plan = { d: 8, r: 1.2, w: 204, x: -142, y: -28 };

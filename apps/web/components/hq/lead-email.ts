@@ -5,7 +5,7 @@
  */
 
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-export const EMAIL_MAX_LENGTH = 254;
+const EMAIL_MAX_LENGTH = 254;
 
 /** react-hook-form rules for register('email'). */
 export const LEAD_EMAIL_RULES = {

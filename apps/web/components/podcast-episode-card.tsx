@@ -1,4 +1,4 @@
-import { Button, LinkButton, Surface } from '@weshipit/ui';
+import { Button, Surface } from '@weshipit/ui';
 import { PodcastEpisode } from '../fixtures/podcast-episodes.fixture';
 import { SpotifyIcon, ApplePodcastIcon } from '@weshipit/ui';
 import { Text } from '@weshipit/ui';

@@ -147,7 +147,7 @@ interface Sim {
 const LABEL =
   'The JavaScript thread drawn as one belt feeding one press. Task blocks ride the belt, render passes and network callbacks, each as wide as the work it carries, and the press handles them one at a time. Tapping the button puts a lit onPress block on the belt; it is handled when it reaches the press and the button on the phone lights up. Parsing a large JSON payload puts one very wide block on the belt: while the press works through it, everything behind it waits, so the tap is handled late. The phone’s list keeps scrolling the whole time, because scrolling runs on the UI thread.';
 
-export function JsThreadBench() {
+function JsThreadBench() {
   const sim = React.useRef<Sim>({
     busy: 0,
     clock: 0,

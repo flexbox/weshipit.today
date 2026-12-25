@@ -92,7 +92,7 @@ const SEND = 0.7;
 const LABEL =
   'Fabric drawn as three stations. A pegboard holds the React element tree: a root with Header, Image and Button. A cable runs to a C++ forme, a tray where Yoga lays out one block per view. Two cables run on to two phones, iOS and Android, which show the same layout as real host views, UIView and ViewGroup. Updating state lights the Image node; a pulse reaches the forme, where the Image block grows and Yoga moves the Button down; pulses then reach both phones and only those views change on screen. Measuring reads the Image block’s layout at once, synchronously.';
 
-export function FabricBench() {
+function FabricBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current) {
     const layout = layoutOf(IMAGE_HEIGHTS[0]);

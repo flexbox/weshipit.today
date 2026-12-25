@@ -29,9 +29,9 @@ import { PageShell } from '../page-shell';
  * as the hub. Server components only: import UI by path, never the barrel.
  */
 
-export const HUB_PATH = '/app-mobile-crm';
-export const CTA_URL = linksApi.cal.ONBOARDING;
-export const CTA_LABEL = 'Réserver un diagnostic de 20 min';
+const HUB_PATH = '/app-mobile-crm';
+const CTA_URL = linksApi.cal.ONBOARDING;
+const CTA_LABEL = 'Réserver un diagnostic de 20 min';
 const LAUNCH_PRICE = '5 000 €';
 const RUN_PRICE = '2 500 €';
 

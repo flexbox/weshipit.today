@@ -28,7 +28,6 @@ export const ROW = {
 } as const;
 
 export type Trigger = 'keys' | 'shake';
-export type Build = 'debug' | 'release';
 
 /** Figure seconds. The ratio, not the unit, is the point. */
 export const STEP = {

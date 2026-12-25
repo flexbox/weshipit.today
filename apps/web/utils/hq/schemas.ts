@@ -36,8 +36,6 @@ export const subscribeSchema = z.object({
   website: z.string().max(200).nullish(),
 });
 
-export type SubscribeInput = z.infer<typeof subscribeSchema>;
-
 /** Body of POST /api/hq/magnets, a urlencoded HTML form. */
 export const magnetFormSchema = z.object({
   id: z
@@ -65,5 +63,3 @@ export const magnetFormSchema = z.object({
     .optional()
     .transform((value) => value === 'on'),
 });
-
-export type MagnetFormInput = z.infer<typeof magnetFormSchema>;

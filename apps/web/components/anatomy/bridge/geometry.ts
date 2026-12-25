@@ -34,7 +34,7 @@ export const OUT_Y = -38;
 export const BACK_Y = -16;
 const BELT_HALF = 7;
 const BED_TOP = 6;
-export const BELT_Z = BED_TOP + 0.8;
+const BELT_Z = BED_TOP + 0.8;
 const RAIL_TOP = BED_TOP + 3.4;
 
 /** Packets: one JSON message each, built at x = 0 on a belt. */

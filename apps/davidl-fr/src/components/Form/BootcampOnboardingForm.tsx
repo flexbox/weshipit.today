@@ -77,7 +77,7 @@ const ChoiceField = ({
   </fieldset>
 );
 
-export const BootcampOnboardingForm = () => {
+const BootcampOnboardingForm = () => {
   const { user } = useContext(UserContext);
   const [typedEmail, setTypedEmail] = useState<string | null>(null);
   const [fullName, setFullName] = useState('');

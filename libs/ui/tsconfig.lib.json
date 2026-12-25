@@ -28,7 +28,6 @@
     "**/*.js",
     "**/*.jsx",
     "**/*.ts",
-    "**/*.tsx",
-    "../../apps/web/components/footer-book.tsx"
+    "**/*.tsx"
   ]
 }

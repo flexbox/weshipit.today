@@ -59,7 +59,7 @@ interface Sim {
 const LABEL =
   'The UI thread drawn as a bench in slow motion. A JavaScript housing on the left is cabled to a phone whose list scrolls frame by frame; a pulse runs down the cable each time JavaScript describes new rows. On the right, a UI-thread housing has a metronome beating the frames, a dial reading how long each frame takes to draw against the budget, 16.7 milliseconds at 60 Hz or 8.3 at 120 Hz, and a strip of frame lamps. With JavaScript busy, the list keeps scrolling but new rows arrive blank. With heavy views, drawing overruns the budget, frames are dropped, the list stutters and the lamps turn red: at 12 milliseconds that happens at 120 Hz but not at 60.';
 
-export function UiThreadBench() {
+function UiThreadBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

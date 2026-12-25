@@ -26,7 +26,7 @@ export interface Category<P extends string = string> {
   checks: Check<P>[];
 }
 
-export interface Verdict {
+interface Verdict {
   label: string;
   text: string;
 }

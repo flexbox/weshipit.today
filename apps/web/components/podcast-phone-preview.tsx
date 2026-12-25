@@ -106,5 +106,3 @@ export function PodcastPhonePreview({
     </PhoneSchematic>
   );
 }
-
-export default PodcastPhonePreview;

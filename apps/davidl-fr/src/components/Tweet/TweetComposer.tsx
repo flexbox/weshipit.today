@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import { Button } from '~/components/Button';
 import Icon from '~/components/Icon';
-import { H2, P } from '~/components/Typography';
+import { P } from '~/components/Typography';
 
 export const TweetComposer = () => {
   const [text, setText] = useState('');

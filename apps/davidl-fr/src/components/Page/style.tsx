@@ -152,13 +152,6 @@ export const ContributionImg = styled.img`
   }
 `;
 
-export const InnerSectionImg = styled.img`
-  border-radius: 8px;
-  margin-bottom: ${defaultTheme.space[3]};
-  background-color: ${(props) => props.theme.bg.inset};
-  max-width: 100%;
-`;
-
 export const Iframe = styled.iframe`
   background-color: ${(props) => (props.bgcolor ? props.bgcolor : 'white')};
   border-radius: 8px;

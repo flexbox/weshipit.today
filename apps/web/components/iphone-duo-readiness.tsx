@@ -421,5 +421,3 @@ export function IphoneDuoReadiness({
     </section>
   );
 }
-
-export default IphoneDuoReadiness;

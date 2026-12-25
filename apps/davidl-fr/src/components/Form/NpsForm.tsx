@@ -36,7 +36,7 @@ const AnswerField = ({ label, name, onChange, value }: AnswerFieldProps) => (
   </TextField>
 );
 
-export const NpsForm = ({ source }: { source: NpsSource }) => {
+const NpsForm = ({ source }: { source: NpsSource }) => {
   const [fullName, setFullName] = useState('');
   const [jobTitle, setJobTitle] = useState('');
   const [company, setCompany] = useState('');

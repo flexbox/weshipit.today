@@ -8,5 +8,3 @@ interface SecurityAuditProps {
 export function SecurityAudit({ headingAs = 'h2' }: SecurityAuditProps) {
   return <SelfAuditQuiz audit={SECURITY_AUDIT} headingAs={headingAs} />;
 }
-
-export default SecurityAudit;
