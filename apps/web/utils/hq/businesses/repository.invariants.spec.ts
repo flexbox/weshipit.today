@@ -293,6 +293,7 @@ describe('the list of refuted rules', () => {
       'follow-up 2 only after follow-up 1 of the same round',
       'no open message targets an opted-out contact',
       'remind_at is only kept in discussion',
+      'the Monday task never changes a business set aside',
       'the status menu lands on the status picked',
     ]);
   });
@@ -646,6 +647,86 @@ describe('counterexamples', () => {
       expect((await openOf(scene))?.kind).toBe('follow_up_1');
     },
   );
+
+  /**
+   * REFUTED: 'the Monday task never changes a business set aside'.
+   * The task is told to leave it ("Écartée ou contact opposé : ignorée",
+   * docs/hq/businesses-journal.md:140; mcp-server.ts:52). Only
+   * `setBusinessAction` and the two Hunter calls check the status.
+   * `upsertBusiness`, `upsertJobPosting` and `upsertContact` write, and
+   * `upsert_business` says "écartée" in its answer after having written
+   * (mcp-server.ts:268-271).
+   * Reachable by the Monday task only, when it does not follow its
+   * instructions. Impact: a business the owner set aside is renamed, gets
+   * postings and contacts, and its primary contact is replaced.
+   */
+  it.failing(
+    'a business set aside is left as it is by the calls of the Monday task',
+    async () => {
+      const scene = await readyBusiness();
+      await disqualify(
+        scene.client,
+        scene.businessId,
+        'pas de mobile',
+        scene.at(day(1)),
+      );
+      const before = await scene.bundle();
+      scene.at(day(3));
+
+      await upsertBusiness(scene.client, {
+        domain: 'alpha.example',
+        headcount: 40,
+        name: 'Alpha SAS',
+      });
+      await upsertJobPosting(
+        scene.client,
+        {
+          business_id: scene.businessId,
+          seen: 'live',
+          source: 'other',
+          title: 'Lead React Native',
+          url: 'https://jobs.example/alpha/lead',
+        },
+        'task',
+        day(3),
+      );
+      await scene.addContact('Ben', {
+        email: 'ben@alpha.example',
+        is_primary: true,
+      });
+
+      expect(await scene.bundle()).toEqual(before);
+    },
+  );
+
+  /**
+   * A consequence of the same hole, on the rule "a contact who opted out
+   * blocks every next step" (journal R2): the task names another primary
+   * contact, and "Rouvrir", refused until then (repository.ts:1117), passes.
+   * The contact who opted out is not written to: the business comes back
+   * with the new one. Stated as it behaves today; whether the owner wants
+   * it is theirs to say.
+   */
+  it('…and after an opt-out, a new primary contact from the task lets "Rouvrir" pass', async () => {
+    const scene = await readyBusiness();
+    await optOutContact(scene.client, scene.ada.id, scene.at(day(1)));
+    await expect(
+      reopen(scene.client, scene.businessId, scene.at(day(2))),
+    ).rejects.toThrow();
+
+    await scene.addContact('Ben', {
+      email: 'ben@alpha.example',
+      is_primary: true,
+    });
+    await reopen(scene.client, scene.businessId, scene.at(day(3)));
+
+    const bundle = await scene.bundle();
+    expect(bundle.business.status).toBe('prospect');
+    expect(primaryContact(bundle.contacts)?.first_name).toBe('Ben');
+    expect(
+      bundle.contacts.find((contact) => contact.first_name === 'Ada'),
+    ).toMatchObject({ is_primary: false, opted_out: true });
+  });
 });
 
 /* ------------------------------------------------------------------ */

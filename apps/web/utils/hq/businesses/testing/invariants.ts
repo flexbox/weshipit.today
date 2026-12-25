@@ -13,6 +13,7 @@ import {
   isRefusal,
   type Step,
   SYNCING_OPS,
+  TASK_OPS,
 } from './world';
 
 /**
@@ -499,6 +500,81 @@ export const INVARIANTS = {
     return null;
   },
 
+  // The four rules below are what the instructions of the MCP server tell
+  // the Monday task (mcp-server.ts): "Tu ne peux ni envoyer, ni supprimer,
+  // ni changer un statut", "disqualified ne se rouvre pas", "opted_out ne
+  // se modifie plus".
+  'nothing is ever deleted': (step) => {
+    const ids = (state: Step['before']) => [
+      ...state.activities.map((row) => row.id),
+      ...state.bundles.flatMap((bundle) => [
+        bundle.business.id,
+        ...bundle.actions.map((row) => row.id),
+        ...bundle.contacts.map((row) => row.id),
+        ...bundle.postings.map((row) => row.id),
+      ]),
+    ];
+    const kept = new Set(ids(step.after));
+    return ids(step.before).every((id) => kept.has(id))
+      ? null
+      : 'a row is gone';
+  },
+
+  'the Monday task never changes a status, nor marks a message done': (
+    step,
+  ) => {
+    if (!TASK_OPS.includes(step.command.op)) return null;
+    for (const after of step.after.bundles) {
+      const before = bundleOf(step.before, after.business.id);
+      if (!before) continue;
+      // The sync that ends a call may close a contacted business whose 14
+      // days have passed, as the daily sync would: not the task's doing.
+      const closedBySync =
+        before.business.status === 'contacted' &&
+        after.business.status === 'no_reply';
+      if (before.business.status !== after.business.status && !closedBySync) {
+        return `${after.business.domain}: ${before.business.status} → ${after.business.status}`;
+      }
+      const wasDone = new Set(
+        before.actions.filter((row) => row.done_at).map((row) => row.id),
+      );
+      if (after.actions.some((row) => row.done_at && !wasDone.has(row.id))) {
+        return `${after.business.domain}: an action was marked done`;
+      }
+    }
+    return null;
+  },
+
+  'the Monday task never changes a business set aside': (step) => {
+    if (!TASK_OPS.includes(step.command.op)) return null;
+    for (const before of step.before.bundles) {
+      if (before.business.status !== 'disqualified') continue;
+      const after = bundleOf(step.after, before.business.id);
+      if (JSON.stringify(after) !== JSON.stringify(before)) {
+        return `${before.business.domain}: changed while set aside`;
+      }
+    }
+    return null;
+  },
+
+  'the Monday task never changes a contact who opted out': (step) => {
+    if (!TASK_OPS.includes(step.command.op)) return null;
+    for (const before of step.before.bundles) {
+      const after = bundleOf(step.after, before.business.id);
+      for (const contact of before.contacts) {
+        if (!contact.opted_out) continue;
+        const now = after?.contacts.find((row) => row.id === contact.id);
+        // Naming another primary contact demotes this one: the only change.
+        const same = (row: typeof contact | undefined) =>
+          JSON.stringify(row && { ...row, is_primary: false });
+        if (same(now) !== same(contact)) {
+          return `${before.business.domain}: ${contact.first_name} changed after opting out`;
+        }
+      }
+    }
+    return null;
+  },
+
   'the status menu lands on the status picked': (step) => {
     const { command } = step;
     if (command.op !== 'changeStatus' || step.error || !step.ran) return null;
@@ -526,6 +602,7 @@ export const REFUTED: InvariantName[] = [
   'follow-up 2 only after follow-up 1 of the same round',
   'no open message targets an opted-out contact',
   'remind_at is only kept in discussion',
+  'the Monday task never changes a business set aside',
   'the status menu lands on the status picked',
 ];
 
