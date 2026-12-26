@@ -1,0 +1,90 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "paths": {
+    "@weshipit/ui": ["libs/ui/src/index.ts"],
+    "@weshipit/ui/*": ["libs/ui/src/lib/*"],
+    "@weshipit/utils": ["libs/utils/src/index.ts"],
+    "~/*": ["apps/davidl-fr/src/*"]
+  },
+  "entry": [
+    "apps/web/pages/**/*.{ts,tsx,js,jsx}",
+    "apps/web/app/**/{page,layout,template,loading,error,global-error,not-found,global-not-found,default,route,sitemap,robots,manifest,icon,apple-icon,opengraph-image,twitter-image}.{ts,tsx,js,jsx}",
+    "apps/web/{proxy,instrumentation,instrumentation-client}.ts",
+    "apps/web/scripts/**/*.{ts,mts,mjs,cjs,js}",
+    "apps/web/components/**/*.stories.{ts,tsx}",
+    "apps/davidl-fr/src/pages/**/*.{ts,tsx,js,jsx,md,mdx}",
+    "apps/davidl-fr/src/{instrumentation,instrumentation-client}.ts",
+    "apps/davidl-fr/{next-seo,next-sitemap}.config.js",
+    "apps/9frameworks/src/app/**/{page,layout,template,loading,error,global-error,not-found,default,route,sitemap,robots,manifest,icon,apple-icon,opengraph-image,twitter-image}.{ts,tsx,js,jsx}",
+    "apps/9frameworks/scripts/**/*.mjs",
+    "apps/banner-preview/pages/**/*.{ts,tsx,js,jsx}",
+    "libs/ui/src/index.ts",
+    "libs/ui/src/**/*.stories.{ts,tsx,js,jsx}",
+    "libs/ui/.storybook/{main,manager,preview,os-theme}.js",
+    "libs/ui/scripts/**/*.mjs",
+    "libs/utils/src/index.ts",
+    "libs/utils/vite.config.mts",
+    "{apps,libs}/**/*.{spec,test}.{ts,tsx,js,jsx}",
+    "tools/*.mjs",
+    "tools/*/render.mjs",
+    "tools/explainer-offline-first/src/shot.mjs",
+    "tools/explainer-offline-first/src/{tokens,timeline,film,audio}.js",
+    "tools/podcast-motion/glyphs.js",
+    "changelog.config.js"
+  ],
+  "project": [
+    "{apps,libs,tools}/**/*.{ts,tsx,js,jsx,mjs,cjs,mts,mdx,css}",
+    "*.{js,ts}",
+    ".storybook/**/*.js",
+    "!**/public/**"
+  ],
+  "next": {
+    "config": ["apps/*/next.config.js"]
+  },
+  "jest": {
+    "config": ["jest.config.ts", "{apps,libs}/*/jest.config.ts"]
+  },
+  "eslint": {
+    "config": ["eslint.config.js", "{apps,libs}/*/eslint.config.js"]
+  },
+  "postcss": {
+    "config": ["{apps,libs}/*/postcss.config.js"]
+  },
+  "storybook": {
+    "config": [".storybook/main.js", "libs/ui/.storybook/main.js"]
+  },
+  "nx": {
+    "config": ["nx.json", "{apps,libs}/*/project.json"]
+  },
+  "ignore": ["apps/davidl-fr/src/data/designDetailsPosts/template/**"],
+  "ignoreIssues": {
+    "apps/web/utils/hq/database.types.ts": ["exports", "types"],
+    "apps/davidl-fr/src/types/supabase.ts": ["exports", "types"],
+    "apps/web/components/anatomy/kit/**": ["exports", "types"],
+    "libs/ui/src/lib/**": ["duplicates"],
+    "libs/utils/src/lib/**": ["duplicates"],
+    "apps/web/pages/**": ["duplicates"],
+    "apps/web/components/next-head.tsx": ["duplicates"]
+  },
+  "ignoreDependencies": [
+    "core-js",
+    "regenerator-runtime",
+    "ts-node",
+    "git-cz",
+    "@storybook/test-runner",
+    "@nx/workspace",
+    "@typescript-eslint/eslint-plugin",
+    "eslint-plugin-import",
+    "eslint-plugin-jsx-a11y",
+    "eslint-plugin-react",
+    "eslint-plugin-react-hooks",
+    "globals",
+    "@eslint/js",
+    "@eslint/eslintrc",
+    "@storybook/react",
+    "@testing-library/user-event",
+    "playwright",
+    "schema-dts"
+  ],
+  "ignoreBinaries": ["supabase", "ffmpeg"]
+}

@@ -21,13 +21,13 @@
     "**/*.stories.ts",
     "**/*.stories.js",
     "**/*.stories.jsx",
-    "**/*.stories.tsx"
+    "**/*.stories.tsx",
+    "src/lib/utils/story-backdrop.tsx"
   ],
   "include": [
     "**/*.js",
     "**/*.jsx",
     "**/*.ts",
-    "**/*.tsx",
-    "../../apps/web/components/footer-book.tsx"
+    "**/*.tsx"
   ]
 }

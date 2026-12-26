@@ -26,7 +26,7 @@ export const TRACK_Y1 = 18;
 export const MID_Y = 9;
 
 /** A punch card, built at x = 0 lying on the floor. */
-export const CARD_HALF = 12;
+const CARD_HALF = 12;
 export const CARD: Plan = {
   d: 16,
   r: 1,

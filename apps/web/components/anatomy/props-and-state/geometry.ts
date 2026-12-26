@@ -34,7 +34,7 @@ const CHILDREN: Plan[] = [
   { d: 20, r: 3, w: 52, x: 36, y: -8 },
 ];
 
-export const P = fitProjection(
+const P = fitProjection(
   [
     ...boxCorners(BASE, -BASE_H - FOOT_H, 0),
     ...boxCorners(PARENT, 0, PARENT_TOP + 8),

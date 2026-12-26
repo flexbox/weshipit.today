@@ -252,10 +252,29 @@ function defined<T extends Record<string, unknown>>(value: T): Defined<T> {
   ) as Defined<T>;
 }
 
-/** One business per domain: creates it, or completes the one that exists. */
+/** What the Monday task is told about a business the owner set aside. */
+export const SET_ASIDE_NOTE =
+  'Entreprise écartée par David : ne rien préparer pour elle.';
+
+/** The Monday task writes nothing to a business set aside. */
+async function refuseSetAside(db: Db, businessId: string) {
+  const { data, error } = await db
+    .from('businesses')
+    .select('status')
+    .eq('id', businessId)
+    .maybeSingle();
+  if (error) throw error;
+  if (data?.status === 'disqualified') throw new BusinessError(SET_ASIDE_NOTE);
+}
+
+/**
+ * One business per domain: creates it, or completes the one that exists.
+ * A business set aside is returned as it is to the Monday task.
+ */
 export async function upsertBusiness(
   db: Db,
   input: BusinessInput,
+  actor: ActivityActor = 'owner',
 ): Promise<{ business: Business; created: boolean }> {
   const { data: existing, error: readError } = await db
     .from('businesses')
@@ -272,6 +291,10 @@ export async function upsertBusiness(
       .single();
     if (error) throw error;
     return { business: data, created: true };
+  }
+
+  if (actor === 'task' && existing.status === 'disqualified') {
+    return { business: existing, created: false };
   }
 
   const { domain: _domain, ...facts } = input;
@@ -295,6 +318,7 @@ export async function upsertJobPosting(
   actor: ActivityActor,
   now = new Date(),
 ): Promise<{ posting: JobPosting; created: boolean }> {
+  if (actor === 'task') await refuseSetAside(db, input.business_id);
   const at = now.toISOString();
   const linkedin = isLinkedinUrl(input.url);
   // HQ never reads LinkedIn, so it can only take the task's word for it.
@@ -380,6 +404,9 @@ export async function upsertJobPosting(
   return { created: !existing, posting };
 }
 
+const LINKEDIN_TAKEN =
+  'Ce profil LinkedIn est déjà rattaché à un autre contact.';
+
 async function demoteOtherPrimary(db: Db, businessId: string, keepId?: string) {
   let query = db
     .from('business_contacts')
@@ -393,7 +420,8 @@ async function demoteOtherPrimary(db: Db, businessId: string, keepId?: string) {
 
 /**
  * Records a decision-maker. At most three per business, one of them
- * primary. A contact who opted out is never touched again.
+ * primary. A contact who opted out is never touched again. `source` says
+ * who is writing: 'web' is the Monday task, 'manual' the owner.
  */
 export async function upsertContact(
   db: Db,
@@ -402,6 +430,9 @@ export async function upsertContact(
   now = new Date(),
 ): Promise<{ contact: BusinessContact; created: boolean }> {
   const bundle = await requireBundle(db, input.business_id);
+  if (source === 'web' && bundle.business.status === 'disqualified') {
+    throw new BusinessError(SET_ASIDE_NOTE);
+  }
   const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
   const existing = bundle.contacts.find(
     (contact) =>
@@ -414,8 +445,26 @@ export async function upsertContact(
     );
   }
 
-  const wantsPrimary =
-    input.is_primary ?? (bundle.contacts.length === 0 || existing?.is_primary);
+  // A business with contacts keeps a primary one: `is_primary: false` is
+  // only heard when another contact holds the place.
+  const otherPrimary = bundle.contacts.some(
+    (contact) => contact.is_primary && contact.id !== existing?.id,
+  );
+  const wantsPrimary = !otherPrimary || Boolean(input.is_primary);
+
+  // Checked before anything is written: the unique index would refuse the
+  // profile after the primary contact was demoted.
+  if (input.linkedin_url) {
+    let taken = db
+      .from('business_contacts')
+      .select('id')
+      .eq('linkedin_url', input.linkedin_url);
+    if (existing) taken = taken.neq('id', existing.id);
+    const { data, error } = await taken;
+    if (error) throw error;
+    if (data.length > 0) throw new BusinessError(LINKEDIN_TAKEN);
+  }
+
   let contact: BusinessContact;
   try {
     if (!existing) {
@@ -433,7 +482,7 @@ export async function upsertContact(
           // An address read on a public page was never checked by Hunter.
           email_status: input.email ? 'found_unverified' : 'none',
           first_name: input.first_name,
-          is_primary: Boolean(wantsPrimary),
+          is_primary: wantsPrimary,
           last_name: input.last_name,
           linkedin_url: input.linkedin_url ?? null,
           source,
@@ -460,7 +509,7 @@ export async function upsertContact(
           ...(input.email && !existing.email
             ? { email: input.email, email_status: 'found_unverified' }
             : {}),
-          is_primary: Boolean(wantsPrimary),
+          is_primary: wantsPrimary,
           source_fetched_at: now.toISOString(),
           source_url: input.source_url,
         })
@@ -472,9 +521,7 @@ export async function upsertContact(
     }
   } catch (error) {
     if ((error as { code?: string }).code === UNIQUE_VIOLATION) {
-      throw new BusinessError(
-        'Ce profil LinkedIn est déjà rattaché à un autre contact.',
-      );
+      throw new BusinessError(LINKEDIN_TAKEN);
     }
     throw error;
   }
@@ -1088,7 +1135,13 @@ export async function markCustomer(
   now = new Date(),
 ) {
   const bundle = await requireBundle(db, businessId);
-  await setStatus(db, bundle, 'customer', { remind_at: null }, now);
+  await setStatus(
+    db,
+    bundle,
+    'customer',
+    { disqualified_reason: null, remind_at: null },
+    now,
+  );
   await syncBusiness(db, businessId, now);
 }
 
@@ -1146,6 +1199,60 @@ export async function reopen(db: Db, businessId: string, now = new Date()) {
 }
 
 /**
+ * "Contactée" picked by hand: a first message left outside HQ. It is
+ * recorded like one sent from HQ (the open draft marked done, or a line
+ * with no draft), so the round has the first message its follow-ups answer
+ * and the bet counts the business.
+ */
+async function recordOutsideMessage(
+  db: Db,
+  bundle: BusinessBundle,
+  at: string,
+): Promise<void> {
+  const businessId = bundle.business.id;
+  const open = openAction(bundle.actions);
+  const primary = primaryContact(bundle.contacts);
+  let sent: { channel: string | null; contact_id: string | null };
+  if (open?.kind === 'first_message') {
+    const { error } = await db
+      .from('business_actions')
+      .update({ done_at: at, updated_at: at })
+      .eq('id', open.id)
+      .is('done_at', null)
+      .is('cancelled_at', null);
+    if (error) throw error;
+    sent = { channel: open.channel, contact_id: open.contact_id };
+  } else {
+    sent = {
+      // A message needs a channel: email when nothing says otherwise.
+      channel:
+        contactChannel(
+          primary && {
+            emailStatus: primary.email_status as EmailStatus,
+            hasLinkedin: Boolean(primary.linkedin_url),
+            optedOut: primary.opted_out,
+          },
+        ) ?? 'email',
+      contact_id: primary?.id ?? null,
+    };
+    const { error } = await db.from('business_actions').insert({
+      ...sent,
+      business_id: businessId,
+      done_at: at,
+      due_at: at,
+      kind: 'first_message',
+      signal: 'Message envoyé hors de HQ.',
+    });
+    if (error) throw error;
+  }
+  await logActivity(db, businessId, 'message_sent', 'owner', {
+    ...sent,
+    kind: 'first_message',
+    outside: true,
+  });
+}
+
+/**
  * The status picked by hand from the business page, for when the screens'
  * buttons don't fit what happened. "Écartée" needs a reason: `disqualify`.
  */
@@ -1162,13 +1269,20 @@ export async function changeStatus(
   if (to === 'customer') return markCustomer(db, businessId, now);
   const bundle = await requireBundle(db, businessId);
   if (bundle.business.status === to) return;
+  const at = now.toISOString();
+  // "Contactée" starts a round now: with the dates of an old one, the sync
+  // below would close a business without reply again at once.
+  if (to === 'contacted') await recordOutsideMessage(db, bundle, at);
   await setStatus(
     db,
     bundle,
     to,
     {
-      contacted_at: bundle.business.contacted_at ?? now.toISOString(),
+      contacted_at:
+        to === 'contacted' ? at : (bundle.business.contacted_at ?? at),
       disqualified_reason: null,
+      // A reminder belongs to the discussion it was set in.
+      ...(to === 'in_discussion' ? {} : { remind_at: null }),
     },
     now,
   );
@@ -1313,8 +1427,9 @@ function heldFor(launchedAt: string | null | undefined, now: Date) {
 
 /**
  * Takes the launch of the Monday task for the next 15 minutes. One UPDATE
- * that only passes when the last launch is older than that, so two clicks
- * at the same moment can't both get it.
+ * that only passes when the last launch is at least that old (the moment
+ * `heldFor` stops showing it), so two clicks at the same moment can't both
+ * get it.
  */
 export async function takeTaskLaunch(
   db: Db,
@@ -1328,7 +1443,7 @@ export async function takeTaskLaunch(
       .from('business_task_heartbeat')
       .update({ launch_session_url: null, launched_at: now.toISOString() })
       .eq('id', true)
-      .lt('launched_at', freeBefore.toISOString())
+      .lte('launched_at', freeBefore.toISOString())
       .select('id');
     if (error) throw error;
     if (data.length > 0) return { taken: true };

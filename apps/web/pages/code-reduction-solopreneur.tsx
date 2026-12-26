@@ -16,8 +16,6 @@ import {
   CalendarDaysIcon,
   CheckCircleIcon,
   CheckIcon,
-  SparklesIcon,
-  TagIcon,
 } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';

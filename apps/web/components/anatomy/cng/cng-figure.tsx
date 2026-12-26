@@ -384,7 +384,7 @@ const STROKE = RAM_UP - RAM_DOWN;
 const LABEL =
   'A small stamping press on a bench, standing for Continuous Native Generation in Expo. A magazine on the left holds blank plate pairs cut from the Expo SDK native template. The press ram is app.json, and each die bar plugged into it is a config plugin. Running prebuild discards the current ios and android plates into a scrap bin, feeds a fresh blank pair under the ram and stamps one mark per plugin into both plates. A shim screwed on by hand is a hand edit to the ios folder: the next run throws it away. Upgrading the SDK swaps the blanks, and the same dies stamp the new template. A dial counts the runs.';
 
-export function CngPress() {
+function CngPress() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current) sim.current = initial();
   const [, rerender] = React.useReducer((count: number) => count + 1, 0);

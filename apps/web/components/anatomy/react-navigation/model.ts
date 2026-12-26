@@ -8,7 +8,6 @@
  */
 
 export const TABS = ['Home', 'Search', 'Profile'] as const;
-export type Tab = 0 | 1 | 2;
 
 /** The screens each tab can push, in order; the first is the tab's root. */
 export const ROUTES: string[][] = [
@@ -17,7 +16,7 @@ export const ROUTES: string[][] = [
   ['Profile', 'Settings', 'Account'],
 ];
 
-export const pathOf = (tab: number, depth: number) =>
+const pathOf = (tab: number, depth: number) =>
   ROUTES[tab].slice(0, depth).join(' › ');
 
 export const readouts = {

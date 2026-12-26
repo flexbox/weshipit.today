@@ -10,5 +10,3 @@ export function SpmReadinessAudit({
 }: SpmReadinessAuditProps) {
   return <SelfAuditQuiz audit={SPM_READINESS} headingAs={headingAs} />;
 }
-
-export default SpmReadinessAudit;

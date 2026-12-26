@@ -156,7 +156,7 @@ const SW = PHONE.sw;
 const LABEL =
   'React elements drawn as two trays of cards side by side, the previous render on the left and the next render on the right, one card per element: a View, a Text, an Image and a Button. A comparator bar sweeps down both trays together. Rows that match stay plain; a row that differs lights up and becomes one native operation, sent as a pulse down a cable to a phone, where only that row changes. A re-render with the same output sends nothing; adding an element sends one insert.';
 
-export function ElementsBench() {
+function ElementsBench() {
   const sim = React.useRef({
     bar: -1,
     barTarget: -1,

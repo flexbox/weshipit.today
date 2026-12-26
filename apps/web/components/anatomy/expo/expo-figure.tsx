@@ -365,7 +365,7 @@ const SETTLED = 0.05;
 const LABEL =
   'A cartridge console on a bench, standing for an Expo app. The console chassis is the native binary. Cards plugged into its backplane are Expo SDK native modules. The cartridge in its bay is the JavaScript bundle. New cartridges come from an update server rack and ride a track into the bay over the air, but only if their key pins match the pawl at the bay entrance, which is the binary’s runtime fingerprint. Adding a native module card changes the fingerprint, so updates are held at the pawl until a new build re-keys the console. A dial counts the builds.';
 
-export function ExpoConsole() {
+function ExpoConsole() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current) sim.current = initial();
   const [, rerender] = React.useReducer((count: number) => count + 1, 0);

@@ -10,9 +10,9 @@
 
 export const NODES = ['Header', 'Image', 'Button'] as const;
 export const IMAGE_HEIGHTS = [14, 22, 10];
-export const HEADER = 8;
-export const BUTTON = 7;
-export const GAP = 3;
+const HEADER = 8;
+const BUTTON = 7;
+const GAP = 3;
 
 export const layoutOf = (image: number) => {
   const header = { h: HEADER, y: GAP };

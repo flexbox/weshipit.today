@@ -14,7 +14,7 @@ export const RESOURCE_BUCKETS = {
 
 export type ResourceBucket = keyof typeof RESOURCE_BUCKETS;
 
-export function hasResourceType(
+function hasResourceType(
   record: { fields: { type: string[] } },
   type: string,
 ): boolean {

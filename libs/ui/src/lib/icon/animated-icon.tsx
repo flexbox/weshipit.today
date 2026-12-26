@@ -136,5 +136,3 @@ export function AnimatedIcon({
     </span>
   );
 }
-
-export default AnimatedIcon;

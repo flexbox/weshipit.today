@@ -44,9 +44,11 @@ module.exports = (phase, { defaultConfig }) =>
       projectId: process.env.POSTHOG_PROJECT_ID,
       sourcemaps: {
         deleteAfterUpload: true,
-        enabled: Boolean(
-          process.env.POSTHOG_API_KEY && process.env.POSTHOG_PROJECT_ID,
-        ),
+        enabled:
+          process.env.POSTHOG_SOURCEMAPS !== 'off' &&
+          Boolean(
+            process.env.POSTHOG_API_KEY && process.env.POSTHOG_PROJECT_ID,
+          ),
         releaseName: 'banner-preview',
       },
     },

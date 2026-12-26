@@ -37,7 +37,7 @@ export function keyOf(fingerprint: string): number[] {
     .map((digit) => 1.6 + (parseInt(digit, 16) % 4) * 2);
 }
 
-export const versionOf = (patch: number) => `1.0.${patch}`;
+const versionOf = (patch: number) => `1.0.${patch}`;
 
 export const readouts = {
   added: (name: string, from: string, to: string) =>

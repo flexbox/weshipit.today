@@ -59,6 +59,9 @@ export const openAction = (actions: readonly BusinessAction[]) =>
 export const primaryContact = (contacts: readonly BusinessContact[]) =>
   contacts.find((contact) => contact.is_primary) ?? null;
 
+const contactOf = (bundle: BusinessBundle, id: string | null | undefined) =>
+  bundle.contacts.find((contact) => contact.id === id) ?? null;
+
 const isFollowUp = (kind: string): kind is 'follow_up_1' | 'follow_up_2' =>
   kind === 'follow_up_1' || kind === 'follow_up_2';
 
@@ -73,6 +76,9 @@ function currentRound(bundle: BusinessBundle) {
         action.done_at &&
         since !== null &&
         // The first message is marked done at the very moment of contacted_at.
+        // The second of margin also takes in a follow-up done less than a
+        // second before a new round starts: only a script is that fast, and
+        // its new round then begins at follow-up 2 (docs/invariants.md, CE12).
         new Date(action.done_at).getTime() >= since - 1000,
     )
     .sort((a, b) => (a.done_at as string).localeCompare(b.done_at as string));
@@ -138,9 +144,14 @@ export function planSync(bundle: BusinessBundle, now: Date): SyncPlan {
 
   if (next === null) {
     // A spotted business keeps the draft the task wrote while its research
-    // is being finished. Everything else has nothing left to do.
+    // is being finished, unless the person it was written for, or the
+    // primary contact, said no. Everything else has nothing left to do.
+    const refused =
+      primary?.opted_out || contactOf(bundle, open?.contact_id)?.opted_out;
     const keep =
-      business.status === 'prospect' && open?.kind === 'first_message';
+      business.status === 'prospect' &&
+      open?.kind === 'first_message' &&
+      !refused;
     return { ...NOTHING, cancelOpenId: open && !keep ? open.id : null };
   }
 
@@ -183,9 +194,11 @@ export function planSync(bundle: BusinessBundle, now: Date): SyncPlan {
     if (open.channel !== next.channel) patch.channel = next.channel;
     if (open.contact_id !== contactId) patch.contact_id = contactId;
     // An email found after a LinkedIn draft was written: give it a subject
-    // so the business stays ready.
+    // so the business stays ready. A LinkedIn message has none.
     if (next.channel === 'email' && !open.draft_subject?.trim()) {
       patch.draft_subject = fallbackSubject(business.name);
+    } else if (next.channel === 'linkedin' && open.draft_subject !== null) {
+      patch.draft_subject = null;
     }
     return Object.keys(patch).length
       ? { ...NOTHING, update: { id: open.id, patch } }
@@ -207,12 +220,18 @@ export function planSync(bundle: BusinessBundle, now: Date): SyncPlan {
     const patch: Partial<ActionDraft> = {};
     if (open.channel !== next.channel) patch.channel = next.channel;
     if (open.contact_id !== contactId) patch.contact_id = contactId;
-    // HQ's own text follows the state of the posting. A draft written by
-    // the task or edited by hand is never replaced.
-    const wasFallback = isFallbackBody(open.draft_body, {
-      ...template,
-      channel: (open.channel ?? next.channel) as Channel,
-    });
+    // HQ's own text follows the state of the posting and the primary
+    // contact. A draft written by the task or edited by hand is never
+    // replaced. HQ's text is recognised with the first name it was written
+    // for, which is no longer the primary contact's once that one changed.
+    const wasFallback = [contactOf(bundle, open.contact_id), primary].some(
+      (addressee) =>
+        isFallbackBody(open.draft_body, {
+          ...template,
+          channel: (open.channel ?? next.channel) as Channel,
+          firstName: addressee?.first_name ?? '',
+        }),
+    );
     if (wasFallback) {
       if (open.draft_body !== fallback.body) patch.draft_body = fallback.body;
       if (open.draft_subject !== fallback.subject) {
@@ -221,6 +240,8 @@ export function planSync(bundle: BusinessBundle, now: Date): SyncPlan {
       if (open.signal !== signal) patch.signal = signal;
     } else if (next.channel === 'email' && !open.draft_subject?.trim()) {
       patch.draft_subject = fallback.subject;
+    } else if (next.channel === 'linkedin' && open.draft_subject !== null) {
+      patch.draft_subject = null;
     }
     return Object.keys(patch).length
       ? { ...NOTHING, update: { id: open.id, patch } }

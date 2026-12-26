@@ -120,7 +120,7 @@ const target = (style: Style) => layout(style, INNER.w, INNER.d);
 const LABEL =
   'Flexbox drawn as a layout jig. A tray is the container; its floor is the layout box, gridded and ruled along two rims, with the main axis lit along one rim. Three child blocks sit inside. A control box beside it has three selector knobs, for flexDirection, justifyContent and alignItems, and a lever for flex: 1 on the middle child. Turning a knob slides the blocks to the layout a flexbox solver computes, starting from React Native’s defaults: column, flex-start, stretch.';
 
-export function FlexboxBench() {
+function FlexboxBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

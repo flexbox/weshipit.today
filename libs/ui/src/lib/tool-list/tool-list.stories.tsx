@@ -1,4 +1,4 @@
-import { StoryFn, Meta } from '@storybook/react';
+import { Meta } from '@storybook/react';
 import { apiListFixture } from './tool-list.fixture';
 import { ToolList } from './tool-list';
 

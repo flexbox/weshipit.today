@@ -14,9 +14,9 @@ export const JUSTIFY = [
 ] as const;
 export const ALIGN = ['stretch', 'flex-start', 'center', 'flex-end'] as const;
 
-export type Direction = (typeof DIRECTIONS)[number];
-export type Justify = (typeof JUSTIFY)[number];
-export type Align = (typeof ALIGN)[number];
+type Direction = (typeof DIRECTIONS)[number];
+type Justify = (typeof JUSTIFY)[number];
+type Align = (typeof ALIGN)[number];
 
 export interface Style {
   align: Align;

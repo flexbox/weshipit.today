@@ -16,7 +16,7 @@ export type ConversionEvent =
   'audit_requested' | 'book_call_clicked' | 'checkout_clicked';
 
 /** Clicks on links to a section of the same page (`#pricing`, `#faq`). */
-export type EngagementEvent = 'section_link_clicked';
+type EngagementEvent = 'section_link_clicked';
 
 export type AnalyticsEvent = ConversionEvent | EngagementEvent;
 

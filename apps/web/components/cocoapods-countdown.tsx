@@ -43,5 +43,3 @@ export function CocoaPodsCountdown() {
     </a>
   );
 }
-
-export default CocoaPodsCountdown;

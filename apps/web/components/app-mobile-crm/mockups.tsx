@@ -11,7 +11,7 @@ import type { CSSProperties, ReactNode } from 'react';
 
 const display = 'font-display tracking-tight';
 
-export function CrmAppIcon({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
+function CrmAppIcon({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
   const sizes = {
     lg: 'size-11 rounded-xl text-lg',
     md: 'size-8 rounded-[9px] text-[13px]',

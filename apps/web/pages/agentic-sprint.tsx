@@ -11,11 +11,7 @@ import {
   Text,
 } from '@weshipit/ui';
 
-import {
-  CalendarDaysIcon,
-  CheckIcon,
-  ShieldCheckIcon,
-} from '@heroicons/react/24/outline';
+import { CheckIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
 import Head from 'next/head';
 import Link from 'next/link';
 import { AgenticSprintWaitlistForm } from '../components/agentic-sprint-waitlist-form';

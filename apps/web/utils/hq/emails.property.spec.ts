@@ -1,5 +1,10 @@
 import fc from 'fast-check';
-import { editedFollowupEmail, escapeHtml, signInEmail } from './emails';
+import {
+  editedFollowupEmail,
+  escapeHtml,
+  followupEmail,
+  signInEmail,
+} from './emails';
 
 /** Characters that HTML would read as markup, mixed into URL-ish strings. */
 const nasty = fc.constantFrom(
@@ -97,6 +102,33 @@ describe('editedFollowupEmail', () => {
           ]).toContain(tag);
         }
       }),
+    );
+  });
+});
+
+describe('followupEmail (8cd63217)', () => {
+  it('8cd63217: the follow-up is one question and nothing after it: no signature, in any language, for any magnet or source', () => {
+    fc.assert(
+      fc.property(
+        fc.constantFrom('fr' as const, 'en' as const, undefined),
+        fc.option(
+          fc.string({ minLength: 1 }).filter((title) => !/[\n\r]/.test(title)),
+          { nil: undefined },
+        ),
+        fc.option(
+          fc.oneof(fc.constantFrom('audit:security', 'r-page'), fc.string()),
+          { nil: undefined },
+        ),
+        (locale, magnetTitle, source) => {
+          const { html, text } = followupEmail({ locale, magnetTitle, source });
+          // One line, ending on the question mark.
+          expect(text).not.toMatch(/[\n\r]/);
+          expect(text.trimEnd().endsWith('?')).toBe(true);
+          // One paragraph: a signature would be a second one.
+          expect(html.match(/<p[ >]/g)).toHaveLength(1);
+        },
+      ),
+      { examples: [['fr', 'Checklist de sécurité', 'r-page']] },
     );
   });
 });

@@ -4,6 +4,7 @@ import {
   filterTools,
   recommendTools,
   stripMarkdown,
+  toolHeading,
   toolPageResult,
   toolSeoDescription,
   toolStaticPaths,
@@ -61,7 +62,7 @@ describe('stripMarkdown / truncateAtWord (c083912c)', () => {
     .array(fc.stringMatching(/^[a-zA-Z0-9,.'-]{1,12}$/), { maxLength: 60 })
     .map((w) => w.join(' '));
 
-  it('c083912c: truncateAtWord keeps short text, otherwise ends in … after a prefix, within max+1', () => {
+  it('c083912c: truncateAtWord keeps short text, otherwise ends in … after a prefix, within max', () => {
     fc.assert(
       fc.property(
         fc.oneof(words, fc.string({ maxLength: 400 })),
@@ -73,7 +74,7 @@ describe('stripMarkdown / truncateAtWord (c083912c)', () => {
             return;
           }
           expect(out.endsWith('…')).toBe(true);
-          expect(out.length).toBeLessThanOrEqual(max + 1);
+          expect(out.length).toBeLessThanOrEqual(max);
           const body = out.slice(0, -1);
           expect(text.startsWith(body)).toBe(true);
           // Cut at a word boundary whenever the kept part has a space.
@@ -135,39 +136,34 @@ describe('stripMarkdown / truncateAtWord (c083912c)', () => {
     fc.stringMatching(/^[a-z]{100,300}$/),
   );
 
-  // "About 155": truncateAtWord may add the ellipsis after a full `max`
-  // characters, so the bound is 156 (see the it.failing below).
-  it('c083912c: the generated meta description stays within about 155 characters for any tool', () => {
+  // The name is printed as is, so only what follows it is checked for
+  // markers. Links are checked above, on well-formed markdown: in arbitrary
+  // text a "](" is not always a link.
+  it('c083912c: the generated meta description is at most 155 characters, with no emphasis markers left from the description', () => {
     fc.assert(
       fc.property(
         fc.string({ maxLength: 60, minLength: 1 }),
         longProse,
         (name, description) => {
           const seo = toolSeoDescription({ description, name });
-          expect(seo.length).toBeLessThanOrEqual(156);
-          expect(seo).not.toMatch(/\*\*|\]\(/);
-          expect(seo.endsWith('...')).toBe(false);
+          const prose = seo.slice(toolHeading(name).length);
+          expect(seo.length).toBeLessThanOrEqual(155);
+          expect(prose).not.toMatch(/[*_`]/);
+          // A cut is marked with the ellipsis character.
+          const plain = stripMarkdown(description);
+          if (plain.length > 155 - toolHeading(name).length - 3) {
+            expect(seo.endsWith('…')).toBe(true);
+          }
         },
       ),
-    );
-  });
-
-  // COUNTEREXAMPLE: a description whose first ~75 characters hold no
-  // space (shrunk: name "a", description "a".repeat(135)) gives a 156
-  // character description: truncateAtWord(t, max) returns max + 1
-  // characters when it cannot cut at a space. Source left unchanged.
-  it.failing('the generated meta description is at most 155 characters', () => {
-    fc.assert(
-      fc.property(
-        fc.string({ maxLength: 60, minLength: 1 }),
-        longProse,
-        (name, description) => {
-          expect(
-            toolSeoDescription({ description, name }).length,
-          ).toBeLessThanOrEqual(155);
-        },
-      ),
-      { examples: [['a', 'a'.repeat(135)]] },
+      {
+        examples: [
+          // No space to cut at: used to come out one character too long.
+          ['a', 'a'.repeat(135)],
+          // Markdown in the name is not the description's to strip.
+          ['** ', ''],
+        ],
+      },
     );
   });
 

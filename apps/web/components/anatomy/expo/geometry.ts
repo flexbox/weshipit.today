@@ -5,7 +5,6 @@ import {
   insetPlan,
   knurl,
   lineOnTop,
-  onTop,
   pathOf,
   planOutline,
   radialTicks,

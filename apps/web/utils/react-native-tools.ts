@@ -21,14 +21,18 @@ export function stripMarkdown(md: string): string {
     .trim();
 }
 
-/** Cuts at the last space before `max` and adds an ellipsis. */
+/**
+ * Cuts at the last space before `max` and adds an ellipsis. Never longer
+ * than `max`: text with no space to cut at loses one more character to
+ * make room for the ellipsis.
+ */
 export function truncateAtWord(text: string, max: number): string {
   if (text.length <= max) {
     return text;
   }
   const cut = text.slice(0, max);
   const lastSpace = cut.lastIndexOf(' ');
-  return `${cut.slice(0, lastSpace > 0 ? lastSpace : max)}…`;
+  return `${cut.slice(0, lastSpace > 0 ? lastSpace : max - 1)}…`;
 }
 
 /** "React Native MMKV for React Native" reads like a typo. */

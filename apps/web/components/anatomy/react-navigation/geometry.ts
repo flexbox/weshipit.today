@@ -85,18 +85,6 @@ export const PLATE_ART = {
   ),
 };
 
-/** The selector arm pointing from the hub at spindle `tab` (fractional while moving). */
-export const armOf = (tab: number) => {
-  const x = -102 + tab * 38;
-  const a = Math.atan2(x - HUB[0], -(SPINDLE_Y - HUB[1]));
-  return lineOnTop(
-    HUB,
-    [HUB[0] + Math.sin(a) * 4.6, HUB[1] - Math.cos(a) * 4.6],
-    PLATE_TOP + 2.45,
-    P,
-  );
-};
-
 /** A screen card, built at x = 0 and z = 0 on a spindle; translated. */
 export const CARD_ART = {
   body: solid(CARD, CARD_Z0, CARD_H, 3, 0.3),

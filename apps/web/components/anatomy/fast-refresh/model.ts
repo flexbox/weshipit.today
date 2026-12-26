@@ -9,8 +9,6 @@
  * screen, and saving the fixed file recovers on its own.
  */
 
-export type Kind = 'component' | 'hook';
-
 export const MODULES = [
   { file: 'App.tsx', kind: 'component', tag: 'App' },
   { file: 'Counter.tsx', kind: 'component', tag: 'Counter' },

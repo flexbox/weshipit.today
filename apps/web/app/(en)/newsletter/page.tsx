@@ -1,7 +1,5 @@
 import {
   CheckIcon,
-  EnvelopeIcon,
-  MegaphoneIcon,
   MicrophoneIcon,
   TicketIcon,
   WrenchScrewdriverIcon,
@@ -17,7 +15,6 @@ import {
   AnimatedIcon,
   type AnimatedHeroIcon,
 } from '@weshipit/ui/icon/animated-icon';
-import { Badge } from '@weshipit/ui/badge/badge';
 import { Container } from '@weshipit/ui/container/container';
 import { Faq, type FaqProps } from '@weshipit/ui/faq/faq';
 import { Highlight } from '@weshipit/ui/highlight/highlight';

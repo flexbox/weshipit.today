@@ -18,7 +18,6 @@ import { Surface } from '../surface/surface';
 import clsx from 'clsx';
 import { cn } from '../utils/cn';
 import { Text } from '../text/text';
-import { Badge } from '../badge/badge';
 import LinkButton from '../button/link-button';
 import { BookDiscoveryCta } from '../book-discovery-cta/book-discovery-cta';
 
@@ -435,27 +434,6 @@ const questions: Question[] = [
         points: { kickstart: 0, essential: 0, growth: 1, enterprise: 3 },
       },
     ],
-  },
-];
-
-const upgradePaths = [
-  {
-    title: 'Audit → Execution',
-    path: ['Kickstart', 'Essential or Growth'],
-    description: 'Most startups start here',
-    icon: '🔍',
-  },
-  {
-    title: 'Audit → Strategic Partnership',
-    path: ['Kickstart', 'Enterprise'],
-    description: 'For companies ready to scale with senior guidance',
-    icon: '🎯',
-  },
-  {
-    title: 'Scale Your Execution',
-    path: ['Essential', 'Growth', 'Enterprise'],
-    description: 'Natural growth path',
-    icon: '📈',
   },
 ];
 

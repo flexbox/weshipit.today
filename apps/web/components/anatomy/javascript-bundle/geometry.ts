@@ -23,7 +23,7 @@ export const HEIGHT = 380;
 const BASE: Plan = { d: 100, r: 10, w: 270, x: -150, y: -62 };
 
 /** Input pad with the stack of source sheets. */
-export const PAD: Plan = { d: 24, r: 2, w: 30, x: -140, y: -42 };
+const PAD: Plan = { d: 24, r: 2, w: 30, x: -140, y: -42 };
 const PAD_TOP = 2;
 export const SHEET: Plan = { d: 18, r: 0.8, w: 24, x: PAD.x + 3, y: PAD.y + 3 };
 export const SHEET_H = 0.9;
@@ -34,8 +34,8 @@ const PRESS: Plan = { d: 22, r: 3, w: 38, x: -100, y: -58 };
 const PRESS_TOP = 34;
 const BED: Plan = { d: 26, r: 2, w: 38, x: -100, y: -36 };
 const BED_TOP = 3;
-export const BLOCK: Plan = { d: 16, r: 1.2, w: 22, x: -92, y: -31 };
-export const BLOCK_Z = BED_TOP;
+const BLOCK: Plan = { d: 16, r: 1.2, w: 22, x: -92, y: -31 };
+const BLOCK_Z = BED_TOP;
 const RAM: Plan = { d: 20, r: 1, w: 28, x: -95, y: -33 };
 export const RAM_UP = 26;
 const RAM_H = 3;

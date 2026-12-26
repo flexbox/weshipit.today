@@ -23,15 +23,15 @@ const BASE: Plan = { d: 118, r: 10, w: 266, x: -150, y: -70 };
 /* ---------- Layout ---------- */
 
 /** Track the changes ride, along x. */
-export const TRACK_Y = 4;
+const TRACK_Y = 4;
 const TRACK_HALF = 7;
 const TRACK_X0 = -138;
 export const TRACK_X1 = -30;
-export const TRACK_Z = 4;
+const TRACK_Z = 4;
 const LIP_Z = 7;
 
 /** The gate: a bar the height of the bundle slot, across the track. */
-export const GATE_X = -84;
+const GATE_X = -84;
 const BAR_Z = 10;
 const POST_D = 3;
 

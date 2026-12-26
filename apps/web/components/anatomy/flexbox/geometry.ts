@@ -23,9 +23,9 @@ const BASE: Plan = { d: 94, r: 10, w: 190, x: -128, y: -58 };
 const TRAY: Plan = { d: 68, r: 2.5, w: 96, x: -112, y: -46 };
 const WALL = 2;
 export const INNER = insetPlan(TRAY, WALL);
-export const FLOOR_Z = 3;
+const FLOOR_Z = 3;
 const WALL_TOP = 7;
-export const CHILD_H = [8, 11, 6];
+const CHILD_H = [8, 11, 6];
 
 /** Control box with three selector knobs and a flex lever. */
 const BOX: Plan = { d: 52, r: 3, w: 46, x: 2, y: -40 };
@@ -37,7 +37,7 @@ export const KNOBS = [
 ];
 const KNOB_R = 4.6;
 const KNOB_H = 4;
-export const LEVER_AT: [number, number] = [36, -12];
+const LEVER_AT: [number, number] = [36, -12];
 
 export const P = fitProjection(
   [...boxCorners(BASE, -BASE_H - FOOT_H, 0), ...boxCorners(TRAY, 0, 22)],

@@ -9,7 +9,7 @@
  * startup. Sizes and the startup scale here are illustrative.
  */
 
-export const SIZES = { app: 0.3, heavy: 2, modules: 1.2 };
+const SIZES = { app: 0.3, heavy: 2, modules: 1.2 };
 export type Mode = 'dev' | 'release';
 
 export const sizeOf = (heavy: boolean) =>

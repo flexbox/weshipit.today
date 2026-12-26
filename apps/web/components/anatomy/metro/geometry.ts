@@ -16,7 +16,6 @@ import {
   slabOf,
   topMatrix,
   topTicks,
-  type Flat,
   type Plan,
   type Plane,
   type Point3,
@@ -261,7 +260,7 @@ export const CABINET_ART = {
 const FOOT = insetPlan(COLUMN, -2.2);
 const KNOB: Plane = [TX, COLUMN.y + COLUMN.d / 2];
 const CACHE_Y = 15;
-export const CACHE_XS = FILES.map((_, index) => TX - 7.5 + index * 3);
+const CACHE_XS = FILES.map((_, index) => TX - 7.5 + index * 3);
 
 export const TRANSFORMER = {
   arm: solid(ARM, ARM_Z, ARM_TOP - ARM_Z, 4, 0.8),
@@ -549,9 +548,3 @@ export const CARD_ART = {
   /** Registered asset: a stamp in the corner. */
   stamp: ring(CARD.x + 3.4, CARD.y + CARD.d - 2.6, 1, CARD_H, P, 12),
 };
-
-export const sheetAt = (file: number): Point3 => [
-  TRAY_XS[file],
-  TRAY_Y,
-  FLOOR_Z,
-];

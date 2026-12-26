@@ -13,7 +13,7 @@
 
 export type Platform = 'ios' | 'android';
 
-export const PORT = 8081;
+const PORT = 8081;
 
 /** Files on disk, in tray order from left to right. */
 export const FILES = [

@@ -1,17 +1,8 @@
 import React from 'react';
-import Link from 'next/link';
 import { getDateObject } from '~/lib/getDateObject';
-import { ContentContainer, SectionHeading } from '~/components/Page';
-import {
-  H1,
-  H2,
-  Subheading,
-  LargeSubheading,
-  A,
-  Rarr,
-} from '~/components/Typography';
+import { ContentContainer } from '~/components/Page';
+import { H1, Subheading } from '~/components/Typography';
 import { DesignDetailsPost } from '~/types/design';
-import DesignDetailsGrid from '~/components/DesignDetailsGrid';
 import DesignDetailMedia from '~/components/DesignDetailMedia';
 import Markdown from '~/components/MarkdownRenderer';
 import { HeadingContainer, Icon } from './style';

@@ -344,7 +344,7 @@ const LABEL =
 const stackZ = (level: number) => FLOOR_Z + level * STACK;
 const BUTTON_W = [12, 19];
 
-export function MetroBench() {
+function MetroBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current) sim.current = initial();
   const [, rerender] = React.useReducer((count: number) => count + 1, 0);

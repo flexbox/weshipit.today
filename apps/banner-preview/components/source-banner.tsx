@@ -19,7 +19,7 @@ interface SourceBannerProps {
 // Cross-platform intersection: LinkedIn 1584×396 ∩ YouTube mobile-safe
 // 1546×423 ∩ X 1500×500. Used as the default layout basis for any platform
 // that doesn't override (LinkedIn, OG).
-export const SAFE_BAND = { height: 396, width: 1500 };
+const SAFE_BAND = { height: 396, width: 1500 };
 
 // YouTube's own mobile-safe area, per the official channel-art template.
 // Wider AND taller than the cross-platform intersection, so YouTube banners

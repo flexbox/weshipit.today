@@ -49,7 +49,7 @@ function scripted(script: {
       update: () => {
         const filtered = {
           eq: () => filtered,
-          lt: () => filtered,
+          lte: () => filtered,
           select: async () => {
             calls.updates += 1;
             return answer(updates.shift() ?? false, (passed) =>

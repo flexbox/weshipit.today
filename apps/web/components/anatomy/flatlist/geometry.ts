@@ -20,7 +20,7 @@ export const HEIGHT = 340;
 const BASE: Plan = { d: 96, r: 10, w: 292, x: -152, y: -58 };
 
 /** The data rail along x: every row of the list has a place on it. */
-export const RAIL_X0 = -140;
+const RAIL_X0 = -140;
 export const RAIL_X1 = 128;
 const RAIL: Plan = { d: 26, r: 2, w: RAIL_X1 - RAIL_X0, x: RAIL_X0, y: -20 };
 const RAIL_TOP = 5;

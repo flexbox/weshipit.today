@@ -462,7 +462,7 @@ function routeOf(points: Point3[], radius: number): Flat[] {
 const socketEnd = (x: number): Point3 => [x, DOCK_FRONT + 3, SOCKET_Z];
 
 /** Each route runs from its source to its dock socket. */
-export const CABLES = {
+const CABLES = {
   keys: routeOf(
     [
       [-104, KEYPAD.y + 2, CABLE_Z],

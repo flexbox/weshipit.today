@@ -17,6 +17,7 @@ import {
   logActivity,
   setBusinessAction,
   touchTaskHeartbeat,
+  SET_ASIDE_NOTE,
   upsertBusiness,
   upsertContact,
   upsertJobPosting,
@@ -261,14 +262,12 @@ export function createBusinessesMcpServer(db: Db): McpServer {
       const { business, created } = await upsertBusiness(
         db,
         businessInput.parse(args),
+        'task',
       );
       return {
         created,
         id: business.id,
-        note:
-          business.status === 'disqualified'
-            ? 'Entreprise écartée par David : ne rien préparer pour elle.'
-            : undefined,
+        note: business.status === 'disqualified' ? SET_ASIDE_NOTE : undefined,
         status: business.status,
       };
     }),

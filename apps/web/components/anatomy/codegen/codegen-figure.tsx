@@ -85,7 +85,7 @@ const PASS = 2.2;
 const LABEL =
   'Codegen drawn as a four-head engraver on a gantry over four plates: spec.ts, then the C++, Java and Objective-C bindings. Each plate carries the method’s signature as an engraved path and its name. Editing the spec runs one pass: all four heads move together and cut the same new signature into every plate, so the bindings match the spec. Renaming by hand, the way legacy native modules were maintained, cuts the spec, C++ and Objective-C plates but leaves the Java head raised, so the Java plate keeps the old name. Running the app then lights the Java lamp red: the method is not a function on Android.';
 
-export function CodegenBench() {
+function CodegenBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

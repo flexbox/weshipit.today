@@ -132,7 +132,7 @@ const SETTLED = 0.01;
 const LABEL =
   'TurboModules drawn as a rack of eight native module boxes on a backplane, Camera to Maps, with a JavaScript carriage on a rail in front and a startup gauge to the right. In legacy mode, launching the app powers up every module, used or not, and the startup gauge climbs to eight of eight. In TurboModules mode, launch powers nothing: a module lights up only the first time the carriage travels to it and plugs its plunger into the socket, and later calls to it are direct.';
 
-export function TurboModulesBench() {
+function TurboModulesBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

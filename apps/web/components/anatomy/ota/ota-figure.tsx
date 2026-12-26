@@ -248,7 +248,7 @@ const SETTLED = 0.01;
 const LABEL =
   'Over-the-air updates drawn as a sorting bench. Changes ride a track as tokens: a flat square for a bug fix, a flat disc for a new image, a tall block for a native module. A bar across the track is the height of the JavaScript bundle. Flat tokens pass under it into the EAS Update server, which sends the new bundle down a cable to a phone in a dock, where it waits as a card in the next-launch slot while the phone keeps running its current bundle. Relaunching the app moves the waiting card into the running slot. A native module token is too tall for the bar: a pusher shoves it off the track into a store-review bin with a clock on it.';
 
-export function OtaBench() {
+function OtaBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current) sim.current = initial();
   const [, rerender] = React.useReducer((count: number) => count + 1, 0);

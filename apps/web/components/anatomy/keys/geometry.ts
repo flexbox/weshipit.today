@@ -23,7 +23,7 @@ const BASE: Plan = { d: 96, r: 10, w: 270, x: -150, y: -60 };
 /** The list rail: React's positions, one slot per row. */
 const RAIL: Plan = { d: 26, r: 2.5, w: 214, x: -140, y: -40 };
 const RAIL_TOP = 6;
-export const PITCH = 32;
+const PITCH = 32;
 export const SLOT_X = Array.from({ length: SLOTS }, (_, i) => -122 + i * PITCH);
 const CARD_W = 24;
 const CARD_D = 4;

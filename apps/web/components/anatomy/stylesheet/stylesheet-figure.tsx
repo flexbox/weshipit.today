@@ -92,7 +92,7 @@ const TOUR: Action[] = ['active', 'viewColor', 'textColor', 'reset'];
 const LABEL =
   'StyleSheet drawn as two spindles of style plates, one for a View and one for the Text inside it, beside a phone showing the rendered card. The View spindle always carries styles.card. Turning isActive on drops styles.active on top of it: in a style array later entries win, so the card turns blue. A color plate dropped on the View spindle changes nothing on screen, because styles do not inherit; the same plate on the Text spindle turns the text blue.';
 
-export function StyleSheetBench() {
+function StyleSheetBench() {
   const sim = React.useRef({
     active: false,
     drops: { active: 0, textColor: 0, viewColor: 0 } as Record<string, number>,

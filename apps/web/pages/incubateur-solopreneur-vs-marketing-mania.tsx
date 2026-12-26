@@ -26,13 +26,11 @@ import {
 import Head from 'next/head';
 import Link from 'next/link';
 import { Layout } from '../components/layout';
-import { linksApi } from '../utils/links';
 import { AnimatedIcon } from '@weshipit/ui/icon/animated-icon';
 import { AcademicCapIcon as AnimatedAcademicCapIcon } from '@heroicons-animated/react/academic-cap';
 import { UsersIcon as AnimatedUsersIcon } from '@heroicons-animated/react/users';
 import { ArrowRightIcon } from '@heroicons-animated/react/arrow-right';
 
-const AFFILIATE_URL = linksApi.affiliate.INCUBATEUR_SOLOPRENEUR;
 const AVIS_URL = '/avis-incubateur-solopreneur';
 const CODE_REDUCTION_URL = '/code-reduction-solopreneur';
 const FLAVIE_URL = '/flavie-prevot-avis';

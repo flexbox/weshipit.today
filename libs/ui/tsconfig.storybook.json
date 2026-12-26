@@ -21,6 +21,7 @@
     "src/**/*.stories.js",
     "src/**/*.stories.jsx",
     "src/**/*.stories.tsx",
+    "src/lib/utils/story-backdrop.tsx",
     ".storybook/*.js"
   ]
 }

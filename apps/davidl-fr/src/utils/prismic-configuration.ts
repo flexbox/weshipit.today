@@ -6,24 +6,6 @@ const PRISMIC_API_ENDPOINT =
   'https://your-repo-name.cdn.prismic.io/api/v2';
 const PRISMIC_ACCESS_TOKEN = process.env.PRISMIC_ACCESS_TOKEN;
 
-// Link resolution rules
-// Manages links to internal Prismic documents
-// Modify as your project grows to handle any new routes you've made
-export const linkResolver = (doc: { type: string; uid: any }) => {
-  if (doc.type === 'post') {
-    return `/blog/${doc.uid}`;
-  }
-  return '/';
-};
-
-// Additional helper function for Next/Link components
-export const hrefResolver = (doc: { type: string; uid: any }) => {
-  if (doc.type === 'post') {
-    return `/post?uid=${doc.uid}`;
-  }
-  return '/';
-};
-
 // Client method to query Prismic
 // Connects to the given repository to facilitate data queries
 

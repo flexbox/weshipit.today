@@ -21,11 +21,16 @@ export const NOT_FOUND_COOLDOWN_DAYS = 90;
 /** At or above this score the address counts as verified. */
 export const VERIFIED_SCORE = 90;
 
+/** The column takes a whole number from 0 to 100, whatever Hunter answers. */
+const wholeScore = (score: number) =>
+  Math.max(0, Math.min(100, Math.round(score)));
+
 export function monthlyBudget(
   raw = process.env.HUNTER_MONTHLY_CREDIT_BUDGET,
 ): number {
   const value = Number(raw);
-  return raw && Number.isFinite(value) && value >= 0
+  // A variable left blank is no budget: `Number(' ')` is 0.
+  return raw?.trim() && Number.isFinite(value) && value >= 0
     ? value
     : DEFAULT_MONTHLY_BUDGET;
 }
@@ -193,7 +198,7 @@ export async function lookUpEmail(
                 claimed: false,
                 email: null,
                 email_status: 'not_found',
-                hunter_score: check.score,
+                hunter_score: wholeScore(check.score),
               },
             };
           }
@@ -212,7 +217,7 @@ export async function lookUpEmail(
         claimed: false,
         email: found.email,
         email_status: verified ? 'verified' : 'found_unverified',
-        hunter_score: Math.max(0, Math.min(100, Math.round(score))),
+        hunter_score: wholeScore(score),
       },
     };
   } catch (error) {

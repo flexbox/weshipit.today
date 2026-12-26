@@ -91,7 +91,7 @@ const TOUR: Action[] = [
 const LABEL =
   'The JavaScript bundle drawn as a binding press. A pad holds a stack of source sheets: your code on top, the node_modules sheets under it, and optionally a thick 2 MB dependency. Metro, the press, binds them into one bundle block on its bed, as thick as the bundle is large. In development the bundle stays with Metro and is fetched down a cable when the app launches. In a release build it moves into the phone as main.jsbundle, precompiled to Hermes bytecode. A startup gauge beside the phone climbs with the bundle’s size, less steeply for bytecode.';
 
-export function BundleBench() {
+function BundleBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current)
     sim.current = {

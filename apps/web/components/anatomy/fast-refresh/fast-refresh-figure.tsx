@@ -214,7 +214,7 @@ const SETTLED = 0.01;
 const LABEL =
   'A Fast Refresh bench. Three module cartridges stand in a rack, standing for files in the bundle Metro serves: App, Counter (components, square tag) and useCount (a hook, round tag). A cable runs from the rack to a phone in a dock running the app, which shows a counter. In front, an abacus holds the counter’s state: one bead pushed right per count. Saving a file lifts its cartridge and sends one pulse down the cable. A component swap leaves the beads where they are; a hook swap re-runs the module and the beads slide back to zero. Saving with a syntax error turns the screen red until the fixed file is saved.';
 
-export function FastRefreshBench() {
+function FastRefreshBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current) sim.current = initial();
   const [, rerender] = React.useReducer((count: number) => count + 1, 0);

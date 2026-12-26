@@ -285,7 +285,7 @@ const LABEL =
 
 const SECONDS_PER_CARD = STEP.toPress + STEP.punch;
 
-export function HermesBench() {
+function HermesBench() {
   const sim = React.useRef<Sim>(null as unknown as Sim);
   if (!sim.current) sim.current = initial();
   const [, rerender] = React.useReducer((count: number) => count + 1, 0);

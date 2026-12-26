@@ -113,7 +113,7 @@ const TOUR: Action[] = ['launch', 'swap', 'launch', 'fs', 'swap'];
 const LABEL =
   'The JavaScript runtime drawn as an engine bay with a swappable engine puck on top, Hermes or JavaScriptCore, beside a phone. A card on the left is the bundle: for Hermes it is bytecode compiled ahead of time, for JavaScriptCore it is source. Launching sends the card into the bay and a pulse to the phone, and the startup gauge on the bay climbs: less for Hermes, which skips parsing, more for JavaScriptCore. Calling fs.readFile turns the phone red: there is no Node.js on the device.';
 
-export function RuntimeBench() {
+function RuntimeBench() {
   const sim = React.useRef({
     engine: 'hermes' as Engine,
     fs: false,
