@@ -16,6 +16,7 @@ import {
   MONDAY_TASK_FAILURES,
   mondayTaskConfigured,
 } from '../../../../utils/hq/businesses/monday-task';
+import { findJobPostings } from '../../../../utils/hq/businesses/posting-search-runner';
 import {
   sendMondayReminder,
   SlackRefusedError,
@@ -63,7 +64,7 @@ import { getOwner } from '../../../../utils/hq/require-owner';
 import { getShipmail } from '../../../../utils/hq/shipmail';
 import { getHqAdmin } from '../../../../utils/hq/supabase';
 
-/** The posting check started by hand can take most of a minute. */
+/** The posting check and the posting search can take most of a minute. */
 export const config = { maxDuration: 60 };
 
 /**
@@ -265,6 +266,16 @@ const HANDLERS: Record<string, Handler> = {
 
   async find_decision_makers(db, body) {
     const { message } = await findDecisionMakers(
+      db,
+      uuid.parse(body.businessId),
+      'owner',
+    );
+    return { notice: message };
+  },
+
+  /** Reads the web for the business's open roles and records them. */
+  async find_postings(db, body) {
+    const { message } = await findJobPostings(
       db,
       uuid.parse(body.businessId),
       'owner',

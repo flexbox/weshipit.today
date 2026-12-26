@@ -315,6 +315,35 @@ Décision de David : la moitié basse de l'écran devient un tableau, une colonn
 
 **Pas encore vérifié** : l'écran complet avec les vraies boîtes. La page charge les mêmes données qu'avant, mais le tableau n'a été vu qu'avec des boîtes inventées.
 
+## HQ cherche les offres (2026-12-26)
+
+Demande de David : un bouton qui lit le web, trouve les offres et les enregistre, « comme Hunter ». Sur la fiche d'une boîte, sous les offres : « Trouver les offres ». Même forme que « Trouver les décideurs » : un clic, HQ cherche, enregistre, laisse une ligne dans l'historique et dit ce qu'il a trouvé.
+
+- **Ce que HQ lit** : la page d'accueil du domaine, ses liens « carrières » (au plus trois, sinon `/careers` et `/jobs`), le flux public de l'outil de recrutement que ces pages désignent (Teamtailor, Lever, Ashby, Greenhouse, Workable, SmartRecruiters), les offres décrites en JSON-LD sur ces pages, et Welcome to the Jungle.
+- **Ce que HQ garde** : une offre dont le titre dit React Native ; sinon mobile, iOS ou Android avec un mot de métier (développeur, ingénieur, lead…) et sans mot de vente, de produit ou de design ; sinon un titre de développeur dont la description parle de React Native. Cinq nouvelles offres au plus par recherche, React Native d'abord, puis les plus récentes.
+- **Ni IA, ni clé, ni crédit, ni migration.** La recherche est une suite de lectures de pages publiques. Une offre trouvée s'enregistre comme une offre ajoutée à la main (`upsertJobPosting`, ligne « Offre repérée »). Une recherche qui ne change rien laisse une note dans l'historique, avec la phrase affichée.
+- **Pas d'outil MCP pour la veille** : la demande portait sur le bouton. À ajouter si la veille doit s'en servir.
+
+**Choix techniques (Claude)**
+
+- Deux fichiers, comme la vérification des offres : `posting-search.ts` (lecture des pages et des flux, règle de pertinence, phrase du résultat ; sans réseau) et `posting-search-runner.ts` (requêtes et enregistrement). `findJobPostings` est dans le second et pas dans `repository.ts`, qui sinon importerait un fichier qui l'importe.
+- Les mêmes garde-fous que la vérification : adresse publique contrôlée à chaque redirection, LinkedIn jamais ouvert, 10 secondes par requête, 35 secondes en tout (la route en a 60).
+- **Welcome to the Jungle** n'a pas d'API publique et ses pages d'entreprise sont vides sans JavaScript. HQ lit les plans du site que son `robots.txt` annonce (neuf fichiers, toutes les offres en ligne), gardés une heure en mémoire. Le nom de l'entreprise chez Welcome to the Jungle vient d'un lien sur le site de la boîte. Sinon il est deviné à partir du nom ou du domaine, et une offre n'est alors gardée que si sa page nomme le site de la boîte : deux entreprises peuvent porter le même nom.
+- Quand Welcome to the Jungle refuse la page d'une offre (son pare-feu demande parfois une vérification de navigateur), HQ ne contourne rien et ne redemande pas. Pour un nom venu du site de la boîte, l'offre est gardée avec le titre lu dans son adresse. Pour un nom deviné, rien n'est gardé, et le résultat dit « Illisible : Welcome to the Jungle ».
+- Une offre déjà enregistrée est seulement revue (date « vue en ligne », statut « en ligne ») : son titre ne change pas. Une offre au même titre qu'une offre encore ouverte n'est pas ajoutée une seconde fois sous une autre adresse. Une boîte écartée n'est pas cherchée.
+- HQ se présente sous son nom (`weshipit-hq/1.0`, avec l'adresse du site). La vérification quotidienne des offres garde son en-tête actuel.
+
+**Vérifié** (2026-12-26) : 103 tests unitaires (pertinence, liens carrières, chaque flux, Welcome to the Jungle, garde-fous, enregistrement). Recherche à blanc, sans rien écrire, sur les 15 boîtes non écartées : 2 à 4 secondes et une quinzaine de requêtes chacune, une offre trouvée pour 5 d'entre elles. Le bouton dans Chrome contre une base PostgreSQL locale : attente (« Recherche… », bouton en attente), offre enregistrée avec sa ligne d'historique, second clic qui ne crée pas de doublon, phrase et note quand rien n'est trouvé, aucune erreur dans la console.
+
+**Pas encore vérifié** : le bouton en production. Les sites et Welcome to the Jungle peuvent répondre autrement aux adresses de Vercel qu'à un poste local (un site a répondu 403 à une lecture et 200 à l'autre le même jour). L'adresse du flux Greenhouse hébergé en Europe est déduite, pas observée.
+
+**Limites connues**
+
+- Une boîte sans page carrières lisible, ou dont l'outil de recrutement n'est pas dans la liste, ne donne rien : l'offre s'ajoute à la main. Les offres publiées seulement sur LinkedIn ou Indeed ne sont pas cherchées.
+- Un titre lu dans une adresse Welcome to the Jungle est en minuscules et sans accents (« developpeur react native »). Il se corrige en ajoutant l'offre à la main avec la même adresse.
+- La vérification quotidienne ne peut pas lire Welcome to the Jungle : une offre trouvée là devient « vue en ligne » pendant 7 jours, puis « non vérifiable ». Un nouveau clic sur le bouton la revoit.
+- La date enregistrée est celle où HQ a vu l'offre, pas sa date de publication, même quand le flux la donne.
+
 ## Questions ouvertes
 
 - Le connecteur personnalisé de claude.ai : branché le 2026-12-24 avec une clé API (« Connected »), et ajouté à la tâche planifiée Claude Code. Reste à voir la tâche écrire en base un lundi.
