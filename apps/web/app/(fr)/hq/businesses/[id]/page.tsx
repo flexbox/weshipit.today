@@ -579,6 +579,33 @@ export default async function HqBusiness({
             {bundle.postings.some(
               (posting) => posting.status === 'unverifiable',
             ) && <p className={`mt-4 text-sm ${muted}`}>{UNVERIFIABLE_NOTE}</p>}
+            {status !== 'disqualified' && (
+              <>
+                <ActForm
+                  returnTo={returnTo}
+                  businessId={business.id}
+                  className="mt-5"
+                >
+                  <ActButton
+                    intent="find_postings"
+                    size="sm"
+                    pendingLabel="Recherche…"
+                    icon={
+                      <MagnifyingGlassIcon
+                        className="size-4 shrink-0"
+                        aria-hidden="true"
+                      />
+                    }
+                  >
+                    Trouver les offres
+                  </ActButton>
+                </ActForm>
+                <p className={`mt-5 text-sm ${muted}`}>
+                  HQ lit le site de l’entreprise, sa page carrières et Welcome
+                  to the Jungle, et garde les offres React Native ou mobiles.
+                </p>
+              </>
+            )}
             <Disclosure
               label="Ajouter une offre"
               icon={plusIcon}

@@ -95,11 +95,8 @@ function collectJobPostings(node: unknown, found: Record<string, unknown>[]) {
   if (record['@graph']) collectJobPostings(record['@graph'], found);
 }
 
-/**
- * The `validThrough` date of the JobPosting described in the page's JSON-LD,
- * as an ISO string, or null. With several postings, the latest date wins.
- */
-export function readValidThrough(html: string): string | null {
+/** Every JobPosting described in the JSON-LD of a page. */
+export function jobPostingsIn(html: string): Record<string, unknown>[] {
   const postings: Record<string, unknown>[] = [];
   for (const match of html.matchAll(JSON_LD)) {
     try {
@@ -108,7 +105,15 @@ export function readValidThrough(html: string): string | null {
       // A broken block says nothing; the other signals still apply.
     }
   }
-  const dates = postings
+  return postings;
+}
+
+/**
+ * The `validThrough` date of the JobPosting described in the page's JSON-LD,
+ * as an ISO string, or null. With several postings, the latest date wins.
+ */
+export function readValidThrough(html: string): string | null {
+  const dates = jobPostingsIn(html)
     .map((posting) => posting.validThrough)
     .filter((value): value is string => typeof value === 'string')
     .map((value) => new Date(value))
