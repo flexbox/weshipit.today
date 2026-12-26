@@ -1,4 +1,4 @@
-import type { ActionKind, Angle, Channel } from './model';
+import { type ActionKind, type Angle, type Channel, DRAFT_MAX } from './model';
 
 /**
  * The parts of a draft HQ writes itself. The Monday task writes the message;
@@ -47,9 +47,19 @@ export function finalMessage(input: {
   return `${body}\n\n--\n${emailFooter(input.kind, input.contact)}`;
 }
 
+/**
+ * A subject HQ writes has to pass the form it is saved through: cut to the
+ * length of the field, with "…" where it was cut.
+ */
+function fitSubject(subject: string): string {
+  return subject.length > DRAFT_MAX.subject
+    ? `${subject.slice(0, DRAFT_MAX.subject - 1).trimEnd()}…`
+    : subject;
+}
+
 /** Subject used when an email draft has none: the business is never stuck. */
 export function fallbackSubject(businessName: string): string {
-  return `React Native chez ${businessName}`;
+  return fitSubject(`React Native chez ${businessName}`);
 }
 
 /** A follow-up answers in the thread of the first message. */
@@ -58,7 +68,7 @@ export function followUpSubject(
   businessName: string,
 ) {
   const subject = firstSubject?.trim() || fallbackSubject(businessName);
-  return /^re\s*:/i.test(subject) ? subject : `Re: ${subject}`;
+  return fitSubject(/^re\s*:/i.test(subject) ? subject : `Re: ${subject}`);
 }
 
 const FOLLOW_UP_BODIES: Record<

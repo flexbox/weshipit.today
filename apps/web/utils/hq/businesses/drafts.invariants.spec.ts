@@ -150,53 +150,49 @@ describe('followUpSubject', () => {
   });
 
   /**
-   * REFUTED: "a subject HQ writes can be saved". The form and the route
-   * accept 150 characters (model.ts:139, act.ts:92-99). HQ writes
-   * "Re: " in front of a first subject that may already be 150 long, and
-   * "React Native chez " in front of a business name that may be 160 long
-   * (schemas.ts:97). Nothing checks the result: the sync writes it straight
-   * to the table.
-   *
-   * Minimal cases: a first subject of 147 characters; a business name of
-   * 133 characters with no subject (129 for its follow-up).
-   * Reachable from the business page. Impact: "Fait" and "Enregistrer" send
-   * the draft back through `draftFields`, which refuses it ("Too big"),
-   * until the owner shortens a subject they never typed.
+   * FIXED (was refuted): "a subject HQ writes can be saved". The form and
+   * the route accept 150 characters (model.ts, DRAFT_MAX). HQ writes "Re: "
+   * in front of a first subject that may already be 150 long, and "React
+   * Native chez " in front of a business name that may be 160 long; both
+   * are now cut to the length of the field, with "…" where they were cut.
    */
-  it.failing(
-    'fits in the subject field, for every length the forms accept',
-    () => {
-      for (let length = 1; length <= DRAFT_MAX.subject; length += 1) {
-        expect(
-          followUpSubject('x'.repeat(length), 'Alpha').length,
-        ).toBeLessThanOrEqual(DRAFT_MAX.subject);
-      }
-    },
-  );
+  it('fits in the subject field, for every length the forms accept', () => {
+    for (let length = 1; length <= DRAFT_MAX.subject; length += 1) {
+      expect(
+        followUpSubject('x'.repeat(length), 'Alpha').length,
+      ).toBeLessThanOrEqual(DRAFT_MAX.subject);
+    }
+  });
 
-  it.failing(
-    'fits in the subject field without a first subject, for every business name the form accepts',
-    () => {
-      for (let length = 1; length <= NAME_MAX; length += 1) {
-        const name = 'x'.repeat(length);
-        expect(fallbackSubject(name).length).toBeLessThanOrEqual(
-          DRAFT_MAX.subject,
-        );
-        expect(followUpSubject(null, name).length).toBeLessThanOrEqual(
-          DRAFT_MAX.subject,
-        );
-      }
-    },
-  );
+  it('fits in the subject field without a first subject, for every business name the form accepts', () => {
+    for (let length = 1; length <= NAME_MAX; length += 1) {
+      const name = 'x'.repeat(length);
+      expect(fallbackSubject(name).length).toBeLessThanOrEqual(
+        DRAFT_MAX.subject,
+      );
+      expect(followUpSubject(null, name).length).toBeLessThanOrEqual(
+        DRAFT_MAX.subject,
+      );
+    }
+  });
 
-  it('the first lengths that overflow', () => {
-    const tooLong = (subject: string) => subject.length > DRAFT_MAX.subject;
-    expect(tooLong(followUpSubject('x'.repeat(146), 'Alpha'))).toBe(false);
-    expect(tooLong(followUpSubject('x'.repeat(147), 'Alpha'))).toBe(true);
-    expect(tooLong(fallbackSubject('x'.repeat(132)))).toBe(false);
-    expect(tooLong(fallbackSubject('x'.repeat(133)))).toBe(true);
-    expect(tooLong(followUpSubject(null, 'x'.repeat(128)))).toBe(false);
-    expect(tooLong(followUpSubject(null, 'x'.repeat(129)))).toBe(true);
+  it('is only cut past the length of the field, and says so with "…"', () => {
+    const cut = (subject: string) => subject.endsWith('…');
+    expect(followUpSubject('x'.repeat(146), 'Alpha')).toBe(
+      `Re: ${'x'.repeat(146)}`,
+    );
+    expect(cut(followUpSubject('x'.repeat(147), 'Alpha'))).toBe(true);
+    expect(cut(fallbackSubject('x'.repeat(132)))).toBe(false);
+    expect(cut(fallbackSubject('x'.repeat(133)))).toBe(true);
+    expect(cut(followUpSubject(null, 'x'.repeat(128)))).toBe(false);
+    expect(cut(followUpSubject(null, 'x'.repeat(129)))).toBe(true);
+  });
+
+  it('gives the same subject when it is built from its own result', () => {
+    for (const length of [1, 146, 147, 150]) {
+      const once = followUpSubject('x'.repeat(length), 'Alpha');
+      expect(followUpSubject(once, 'Alpha')).toBe(once);
+    }
   });
 });
 

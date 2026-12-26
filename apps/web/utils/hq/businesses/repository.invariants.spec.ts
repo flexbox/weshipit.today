@@ -13,6 +13,7 @@ import {
   markReplied,
   optOutContact,
   reopen,
+  SET_ASIDE_NOTE,
   saveDraft,
   saveNote,
   setBusinessAction,
@@ -23,6 +24,7 @@ import {
   upsertContact,
   upsertJobPosting,
 } from './repository';
+import { uuid } from './schemas';
 import { type BusinessBundle, openAction, primaryContact } from './sync';
 import { FakeDb } from './testing/fake-db';
 import {
@@ -287,14 +289,8 @@ async function followedUpTwice(scene: Scene) {
 describe('the list of refuted rules', () => {
   it('is the one this file reproduces', () => {
     expect([...REFUTED].sort()).toEqual([
-      'a business with contacts keeps a primary one',
       'a contacted business with nothing open is waiting for the 14 days',
-      'a draft HQ wrote greets the contact it is addressed to',
-      'a refused call changes nothing',
-      'an open LinkedIn message has no subject',
       'follow-up 2 only after follow-up 1 of the same round',
-      'no open message targets an opted-out contact',
-      'the Monday task never changes a business set aside',
     ]);
   });
 });
@@ -331,49 +327,45 @@ describe('counterexamples', () => {
   });
 
   /**
-   * REFUTED: 'a refused call changes nothing'.
-   * `upsertContact` demotes the primary contact, then inserts; when the
-   * insert breaks the unique index on LinkedIn profiles the call answers a
-   * refusal and the demotion stays (repository.ts:427-446, 473-478).
-   * Reachable from the Monday task (upsert_business_contact with
-   * is_primary) and from the contact form of the page. Impact: the business
-   * has no primary contact; a contacted one loses its follow-up at the next
-   * sync and is never closed (see the next reproduction).
+   * FIXED (was refuted): 'a refused call changes nothing'.
+   * `upsertContact` demoted the primary contact, then inserted; when the
+   * insert broke the unique index on LinkedIn profiles the call answered a
+   * refusal and the demotion stayed. The profile is now checked before
+   * anything is written.
    */
-  it.failing(
-    'a contact refused for a LinkedIn profile already taken leaves the primary contact alone',
-    async () => {
-      const scene = await readyBusiness();
-      const profile = 'https://www.linkedin.com/in/shared-profile';
-      await scene.addContact('Ben', { linkedin_url: profile });
+  it('a contact refused for a LinkedIn profile already taken leaves the primary contact alone', async () => {
+    const scene = await readyBusiness();
+    const profile = 'https://www.linkedin.com/in/shared-profile';
+    await scene.addContact('Ben', { linkedin_url: profile });
 
-      const refusal = await scene
-        .addContact('Cleo', { is_primary: true, linkedin_url: profile })
-        .catch((error: BusinessError) => error);
+    const refusal = await scene
+      .addContact('Cleo', { is_primary: true, linkedin_url: profile })
+      .catch((error: BusinessError) => error);
 
-      expect((refusal as BusinessError).name).toBe('BusinessError');
-      expect(primaryContact((await scene.bundle()).contacts)?.first_name).toBe(
-        'Ada',
-      );
-    },
-  );
+    expect((refusal as BusinessError).name).toBe('BusinessError');
+    expect(primaryContact((await scene.bundle()).contacts)?.first_name).toBe(
+      'Ada',
+    );
+  });
 
   /**
-   * REFUTED: 'a business with contacts keeps a primary one'.
-   * `is_primary: false` on the only primary contact is applied as asked
-   * (repository.ts:417-418, 463). Reachable from the Monday task only: the
-   * form of the page never sends `is_primary`. Impact: as above.
+   * FIXED (was refuted): 'a business with contacts keeps a primary one'.
+   * `is_primary: false` on the only primary contact was applied as asked.
+   * It is now only heard when another contact holds the place.
    */
-  it.failing(
-    'the Monday task cannot leave a business without a primary contact',
-    async () => {
-      const scene = await readyBusiness();
+  it('the Monday task cannot leave a business without a primary contact', async () => {
+    const scene = await readyBusiness();
 
-      await scene.addContact('Ada', { is_primary: false });
+    await scene.addContact('Ada', { is_primary: false });
+    expect(primaryContact((await scene.bundle()).contacts)?.id).toBe(
+      scene.ada.id,
+    );
 
-      expect(primaryContact((await scene.bundle()).contacts)).not.toBeNull();
-    },
-  );
+    // With another primary contact, the same call is applied.
+    const ben = await scene.addContact('Ben', { is_primary: true });
+    await scene.addContact('Ada', { is_primary: false });
+    expect(primaryContact((await scene.bundle()).contacts)?.id).toBe(ben.id);
+  });
 
   /**
    * REFUTED: 'a contacted business with nothing open is waiting for the 14
@@ -400,50 +392,41 @@ describe('counterexamples', () => {
   );
 
   /**
-   * REFUTED: 'no open message targets an opted-out contact'.
-   * The draft of a spotted business is kept when its contact can no longer
-   * be reached, without a look at who it was written for (sync.ts:142-144).
-   * Needs the Monday task to demote the contact first (is_primary: false),
-   * then the owner to click "Ne plus contacter". Impact: low, the draft
-   * cannot be marked done (repository.ts:959), but it stays open with the
-   * name of someone who said no.
+   * FIXED (was refuted): 'no open message targets an opted-out contact'.
+   * The draft of a spotted business was kept when its contact could no
+   * longer be reached, without a look at who it was written for. Here the
+   * Monday task names a primary contact with no way in, so the draft stays
+   * addressed to Ada; when she opts out, it is now cancelled.
    */
-  it.failing(
-    '"Ne plus contacter" cancels the draft written for that contact',
-    async () => {
-      const scene = await readyBusiness();
-      await scene.addContact('Ada', { is_primary: false });
+  it('"Ne plus contacter" cancels the draft written for that contact', async () => {
+    const scene = await readyBusiness();
+    await scene.addContact('Ben', { is_primary: true });
+    expect((await openOf(scene))?.contact_id).toBe(scene.ada.id);
 
-      await optOutContact(scene.client, scene.ada.id, scene.at(day(1)));
+    await optOutContact(scene.client, scene.ada.id, scene.at(day(1)));
 
-      expect(await openOf(scene)).toBeNull();
-    },
-  );
+    expect(await openOf(scene)).toBeNull();
+  });
 
   /**
-   * REFUTED: 'a draft HQ wrote greets the contact it is addressed to'.
-   * HQ recognises its own follow-up text by rebuilding it with the first
-   * name of the primary contact of today (sync.ts:196-216). Once the
-   * primary contact changes, the old text no longer matches, counts as
-   * written by hand and is kept, while the target is updated.
-   * Reachable from the page: "Rendre principal" on another contact while a
-   * follow-up is open. Impact: a draft that says "Bonjour Ada," addressed
-   * to Ben, ready to send.
+   * FIXED (was refuted): 'a draft HQ wrote greets the contact it is
+   * addressed to'. HQ recognised its own follow-up text by rebuilding it
+   * with the first name of the primary contact of today, so after "Rendre
+   * principal" the old text counted as written by hand and said "Bonjour
+   * Ada," to Ben. It is now recognised with the first name of the contact
+   * it was written for.
    */
-  it.failing(
-    'HQ’s own follow-up follows a change of primary contact',
-    async () => {
-      const scene = await readyBusiness();
-      await done(scene, day(0));
-      const ben = await scene.addContact('Ben', { email: 'ben@alpha.example' });
+  it('HQ’s own follow-up follows a change of primary contact', async () => {
+    const scene = await readyBusiness();
+    await done(scene, day(0));
+    const ben = await scene.addContact('Ben', { email: 'ben@alpha.example' });
 
-      await setPrimaryContact(scene.client, ben.id, scene.at(day(1)));
+    await setPrimaryContact(scene.client, ben.id, scene.at(day(1)));
 
-      const open = await openOf(scene);
-      expect(open?.contact_id).toBe(ben.id);
-      expect(open?.draft_body).toMatch(/^Bonjour Ben,/);
-    },
-  );
+    const open = await openOf(scene);
+    expect(open?.contact_id).toBe(ben.id);
+    expect(open?.draft_body).toMatch(/^Bonjour Ben,/);
+  });
 
   /**
    * REFUTED: "a draft … edited by hand is never replaced" (sync.ts:210-211).
@@ -473,29 +456,23 @@ describe('counterexamples', () => {
   });
 
   /**
-   * REFUTED: 'an open LinkedIn message has no subject'
-   * (repository.ts:526 writes null for one). The sync that moves a draft
-   * from email to LinkedIn changes the channel and nothing else
-   * (sync.ts:182-184). Reachable from the page or the Monday task: a new
-   * primary contact with LinkedIn only. Impact: none seen, the screens hide
-   * the subject of a LinkedIn message; the column just isn't what
-   * `setBusinessAction` promises.
+   * FIXED (was refuted): 'an open LinkedIn message has no subject', as
+   * `setBusinessAction` writes it. The sync that moves a draft from email
+   * to LinkedIn changed the channel and nothing else; it now clears the
+   * subject too.
    */
-  it.failing(
-    'a draft that moves to LinkedIn loses its email subject',
-    async () => {
-      const scene = await readyBusiness();
+  it('a draft that moves to LinkedIn loses its email subject', async () => {
+    const scene = await readyBusiness();
 
-      await scene.addContact('Cleo', {
-        is_primary: true,
-        linkedin_url: 'https://www.linkedin.com/in/cleo-stone',
-      });
+    await scene.addContact('Cleo', {
+      is_primary: true,
+      linkedin_url: 'https://www.linkedin.com/in/cleo-stone',
+    });
 
-      const open = await openOf(scene);
-      expect(open?.channel).toBe('linkedin');
-      expect(open?.draft_subject).toBeNull();
-    },
-  );
+    const open = await openOf(scene);
+    expect(open?.channel).toBe('linkedin');
+    expect(open?.draft_subject).toBeNull();
+  });
 
   /**
    * FIXED (was refuted): 'disqualified_reason is set exactly when disqualified'.
@@ -666,36 +643,31 @@ describe('counterexamples', () => {
   );
 
   /**
-   * REFUTED: 'the Monday task never changes a business set aside'.
-   * The task is told to leave it ("Écartée ou contact opposé : ignorée",
-   * docs/hq/businesses-journal.md:140; mcp-server.ts:52). Only
-   * `setBusinessAction` and the two Hunter calls check the status.
-   * `upsertBusiness`, `upsertJobPosting` and `upsertContact` write, and
-   * `upsert_business` says "écartée" in its answer after having written
-   * (mcp-server.ts:268-271).
-   * Reachable by the Monday task only, when it does not follow its
-   * instructions. Impact: a business the owner set aside is renamed, gets
-   * postings and contacts, and its primary contact is replaced.
+   * FIXED (was refuted): 'the Monday task never changes a business set
+   * aside'. The task is told to leave it ("Écartée ou contact opposé :
+   * ignorée", docs/hq/businesses-journal.md:140; mcp-server.ts:52), but only
+   * `setBusinessAction` and the two Hunter calls checked the status.
+   * `upsertBusiness` now returns the business as it is to the task, and
+   * `upsertJobPosting` and `upsertContact` refuse the task's call.
    */
-  it.failing(
-    'a business set aside is left as it is by the calls of the Monday task',
-    async () => {
-      const scene = await readyBusiness();
-      await disqualify(
-        scene.client,
-        scene.businessId,
-        'pas de mobile',
-        scene.at(day(1)),
-      );
-      const before = await scene.bundle();
-      scene.at(day(3));
+  it('a business set aside is left as it is by the calls of the Monday task', async () => {
+    const scene = await readyBusiness();
+    await disqualify(
+      scene.client,
+      scene.businessId,
+      'pas de mobile',
+      scene.at(day(1)),
+    );
+    const before = await scene.bundle();
+    scene.at(day(3));
 
-      await upsertBusiness(scene.client, {
-        domain: 'alpha.example',
-        headcount: 40,
-        name: 'Alpha SAS',
-      });
-      await upsertJobPosting(
+    await upsertBusiness(
+      scene.client,
+      { domain: 'alpha.example', headcount: 40, name: 'Alpha SAS' },
+      'task',
+    );
+    await expect(
+      upsertJobPosting(
         scene.client,
         {
           business_id: scene.businessId,
@@ -706,35 +678,42 @@ describe('counterexamples', () => {
         },
         'task',
         day(3),
-      );
-      await scene.addContact('Ben', {
+      ),
+    ).rejects.toThrow(SET_ASIDE_NOTE);
+    await expect(
+      scene.addContact('Ben', {
         email: 'ben@alpha.example',
         is_primary: true,
-      });
+      }),
+    ).rejects.toThrow(SET_ASIDE_NOTE);
 
-      expect(await scene.bundle()).toEqual(before);
-    },
-  );
+    expect(await scene.bundle()).toEqual(before);
+  });
 
   /**
-   * A consequence of the same hole, on the rule "a contact who opted out
-   * blocks every next step" (journal R2): the task names another primary
-   * contact, and "Rouvrir", refused until then (repository.ts:1117), passes.
-   * The contact who opted out is not written to: the business comes back
-   * with the new one. Stated as it behaves today; whether the owner wants
-   * it is theirs to say.
+   * The owner keeps the way out: after an opt-out, "Rouvrir" is refused
+   * (journal R2) until the contact form of the page gives the business
+   * another primary contact. The Monday task is refused the same call.
    */
-  it('…and after an opt-out, a new primary contact from the task lets "Rouvrir" pass', async () => {
+  it('…and after an opt-out, only a new primary contact from the owner lets "Rouvrir" pass', async () => {
     const scene = await readyBusiness();
     await optOutContact(scene.client, scene.ada.id, scene.at(day(1)));
     await expect(
       reopen(scene.client, scene.businessId, scene.at(day(2))),
     ).rejects.toThrow();
-
-    await scene.addContact('Ben', {
+    const ben = {
+      business_id: scene.businessId,
       email: 'ben@alpha.example',
+      first_name: 'Ben',
       is_primary: true,
-    });
+      last_name: 'Stone',
+      source_url: 'https://alpha.example/team',
+    };
+    await expect(
+      upsertContact(scene.client, ben, 'web', day(2)),
+    ).rejects.toThrow(SET_ASIDE_NOTE);
+
+    await upsertContact(scene.client, ben, 'manual', day(2));
     await reopen(scene.client, scene.businessId, scene.at(day(3)));
 
     const bundle = await scene.bundle();
@@ -959,24 +938,32 @@ describe('a call cut off between two writes, then the daily sync', () => {
   });
 });
 
-describe('ids the route lets through and PostgreSQL refuses', () => {
+describe('ids PostgreSQL refuses', () => {
   /**
-   * REFUTED: "an id the route accepted is one the database can look up".
-   * `uuid` in schemas.ts:64-66 is 36 characters among hex digits and
-   * dashes, so 36 dashes pass. PostgreSQL then refuses the comparison
-   * (22P02) and the caller gets a raw error instead of "Entreprise
-   * introuvable". Only by a hand-made request. Impact: a generic error
-   * message.
+   * FIXED (was refuted): "an id the route accepted is one the database can
+   * look up". `uuid` in schemas.ts was 36 characters among hex digits and
+   * dashes, so 36 dashes passed; PostgreSQL then refused the comparison
+   * (22P02) and the caller got a raw error instead of "Entreprise
+   * introuvable". The schema now only passes the 8-4-4-4-12 shape, which
+   * is what PostgreSQL reads.
    */
-  it.failing(
-    'an unknown id is "not found", never a database error',
-    async () => {
-      const scene = await readyBusiness();
-      await expect(
-        loadBundle(scene.client, '-'.repeat(36)),
-      ).resolves.toBeNull();
-    },
-  );
+  it('the route refuses what PostgreSQL cannot read as an id', async () => {
+    const scene = await readyBusiness();
+    const dashes = '-'.repeat(36);
+    await expect(loadBundle(scene.client, dashes)).rejects.toMatchObject({
+      code: '22P02',
+    });
+    for (const refused of [
+      dashes,
+      'x'.repeat(36),
+      '',
+      scene.businessId + '0',
+    ]) {
+      expect(uuid.safeParse(refused).success).toBe(false);
+    }
+    expect(uuid.safeParse(scene.businessId).success).toBe(true);
+    expect(uuid.safeParse(scene.businessId.toUpperCase()).success).toBe(true);
+  });
 
   it('a well-formed unknown id is "not found"', async () => {
     const scene = await readyBusiness();

@@ -816,6 +816,15 @@ class Query implements PromiseLike<Answer> {
     );
   }
 
+  lte(path: string, value: unknown) {
+    return this.where(
+      path,
+      (stored, column) =>
+        stored !== null &&
+        compare(column, stored, Query.given(column, value)) <= 0,
+    );
+  }
+
   gte(path: string, value: unknown) {
     return this.where(
       path,

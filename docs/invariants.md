@@ -26,8 +26,8 @@ Run them: `cd apps/web && npx jest invariants`.
 | proved: exhaustive    | 57                                    |
 | proved: structural    | 8                                     |
 | tested                | 35                                    |
-| refuted, left failing | 20 rows, for 18 counterexamples       |
-| fixed                 | 6                                     |
+| refuted, left failing | 6 rows, for 5 counterexamples         |
+| fixed                 | 20                                    |
 | open                  | 2, and 3 more questions without a row |
 
 ## The ledger
@@ -99,9 +99,9 @@ The domain is every hour of 2015 to 2035, plus one millisecond each side of ever
 | D11 | A first message is only touched for its channel, its target and a missing subject. | `sync.ts:142-190`                      | The owner's edits.                                                                 | proved: exhaustive   | sync                                                            |
 | D12 | A reminder sits on the date of the business.                                       | `sync.ts:129`                          | The reminders.                                                                     | proved: exhaustive   | sync                                                            |
 | D13 | It never marks an action done, and never cancels a done one.                       | same                                   | The history.                                                                       | proved: exhaustive   | sync                                                            |
-| D14 | No open message when the primary contact opted out.                                | `sync.ts:142-144`                      | The law (opt-out).                                                                 | refuted, [CE5](#ce5) | sync                                                            |
+| D14 | No open message when the primary contact opted out.                                | `sync.ts:142-144`                      | The law (opt-out).                                                                 | fixed, [CE5](#ce5)   | sync                                                            |
 | D15 | A subject written by hand is kept.                                                 | `sync.ts:210-211`                      | The owner's edits.                                                                 | refuted, [CE7](#ce7) | sync                                                            |
-| D16 | An open LinkedIn message has no subject.                                           | `sync.ts:182-184`; `repository.ts:526` | `setBusinessAction`'s promise.                                                     | refuted, [CE8](#ce8) | sync                                                            |
+| D16 | An open LinkedIn message has no subject.                                           | `sync.ts:182-184`; `repository.ts:526` | `setBusinessAction`'s promise.                                                     | fixed, [CE8](#ce8)   | sync                                                            |
 
 ### Calls of the owner and of the Monday task
 
@@ -130,18 +130,18 @@ All rows: Model, unless said otherwise.
 | E19 | A call of the Monday task made twice changes nothing the second time.                                                                          | upserts in `repository.ts:256-580`                       | "Rappeler un outil avec les mêmes valeurs ne crée pas de doublon." | tested (200 sequences)                                                             | repository                                                                  |
 | E20 | A failed line of history never blocks a click, and changes nothing else.                                                                       | `repository.ts:152`                                      | Every call.                                                        | tested (60 sequences)                                                              | repository                                                                  |
 | E21 | The status menu lands on the status picked.                                                                                                    | `repository.ts:1152-1178`                                | "Changer le statut".                                               | fixed, [CE1](#ce1); now tested in the generated runs                               | repository                                                                  |
-| E22 | A refused call changes nothing.                                                                                                                | `repository.ts:427-446`                                  | Every refusal message.                                             | refuted, [CE2](#ce2)                                                               | repository                                                                  |
-| E23 | A business with contacts keeps a primary one.                                                                                                  | `repository.ts:417-418, 463`                             | `nextActionFor`.                                                   | refuted, [CE3](#ce3)                                                               | repository                                                                  |
+| E22 | A refused call changes nothing.                                                                                                                | `repository.ts:427-446`                                  | Every refusal message.                                             | fixed, [CE2](#ce2); now tested in the generated runs                               | repository                                                                  |
+| E23 | A business with contacts keeps a primary one.                                                                                                  | `repository.ts:417-418, 463`                             | `nextActionFor`.                                                   | fixed, [CE3](#ce3); now tested in the generated runs                               | repository                                                                  |
 | E24 | A contacted business with nothing open is waiting for the 14 days.                                                                             | `week.ts:74`                                             | The "waiting" group.                                               | refuted, [CE4](#ce4)                                                               | repository                                                                  |
-| E25 | No open message targets a contact who opted out.                                                                                               | `sync.ts:142-144`                                        | The law.                                                           | refuted, [CE5](#ce5)                                                               | repository                                                                  |
-| E26 | A draft HQ wrote greets the contact it is addressed to.                                                                                        | `sync.ts:196-216`                                        | The drafts.                                                        | refuted, [CE6](#ce6)                                                               | repository                                                                  |
+| E25 | No open message targets a contact who opted out.                                                                                               | `sync.ts:142-144`                                        | The law.                                                           | fixed, [CE5](#ce5); now tested in the generated runs                               | repository                                                                  |
+| E26 | A draft HQ wrote greets the contact it is addressed to.                                                                                        | `sync.ts:196-216`                                        | The drafts.                                                        | fixed, [CE6](#ce6); now tested in the generated runs                               | repository                                                                  |
 | E27 | `disqualified_reason` is set exactly when the business is set aside.                                                                           | `repository.ts:1091`; migration:39 checks one direction. | The page.                                                          | fixed, [CE9](#ce9); now tested in the generated runs                               | repository                                                                  |
 | E28 | `remind_at` is only kept in discussion.                                                                                                        | `repository.ts:1165-1174`                                | The reminders.                                                     | fixed, [CE10](#ce10); now tested in the generated runs                             | repository                                                                  |
 | E29 | A follow-up answers a first message marked done.                                                                                               | `repository.ts:1170`                                     | The follow-up text, the bet.                                       | fixed, [CE11](#ce11); now tested in the generated runs                             | repository                                                                  |
 | E30 | Follow-up 2 only after follow-up 1 of the same round.                                                                                          | `sync.ts:76`                                             | The rhythm.                                                        | refuted, [CE12](#ce12)                                                             | repository                                                                  |
-| E31 | The Monday task leaves a business set aside as it is.                                                                                          | `mcp-server.ts:52`; `docs/hq/businesses-journal.md:140`  | "Écartée : ignorée."                                               | refuted, [CE13](#ce13)                                                             | repository                                                                  |
+| E31 | The Monday task leaves a business set aside as it is.                                                                                          | `mcp-server.ts:52`; `docs/hq/businesses-journal.md:140`  | "Écartée : ignorée."                                               | fixed, [CE13](#ce13); now tested in the generated runs                             | repository                                                                  |
 | E32 | A call cut off between two writes is repaired by the next sync.                                                                                | `next-action.ts:15-17`; `sync.ts:17-21`                  | No transaction is used.                                            | refuted, [CE14](#ce14)                                                             | repository                                                                  |
-| E33 | An id the route accepts is one PostgreSQL can look up.                                                                                         | `schemas.ts:64-66`                                       | "Entreprise introuvable".                                          | refuted, [CE15](#ce15)                                                             | repository                                                                  |
+| E33 | An id the route accepts is one PostgreSQL can look up.                                                                                         | `schemas.ts:64-66`                                       | "Entreprise introuvable".                                          | fixed, [CE15](#ce15)                                                               | repository                                                                  |
 | E34 | A first message is only marked done while the business is ready.                                                                               | `repository.ts:957-965`; `readiness.ts:128`              | The session, the bet.                                              | refuted, [CE16](#ce16)                                                             | repository                                                                  |
 
 ### The screens
@@ -175,7 +175,7 @@ All rows: Model, unless said otherwise.
 | G4  | Every email ends with the way to opt out; a first email says where the contact was found; Hunter is named exactly when it gave the address. | `drafts.ts:24-49`                                              | The CNIL lines.        | proved: exhaustive (4 kinds × 3 channels × 9 contacts)                                          | drafts                                                              |
 | G5  | Nothing is added to a LinkedIn message or a reminder.                                                                                       | `drafts.ts:39`                                                 | "Copier".              | proved: exhaustive                                                                              | drafts                                                              |
 | G6  | An email always carries the opt-out line.                                                                                                   | `drafts.ts:46` returns the bare body when no contact is given. | The law.               | open: both callers pass a contact today (`act.ts:145`), nothing in the signature says they must | drafts                                                              |
-| G7  | A subject HQ writes fits the subject field.                                                                                                 | `drafts.ts:51-63`; `model.ts:139`                              | "Fait", "Enregistrer". | refuted, [CE17](#ce17)                                                                          | drafts                                                              |
+| G7  | A subject HQ writes fits the subject field.                                                                                                 | `drafts.ts:51-63`; `model.ts:139`                              | "Fait", "Enregistrer". | fixed, [CE17](#ce17)                                                                            | drafts                                                              |
 
 ### Hunter
 
@@ -192,8 +192,8 @@ All rows: Model, unless said otherwise.
 | H7  | A decision-maker search asks for 1 or 2 people, never more than the free places or the credits; once in 90 days.                                                                                | `hunter-budget.ts:319`                    | The credits.                      | proved: exhaustive (960 cases)                                                 | hunter-budget                                                                     |
 | H8  | The titles asked follow the headcount, and a holder of any of them ranks before a stranger.                                                                                                     | `hunter-budget.ts:240-284`                | The targeting of the Monday task. | proved: exhaustive (headcount 0 to 2,000 and unknown; above 300 is one branch) | hunter-budget                                                                     |
 | H9  | Ranking loses and invents nobody.                                                                                                                                                               | `hunter-budget.ts:276`                    | `findDecisionMakers`.             | tested (14 people)                                                             | hunter-budget                                                                     |
-| H10 | The score stored is a whole number from 0 to 100.                                                                                                                                               | `hunter-budget.ts:196, 215`; migration:79 | The contacts table.               | refuted, [CE20](#ce20)                                                         | hunter-budget                                                                     |
-| H11 | A budget variable that is not a number gives the default of 50.                                                                                                                                 | `hunter-budget.ts:24`                     | Every search.                     | refuted, [CE19](#ce19)                                                         | hunter-budget                                                                     |
+| H10 | The score stored is a whole number from 0 to 100.                                                                                                                                               | `hunter-budget.ts:196, 215`; migration:79 | The contacts table.               | fixed, [CE20](#ce20)                                                           | hunter-budget                                                                     |
+| H11 | A budget variable that is not a number gives the default of 50.                                                                                                                                 | `hunter-budget.ts:24`                     | Every search.                     | fixed, [CE19](#ce19)                                                           | hunter-budget                                                                     |
 
 ### Posting checks
 
@@ -212,9 +212,9 @@ All rows: Model, unless said otherwise.
 | #   | Rule                                                                                                                        | Where it lives      | Who relies on it                                | Status                                         | Test                                                                  |
 | --- | --------------------------------------------------------------------------------------------------------------------------- | ------------------- | ----------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------- |
 | J1  | One business gets the same domain however its address is typed (scheme, www, user, port, path, case, final dot).            | `schemas.ts:17`     | One business per domain (unique, migration:14). | tested (grid of 305,816 spellings, 2,000 runs) | [schemas](../apps/web/utils/hq/businesses/schemas.invariants.spec.ts) |
-| J2  | Normalising a stored domain gives it back.                                                                                  | `schemas.ts:17`     | Lookups by domain.                              | refuted, [CE21](#ce21)                         | schemas                                                               |
+| J2  | Normalising a stored domain gives it back.                                                                                  | `schemas.ts:17`     | Lookups by domain.                              | fixed, [CE21](#ce21)                           | schemas                                                               |
 | J3  | A LinkedIn profile has one spelling: https, www, no trailing part.                                                          | `schemas.ts:31`     | One contact per profile (unique, migration:97). | tested (1,000 runs)                            | schemas                                                               |
-| J4  | …whatever the case it was copied in.                                                                                        | `schemas.ts:31`     | same                                            | refuted, [CE22](#ce22)                         | schemas                                                               |
+| J4  | …whatever the case it was copied in.                                                                                        | `schemas.ts:31`     | same                                            | fixed, [CE22](#ce22)                           | schemas                                                               |
 | J5  | A URL that reaches a table is http or https; a contact has a first name, a last name, a source page and a lower-case email. | `schemas.ts:43-135` | The page (links), the law (source).             | tested (1,000 runs)                            | schemas                                                               |
 
 ### The launch lock
@@ -224,7 +224,7 @@ All rows: Model, unless said otherwise.
 | K1  | Two requests at the same instant cannot both take the launch.                                                                        | One UPDATE with its condition in the WHERE (`repository.ts:1327-1332`); PostgreSQL checks it again on the row once the first writer commits. | "Lancer la veille". | proved: structural      | none (the in-memory tables run one call at a time)                            |
 | K2  | A second launch is refused for 15 minutes, with a wait that adds up, and passes after.                                               | `repository.ts:1319`                                                                                                                         | same                | tested (4,200 instants) | [task-launch](../apps/web/utils/hq/businesses/task-launch.invariants.spec.ts) |
 | K3  | In any sequence of clicks, releases and waits, no two launches run within 15 minutes, and only the holder releases or links its run. | `repository.ts:1363-1396`                                                                                                                    | same                | tested (500 sequences)  | task-launch                                                                   |
-| K4  | The button refuses only while the screen shows a launch.                                                                             | `repository.ts:1309` against `:1331`                                                                                                         | The message shown.  | refuted, [CE23](#ce23)  | task-launch                                                                   |
+| K4  | The button refuses only while the screen shows a launch.                                                                             | `repository.ts:1309` against `:1331`                                                                                                         | The message shown.  | fixed, [CE23](#ce23)    | task-launch                                                                   |
 
 ### Access
 
@@ -238,7 +238,7 @@ Why L2 holds now: `safeReturnTo` answers the path and query of a URL parsed agai
 
 ## Counterexamples
 
-Each one is an `it.failing` in the spec named, unless marked fixed.
+Each one is an `it.failing` in the spec named, unless marked fixed. Still open: CE4, CE7, CE14 and CE16, which wait for a decision of the owner, and CE12, left as it is.
 
 ### CE1
 
@@ -260,6 +260,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: UI (the contact form) and the Monday task.
 - Impact: no primary contact. A contacted business loses its follow-up at the next sync and is never closed (CE4).
 - Suggested fix: check the profile before demoting, or do both writes in one database function.
+- Fixed: `upsertContact` checks the LinkedIn profile before it writes anything, for a new contact and for a known one.
 
 ### CE3
 
@@ -269,6 +270,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: the Monday task only; the form never sends the field.
 - Impact: as CE2.
 - Suggested fix: ignore `is_primary: false` for the current primary contact.
+- Fixed: `is_primary: false` is only applied when another contact is primary. The first contact of a business is primary whatever the call says.
 
 ### CE4
 
@@ -289,6 +291,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: the Monday task, then the UI.
 - Impact: low. The draft cannot be marked done (`repository.ts:959`), but it stays with the name of someone who said no.
 - Suggested fix: cancel an open message whose `contact_id` opted out, in `optOutContact`.
+- Fixed: the sync cancels the draft of a spotted business when its primary contact, or the person it was written for, opted out.
 
 ### CE6
 
@@ -299,6 +302,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: UI.
 - Impact: a draft with the wrong first name, ready to send.
 - Suggested fix: recognise HQ's text with the first name of the contact the action was addressed to (`contact_id`), before retargeting.
+- Fixed: HQ's text is recognised with the first name of the contact the draft was addressed to, then rewritten for the new primary contact.
 
 ### CE7
 
@@ -318,6 +322,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: UI or the Monday task.
 - Impact: none seen; the screens hide the subject of a LinkedIn message. `setBusinessAction` writes null there (`repository.ts:526`), the sync does not (`sync.ts:182-184`).
 - Suggested fix: clear the subject when the channel becomes LinkedIn.
+- Fixed: the sync clears the subject of a first message or a follow-up when its channel is LinkedIn. A subject written by hand is lost with it, as it already was through `setBusinessAction`.
 
 ### CE9
 
@@ -358,6 +363,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: three calls inside one second, so a script only.
 - Impact: none by hand.
 - Suggested fix: none needed; say so next to the 1,000 ms.
+- Left as it is, on purpose: the reason is written next to the 1,000 ms in `sync.ts`. Its test stays an `it.failing`.
 
 ### CE13
 
@@ -368,6 +374,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: the Monday task only, when it does not follow its instructions.
 - Impact: the business is renamed, gets postings and contacts, and its primary contact is replaced. After an opt-out, that replacement lets "Rouvrir" pass, which was refused until then (`repository.ts:1117`); a plain test states this as it behaves today.
 - Suggested fix: refuse the three writes for a business set aside, with the note the tool already returns.
+- Fixed: `upsertBusiness` returns a business set aside as it is to the Monday task, and `upsertJobPosting` and `upsertContact` refuse the task's call with the note. The owner's forms still write, so a new primary contact can be added before "Rouvrir"; the plain test now states that.
 
 ### CE14
 
@@ -385,6 +392,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Why: `uuid` in `schemas.ts:64-66` is 36 characters among hex digits and dashes.
 - Reachable: a hand-made request only. Impact: a generic error instead of "Entreprise introuvable".
 - Suggested fix: `z.uuid()`.
+- Fixed: `uuid` is `z.guid()`: the 8-4-4-4-12 shape PostgreSQL reads, whatever the version.
 
 ### CE16
 
@@ -405,6 +413,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: UI. A subject that long is rare.
 - Impact: "Fait" and "Enregistrer" send the draft back through `draftFields` (`act.ts:92-99`), which refuses it until the owner shortens a subject they never typed.
 - Suggested fix: cut the subject to 150 where it is built.
+- Fixed: `fallbackSubject` and `followUpSubject` cut what they build to 150 characters, with "…" where it was cut.
 
 ### CE18
 
@@ -422,6 +431,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: a mistake in the environment variables.
 - Impact: every search is refused as "budget épuisé". No credit is lost.
 - Suggested fix: trim before the test.
+- Fixed: a variable that is blank once trimmed gives the default.
 
 ### CE20
 
@@ -432,6 +442,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: theoretical. Hunter documents whole scores from 0 to 100.
 - Impact: the update of the contact would be refused after the credits were spent, and the search paid again.
 - Suggested fix: round and bound in the client.
+- Fixed: the score of an address thrown out is rounded and bounded like the one kept, where the result is built (`hunter-budget.ts`). The client still passes Hunter's number through.
 
 ### CE21
 
@@ -440,6 +451,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reproduction: `www.www.example.com` is stored as `www.example.com`, and a later lookup of that value looks for `example.com`.
 - Reachable: theoretical. Impact: two businesses for one company.
 - Suggested fix: remove every leading "www.".
+- Fixed: every leading "www." is removed.
 
 ### CE22
 
@@ -449,6 +461,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: UI or the Monday task, by pasting the same profile in another case.
 - Impact: the same person recorded twice, in one business or in two.
 - Suggested fix: lower-case the name of the profile.
+- Fixed: the name of the profile is stored in lower case. Profiles saved before the fix keep the case they were typed in: the same person pasted again in lower case would not match one of those.
 
 ### CE23
 
@@ -458,6 +471,7 @@ Each one is an `it.failing` in the spec named, unless marked fixed.
 - Reachable: theoretical, one millisecond in 15 minutes. The next click passes.
 - Impact: the message "vient d'être lancée" for a launch that is 15 minutes old.
 - Suggested fix: `lte` in the UPDATE.
+- Fixed: the UPDATE takes a launch that is at least 15 minutes old (`lte`).
 
 ### CE24
 

@@ -31,14 +31,14 @@ config 38, code removed since 14, not a fix (the grep matched "fixture",
 "eslint --fix" or a feature) 13, external link or URL 12, rename or refactor
 12, test-only 3, reverted 1.
 
-## Known defect kept as a failing property
+## Defect found by a property, since fixed
 
-`takeTaskLaunch` and `heldFor` disagree for one millisecond: a launch exactly
-15 minutes old is free for the screen (`elapsed < hold`) and still held for
-the button (`launched_at < now - hold`), which then answers "wait 1 min".
-Pinned as `it.failing` in
-`apps/web/utils/hq/businesses/task-launch.property.spec.ts`. Not fixed: the
-fix changes a SQL filter for a case nobody can hit by hand.
+`takeTaskLaunch` and `heldFor` disagreed for one millisecond: a launch exactly
+15 minutes old was free for the screen (`elapsed < hold`) and still held for
+the button (`launched_at < now - hold`), which then answered "wait 1 min".
+The UPDATE now takes a launch that is at least 15 minutes old (`lte`), and the
+property in `apps/web/utils/hq/businesses/task-launch.property.spec.ts` is a
+plain test.
 
 ## Fixes
 

@@ -11,7 +11,7 @@ import {
 /**
  * The one row of `business_task_heartbeat`, in memory. Unlike the scripted
  * answers of task-launch.spec.ts it applies the filters of each UPDATE
- * (`eq`, `lt`) the way PostgreSQL compares timestamps, so a property can
+ * (`eq`, `lte`) the way PostgreSQL compares timestamps, so a property can
  * replay any sequence of clicks against it.
  */
 function heartbeat(launchedAt = '-infinity') {
@@ -46,8 +46,8 @@ function heartbeat(launchedAt = '-infinity') {
             filters.push(() => same(column, value));
             return filtered;
           },
-          lt: (column: string, value: unknown) => {
-            filters.push(() => instant(row[column]) < instant(value));
+          lte: (column: string, value: unknown) => {
+            filters.push(() => instant(row[column]) <= instant(value));
             return filtered;
           },
           select: async () => ({ data: apply(), error: null }),
@@ -69,7 +69,7 @@ function refusing(reads: unknown[]) {
   const left = [...reads];
   const filtered = {
     eq: () => filtered,
-    lt: () => filtered,
+    lte: () => filtered,
     select: async () => ({ data: [], error: null }),
   };
   return {
@@ -122,7 +122,7 @@ describe('takeTaskLaunch (0dc67ad0)', () => {
           for (const { after, refused } of steps) {
             now += after;
             const launch = await takeTaskLaunch(db, new Date(now));
-            expect(launch.taken).toBe(now - held > TASK_LAUNCH_HOLD_MS);
+            expect(launch.taken).toBe(now - held >= TASK_LAUNCH_HOLD_MS);
             if (!launch.taken) continue;
             held = now;
             if (refused) {
@@ -288,9 +288,9 @@ describe('heldTaskLaunch (6494f660)', () => {
           fc.constant('-infinity'),
           fc
             .integer({ max: 3 * TASK_LAUNCH_HOLD_MS, min: -5_000 })
-            // One millisecond is set apart: see the failing test below.
-            .filter((elapsed) => elapsed !== TASK_LAUNCH_HOLD_MS)
             .map((elapsed) => new Date(START - elapsed).toISOString()),
+          // The millisecond where the two once disagreed.
+          fc.constant(new Date(START - TASK_LAUNCH_HOLD_MS).toISOString()),
         ),
         async (value) => {
           const { db } = heartbeat(value);
@@ -302,21 +302,17 @@ describe('heldTaskLaunch (6494f660)', () => {
     );
   });
 
-  // Known defect, one millisecond wide. Exactly 15 minutes after a launch
-  // the screen says the button is free (`heldFor`: elapsed < hold) but the
-  // UPDATE still refuses (`launched_at < now - hold` is false for equal
-  // dates), and the answer is "vient d’être lancée, possible dans 1 min"
-  // about a launch that is 15 minutes old. The next click passes.
-  it.failing(
-    'a launch exactly 15 minutes old is free for the button as it is for the screen',
-    async () => {
-      const { db } = heartbeat(
-        new Date(START - TASK_LAUNCH_HOLD_MS).toISOString(),
-      );
-      expect(await heldTaskLaunch(db, new Date(START))).toBeNull();
-      expect(await takeTaskLaunch(db, new Date(START))).toEqual({
-        taken: true,
-      });
-    },
-  );
+  // Was a defect one millisecond wide: exactly 15 minutes after a launch the
+  // screen said the button was free (`heldFor`: elapsed < hold) but the
+  // UPDATE still refused (`launched_at < now - hold`). The UPDATE now takes
+  // a launch that is exactly 15 minutes old.
+  it('a launch exactly 15 minutes old is free for the button as it is for the screen', async () => {
+    const { db } = heartbeat(
+      new Date(START - TASK_LAUNCH_HOLD_MS).toISOString(),
+    );
+    expect(await heldTaskLaunch(db, new Date(START))).toBeNull();
+    expect(await takeTaskLaunch(db, new Date(START))).toEqual({
+      taken: true,
+    });
+  });
 });

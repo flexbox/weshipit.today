@@ -40,9 +40,8 @@ describe('a second launch, for every second of 20 minutes and every millisecond 
 
   it('is refused for 15 minutes, with a wait that adds up, and passes after', async () => {
     for (const elapsed of moments) {
-      if (elapsed === HOLD) continue; // The millisecond below.
       const { answer, db } = await taken(elapsed);
-      expect(answer.taken).toBe(elapsed > HOLD);
+      expect(answer.taken).toBe(elapsed >= HOLD);
       const held = await heldTaskLaunch(db.client, at(elapsed));
       // The screen and the button agree on who holds the launch.
       expect(held?.launchedAt.getTime()).toBe(answer.taken ? T0 + elapsed : T0);
@@ -60,26 +59,19 @@ describe('a second launch, for every second of 20 minutes and every millisecond 
   });
 
   /**
-   * REFUTED, for one millisecond: "the button and the screen agree". Taking
-   * asks for a launch strictly older than 15 minutes (repository.ts:1331,
-   * `lt`); holding asks for one strictly younger (:1309, `<`). At 15 minutes
-   * exactly neither is true: the launch is refused, the screen shows none,
-   * and the message says someone else launched it just now.
-   * Theoretical: one millisecond in 15 minutes, and the next click passes.
+   * FIXED (was refuted, for one millisecond): "the button and the screen
+   * agree". Taking asked for a launch strictly older than 15 minutes;
+   * holding asks for one strictly younger. At 15 minutes exactly the launch
+   * was refused while the screen showed none. Taking now passes from the
+   * moment the screen stops showing the launch.
    */
-  it.failing(
-    'is refused only while the screen shows a launch, at 15 minutes to the millisecond',
-    async () => {
-      const { answer, db } = await taken(HOLD);
-      const held = await heldTaskLaunch(db.client, at(HOLD));
-      expect(answer.taken || held !== null).toBe(true);
-    },
-  );
+  it('is refused only while the screen shows a launch, at 15 minutes to the millisecond', async () => {
+    const before = new FakeDb();
+    await takeTaskLaunch(before.client, at(0));
+    expect(await heldTaskLaunch(before.client, at(HOLD))).toBeNull();
 
-  it('at 15 minutes exactly: refused, shown as free, "launched just now" (current behaviour)', async () => {
-    const { answer, db } = await taken(HOLD);
-    expect(answer).toEqual({ minutesAgo: 0, minutesLeft: 1, taken: false });
-    expect(await heldTaskLaunch(db.client, at(HOLD))).toBeNull();
+    const { answer } = await taken(HOLD);
+    expect(answer).toEqual({ taken: true });
   });
 
   it('counts a launch dated slightly ahead of the clock as "just now"', async () => {
@@ -135,11 +127,8 @@ describe('any sequence of clicks, releases and waits (500 sequences)', () => {
           if (step.type === 'wait') now += step.ms;
           else if (step.type === 'take') {
             const answer = await takeTaskLaunch(db.client, at(now));
-            const free = holder === null || now - holder > HOLD;
-            // The one millisecond above is refused though free: allowed here.
-            if (answer.taken && !free) return false;
-            if (!answer.taken && free && now - (holder ?? -Infinity) !== HOLD)
-              return false;
+            const free = holder === null || now - holder >= HOLD;
+            if (answer.taken !== free) return false;
             if (answer.taken) {
               launches.push(now);
               holder = now;

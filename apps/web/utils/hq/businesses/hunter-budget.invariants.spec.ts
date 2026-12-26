@@ -313,27 +313,23 @@ describe('the score a lookup stores', () => {
   });
 
   /**
-   * REFUTED: `hunter_score` is "integer check (hunter_score between 0 and
-   * 100)" (migration 20261214120000:79). The address that is kept is
-   * rounded and bounded (hunter-budget.ts:215); the one the check throws
-   * out is stored with the verifier's score as it came (:196), and the
-   * client lets any finite number through (hunter.ts:308).
-   * Theoretical: Hunter documents whole scores from 0 to 100. If one ever
-   * came with a decimal, the update of the contact would be refused after
-   * the credits were spent, and the same search would be paid again.
+   * FIXED (was refuted): `hunter_score` is "integer check (hunter_score
+   * between 0 and 100)" (migration 20261214120000:79). The address that is
+   * kept was rounded and bounded; the one the check throws out was stored
+   * with the verifier's score as it came. Both are now rounded and bounded.
+   * It was theoretical: Hunter documents whole scores from 0 to 100.
    */
-  it.failing(
-    'is a whole number from 0 to 100 for an address the check threw out',
-    async () => {
+  it('is a whole number from 0 to 100 for an address the check threw out', async () => {
+    for (const score of [12.4, -3, 100.6, 250]) {
       const thrownOut = await stored(40, {
         credits: 0.5,
         done: true,
-        score: 12.4,
+        score,
         status: 'invalid',
       });
       expect(wholeFrom0To100(thrownOut)).toBe(true);
-    },
-  );
+    }
+  });
 });
 
 describe('refusal, for every status × contact × budget', () => {
@@ -451,14 +447,15 @@ describe('monthlyBudget', () => {
   });
 
   /**
-   * REFUTED: "anything that is not a budget gives the default". A variable
-   * holding only spaces is truthy, and `Number(' ')` is 0, so the budget is
-   * 0 and every search is refused as "budget épuisé".
-   * Reachable only by a mistake in the environment variables. No credit is
-   * lost; the Monday task finds no email and writes LinkedIn drafts.
+   * FIXED (was refuted): "anything that is not a budget gives the default".
+   * A variable holding only spaces is truthy, and `Number(' ')` is 0, so
+   * the budget was 0 and every search was refused as "budget épuisé".
    */
-  it.failing('falls back to 50 on a variable left blank', () => {
-    expect(monthlyBudget(' ')).toBe(DEFAULT_MONTHLY_BUDGET);
+  it('falls back to 50 on a variable left blank', () => {
+    for (const blank of ['', ' ', '\t', ' \n ']) {
+      expect(monthlyBudget(blank)).toBe(DEFAULT_MONTHLY_BUDGET);
+    }
+    expect(monthlyBudget(' 0 ')).toBe(0);
   });
 });
 

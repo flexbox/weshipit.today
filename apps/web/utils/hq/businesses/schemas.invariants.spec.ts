@@ -98,20 +98,25 @@ describe('normalizeDomain, on a grid of 305,816 spellings', () => {
   });
 
   /**
-   * REFUTED: "the domain stored is the one a second pass would give". The
-   * grid above has no letter "w", so it cannot see this: one "www." is
-   * removed, not all of them. "www.www.example.com" is stored as
-   * "www.example.com", and a later search for that domain looks for
-   * "example.com". Reachable by typing such an address; nobody would.
-   * Impact: two businesses for one company.
+   * FIXED (was refuted): "the domain stored is the one a second pass would
+   * give". The grid above has no letter "w", so it could not see this: one
+   * "www." was removed, not all of them, and "www.www.example.com" was
+   * stored as "www.example.com" while a later search for that domain
+   * looked for "example.com". Every leading "www." is now removed.
    */
-  it.failing(
-    'is stable for every address: a second pass changes nothing',
-    () => {
-      const stored = normalizeDomain('www.www.example.com');
+  it('is stable for every address: a second pass changes nothing', () => {
+    for (const typed of [
+      'www.www.example.com',
+      'https://WWW.www.www.example.com/jobs',
+      'www.example.com',
+    ]) {
+      const stored = normalizeDomain(typed);
+      expect(stored).toBe('example.com');
       expect(normalizeDomain(stored ?? '')).toBe(stored);
-    },
-  );
+    }
+    // "www" as a name of its own is kept: only the prefix goes.
+    expect(normalizeDomain('wwwexample.com')).toBe('wwwexample.com');
+  });
 });
 
 describe('normalizeLinkedinProfile', () => {
@@ -174,20 +179,20 @@ describe('normalizeLinkedinProfile', () => {
   });
 
   /**
-   * REFUTED: "a LinkedIn profile URL in one spelling" (schemas.ts:27-30).
+   * FIXED (was refuted): "a LinkedIn profile URL in one spelling".
    * LinkedIn reads the name of a profile without regard to case; the
-   * unique index on `linkedin_url` compares the text. Reachable by pasting
-   * the same profile with another case. Impact: the same person can be
-   * recorded as two contacts, in one business or in two.
+   * unique index on `linkedin_url` compares the text, so the same person
+   * could be recorded as two contacts. The name is now stored in lower
+   * case. Profiles saved before the fix keep the case they were typed in.
    */
-  it.failing(
-    'gives one spelling to a profile whatever the case it was copied in',
-    () => {
-      expect(
-        normalizeLinkedinProfile('https://www.linkedin.com/in/Ada-Stone'),
-      ).toBe(normalizeLinkedinProfile('https://www.linkedin.com/in/ada-stone'));
-    },
-  );
+  it('gives one spelling to a profile whatever the case it was copied in', () => {
+    expect(
+      normalizeLinkedinProfile('https://www.linkedin.com/in/Ada-Stone'),
+    ).toBe('https://www.linkedin.com/in/ada-stone');
+    expect(
+      normalizeLinkedinProfile('https://www.linkedin.com/in/ada-stone'),
+    ).toBe('https://www.linkedin.com/in/ada-stone');
+  });
 });
 
 describe('what the schemas let into the tables', () => {

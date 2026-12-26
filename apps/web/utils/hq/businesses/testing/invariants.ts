@@ -24,6 +24,16 @@ import {
  * are in docs/invariants.md. Not imported by the app.
  */
 
+/**
+ * A call the Monday task made. The owner's forms use two of the same
+ * functions, under their own name ('owner', 'manual'): those may write to a
+ * business set aside, to give it a new contact before "Rouvrir".
+ */
+const byTask = (command: Command) =>
+  TASK_OPS.includes(command.op) &&
+  !(command.op === 'upsertJobPosting' && command.actor === 'owner') &&
+  !(command.op === 'upsertContact' && command.source === 'manual');
+
 /** HUNTER_MONTHLY_CREDIT_BUDGET for the runs. */
 export const BUDGET = 4;
 
@@ -541,7 +551,7 @@ export const INVARIANTS = {
   },
 
   'the Monday task never changes a business set aside': (step) => {
-    if (!TASK_OPS.includes(step.command.op)) return null;
+    if (!byTask(step.command)) return null;
     for (const before of step.before.bundles) {
       if (before.business.status !== 'disqualified') continue;
       const after = bundleOf(step.after, before.business.id);
@@ -587,14 +597,8 @@ export type InvariantName = keyof typeof INVARIANTS;
  * repository.invariants.spec.ts. Everything else is in `HELD`.
  */
 export const REFUTED: InvariantName[] = [
-  'a business with contacts keeps a primary one',
   'a contacted business with nothing open is waiting for the 14 days',
-  'a draft HQ wrote greets the contact it is addressed to',
-  'a refused call changes nothing',
-  'an open LinkedIn message has no subject',
   'follow-up 2 only after follow-up 1 of the same round',
-  'no open message targets an opted-out contact',
-  'the Monday task never changes a business set aside',
 ];
 
 export const HELD = (Object.keys(INVARIANTS) as InvariantName[]).filter(

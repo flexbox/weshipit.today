@@ -457,17 +457,19 @@ describe('syncBusiness, on every state of the domain', () => {
     );
   });
 
-  it('never replaces a subject written by hand when the body was written by hand too', () => {
+  it('never replaces the subject of an email written by hand when the body was written by hand too', () => {
     forEvery(
       ({ openAfter, openBefore, scenario }) =>
         scenario.open?.body !== 'by_hand' ||
         scenario.open.subject === null ||
         openAfter?.id !== openBefore?.id ||
+        // A LinkedIn message has no subject: see the last test of the file.
+        openAfter?.channel !== 'email' ||
         openAfter?.draft_subject === scenario.open.subject,
     );
   });
 
-  it('never touches a first message beyond its channel, its target and a missing subject', () => {
+  it('never touches a first message beyond its channel, its target and the subject its channel asks for', () => {
     forEvery(({ openAfter, openBefore }) => {
       if (
         openBefore?.kind !== 'first_message' ||
@@ -480,7 +482,9 @@ describe('syncBusiness, on every state of the domain', () => {
         openAfter.due_at === openBefore.due_at &&
         openAfter.snoozed_until === openBefore.snoozed_until &&
         (openBefore.draft_subject === null ||
-          openAfter.draft_subject === openBefore.draft_subject)
+          openAfter.draft_subject === openBefore.draft_subject ||
+          (openAfter.channel === 'linkedin' &&
+            openAfter.draft_subject === null))
       );
     });
   });
@@ -514,35 +518,16 @@ describe('syncBusiness, on every state of the domain', () => {
 
 describe('syncBusiness, counterexamples', () => {
   /**
-   * REFUTED: "no open message for a contact who opted out". The draft of a
-   * spotted business is kept whatever its contact became (sync.ts:142-144),
-   * and the test on the opt-out is only made before that line returns.
-   * `reopen` refuses a primary contact who opted out, so the state below
-   * needs another way in: see the stale target in
-   * repository.invariants.spec.ts.
+   * FIXED (was refuted): "no open message for a contact who opted out". The
+   * draft of a spotted business was kept whatever its contact became. It is
+   * now cancelled when the primary contact, or the person it was written
+   * for, opted out.
    */
-  it.failing(
-    'leaves no open message when the primary contact opted out',
-    () => {
-      forEvery(
-        ({ openAfter, scenario }) =>
-          scenario.primary !== 'opted_out' || !isMessage(openAfter),
-      );
-    },
-  );
-
-  it('the only states that break it: a prospect whose first message was already open', () => {
-    const broken = OUTCOMES.filter(
+  it('leaves no open message when the primary contact opted out', () => {
+    forEvery(
       ({ openAfter, scenario }) =>
-        scenario.primary === 'opted_out' && isMessage(openAfter),
+        scenario.primary !== 'opted_out' || !isMessage(openAfter),
     );
-    expect(broken.length).toBeGreaterThan(0);
-    expect(
-      broken.every(
-        ({ openAfter, scenario }) =>
-          scenario.status === 'prospect' && openAfter?.kind === 'first_message',
-      ),
-    ).toBe(true);
   });
 
   /**
@@ -566,11 +551,11 @@ describe('syncBusiness, counterexamples', () => {
   );
 
   /**
-   * REFUTED: "a LinkedIn message has no subject" (repository.ts:526 writes
-   * null for one). A draft that moves from email to LinkedIn keeps the
-   * subject of the email.
+   * FIXED (was refuted): "a LinkedIn message has no subject", as
+   * `setBusinessAction` writes it. A draft that moved from email to
+   * LinkedIn kept the subject of the email; the sync now clears it.
    */
-  it.failing('leaves no subject on an open LinkedIn message', () => {
+  it('leaves no subject on an open LinkedIn message', () => {
     forEvery(
       ({ openAfter, scenario }) =>
         !isMessage(openAfter) ||

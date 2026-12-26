@@ -20,13 +20,16 @@ export function normalizeDomain(input: string): string | null {
   value = value.replace(/^[a-z][a-z0-9+.-]*:\/\//, '');
   value = value.split(/[/?#]/)[0];
   value = value.replace(/^[^@]*@/, '').replace(/:\d+$/, '');
-  value = value.replace(/^www\./, '').replace(/\.$/, '');
+  // Every leading "www.", so the domain stored is the one a lookup finds.
+  value = value.replace(/^(www\.)+/, '').replace(/\.$/, '');
   return DOMAIN.test(value) ? value : null;
 }
 
 /**
  * A LinkedIn profile URL in one spelling, or null for anything else. Only
  * the address of the profile is kept; the profile itself is never fetched.
+ * LinkedIn reads the name of a profile without regard to case, so it is
+ * stored in lower case: one profile, one text for the unique index.
  */
 export function normalizeLinkedinProfile(input: string): string | null {
   let url: URL;
@@ -37,7 +40,7 @@ export function normalizeLinkedinProfile(input: string): string | null {
   }
   if (!isLinkedinUrl(url.href)) return null;
   const match = /^\/in\/([^/]+)\/?$/.exec(url.pathname);
-  return match ? `https://www.linkedin.com/in/${match[1]}` : null;
+  return match ? `https://www.linkedin.com/in/${match[1].toLowerCase()}` : null;
 }
 
 const text = (max: number) => z.string().trim().min(1).max(max);
@@ -61,9 +64,8 @@ export const httpUrl = z
     }
   }, 'URL http(s) attendue');
 
-export const uuid = z
-  .string()
-  .regex(/^[0-9a-f-]{36}$/i, 'identifiant invalide');
+/** Any id PostgreSQL can compare to a `uuid` column, whatever its version. */
+export const uuid = z.guid('identifiant invalide');
 
 const domain = z.string().transform((value, context) => {
   const normalized = normalizeDomain(value);

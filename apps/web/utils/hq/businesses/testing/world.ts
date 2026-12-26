@@ -504,10 +504,14 @@ export async function runWorld(
           });
           break;
         case 'upsertBusiness':
-          await upsertBusiness(client, {
-            domain: DOMAINS[command.business],
-            name: command.business === 0 ? command.name : 'Beta',
-          });
+          await upsertBusiness(
+            client,
+            {
+              domain: DOMAINS[command.business],
+              name: command.business === 0 ? command.name : 'Beta',
+            },
+            'task',
+          );
           break;
         default: {
           if (!id || !found) {
