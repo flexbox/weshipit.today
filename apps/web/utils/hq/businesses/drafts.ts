@@ -6,7 +6,11 @@ import { type ActionKind, type Angle, type Channel, DRAFT_MAX } from './model';
  * when the task wrote none. Pure.
  */
 
-export const SIGNATURE = 'David — weshipit.today';
+/**
+ * How HQ's follow-ups ended until 2026-12-27. No draft is signed any more;
+ * this only lets HQ recognise the ones it wrote before.
+ */
+const FORMER_SIGNATURE = '\n\nDavid — weshipit.today';
 
 export interface DraftContact {
   /** Page where the contact's name and role were found. */
@@ -115,7 +119,6 @@ export function fallbackFollowUp(input: FallbackFollowUpInput): {
     body: [
       `Bonjour ${input.firstName},`,
       FOLLOW_UP_BODIES[input.kind][input.angle],
-      SIGNATURE,
     ].join('\n\n'),
     subject:
       input.channel === 'email'
@@ -131,6 +134,9 @@ export function isFallbackBody(
 ): boolean {
   if (!body) return true;
   return (Object.keys(FOLLOW_UP_BODIES[input.kind]) as Angle[]).some(
-    (angle) => fallbackFollowUp({ ...input, angle }).body === body,
+    (angle) => {
+      const own = fallbackFollowUp({ ...input, angle }).body;
+      return body === own || body === own + FORMER_SIGNATURE;
+    },
   );
 }

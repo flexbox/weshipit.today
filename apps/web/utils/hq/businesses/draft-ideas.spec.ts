@@ -28,7 +28,7 @@ describe('draftIdeas', () => {
     expect(new Set(ideas.map((idea) => idea.label)).size).toBe(4);
     for (const idea of ideas) {
       expect(idea.body.startsWith('Bonjour Jane,\n\n')).toBe(true);
-      expect(idea.body.endsWith('\n\nDavid — weshipit.today')).toBe(true);
+      expect(idea.body).not.toMatch(/David|weshipit/);
       expect(idea.body).toContain('« Développeur React Native »');
       expect(idea.body).toContain('depuis 3 semaines');
     }
@@ -41,7 +41,6 @@ describe('draftIdeas', () => {
         'Votre offre « Développeur React Native » est en ligne depuis 3 semaines. Pendant un recrutement, ce sont souvent les mêmes personnes qui portent les releases, les bugs et les entretiens.',
         'Je développe des apps React Native depuis 2016. Je peux renforcer l’équipe mobile chez Acme quelques jours par semaine, jusqu’à l’arrivée de la recrue.',
         'Est-ce que ça vous aiderait en ce moment ?',
-        'David — weshipit.today',
       ].join('\n\n'),
       label: 'le problème, une question',
       subject: 'renfort react native',
@@ -98,7 +97,7 @@ describe('draftIdeas', () => {
   it('ends on one ask: a single question, or a reply by number', () => {
     for (const idea of everyIdea()) {
       const lines = idea.body.split('\n\n');
-      const ask = lines[lines.length - 2];
+      const ask = lines[lines.length - 1];
       const questions = idea.body.split('?').length - 1;
       if (ask.startsWith('1. ')) expect(questions).toBe(0);
       else {
@@ -112,7 +111,7 @@ describe('draftIdeas', () => {
     const tells =
       /j’espère que|je me permets|n’hésitez pas|synergie|solution|gratuit|!|—/i;
     for (const idea of everyIdea()) {
-      const text = idea.body.replace(/\n\nDavid — weshipit\.today$/, '');
+      const text = idea.body;
       expect(text).not.toMatch(tells);
       // HQ adds the opt-out line and where the contact came from.
       expect(text).not.toMatch(/stop|désinscri/i);

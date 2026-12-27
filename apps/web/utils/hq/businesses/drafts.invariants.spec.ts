@@ -68,12 +68,12 @@ describe('the follow-up HQ writes, for every kind × angle × channel', () => {
     }
   });
 
-  it('greets the contact, is signed, and differs for each angle and each kind', () => {
+  it('greets the contact, is not signed, and differs for each angle and each kind', () => {
     const bodies = new Set<string>();
     for (const input of cases) {
       const { body } = fallbackFollowUp(input);
       expect(body.startsWith('Bonjour Ada,\n\n')).toBe(true);
-      expect(body.endsWith('\n\nDavid — weshipit.today')).toBe(true);
+      expect(body).not.toMatch(/David|weshipit/);
       bodies.add(body);
     }
     expect(bodies.size).toBe(2 * ANGLES.length);

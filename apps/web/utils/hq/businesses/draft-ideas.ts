@@ -1,4 +1,3 @@
-import { SIGNATURE } from './drafts';
 import {
   type Channel,
   DRAFT_MAX,
@@ -93,7 +92,7 @@ const SAMPLE =
 interface Idea {
   label: string;
   subject: string;
-  /** Paragraphs between the greeting and the signature. */
+  /** Paragraphs after the greeting. No signature: the ask comes last. */
   email: string[];
   linkedin: string[];
 }
@@ -203,7 +202,6 @@ export function draftIdeas(input: DraftIdeaInput): DraftIdea[] {
     body: [
       `Bonjour ${input.firstName.trim()},`,
       ...(email ? idea.email : idea.linkedin),
-      SIGNATURE,
     ].join('\n\n'),
     label: idea.label,
     subject: email ? idea.subject : null,
