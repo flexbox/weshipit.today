@@ -18,6 +18,7 @@ import {
   ActForm,
   Disclosure,
 } from '../../../../../components/hq/businesses/buttons';
+import { FirstMessageForm } from '../../../../../components/hq/businesses/first-message-form';
 import {
   activityLabel,
   actorLabel,
@@ -33,7 +34,11 @@ import {
 import { StatusMenu } from '../../../../../components/hq/businesses/status-menu';
 import { HqShell } from '../../../../../components/hq/hq-shell';
 import {
-  DRAFT_MAX,
+  draftIdeas,
+  ideaPosting,
+  ideaSignal,
+} from '../../../../../utils/hq/businesses/draft-ideas';
+import {
   type EmailStatus,
   EXPIRED_REASON_LABELS,
   type ExpiredReason,
@@ -165,6 +170,18 @@ export default async function HqBusiness({
   // What leads the page: the open action, or the form to write the first one.
   const canPrepare = status === 'prospect' && !view.open && channel;
   const hasLead = Boolean(view.open || canPrepare);
+  // « Générer une idée » needs someone to write to and a posting to cite.
+  const cited = canPrepare && primary ? ideaPosting(view.live, now) : null;
+  const ideas =
+    cited && primary && channel
+      ? draftIdeas({
+          businessName: business.name,
+          channel,
+          firstName: primary.first_name,
+          postingAgeDays: postingAgeDays(cited, now),
+          postingTitle: cited.title,
+        })
+      : [];
 
   return (
     <HqShell
@@ -286,51 +303,17 @@ export default async function HqBusiness({
 
         {canPrepare && (
           <Block title="Préparer le premier message" className="lg:col-start-1">
-            <ActForm
-              returnTo={returnTo}
+            <FirstMessageForm
               businessId={business.id}
-              className="max-w-2xl space-y-4"
-            >
-              <div>
-                <Label htmlFor="action-signal">Pourquoi maintenant</Label>
-                <Input
-                  id="action-signal"
-                  name="signal"
-                  required
-                  maxLength={DRAFT_MAX.signal}
-                  placeholder="Offre React Native en ligne depuis 12 jours"
-                  className="mt-2"
-                />
-              </div>
-              {channel === 'email' && (
-                <div>
-                  <Label htmlFor="action-subject">Objet</Label>
-                  <Input
-                    id="action-subject"
-                    name="subject"
-                    required
-                    maxLength={DRAFT_MAX.subject}
-                    className="mt-2"
-                  />
-                </div>
-              )}
-              <div>
-                <Label htmlFor="action-body">
-                  Message ({channel === 'email' ? 'email' : 'LinkedIn'})
-                </Label>
-                <Textarea
-                  id="action-body"
-                  name="body"
-                  required
-                  rows={8}
-                  maxLength={DRAFT_MAX.body}
-                  className="mt-2 resize-y"
-                />
-              </div>
-              <ActButton intent="set_action" variant="primary">
-                Enregistrer le brouillon
-              </ActButton>
-            </ActForm>
+              returnTo={returnTo}
+              channel={channel}
+              ideas={ideas}
+              suggestedSignal={
+                cited
+                  ? ideaSignal(cited.title, postingAgeDays(cited, now))
+                  : null
+              }
+            />
           </Block>
         )}
 

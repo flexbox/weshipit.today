@@ -6,7 +6,7 @@ import { type ActionKind, type Angle, type Channel, DRAFT_MAX } from './model';
  * when the task wrote none. Pure.
  */
 
-const SIGNATURE = 'David — weshipit.today';
+export const SIGNATURE = 'David — weshipit.today';
 
 export interface DraftContact {
   /** Page where the contact's name and role were found. */
