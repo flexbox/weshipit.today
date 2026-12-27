@@ -80,7 +80,7 @@ upsert_job_posting et seen: "expired".
   question.
 - Offre en ligne depuis 60 jours ou plus : le poste n'est pas pourvu, je propose
   une mission.
-- Signature : « David — weshipit.today ».
+- Pas de signature : le message se termine sur la question.
 - Par email : un objet court et factuel. Par LinkedIn : pas d'objet, et un
   message encore plus court.
 - N'écris ni mention de désinscription ni origine du contact : HQ les ajoute.

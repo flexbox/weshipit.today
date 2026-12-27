@@ -53,7 +53,7 @@ Règles :
 - Une entreprise au statut disqualified ne se rouvre pas : la laisser. Un contact opted_out ne se modifie plus.
 - Décideur visé selon l’effectif : moins de 50 personnes, CTO puis cofondateur ou CEO ; de 50 à 300, CTO, VP Engineering, Head of Mobile ou Engineering Manager Mobile ; plus de 300, Head of Mobile ou Engineering Manager Mobile. Le CPO en second si l’offre parle de roadmap produit. Trois contacts au plus par entreprise, un seul principal.
 - Hunter : find_decision_makers une fois par entreprise (2 crédits au plus, une seule recherche tous les 90 jours), puis un seul find_contact_email par entreprise, pour un contact principal trouvé sur le web. Si le budget est épuisé ou si rien n’est trouvé, le message partira par LinkedIn : écrire alors le brouillon sans objet.
-- Brouillon : en français, court, sans jargon, signé « David — weshipit.today ». Offre en ligne depuis moins de 60 jours : proposer un renfort le temps du recrutement. Depuis 60 jours ou plus : poste non pourvu, proposer une mission. Ne pas écrire de mention de désinscription ni d’origine du contact : HQ les ajoute à chaque email.
+- Brouillon : en français, court, sans jargon, sans signature : il se termine sur la question. Offre en ligne depuis moins de 60 jours : proposer un renfort le temps du recrutement. Depuis 60 jours ou plus : poste non pourvu, proposer une mission. Ne pas écrire de mention de désinscription ni d’origine du contact : HQ les ajoute à chaque email.
 - Tu ne peux ni envoyer, ni supprimer, ni changer un statut.`;
 
 const ok = (value: unknown) => ({
@@ -414,9 +414,7 @@ export function createBusinessesMcpServer(db: Db): McpServer {
         'Écrit la raison de contacter l’entreprise maintenant (signal) et le brouillon du message : premier message d’une entreprise repérée, ou relance ouverte d’une entreprise déjà contactée. Le canal n’est pas un choix : email si un email est connu (draft_subject obligatoire), LinkedIn sinon (pas d’objet). Demande un contact principal joignable.',
       inputSchema: {
         business_id: z.string(),
-        draft_body: z
-          .string()
-          .describe('Le message, signé « David — weshipit.today ».'),
+        draft_body: z.string().describe('Le message, sans signature.'),
         draft_subject: z.string().optional().describe('Objet, pour un email.'),
         signal: z
           .string()

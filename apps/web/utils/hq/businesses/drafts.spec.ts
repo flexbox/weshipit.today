@@ -99,14 +99,15 @@ describe('fallbackFollowUp', () => {
     kind: 'follow_up_1',
   } as const;
 
-  it('greets, makes one point and signs', () => {
+  it('greets and makes one point, without a signature', () => {
     const { body, subject } = fallbackFollowUp({
       ...input,
       angle: 'reinforcement',
     });
     expect(subject).toBe('Re: Renfort React Native');
     expect(body.startsWith('Bonjour Jane,\n\n')).toBe(true);
-    expect(body.endsWith('\n\nDavid — weshipit.today')).toBe(true);
+    expect(body).not.toMatch(/David|weshipit/);
+    expect(body.split('\n\n')).toHaveLength(3);
   });
 
   it('asks whether the hire was made when the posting expired', () => {
@@ -141,5 +142,13 @@ describe('fallbackFollowUp', () => {
     expect(isFallbackBody(`${body} PS : bravo pour la levée.`, input)).toBe(
       false,
     );
+  });
+
+  it('recognises the signed text it wrote before, so a sync drops the signature', () => {
+    const { body } = fallbackFollowUp({ ...input, angle: 'unfilled_role' });
+    expect(isFallbackBody(`${body}\n\nDavid — weshipit.today`, input)).toBe(
+      true,
+    );
+    expect(isFallbackBody(`${body}\n\nDavid`, input)).toBe(false);
   });
 });

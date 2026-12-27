@@ -344,6 +344,30 @@ Demande de David : un bouton qui lit le web, trouve les offres et les enregistre
 - La vérification quotidienne ne peut pas lire Welcome to the Jungle : une offre trouvée là devient « vue en ligne » pendant 7 jours, puis « non vérifiable ». Un nouveau clic sur le bouton la revoit.
 - La date enregistrée est celle où HQ a vu l'offre, pas sa date de publication, même quand le flux la donne.
 
+## « Générer une idée » pour le premier message (2026-12-27)
+
+Demande de David : quand une boîte a un contact et une offre, un bouton à côté de « Enregistrer le brouillon » qui remplit l'objet et le message avec un exemple d'email.
+
+- **Où** : sur la fiche d'une boîte repérée, dans « Préparer le premier message ». Le bouton n'apparaît que si la boîte a un contact joignable et une offre qui compte comme en ligne.
+- **Ce qu'il fait** : il remplit l'objet et le message, et « Pourquoi maintenant » seulement s'il est vide. Chaque clic montre l'idée suivante, puis revient à la première ; une ligne sous les boutons dit laquelle (« Idée 2 sur 4 : … »). Rien n'est enregistré avant « Enregistrer le brouillon ».
+- **Quatre idées, quatre façons de demander**, pour pouvoir comparer les réponses : le problème et une question simple ; un avis sur l'app envoyé sans appel ; une preuve et un appel de 15 minutes ; deux lignes et une réponse par un chiffre (1, 2 ou 3).
+- **Les mêmes règles que la veille** : « Bonjour prénom », un fait précis (l'intitulé de l'offre et son ancienneté), une seule demande à la fin. Moins de 60 jours : un renfort le temps du recrutement. 60 jours ou plus : une mission. Par LinkedIn : pas d'objet et un texte plus court. Ni désinscription ni origine du contact, que HQ ajoute.
+- **Aucune signature** (David, à la relecture de la PR : « they are boring, less is more »). La règle vaut pour tout brouillon de prospection : les idées, les relances de secours de HQ, et la veille (`MCP_INSTRUCTIONS`, `docs/veille-prompt.md`, spec). Une relance de secours déjà enregistrée avec l'ancienne signature est encore reconnue comme un texte de HQ : la synchronisation suivante la réécrit sans signature. Un brouillon écrit par la veille ou retouché à la main ne change pas.
+- **Ni IA, ni clé, ni migration.** Les textes sont écrits une fois dans le code, comme les relances de secours. Ce sont des points de départ : David réécrit ce qu'il garde.
+
+**Choix techniques (Claude)**
+
+- Les textes et leurs règles sont dans `apps/web/utils/hq/businesses/draft-ideas.ts` (`draftIdeas`, `ideaPosting`, `ideaSignal`), le formulaire dans `components/hq/businesses/first-message-form.tsx`. La page calcule les idées et les passe au formulaire.
+- **L'offre citée** : celle ouverte depuis 60 jours ou plus s'il y en a une (la plus ancienne), sinon la plus proche de React Native (`relevanceOf`), puis la plus ancienne.
+- **L'ancienneté est arrondie vers le bas** (« depuis 3 semaines », « depuis 2 mois ») et n'est pas écrite sous une semaine : HQ connaît le jour où il a vu l'offre, pas celui de sa publication.
+- Les deux preuves citées sont celles du site : React Native depuis 2016, première pull request sous 48 heures pour la plupart des équipes. Aucun nom de client.
+- Un texte tapé à la main, ou une idée retouchée, n'est pas remplacé sans confirmation.
+- Pas de créneaux proposés dans l'idée « appel » : HQ ne connaît pas l'agenda de David.
+
+**Vérifié** (2026-12-27) : tests unitaires des textes (quatre idées différentes, une seule demande, objet court, longueurs acceptées par le formulaire avec les valeurs les plus longues, offre citée, raison) et du formulaire (remplissage, idée suivante, confirmation, envoi). Le bouton dans Chrome avec une boîte inventée, à 1280 px en clair et 390 px en sombre : les quatre idées défilent, aucune erreur dans la console, pas de défilement horizontal.
+
+**Pas encore vérifié** : la fiche d'une vraie boîte, et ce que ces emails donnent une fois envoyés. L'idée « avis sur l'app » suppose que l'app est publique et que David envoie cet avis.
+
 ## Questions ouvertes
 
 - Le connecteur personnalisé de claude.ai : branché le 2026-12-24 avec une clé API (« Connected »), et ajouté à la tâche planifiée Claude Code. Reste à voir la tâche écrire en base un lundi.
