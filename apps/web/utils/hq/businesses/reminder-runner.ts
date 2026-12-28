@@ -1,5 +1,6 @@
 import { notifySlack } from '../slack';
-import { mondayReminderMessage } from './reminder';
+import { livePostingAgeDays } from './readiness';
+import { mondayReminderMessage, rankPicks } from './reminder';
 import { type Db, loadBundles, taskLastCallAt } from './repository';
 import { viewsOf, weekView } from './week';
 
@@ -35,8 +36,17 @@ export async function sendMondayReminder(
     ready: week.ready.length,
     reminders: week.reminders.length,
   };
+  const picks = rankPicks(
+    week.ready.map((view) => ({
+      emailVerified: view.primary?.email_status === 'verified',
+      name: view.bundle.business.name,
+      postingAgeDays: livePostingAgeDays(view.bundle.postings, now),
+      signal: view.open?.signal ?? null,
+    })),
+  );
   const message = mondayReminderMessage({
     ...counts,
+    picks,
     now,
     sessionUrl,
     taskLastCallAt: lastCall,

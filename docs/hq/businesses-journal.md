@@ -368,6 +368,20 @@ Demande de David : quand une boîte a un contact et une offre, un bouton à côt
 
 **Pas encore vérifié** : la fiche d'une vraie boîte, et ce que ces emails donnent une fois envoyés. L'idée « avis sur l'app » suppose que l'app est publique et que David envoie cet avis.
 
+## Les boîtes à contacter en premier dans Slack (2026-12-28)
+
+**Demande** : le message Slack de 9 h ne donnait que des nombres ; le classement « les 5 actions à faire en premier » restait dans le résumé de la veille, sur claude.ai.
+
+**Choix (David)** : le message de 9 h nomme lui-même les boîtes prêtes, avec la raison que la veille a écrite (`signal`). La veille ne change pas et ne poste rien dans Slack.
+
+**Choix techniques (Claude)**
+
+- Ordre : email vérifié d'abord, puis l'offre en ligne la plus ancienne (`rankPicks` dans `apps/web/utils/hq/businesses/reminder.ts`). À égalité, l'ordre de la session (signal le plus frais).
+- Cinq boîtes au plus (`PICKS_MAX`), puis « Et N autres dans la session. ». Noms et raisons échappés pour Slack.
+- Le classement de la veille n'est pas repris : HQ ne le connaît pas. Les actions qui ne visent pas une boîte (réglages réseau, par exemple) restent dans le résumé de la veille.
+
+**Vérifié** (2026-12-28) : tests unitaires du classement et du message (cinq noms, le reste compté, raison vide, échappement). **Pas encore vérifié** : le message d'un vrai lundi.
+
 ## Questions ouvertes
 
 - Le connecteur personnalisé de claude.ai : branché le 2026-12-24 avec une clé API (« Connected »), et ajouté à la tâche planifiée Claude Code. Reste à voir la tâche écrire en base un lundi.
