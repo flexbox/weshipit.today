@@ -1,4 +1,9 @@
-import { mondayReminderMessage, taskSilence } from './reminder';
+import {
+  mondayReminderMessage,
+  rankPicks,
+  type ReadyPick,
+  taskSilence,
+} from './reminder';
 
 const NOW = new Date('2026-12-14T08:00:00Z');
 const daysAgo = (days: number) =>
@@ -7,6 +12,7 @@ const daysAgo = (days: number) =>
 const input = {
   followUps: 2,
   now: NOW,
+  picks: [] as ReadyPick[],
   preparing: 0,
   ready: 4,
   reminders: 1,
@@ -68,5 +74,71 @@ describe('mondayReminderMessage', () => {
     expect(
       mondayReminderMessage({ ...input, taskLastCallAt: daysAgo(9) }).text,
     ).toContain(':warning: La veille n’a rien écrit dans HQ depuis 9 jours.');
+  });
+});
+
+const pick = (name: string, over: Partial<ReadyPick> = {}): ReadyPick => ({
+  emailVerified: false,
+  name,
+  postingAgeDays: 10,
+  signal: `Signal ${name}`,
+  ...over,
+});
+
+describe('rankPicks', () => {
+  it('puts a verified email first, then the oldest posting', () => {
+    const ranked = rankPicks([
+      pick('Fresh', { postingAgeDays: 5 }),
+      pick('Old', { postingAgeDays: 60 }),
+      pick('Verified', { emailVerified: true, postingAgeDays: 2 }),
+      pick('NoPosting', { postingAgeDays: null }),
+    ]);
+    expect(ranked.map((p) => p.name)).toEqual([
+      'Verified',
+      'Old',
+      'Fresh',
+      'NoPosting',
+    ]);
+  });
+
+  it('keeps the input order on ties and leaves the input untouched', () => {
+    const picks = [pick('A'), pick('B')];
+    expect(rankPicks(picks).map((p) => p.name)).toEqual(['A', 'B']);
+    expect(picks.map((p) => p.name)).toEqual(['A', 'B']);
+  });
+});
+
+describe('mondayReminderMessage picks', () => {
+  it('names the first five ready businesses with their signal, and counts the rest', () => {
+    const picks = ['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((name) => pick(name));
+    const { text } = mondayReminderMessage({ ...input, picks, ready: 7 });
+    expect(text).toContain(
+      ['', '*À contacter en premier*', '1. *A* : Signal A'].join('\n'),
+    );
+    expect(text).toContain('5. *E* : Signal E');
+    expect(text).not.toContain('*F*');
+    expect(text).toContain('Et 2 autres dans la session.');
+    expect(
+      text.endsWith('<https://weshipit.today/hq/businesses|Ouvrir la session>'),
+    ).toBe(true);
+  });
+
+  it('says nothing more with five or fewer, and drops a missing signal', () => {
+    const { text } = mondayReminderMessage({
+      ...input,
+      picks: [pick('Solo', { signal: '  ' })],
+      ready: 1,
+    });
+    expect(text).toContain('1. *Solo*\n');
+    expect(text).not.toContain('Et ');
+  });
+
+  it('escapes Slack control characters in names and signals', () => {
+    const { text } = mondayReminderMessage({
+      ...input,
+      picks: [pick('A&B', { signal: '<!channel> ici' })],
+      ready: 1,
+    });
+    expect(text).toContain('1. *A&amp;B* : &lt;!channel&gt; ici');
   });
 });
